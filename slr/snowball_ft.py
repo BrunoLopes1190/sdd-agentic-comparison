@@ -13,12 +13,17 @@ when they agree, a third run cannot change the majority.
   python slr/snowball_ft.py                  majority into slr/snowball/ft-votes.csv (ids with a settled majority only):
                                              excluded if 2 of 2, or 2 or 3 of 3, vote an exclusion; code = most voted
                                              exclusion code, ties to the earliest run. Prints counts only.
+  python slr/snowball_ft.py queue SEED       only with the filter finished: random sample of 30 majority-excluded
+                                             (slr/snowball/ft-sample-30.csv) and the author's full-text queue
+                                             slr/snowball/ft-queue.csv: the majority-kept plus the 30, shuffled together
+                                             (same seed); no votes in the queue. Screen with: python slr/screen.py sbft
 Prompt: slr/ai-prompts/snowball-ft-vote.md. Run outputs: slr/snowball/ft-runs/rR-BATCH.jsonl.
 """
 import collections
 import csv
 import json
 import pathlib
+import random
 import re
 import sys
 
@@ -128,12 +133,50 @@ def merge():
     print(f"{len(out)} of {len(kept())} kept candidates have a settled majority; ft-votes.csv written")
 
 
+def mix(maj, seed, k=30):
+    """Majority-kept ids plus a random sample of k majority-excluded, shuffled together (one generator, same seed)."""
+    rng = random.Random(seed)
+    excl = sorted(i for i, m in maj.items() if m != "Include")
+    sample = rng.sample(excl, min(k, len(excl)))
+    ids = [i for i, m in maj.items() if m == "Include"] + sample
+    rng.shuffle(ids)
+    return ids, sample
+
+
+_m = {f"sb-{n:05d}": "EC6" if n % 3 == 0 else "Include" for n in range(100)}
+_ids, _s = mix(_m, 1)
+assert len(_s) == 30 and all(_m[i] != "Include" for i in _s) and len(_ids) == len(set(_ids)) == 66 + 30
+assert set(_ids) == {i for i, m in _m.items() if m == "Include"} | set(_s) and mix(_m, 1) == (_ids, _s)
+
+
+def queue(seed):
+    assert not (SB / "ft-decisions.csv").exists(), "ft-decisions.csv exists: the author has started; queue not rebuilt"
+    maj = {r["id"]: r["majority"] for r in csv.DictReader(open(SB / "ft-votes.csv", encoding="utf-8"))}
+    has_text = lambda i: (FT / f"{i}.txt").exists() and (FT / f"{i}.txt").stat().st_size  # noqa: E731
+    open_ = [i for i in kept() if i not in maj and has_text(i)]
+    assert not open_, f"filter not finished: {len(open_)} kept candidates with a full text and no settled majority"
+    ids, sample = mix(maj, seed)
+    with open(SB / "ft-sample-30.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "majority"])
+        w.writerows([i, maj[i]] for i in sample)
+    rows = {r["id"]: r for r in csv.DictReader(open(SB / "queue.csv", encoding="utf-8"))}
+    with open(SB / "ft-queue.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["n", "id", "title", "year", "sources", "abstract", "url"])
+        w.writeheader()
+        w.writerows(dict(rows[i], n=k) for k, i in enumerate(ids, 1))
+    print(f"ft-queue.csv: {len(ids)} candidates (sample of {len(sample)} mixed in, seed {seed}); "
+          f"{len(kept()) - len(maj)} kept candidates without a full text (IC4)")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["batches"]:
         batches(int(a[1]) if len(a) > 1 else 8)
     elif a[:1] == ["third"]:
         third()
+    elif a[:1] == ["queue"]:
+        queue(int(a[1]))
     elif a[:1] == ["todo"]:
         todo()
     elif a[:1] == ["check"]:

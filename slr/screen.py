@@ -1,6 +1,6 @@
 """Screening tool: title/abstract passes 2 and 3 (protocol §4.2 steps 4 and 4b) and full text (step 7).
 
-Run:  python slr/screen.py [2|3|ft|sb]   -> opens http://127.0.0.1:8765  (default: pass 2)
+Run:  python slr/screen.py [2|3|ft|sb|sbft]   -> opens http://127.0.0.1:8765  (default: pass 2)
 Queue:       slr/passN-queue.csv           (records to screen; pass 3 from build_pass3_queue.py)
              ft: the pass-3 includes, AI group (a), (b), (c) order, with a view extracted from slr/fulltext/<key>.txt
 Suggestions: slr/passN-ai-suggestions.csv  (AI suggestion, shown only AFTER the author decides; ft: ft-ai-suggestions.csv)
@@ -8,16 +8,20 @@ Decisions:   slr/passN-decisions.csv       (append-only; the last row per key wi
 Snowballing: python slr/screen.py sb (protocol §4.2 step 8): queue slr/snowball/queue.csv, suggestion = pre-filter
              majority and the three votes (slr/snowball/prefilter.csv), decisions slr/snowball/decisions.csv (column id).
              SB_DIR=<folder> uses another folder with the same three files (for tests).
+Snowballing full text: python slr/screen.py sbft (step 8 (7)): queue slr/snowball/ft-queue.csv (snowball_ft.py queue SEED),
+             suggestion = full-text majority and the votes with reasons (ft-votes.csv, ft-runs/), decisions
+             slr/snowball/ft-decisions.csv (column id); same view, codes and extraction as ft. SB_DIR as for sb.
 Extraction:  ft only. After an Include, the AI draft slr/extraction/ai-drafts/<key>.json (protocol §5-6) is shown for
              the author to check; the checked record is saved to slr/extraction/<key>.json
 """
-import csv, datetime, json, os, re, sys, webbrowser
+import csv, datetime, glob, json, os, re, sys, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASS = sys.argv[1] if len(sys.argv) > 1 else "2"
-assert PASS in ("2", "3", "ft", "sb"), "usage: python slr/screen.py [2|3|ft|sb]"
+assert PASS in ("2", "3", "ft", "sb", "sbft"), "usage: python slr/screen.py [2|3|ft|sb|sbft]"
+FTM = PASS in ("ft", "sbft")  # full-text screening: view, PDF, extraction
 NAME = "ft" if PASS == "ft" else f"pass{PASS}"
 QUEUE = os.path.join(HERE, f"{NAME}-queue.csv")
 AI = os.path.join(HERE, f"{NAME}-ai-suggestions.csv")
@@ -27,6 +31,10 @@ if PASS == "sb":
     SB = os.environ.get("SB_DIR") or os.path.join(HERE, "snowball")
     QUEUE, AI, DEC, KEY = (os.path.join(SB, "queue.csv"), os.path.join(SB, "prefilter.csv"),
                            os.path.join(SB, "decisions.csv"), "id")
+if PASS == "sbft":
+    SB = os.environ.get("SB_DIR") or os.path.join(HERE, "snowball")
+    QUEUE, AI, DEC, KEY = (os.path.join(SB, "ft-queue.csv"), os.path.join(SB, "ft-votes.csv"),
+                           os.path.join(SB, "ft-decisions.csv"), "id")
 FT = os.path.join(HERE, "fulltext")
 FIELDS = ["time", KEY, "first", "final", "ai", "agree", "note"]
 XDIR = os.path.join(HERE, "extraction")
@@ -38,7 +46,8 @@ XFIELDS = ["Reference", "Year", "Publication type", "Author affiliation", "Natur
            "Other outcome metrics", "How metrics are collected", "Evaluation (each configuration)",
            "Comparison: design", "Comparison: result", "Comparison: did the method work",
            "Conclusions: limitations and gaps", "Notes"] + [f"Q{n}" for n in range(1, 14)] + [f"DARE{n}" for n in range(1, 5)]
-ALLOWED = ({"Include", "IC1", "IC4", "EC1", "EC2", "EC3", "EC4", "EC5", "EC6", "Other"} if PASS == "ft" else
+ALLOWED = ({"Include", "IC1", "IC4", "EC1", "EC2", "EC3", "EC4", "EC5", "EC6", "Other"} | ({"IC2", "IC3"} if PASS == "sbft" else set())
+           if FTM else
            {"Include", "Maybe", "IC1", "EC1", "EC5", "Other"} | ({"EC6"} if PASS == "3" else set())
            | ({"EC6", "IC2", "IC3", "EC2", "EC3"} if PASS == "sb" else set()))
 
@@ -131,9 +140,10 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/":
-            self.send(PAGE.replace("__PASS__", PASS).replace("__CARD__", CARD[PASS]), "text/html")
+            self.send(PAGE.replace("__PASS__", PASS).replace("__FTM__", str(FTM).lower()).replace("__CARD__", CARD[PASS]), "text/html")
         elif u.path == "/data":
-            q = ft_queue() if PASS == "ft" else [dict(r, key=r[KEY]) for r in read(QUEUE)]
+            q = ft_queue() if PASS == "ft" else [dict(r, key=r[KEY], ft=os.path.exists(os.path.join(FT, r[KEY] + ".txt")))
+                                                 for r in read(QUEUE)]
             self.send(json.dumps({"queue": q, "done": decisions()}))
         elif u.path == "/view":
             self.send(json.dumps(view(os.path.basename(parse_qs(u.query).get("key", [""])[0]))))
@@ -158,13 +168,28 @@ class H(BaseHTTPRequestHandler):
             if s and PASS == "sb":  # pre-filter: majority, with the three votes and their reasons
                 s = {"s": s["majority"], "agree": s["unanimity"], "votes": " / ".join(s[f"v{n}"] for n in "123"),
                      "rs": [f"Leitura {n}: {s[f'r{n}']}" for n in "123"]}
+            if s and PASS == "sbft":  # full-text majority, with each run's code, reason and the majority's quote
+                runs = {}
+                for p in sorted(glob.glob(os.path.join(SB, "ft-runs", "r*-*.jsonl"))):
+                    for line in open(p, encoding="utf-8"):
+                        if f'"{key}"' in line:
+                            try:
+                                d = json.loads(line)
+                            except ValueError:
+                                continue
+                            if d.get("id") == key:
+                                runs[os.path.basename(p)[1]] = d
+                m = s["majority"]
+                s = {"s": m, "agree": s["agree"], "votes": " / ".join(s[f"v{n}"] for n in "123" if s[f"v{n}"]),
+                     "rs": [f"Leitura {n}: {d.get('r', '')}" for n, d in sorted(runs.items())],
+                     "q": next((d.get("q", "") for d in runs.values() if d.get("s") == m), "")}
             self.send(json.dumps(s))
         else:
             self.send("{}", code=404)
 
     def do_POST(self):
         d = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        if self.path == "/extract" and PASS == "ft":
+        if self.path == "/extract" and FTM:
             key = os.path.basename(d.get("key", ""))
             if not key or decisions().get(key, {}).get("final") != "Include":
                 return self.send('{"ok": false}', code=400)
@@ -223,8 +248,8 @@ q{font-style:italic}
 <div id="xp"></div>
 <div id="card">__CARD__</div>
 <script>
-const PASS="__PASS__";
-const OPTS=PASS==="ft"?[["I","Include"],["1","IC1"],["2","EC1"],["3","EC5"],["6","EC6"],["4","EC4"],["7","EC3"],["8","EC2"],["X","IC4"],["O","Other"]]
+const PASS="__PASS__",FTM=__FTM__;
+const OPTS=FTM?[["I","Include"],["1","IC1"],["2","EC1"],["3","EC5"],["6","EC6"],["4","EC4"],["7","EC3"],["8","EC2"],["X","IC4"]].concat(PASS==="sbft"?[["Y","IC2"],["L","IC3"]]:[],[["O","Other"]])
   :PASS==="sb"?[["I","Include"],["1","IC1"],["2","EC1"],["3","EC5"],["6","EC6"],["8","EC2"],["7","EC3"],["Y","IC2"],["L","IC3"],["M","Maybe"],["O","Other"]]
   :PASS==="3"?[["I","Include"],["6","EC6"],["1","IC1"],["2","EC1"],["3","EC5"],["M","Maybe"],["O","Other"]]
   :[["I","Include"],["M","Maybe"],["1","IC1"],["2","EC1"],["3","EC5"],["O","Other"]];
@@ -246,7 +271,7 @@ function show(){const x=Q[i];const prev=done[x.key];first=prev?prev.first:null;f
   $("meta").innerHTML=`${x.flag&&PASS!=="ft"?'<b style="color:#c00">⚠ DISCORDÂNCIA no passo 2: aplica primeiro o fluxo do passo 2, depois o EC6.</b><br>':""}${x.p2?"Passo 2: "+esc(x.p2)+" · ":""}${esc(x.year)} · ${esc(x.sources)} · <a href="${esc(link)}" target="_blank">abrir</a>`+(x.keywords?`<br>Palavras-chave: ${esc(x.keywords)}`:"");
   $("abs").innerHTML=x.abstract?esc(x.abstract):'<span class="noabs">SEM RESUMO.</span> Decide pelo título; se não chegar, carrega em "abrir" ou escolhe Maybe.';
   $("ai").className="";$("ai").innerHTML="";counts();render();if(prev)reveal();$("xp").style.display="none";
-  if(PASS==="ft"){ftview(x);if(prev&&prev.final==="Include")xpanel(x);}}
+  if(FTM){ftview(x);if(prev&&prev.final==="Include")xpanel(x);}}
 const XSEC={"Reference":"Identificação","Approach(es): name and version":"Abordagem (RQ1)","Task type":"Contexto (O5)","Cost metrics":"Medição (RQ2)",
   "Evaluation (each configuration)":"Avaliação e comparação (RQ3, RQ4)","Conclusions: limitations and gaps":"Conclusões e notas","Q1":"Qualidade (§5): Sim 1 / Parcial 0.5 / Não 0 / N/A","DARE1":"DARE (só revisões)"};
 // Quality questions (protocol §5; DARE as in Kitchenham & Charters 2007): [question, Yes, Partly, No, where to look]
@@ -317,7 +342,7 @@ async function xpanel(x){const k=x.key;const r=await (await fetch("/draft?key="+
     const s=await fetch("/extract",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:k,fields})});
     if(!s.ok){alert("ERRO ao gravar a extração.");return;}$("saved").textContent="extração gravada ✓";setTimeout(()=>$("saved").textContent="",1200);next();};}
 async function ftview(x){const el=$("ftv");el.innerHTML="";const k=x.key;
-  const head=`<div class="meta">Grupo (IA, passo 3): <b>${esc(x.g)}</b> · <a href="/pdf?key=${encodeURIComponent(k)}" target="_blank">abrir PDF</a> (tecla P)</div>`;
+  const head=`<div class="meta">${x.g?`Grupo (IA, passo 3): <b>${esc(x.g)}</b> · `:""}<a href="/pdf?key=${encodeURIComponent(k)}" target="_blank">abrir PDF</a> (tecla P)</div>`;
   if(!x.ft){el.innerHTML=head+'<p class="noabs">SEM TEXTO INTEGRAL em slr/fulltext/. Descarrega o PDF (ver fulltext-access.csv) ou, se não houver acesso, [X] IC4.</p>';return;}
   const v=await (await fetch("/view?key="+encodeURIComponent(k))).json();if(Q[i].key!==k||!v)return;
   const sec=(t,s,open)=>s?`<details ${open?"open":""}><summary>${t}</summary><div class="txt">${esc(s)}</div></details>`:`<details><summary style="color:#999">${t}: não encontrado (abre o PDF)</summary></details>`;
@@ -332,22 +357,22 @@ async function reveal(){const x=Q[i];const k=x.key;const r=await (await fetch("/
   const el=$("ai");if(!r){el.className="none";el.innerHTML="Sem sugestão da IA para este registo (ainda). Decide só por ti.";return;}
   const same=r.s===first;el.className=same?"agree":"disagree";
   el.innerHTML=(same?"✔ <b>Concordamos.</b> ":"⚠ <b>A IA sugere outra coisa — relê e decide tu.</b> ")+`IA: <b>${LABEL[r.s]||r.s}</b>${r.g?" (grupo "+esc(r.g)+")":""} · ${r.rs?"<br>"+r.rs.map(esc).join("<br>"):esc(r.r)}${r.q?`<br><q>${esc(r.q)}</q>`:""}${r.sec?" ("+esc(r.sec)+")":""}${r.q_ok==="False"?' <b style="color:#c00">citação não verificada</b>':""}`
-   +(r.agree?(r.agree==="3/3"?`<br>3 leituras independentes concordam (3/3).`
+   +(r.agree?(r.agree[0]===r.agree[2]?`<br>${r.agree[0]} leituras independentes concordam (${esc(r.agree)}).`
      :`<br><b style="color:#c60">⚠ IA insegura: ${r.agree==="2/3"?"só 2 das 3 leituras concordam":"sem maioria nas 3 leituras (fica a sugestão anterior)"} (${esc(r.votes)}). Atenção redobrada.</b>`):"");}
 function pick(v){if(first===null){first=v;final=v;if(v==="Other"&&!note)askNote();render();reveal();}else{final=v;if(v==="Other"&&!note)askNote();render();}}
-function askNote(){const t=prompt(PASS==="ft"?"Nota (o que decidiu; ex.: grupo a, SDD com Kiro; EC6 é issue repair; EC4 duplicado de …):":"Nota (ex.: poster EC3, não está em inglês, anterior a 2023, duplicado):",note||"");if(t!==null)note=t.trim();}
+function askNote(){const t=prompt(FTM?"Nota (o que decidiu; ex.: grupo a, SDD com Kiro; EC6 é issue repair; EC4 duplicado de …):":"Nota (ex.: poster EC3, não está em inglês, anterior a 2023, duplicado):",note||"");if(t!==null)note=t.trim();}
 async function commit(){if(first===null)return;if(final==="Other"&&!note){askNote();if(!note)return;}
   const x=Q[i];const d={key:x.key,first,final,ai:ai?ai.s:"",agree:ai?String(ai.s===first):"",note};
   const r=await fetch("/decide",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
   if(!r.ok){alert("ERRO ao gravar. Não avances; verifica se o screen.py está a correr.");return;}
   done[x.key]=d;$("saved").textContent="gravado ✓";setTimeout(()=>$("saved").textContent="",800);
-  if(PASS==="ft"&&final==="Include"){counts();xpanel(x);$("xp").scrollIntoView();return;}next();}
+  if(FTM&&final==="Include"){counts();xpanel(x);$("xp").scrollIntoView();return;}next();}
 function next(){const nx=Q.findIndex((y,j)=>j>i&&!done[y.key]);if(nx<0){alert("Fim da fila! Avisa o Claude.");counts();return;}i=nx;show();window.scrollTo(0,0);}
 document.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("textarea,input"))return;const k=e.key.toUpperCase();
   const o=OPTS.find(([a])=>a===k);if(o){pick(o[1]);e.preventDefault();return;}
   if(k==="ENTER"&&$("xp").style.display==="block"&&final==="Include"){e.preventDefault();return;}  // extraction open: save it with its button
   if(k==="ENTER"){commit();e.preventDefault();}else if(k==="N"&&first!==null){askNote();render();}
-  else if(k==="P"&&PASS==="ft"){window.open("/pdf?key="+encodeURIComponent(Q[i].key),"_blank");}
+  else if(k==="P"&&FTM){window.open("/pdf?key="+encodeURIComponent(Q[i].key),"_blank");}
   else if(e.key==="ArrowLeft"&&i>0){i--;show();}else if(e.key==="ArrowRight"&&i<Q.length-1){i++;show();}};
 load();
 </script></body></html>"""
@@ -400,6 +425,9 @@ Depois: <span style="color:#080">verde</span> → Enter. <span style="color:#c70
 <li>Senão → <b>[6] EC6</b> (mineração de PRs, tarefas pequenas, só hardware, data science, smart contracts…)</li>
 </ol>Registo com <b style="color:#c00">⚠ discordância</b>: primeiro o fluxo do passo 2 ([1] IC1, [2] EC1, [3] EC5), depois este. <b>[M]</b> só se o resumo não chegar.<br>
 Depois: <span style="color:#080">verde</span> → Enter. <span style="color:#c70">laranja</span> → relê a frase citada, decide tu, Enter. Se a IA sugerir EC2, EC3, EC4, IC2 ou IC3 e concordares: <b>[O]</b> + nota com o código."""}
+CARD["sbft"] = ("<b>Snowballing, texto integral.</b> Fila baralhada; decide como abaixo, sem saber se a IA manteve o candidato.<br>"
+                 + CARD["ft"].replace("IC2/IC3 → <b>[O]</b> + nota.", "Antes de 2023 → <b>[Y] IC2</b>. Não está em inglês → <b>[L] IC3</b>."))
+assert "[Y] IC2" in CARD["sbft"]
 
 if __name__ == "__main__":
     srv = ThreadingHTTPServer(("127.0.0.1", 8765), H)
