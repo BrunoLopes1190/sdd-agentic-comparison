@@ -70,11 +70,25 @@ One snowballing iteration is in progress: of 4364 candidates, 521 were kept at t
 
 ## 4.2 Approaches compared
 
-[TODO: main SDD approaches compared on common dimensions (artefacts, phases, human review points), not as a list of authors; from the synthesis by review question and the comparative framework (P7).]
+<!-- Draft of 30 Nov from slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md; author's check pending. Numbers are for the 246 database studies, before snowballing. -->
+Only 36 of the 246 studies concern SDD with coding agents; 85 study context files such as AGENTS.md, and 125 evaluate coding agents in general.
+Five third-party approaches appear in two or more studies: GitHub Spec Kit [@githubSpecKit2025] (9 studies), Kiro (5), OpenSpec (5), Superpowers (3) and Tessl (2).
+They converge on a specification, often with Given/When/Then scenarios, followed by a design or plan and a task list.
+They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, OpenSpec keeps living specifications, and Tessl tends to spec-as-source [TODO: cite Böckeler (2025)].
+Human review points differ too, from a gate between phases in Kiro to none required in OpenSpec [TODO: cite Agarwal et al. (2026)].
+Most studies propose an approach of their own (77 distinct ones), and third-party tools are described more often than run.
+No peer-reviewed study runs the full workflow of a third-party tool.
+The preliminary comparative framework places the approaches on the six dimensions of @macedoPromptProcessProcess2026; outside the specification itself, the evidence is thin.
 
 ## 4.3 Research gap
 
-[TODO: explicit gap from the RQ4 synthesis (Evidence → Limitation → Gap → Contribution).]
+Seventeen studies compare an SDD approach with an alternative; eleven report better quality, but all eleven evaluate their authors' own approach.
+Cost results diverge: four studies report higher cost, five lower, one mixed, and seven do not measure it.
+Context files show no consistent effect on correctness in controlled studies [@gloaguenEvaluatingAGENTSmdAre2026].
+Most evaluations use one model, one project and few repetitions, and 10 of the 17 comparative SDD studies are preprints.
+No included study compares two or more independent SDD approaches on the same project with both cost and quality measured.
+The closest compares Kiro, Spec Kit and Antigravity on one migration task, without cost or tests [TODO: cite Grynets et al. (2026)].
+The dissertation addresses this gap: several approaches and a no-specification baseline on one reference project, with metrics fixed in advance and repeated runs.
 
 # 5 Proposed method
 
