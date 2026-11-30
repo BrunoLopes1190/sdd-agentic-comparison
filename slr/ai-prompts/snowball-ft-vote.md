@@ -6,7 +6,7 @@ The launcher gives each agent only: "Read `slr/ai-prompts/snowball-ft-vote.md` a
 
 ## Task
 
-You are one independent run. Repository: `C:\dev\PREPD\sdd-agentic-comparison` (in Git Bash: `/c/dev/PREPD/sdd-agentic-comparison`; work there). For each id in `slr/snowball/ft-batches/<BATCH>.txt`, read the full text and give the full-text screening code.
+You are one independent run. Repository: the repository root the launcher works in (`C:\dev\PREPD\sdd-agentic-comparison` on desktop-r8kfvjg, `C:\Users\BIMMS-BLopes\Desktop\PREPD\sdd-agentic-comparison` on bimmsport43; work there). For each id in `slr/snowball/ft-batches/<BATCH>.txt`, read the full text and give the full-text screening code.
 
 ## Read first
 
