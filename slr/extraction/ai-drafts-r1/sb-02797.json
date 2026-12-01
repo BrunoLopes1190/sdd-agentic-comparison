@@ -1,0 +1,315 @@
+{
+ "key": "sb-02797",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Li, H., Li, H., Jiang, Z., Lou, Y. (2026). When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks. arXiv:2610.10263v1 [cs.SE], 7 Oct 2026 (https://doi.org/10.48550/arxiv.2610.10263)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.10263v1 [cs.SE], 7 Oct 2026 (ACM reference format, no venue stated)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Nanjing University, China (Han Li, Jiang); Central University of Finance and Economics, China (HanHaoNing Li); University of Illinois at Urbana-Champaign, USA (Lou)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares; secondary: Evaluates — controlled comparison of native dynamic concurrency (sub-agents spawned at run time) enabled vs disabled in Codex, Claude Code and Kimi Code on 354 tasks (2,124 executions), plus trajectory-based failure taxonomy and benefit analysis. Group (c): evaluation of coding agents",
+   "p": "1-3, 5-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Execution policy compared: dynamic concurrency, native to each agent — Codex Multi-agent Version 2 (multi_agent, multi_agent_v2; source of Codex 0.145.0 inspected) with GPT-5.4; Claude Code Dynamic Workflow (activated with 'ultracode') with Claude Opus 5; Kimi Code AgentSwarm (swarm_mode=true; source of Kimi Code 0.29.2 inspected) with Kimi K3. Baseline: sequential mode of the same agent (concurrency disabled). Configurations selected July 2026, highest reasoning effort",
+   "p": "2, 5-7, 12, 21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no specification artefacts). Mechanism artefacts: Claude Code's main agent writes a JavaScript workflow script (parallel(), agent(), pipeline()) with stages and dependencies; Kimi Code submits one batch from a shared template with per-item assignments and returns an ordered report; Codex spawns sub-agents from single task assignments with messaging and nested delegation",
+   "p": "2-3, 12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not an SDD flow. Dynamic concurrency: main agent constructs an execution plan during execution, spawns sub-agents on demand, remains active to collect results, reconcile shared interfaces or files and verify the integrated artifact (e.g. Claude workflow: gather evidence -> implement -> check, with review stages)",
+   "p": "2-3, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None (autonomous runs; no human intervention described)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach; native concurrency mechanisms run end to end on benchmark tasks)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no specification-driven approach; authors' term 'dynamic concurrency' as an execution policy)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Both: new projects (repository generation from specifications or reference executables: RepoZero Py2JS and C2Rust, ProgramBench, NL2Repo), sustained evolution of a repository (LoopsBench), and bounded issue resolution in existing code (SWE-bench Verified)",
+   "p": "2, 5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "354 tasks (stratified 25% samples of long-horizon benchmarks, 20% of SWE-bench Verified): SWE Verified 100, Py2JS 100, C2Rust 50, NL2Repo 26, ProgramBench 50, LoopsBench 28; 2,124 executions. Mean reference implementation or gold-change sizes 0.8-54.4 KLOC across long-horizon difficulty groups; LoopsBench about 26.8K lines; SWE-bench patches dozens of lines",
+   "p": "2, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software: Python packages ported to JavaScript, C interfaces to Rust, command-line programs (e.g. seqtk, tailspin), Python repositories (NL2Repo), long-horizon development units (LoopsBench, e.g. security labs), Python issues (SWE-bench)",
+   "p": "4-6, 14-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents; no developers). Annotators: three annotators and a senior author, profile Not stated",
+   "p": "13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Tokens (M) per task, agent execution time (min) per task, shell calls (main + sub-agents), tokens per solved task; total 11.2 billion tokens = USD 20,780.02 at standard API rates",
+   "p": "2, 7, 9-10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Task pass rate (% of tasks fully resolved by official tests) and test pass rate (mean % of passing tests per task); overlap of solved tasks between modes",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Delegation behaviour: created sub-agents, peak overlapping sub-agents, first sub-agent start, overlap fraction, last sub-agent endpoint; speed-up in tasks solved by both modes (102 of 366 faster, 46 at least 20% faster); failure-pattern taxonomy (4 categories, 13 subcategories, 28 patterns; 804 instances in 650 trajectories)",
+   "p": "10-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: official benchmark evaluators; complete trajectories of main and sub-agents; recorded provider usage for tokens and time. Statistics: exact McNemar with Holm correction; Spearman permutation tests with Holm. Manual: open coding on 50 trajectories, then each of 1,062 concurrent trajectories annotated by two of three annotators against the paired sequential trajectory (Cohen's kappa 0.77), disagreements adjudicated by a senior author; 131 trajectory pairs examined for benefits",
+   "p": "7-8, 11, 13, 17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Values from Table 2 (task pass % / test pass % / tokens M / time min / shell calls, mean per task). (1) Codex + concurrency + GPT-5.4: SWE-V 71.0/89.0/3.37/5.1/115.8; RepoZero 40.7/70.9/2.47/7.2/135.9; NL2Repo 57.7/88.8/8.00/9.9/155.4; ProgramBench 0.0/58.3/27.05/24.9/496.7; LoopsBench 25.0/58.1/51.65/18.8/505.6; 24.12M tokens per solved task. (2) Codex sequential + GPT-5.4 (baseline): SWE-V 71.0/89.6/1.34/4.5/53.1; RepoZero 40.0/71.2/0.89/6.3/60.4; NL2Repo 34.6/86.2/2.87/9.4/47.3; ProgramBench 0.0/53.5/9.19/23.4/180.4; LoopsBench 21.4/52.1/11.45/17.7/144.6; 7.69M tokens per solved task. (3) Claude Code Dynamic Workflow + Claude Opus 5: SWE-V 59.0/78.7/2.14/27.8/21.3; RepoZero 26.7/41.5/4.03/39.3/232.1; NL2Repo 65.4/92.2/8.55/39.0/334.6; ProgramBench 0.0/0.5/6.02/38.9/608.2; LoopsBench 21.4/48.7/21.73/91.5/791.6. (4) Claude Code sequential + Claude Opus 5 (baseline): SWE-V 83.0/90.6/1.02/17.5/19.3; RepoZero 42.7/64.9/2.42/29.0/23.0; NL2Repo 57.7/88.4/6.53/34.3/35.2; ProgramBench 0.0/1.8/6.18/38.7/68.3; LoopsBench 7.1/45.8/15.52/74.8/107.4. (5) Kimi Code AgentSwarm + Kimi K3: SWE-V 59.0/78.1/1.01/12.3/23.8; RepoZero 38.7/65.5/1.33/19.3/41.2; NL2Repo 46.2/81.3/2.70/24.4/45.8; ProgramBench 0.0/1.7/11.64/39.9/317.3; LoopsBench 25.0/66.6/41.49/55.8/618.0. (6) Kimi Code sequential + Kimi K3 (baseline): SWE-V 77.0/93.4/0.98/11.5/19.9; RepoZero 37.3/66.7/0.82/17.1/15.7; NL2Repo 57.7/87.9/2.21/18.4/23.6; ProgramBench 0.0/1.5/6.05/40.1/132.5; LoopsBench 25.0/62.5/11.29/52.7/120.8. Quality and cost verdicts for each: no criterion stated by the authors",
+   "p": "7, 9",
+   "verdict": "corrected",
+   "why": "Incomplete: Table 2 also reports mean shell calls (main + sub-agents) per configuration and benchmark, a cost metric listed under Cost metrics but missing from the per-configuration values. All other values re-checked against Table 2 and the benchmark averages in the text (p. 8) and confirmed."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "354 tasks from five public benchmarks (stratified random samples by the benchmarks' own difficulty groups); each task run by three agents in concurrent and sequential mode (2,124 cells). Held constant within an agent: backbone model, prompt, environment, time budget; native scaffold and default concurrency settings; sequential mode guarantees no sub-agents. Acceptance tests: official benchmark evaluators. Repetitions: one run per cell (cost). No human intervention. Agents and models differ across agents (each with its native model), so cross-agent comparison is not controlled",
+   "p": "5-7, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Concurrency does not consistently improve success: overall resolution effects from -11.9 to +2.3 pp; pooled McNemar with Holm: declines significant for Claude Code (p = 5.08e-7) and Kimi Code (p = 0.0132), Codex gain not significant (p = 0.229). LoopsBench task pass up to +14.3 pp (Claude Code), test pass gains up to +6.0 pp; SWE-bench Verified no gain (Claude Code -24.0 pp). Mean test-pass difference (avg of agents) rises with implementation size: RepoZero -8.29, NL2Repo -0.04, ProgramBench +1.24, LoopsBench +4.31 pp. Tokens 1.41-3.31x sequential; shell calls higher in all cases; runtime higher in 14 of 15 agent-benchmark combinations; tokens per solved task higher for all agents. Concurrency yields unique solved tasks in most agent-benchmark pairs",
+   "p": "3, 7-10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: paired enabled/disabled runs isolated the effect of the policy per agent and showed significant differences for two agents, and trajectory pairing supported the failure taxonomy. Not repeatable within the study: one run per cell; authors argue randomness unlikely to change trends using external LoopsBench evidence. Scope limited to the tested agents and benchmarks",
+   "p": "8, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: findings scoped to three agents and five benchmarks; stochastic execution with no repeated runs due to cost; subjective manual annotation (mitigated by codebook, double annotation, adjudication). Gaps: better task decomposition, ownership and load balancing; runtime monitoring and recovery of sub-agents; communication of requirements, interface contracts and progress across agent contexts; isolation and conflict detection for shared files. Practice: enable concurrency selectively (long-horizon, decomposable tasks), weigh resource cost",
+   "p": "18-19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Table 2 extracted from a flattened PDF table; column assignment (Conc./Seq.) checked against the text (RepoZero Codex 40.0 -> 40.7; LoopsBench Claude +14.3; SWE-V Claude -24.0; benchmark averages -8.29/+1.24/+4.31). Claude Code version not stated; Codex 0.145.0 and Kimi Code 0.29.2 appear only as the inspected source code versions. Time budget per benchmark not stated (40 minutes in the seqtk example). The 'up to 14.3 pp' and '-11.9 to +2.3 pp' ranges are not given per agent in a table. Data/replication: artifact at https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact (manifest, evaluator summaries, trajectories, codebook, scripts). First author also authored LoopsBench. No pre-registration. Programming languages: JavaScript, Rust, C/C++, Python",
+   "p": "2, 4, 7-8, 18-21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim and RQ1-RQ4 clearly stated",
+   "p": "2, 5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): agents, activation flags, benchmarks, sampling, metrics and annotation procedure described; artifact with scripts regenerating every table",
+   "p": "5-7, 13, 19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models (GPT-5.4, Claude Opus 5, Kimi K3) and selection date given; Claude Code version not stated, Codex and Kimi Code versions only via the inspected source references",
+   "p": "5, 21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): public benchmarks, sampling described (Table 1), task manifest released in the artifact",
+   "p": "5-6, 19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): official benchmark test evaluators",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): cost (tokens, time, shell calls, tokens per solved task) and quality (task and test pass rates) defined and reported",
+   "p": "7, 9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): sequential mode of the same agent with the same model, prompt, environment and time budget",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): significance tests (McNemar with Holm; Spearman permutation tests), but one run per cell, no repetitions for non-determinism (acknowledged)",
+   "p": "8, 11, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): negative and mixed results are reported, but Finding 1 frames concurrency as 'promising' despite significant overall declines for two of three agents, and the size-gain association rests on four benchmark averages",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Threats to Validity (external, internal)",
+   "p": "18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors, independent of OpenAI, Anthropic and Moonshot AI",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

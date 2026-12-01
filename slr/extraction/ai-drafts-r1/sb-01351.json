@@ -1,0 +1,316 @@
+{
+ "key": "sb-01351",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Chen, X. L., Herrero-Vidal, P., Chen, X., Yu, X., Liu, C., Song, B., Xu, B., Khan, S. A., Chen, Y.-L. (2026). REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents. NeurIPS 2026 Workshop: Continual Learning for Enterprise AI Agents (CLEA). arXiv:2610.27377v1 [cs.AI], 19 Oct 2026 (https://doi.org/10.48550/arxiv.2610.27377)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Workshop — 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Workshop on Continual Learning for Enterprise AI Agents (CLEA); also arXiv:2610.27377v1",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Amazon (Herrero-Vidal, X. Chen, Yu, Liu, Song, Xu, Khan, Y.-L. Chen); Yale University (X. L. Chen, work done as an intern at Amazon). Work performed at Amazon on in-house infrastructure",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — REM (Reusable Experience Memory), an experience-memory lifecycle for coding agents, evaluated against no memory, summary and trajectory injection, oracle conditions and its own ablations on SWE-ContextBench Lite, plus retrieval comparison with existing memory systems and a five-model sweep. Group (b): context mechanisms (memory)",
+   "p": "1-2, 5-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "REM (Reusable Experience Memory), proposed by the authors; no version. Compared memory forms: summary, raw trajectory (free, oracle, wrong), oracle phased document; retrieval compared with Supermemory, Mem0, OpenViking, LangMem (numbers from the benchmark paper)",
+   "p": "2, 5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Phase-structured document per past trajectory (~270 tokens; four phases localize, understand, fix pattern, verify; hand-written fields files_modified, root_cause, fix_approach, functions_changed, classes_involved, test_names, test_commands, files_read, key_identifiers; discovered schema: eight fields incl. bug_description, repository_info, error_messages); implementation record (raw edits and verifications of the same trajectory, capped at 12K characters); extraction schema (the only domain-specific artifact, discovered automatically from ~9 example trajectories); experience pool of past trajectories",
+   "p": "3-4, 12, 14, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Write path (after each episode, offline): flatten trajectory, one LLM call extracts schema fields, deterministic renderer builds the phased document ('what to store'). Read path (task start): embed problem statement (Amazon Titan Text Embeddings v2), cosine top-5, one LLM rerank, inject the document via a file the prompt says to read first. In-loop recall node: inject the implementation record on the first failed validation ('struggle', test-file edits filtered) ('when to recall'), evict it after one exposure while the document stays ('what to forget')",
+   "p": "3-4, 12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None (fully automatic; schema discovery uses an LLM judge with up to five iterations; the hand-written schema was written by the authors)",
+   "p": "4, 14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (write path, read path and in-loop recall with eviction), plus ablations of each decision (document only, eager record, record pinned) and of the schema (hand-written vs discovered)",
+   "p": "5, 7-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (experience memory injected as context, not a specification); authors' wording: 'experience memory', 'memory lifecycle', agent memory as 'a control problem, not a lookup problem'",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases: repository-level bug fixing",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "SWE-ContextBench Lite: 99 tasks, pool of 300 solved trajectories (55K-170K tokens each); 3 replicates x 99 for main conditions; repository size Not stated",
+   "p": "4-5, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source repositories of SWE-ContextBench Lite (e.g. scikit-learn); text-to-SQL used only for schema discovery",
+   "p": "5, 13-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agent; no developers)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost-weighted tokens per task (fresh x1, cache write x1.25, cache read x0.1, output x5), mean wall-clock minutes, assistant turns",
+   "p": "5, 12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Resolution rate (intention-to-treat over 99 tasks; resolved when held-out benchmark tests pass), precision over evaluated patches, unappliable patches (PatchNA)",
+   "p": "5, 12-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Retrieval match@1 (top-ranked trajectory is the labelled one), cosine top-1, gold in top-5, rerank conversion; utilization probe: identifier coverage, referenced identifiers, window, dead weight, first influence; schema quality scores by LLM judge",
+   "p": "4-7, 13-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: benchmark held-out tests; token accounting by type; offline identifier probe (substring matching of injected identifiers in agent text and tool inputs, minus those surfaced by the paired no-memory run). Statistics: exact McNemar on paired task-runs pooled over replicates, per-task Wilcoxon signed-rank, Cohen's d and Mann-Whitney for utilization",
+   "p": "4-5, 13-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "SWE-ContextBench Lite, custom Strands agent (bash, read, write, edit, grep, glob; 100-turn cap). Sonnet 4.5 (claude-sonnet-4-5): (1) No memory (baseline): 24.9% (23, 26, 25 of 99), 452K tok/task, 11.9 min, 70.4 turns, PatchNA 7. (2) Wrong summary: 23.2%, 431K (one run). (3) Free trajectory: 22.2%, 637K (one run). (4) Free summary: 24.2%, 484K (one run). (5) Oracle summary: 23.2%, 378K (one run). (6) Oracle trajectory: 24.2%, 768K, 49.9 turns, PatchNA 11 (one run). (7) Oracle phased document: 26.3%, 463K (one run). (8) REM, document only (ablation): 26.9%, 374K. (9) REM, eager record (ablation): 25.3%, 423K. (10) REM, gate without eviction (ablation): 24.9%, 353K. (11) REM: 27.6% (27, 29, 26), 374K, 8.8 min, 64.6 turns, PatchNA 4; match@1 66.7% (hand-written schema), 68.7% (discovered). Model sweep, one replicate (no memory / oracle doc / document only / gate without eviction / REM): (12-16) Haiku 4.5: 20.2 / 23.2 / 24.2 / 24.2 / 21.2%; (17-21) Opus 4.6: 31.3 / 32.3 / 32.3 / 29.3 / 31.3%; (22-26) Opus 4.8: 47.5 / 42.4 / 39.4 / 40.4 / 40.4%; (27-31) Sonnet 5: 52.5 / 50.5 / 50.5 / 43.4 / 47.5%. Quality and cost verdicts for each: no criterion stated by the authors",
+   "p": "5-8, 12-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same agent, tools, container, turn cap and 99 tasks for every condition; conditions differ only in what enters context and when; history never truncated. Baseline: no memory (problem statement only); oracle conditions use the benchmark's labelled related trajectory. Acceptance tests: benchmark held-out tests. Repetitions: 3 replicates for no memory, REM and recall ablations on Sonnet 4.5 (297 paired task-runs); other conditions and the five-model sweep one run. Retrieval of existing memory systems taken from the benchmark paper under their own configurations (not re-run). No human intervention",
+   "p": "5-6, 8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "REM 27.6% vs no memory 24.9% (+2.7 pp, higher in every replicate; 20 vs 12 discordant task-runs; McNemar p = 0.22, not significant), cost -17% (452K -> 374K tokens), 11.9 -> 8.8 min, PatchNA 7 -> 4. Summaries and raw trajectories, even oracle, do not improve resolution (22.2-24.2%); oracle trajectory raises cost to 768K. Retrieval match@1: REM 68.7% vs LangMem 55.6%, OpenViking 38.4%, Free summary 35.4%, Mem0 25.3%, Supermemory 23.2%, free trajectory 22.2%. Ablations vs REM: document only -0.7 pp (p = 0.82), eager -2.3 (p = 0.17), pinned -2.7 (p = 0.08); none significant. Coverage: phased document 64.7-69.1% vs summaries 45.7-52.5% vs trajectories 26.7-27.2%; coverage associated with resolution (d = +0.20, p = 0.03) among start-of-run forms. Model sweep: memory helps models at or below 31.3% unaided (+1.0 to +4.1 pp) and hurts the two above 47% (-2.0 to -9.1 pp)",
+   "p": "5-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: retrieval differences large and clear; resolution differences consistent in direction across replicates but not statistically significant at 99 tasks (authors read single contrasts as directional). Limits stated: most secondary conditions and the model sweep run once; existing systems' retrieval numbers not re-run with a shared embedder and reranker; substring probe shows presence, not causal use",
+   "p": "4-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: single-pass reuse from a fixed pool (no self-updating store, staleness or contradiction handling); struggle signal is one hand-written observable; eviction leaves the agent's response to the record in history; utilization probe is substring-based; most non-REM conditions run once; existing systems' retrieval numbers from the benchmark's own configurations; all labelled trajectories from the same repository as the task; patch similarity to gold and ageing of stored fixes not measured; full pipeline validated only on coding. Gaps: calibrated triggers, compounding memory for continual learning, second-domain validation; memory should be conditioned on the agent (a no-memory pilot per model)",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Headline match@1 68.7% (abstract) uses the discovered schema, while resolution runs use the hand-written schema (66.7%) (p. 5-7). Abstract: 'Ablating any of the three decisions reduces resolution', but no ablation difference reaches p < 0.05 (Table 3, p. 8). Abstract omits that memory lowered resolution for the two strongest models (Opus 4.8, Sonnet 5) (p. 8). Discovered-schema pool has 267 of 300 documents (33 extractions failed on API rate limits) (p. 13). Two tasks have no oracle run (labelled trajectory missing from the pool) (p. 5, 13). Authors are Amazon employees and the agent uses Amazon's Strands framework and Titan embeddings; 'no competing interests' declared (p. 10). No code or data release stated. No pre-registration. Programming language: Not stated (SWE-ContextBench tasks; scikit-learn named, i.e. Python)",
+   "p": "1, 5-8, 10, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (manage the experience-memory lifecycle for coding agents) and contributions clearly stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): framework, algorithm, injection mechanics and conditions described in detail; extraction and rerank prompts not given and no code released",
+   "p": "3-5, 12-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models identified by ID (claude-sonnet-4-5, claude-haiku-4-5, claude-opus-4-6, claude-opus-4-8, claude-sonnet-5; Claude Sonnet 4 for schema discovery; Titan Text Embeddings v2), but Strands framework version not stated",
+   "p": "5, 13-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): public benchmark SWE-ContextBench Lite (99 tasks, 300-trajectory pool)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): benchmark held-out tests decide resolution; retrieval against the benchmark's labels",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): cost (cost-weighted tokens, time, turns) and quality (resolution, PatchNA, match@1) defined and reported",
+   "p": "5, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): no-memory baseline and alternative memory forms run with the same agent, tools and tasks",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three replicates with paired McNemar and Wilcoxon tests for the main conditions; other conditions and the model sweep single runs",
+   "p": "5, 8, 13-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): limitations are acknowledged in the body, but the abstract claims improvement and that every ablation reduces resolution although none of these differences is significant, and omits the losses for the strongest models",
+   "p": "1, 6-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Discussion and limitations section",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): NeurIPS 2026 CLEA workshop paper; authors thank the anonymous CLEA reviewers",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created REM (vendor of the proposed approach); the baselines (no memory, summary and trajectory injection, existing memory systems) are not theirs. Authors employed by Amazon, whose Strands framework and Titan embeddings are used",
+   "p": "1, 5, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): components are ordinary (embedding model, two LLM calls, a pool of past trajectories) and REM lowers token cost by 17%; but it needs a stored pool of solved trajectories and a hook inside the agent's think-act loop (custom Strands agent), and no implementation is released",
+   "p": "3-6, 8, 13",
+   "verdict": "uncertain",
+   "why": "Judgement call. Components are commodity (an embedding model, two LLM calls per stored trajectory and one rerank call per task) and REM lowers token cost by 17%, which supports Yes; but it presupposes a pool of solved trajectories for related tasks (300 in the benchmark, all from the same repository as the task) and a hook inside the agent loop of a custom Strands agent, with no code released, which supports Partly.",
+   "doubt": "Os componentes são baratos e o REM reduz o custo em 17%, mas exige um conjunto de trajetórias já resolvidas e um gancho no ciclo do agente, sem código publicado. Decide entre Partly e Yes (p. 3-5, 8-9)."
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

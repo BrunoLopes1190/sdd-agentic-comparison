@@ -1,0 +1,316 @@
+{
+ "key": "sb-02999",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Ortiz, M., Hill, J., Overbay, C., Semenec, I., Sauve-Hoover, F., Schwoebel, J., Shor, J. (2026). From Prompt to Product: A Human-Centered Benchmark of Agentic App Generation Systems. In: Joint Proceedings of the ACM IUI Workshops 2026, Paphos, Cyprus. arXiv:2512.18080 (https://doi.org/10.48550/arxiv.2512.18080)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Workshop — Joint Proceedings of the ACM IUI Workshops 2026, March 23-26, 2026, Paphos, Cyprus (CC BY 4.0); also arXiv:2512.18080",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Quome Inc., West Hollywood, California, USA (all authors); Move37 Labs, Somerville, MA, USA (Shor). Study funded by Quome Inc.",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — human-centered benchmark for prompt-to-app agentic systems (96 prompts, task-based human rating plus automated deployment audit), applied to compare Replit, Bolt and Firebase Studio. Group (c): evaluation of coding agents",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Systems under test (commercial prompt-to-app agents): Replit, Bolt, Firebase Studio, all with default configuration; no versions or underlying models stated (generation dates: Firebase Studio ~5 Sep 2025, paid account; Bolt and Replit ~28 Sep 2025)",
+   "p": "3, 12-13, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no approach prescribed). Input is a single natural-language prompt per app; Firebase Studio produces an intermediate 'application blueprint' before 'Prototype this App'",
+   "p": "3, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A for an SDD flow. Benchmark pipeline: prompt -> app generation system -> app artifacts -> deployment (Quome Cloud) -> human rater (isolated task assessment, then side-by-side comparison)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A. Single-shot generation, no iterative refinement or manual editing; when Bolt or Replit asked for a binary choice one option was picked at random; Replit API-key requests were answered by following the instructions",
+   "p": "13, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach; three black-box prompt-to-app platforms run end to end from a single prompt)",
+   "p": "2, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no specification-driven approach; prompt-to-app generation). Authors do not use SDD terms",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project: full-stack web applications generated from scratch from a natural-language prompt",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "96 prompts x 3 systems = 288 app artifacts; app size not stated. Prompts range from single-page client-side tools to full-stack apps with accounts, database and external APIs",
+   "p": "1, 3, 21-25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Web applications; prompt categories healthcare, legal, real estate, financial services, government, education (taxonomy also on difficulty easy/hard, specificity specific/ambiguous, complexity low/high); appendix examples all healthcare",
+   "p": "3, 20-25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "No developers; platforms driven by the authors (Firebase Studio by Puppeteer automation, Bolt and Replit manually) acting as a 'minimally-engaged user'. Raters: crowd participants via CINT Exchange, no eligibility criteria (technical and non-technical); 205 retained after filtering",
+   "p": "3, 12-13, 15-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Deployment success (automated audit: HTTP GET plus Playwright DOM check); participant-reported 'app appeared' rate; agreement between the two (rate, Cohen's kappa, Pearson r)",
+   "p": "4-5, 13-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None (rater 'ease of use' measures end-user task ease, not developer effort)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Human-rated: isolated clarity of purpose and ease of task (1-5); comparative ease overall, trust, visual appeal, visual appropriateness (1-5 preference). Derived: LMM-adjusted scores, win rates (Wilson CI), Bradley-Terry power scores, Cliff's delta, composite leaderboard score",
+   "p": "3-7, 17-18, 28-29",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: deployment audit (HTTP + Playwright). Manual: online survey with task-based isolated evaluation of App A and App B then side-by-side comparison (15-minute limit), filtered by time thresholds and a smoke test (828 -> 205 participants, 1,986 comparisons; 1,071 where both apps appeared). Analysis: Kruskal-Wallis, Friedman, Wilcoxon signed-rank, Benjamini-Hochberg FDR, LMM with random intercepts for participant and prompt, Bradley-Terry",
+   "p": "3-4, 15-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Benchmark: 96 prompts, one generation per prompt. (1) Replit + built-in agent + model not stated: LMM clarity 3.96, ease 3.85; win rates ease 26.0%, trust 22.7%, visual appeal 28.9%, visual appropriateness 28.9%; automated deploy success 75.0%, participant-reported appearance 68.4%; composite 1.302 (rank 3). Quality verdict: no criterion stated by the authors; cost verdict: not measured. (2) Bolt + built-in agent + model not stated: clarity 3.95, ease 3.81; win rates 31.7% / 29.2% / 36.8% / 33.9%; deploy 64.6%, appeared 64.8%; composite 1.561 (rank 2). Quality: no criterion stated by the authors; cost: not measured. (3) Firebase Studio + built-in agent + model not stated: clarity 3.92, ease 3.68; win rates 42.5% / 41.2% / 45.5% / 45.1%; deploy 84.4%, appeared 68.2%; composite 1.933 (rank 1). Quality: no criterion stated by the authors; cost: not measured",
+   "p": "5-7, 14, 28-29",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 96 prompts submitted verbatim to the three systems; default configuration, no prompt engineering; single-shot generation, no follow-ups or manual edits; generation in a concentrated time window per system; all artifacts deployed to the same containerized environment (Quome Cloud). Baseline for statistics: Bolt. No acceptance tests (deployment check and human ratings instead). Repetitions: one generation per system per prompt. Human intervention: random choice when the agent asked a binary question; API keys entered when asked; some manual deployment steps (API keys, SQLite volumes). Agent/model not controlled (platform-internal)",
+   "p": "3, 9, 12-13, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Isolated ratings: clarity not significantly different (Replit 3.96, Bolt 3.95, Firebase 3.92); ease: Firebase lower than Bolt (-0.130, p = 0.029), only significant isolated difference. Pairwise: Firebase highest win rate on all four dimensions; Bradley-Terry: Firebase significantly above Bolt on trust, visual appropriateness, visual appeal and ease overall (p < 0.05); Replit significantly below Bolt on most dimensions. Effect sizes small or negligible (largest Cliff's delta 0.234, Firebase vs Bolt, visual appropriateness). Leaderboard Firebase > Bolt > Replit",
+   "p": "5-7, 10, 29",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: pairwise side-by-side comparison distinguished the systems, isolated ratings largely did not; authors conclude 'pairwise (side-by-side) comparisons are the only reliable methodology'. Not repeatable for stochasticity: single generation per prompt. Stated limits: limited prompt coverage, no multi-sampling, automated checks only lower-bound (no dynamic testing), short interactions only, aesthetic judgments context-dependent",
+   "p": "6, 8-10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: three systems and 96 prompts do not cover real-world requirements; single generation per system and prompt (stochastic variability not characterised); automated pipeline limited to deployability and basic signals, no full-stack dynamic testing or fuzzing; human evaluation of short task interactions, no long-term usability, accessibility or maintainability; aesthetic preferences may vary by context. Future work: more complex prompts, multi-sampling, security and reliability analysis, developer-centred longitudinal studies (time-to-prototype, maintenance effort)",
+   "p": "8-10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: 282 participants recruited (p. 3) vs 828 in the filter cascade (Table 6, p. 16) vs N = 999 in the demographics table (Table 9, p. 27); conclusion that 'independent assessments are statistically indistinguishable' (p. 10) while isolated ease shows a significant Firebase-Bolt difference (p. 6, Table 11); 'Firebase significantly outperformed competitors across all measured axes' (p. 10) although Firebase has the lowest isolated ease score; abstract and survey description (A.6, p. 17) name 'completeness' among the comparison questions, but the survey table (Table 10, p. 28) has no completeness question; LMM 95% CIs differ between text (p. 5-6) and Table 11 (p. 28) for both clarity (e.g. Replit [3.82, 4.09] vs [3.85, 4.06]) and ease (e.g. Replit [3.71, 3.99] vs [3.74, 3.97]); values used are the point estimates, identical in both; the stated rationale for the minimum-time filter (12.5 minutes) does not match the filter (p. 15). Abstract says the framework, prompts and artifacts are released, but the conclusion says 'we intend to release' and no link is given. Authors' company (Quome) also generates apps (Quome artifacts mentioned in deployment, p. 13) and funded the study, but Quome is not evaluated. No pre-registration. Programming language: web stacks (HTML/JS, Python, Node.js, Vite); not controlled",
+   "p": "1, 3, 5-6, 10, 13, 15-17, 27-28",
+   "verdict": "corrected",
+   "why": "Incomplete: the CI mismatch between text and Table 11 also affects ease, not only clarity; and A.6 (p. 17) does list completeness among the side-by-side questions, so the inconsistency is between A.6/abstract and Table 10."
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (human-centered benchmark of prompt-to-app systems and comparison of three platforms) and contributions clearly stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): generation, deployment, survey and statistical procedure described in appendices, but only 8 of 96 prompts shown, Bolt and Replit runs manual, and the released materials have no link",
+   "p": "3, 12-18, 20-25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): Replit, Bolt and Firebase Studio named with generation dates only; no platform version or underlying model identified (only Playwright 1.40)",
+   "p": "3, 12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): prompt taxonomy described and 8 example prompts given; full prompt set and artifacts announced but not available at a stated location",
+   "p": "3, 10, 20-25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): outcomes judged by independent crowd raters and an automated deployment check, not the authors; but no functional acceptance tests, so correctness is only perceived or at deployment level",
+   "p": "3-5, 8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): rating dimensions and scales defined (Table 10); quality only, no cost metrics",
+   "p": "3, 28",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): three systems compared on the same 96 prompts with default settings and the same deployment environment",
+   "p": "3, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): extensive statistics (LMM, Bradley-Terry, Wilcoxon, FDR, Cliff's delta, CIs) on rater variability, but one generation per system and prompt, so generation non-determinism is not handled (acknowledged)",
+   "p": "4, 9, 17-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): rankings follow from the pairwise data, but the conclusion overstates: Firebase is said to outperform on 'all measured axes' though it scored lowest on isolated ease (significant), and isolated assessments are called 'statistically indistinguishable' despite that difference",
+   "p": "6, 10, 28",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section (scope, variability, automated coverage, rater design, aesthetics)",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published in the Joint Proceedings of the ACM IUI Workshops 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors (Quome Inc., Move37 Labs) are not vendors of Replit, Bolt or Firebase Studio; note that Quome, which funded the study, is itself in the app-generation and hosting market",
+   "p": "1, 10, 13",
+   "verdict": "uncertain",
+   "why": "Authors are not vendors of Replit, Bolt or Firebase Studio, so Yes by the letter of §5; but the study is funded by Quome Inc., whose platform also generates and hosts apps (p. 13), i.e. a competitor of the systems evaluated. A reader could score Partly for this conflict of interest.",
+   "doubt": "Os autores não são fornecedores das ferramentas avaliadas, mas a Quome, que financia o estudo, também gera apps (p. 13) e é concorrente. Decide se isso conta como falta de independência (Partly) ou se fica Yes."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

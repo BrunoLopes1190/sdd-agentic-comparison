@@ -1,0 +1,359 @@
+{
+ "key": "sb-00426",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Wu, Y., Wang, H., Yang, H., Ji, J., Lin, F. (2026). SpecPath: Testing Coding Agents Across Contract-Equivalent Specification Histories. arXiv:2608.09799v1 [cs.SE], 10 Aug 2026 (https://doi.org/10.48550/arxiv.2608.09799)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2608.09799v1 [cs.SE], 10 Aug 2026; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "The Hong Kong University of Science and Technology (Wu, Wang, Lin); University of Science and Technology of China (Yang, Ji)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — SpecPath, a diagnostic evaluation of specification-path invariance (same final contract reached through different requirement histories), applied to 14 coding-agent configurations on 5 task families. Group (c): evaluation of coding agents",
+   "p": "1-2, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Agents evaluated: two scaffolds, mini-swe-agent 2.4.5 ('Mini') and OpenHands CLI 1.16.0 / SDK 1.21.0, each with seven model deployments: MiniMax-M3, DeepSeek-V4-Flash, Qwen3.7-Max, Kimi-K2.7-Code, GLM-5.2, GPT-5.4-Mini, Grok-4.20 Non-reasoning (14 system configurations)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no approach prescribed). Input to the agent: a natural-language requirement history (one or several turns) resolving to a final contract. Benchmark construction artefacts: source snapshot, active contract C* of requirement atoms, validated verifier, history family, audit record. Suggested (untested) design: an explicit 'contract ledger' of requirements with identity, scope, polarity and status before editing",
+   "p": "3-5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A for the agents (single execution after the full history is visible). Benchmark construction: five gated stages — source anchoring, contract reconciliation, verifier validation, path construction, independent audit — then freeze before agent evaluation",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A for the agents (autonomous runs, no human intervention). In construction: human curator decides admitted atoms; two reviewers independently extract active requirements from each visible history (exact match on all 25 histories)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach; agents run end to end on single repository tasks)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no SDD approach; studies how agents resolve the active specification from a requirement history — authors' terms 'active-contract resolution', 'specification-path invariance')",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases: behavioural changes derived from merged public pull requests, run on a fresh copy of the base repository",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "5 task families (one PR each: kedro #4958, NVIDIA NeMo-Agent-Toolkit #513, pytest-odoo #86, google/sbsim #113, Tracecat #1245), each restricted to one behavioural slice; 7 history conditions; 1,470 planned executions. Repository size Not stated",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source Python libraries and tools (data pipelines, agent toolkit, test plugin, building simulation, security automation)",
+   "p": "4, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents; no developers). Curator and two reviewers for benchmark construction, profile Not stated",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None measured (budgets fixed: 1,200 s agent timeout, 120 s per verifier command, USD 0.25 native cost limit for Mini only; timeout counted as failure)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Final-contract realization (FCR): share of executions passing every final-contract probe of the hidden verifier (task-macro average); per-probe executable signatures",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Conditional path violation (CPV): among complete blocks where the direct condition succeeds, share failing on at least one contract-equivalent history (any-CPV) or on a given history (variant-specific CPV); control contrasts (paraphrase-direct, length-matched minus direct FCR); attrition counts",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: agent runs in isolated Podman containers from a fresh base checkout; hidden executable verifier run in a fresh host workspace; fixed run-cleaning rules separate agent failures from external invalids (provider, metadata, verifier); task-cluster bootstrap (10,000 resamples, seed 20260729) for 95% CIs",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "SpecPath suite (5 tasks x 7 conditions x 3 repeats per configuration). Per-configuration values are not reported; deployment-specific any-CPV ranges 0.0% to 71.3% (support 5-28 blocks). Entries: (1)-(7) mini-swe-agent 2.4.5 + each of MiniMax-M3, DeepSeek-V4-Flash, Qwen3.7-Max, Kimi-K2.7-Code, GLM-5.2, GPT-5.4-Mini, Grok-4.20 Non-reasoning: pooled for Mini, 78 complete blocks, any-CPV 43.0% (95% CI 32.9-53.1%; 57 eligible). (8)-(14) OpenHands CLI 1.16.0 / SDK 1.21.0 + the same seven models: pooled, 49 complete blocks, any-CPV 30.7% (95% CI 10.3-51.1%; 43 eligible). Quality verdict for each: no criterion stated by the authors (CPV is diagnostic, no threshold); cost verdict: not measured. Overall: FCR direct 78.8% (95% CI 63.6-89.6%), alternative histories mean 78.7%",
+   "p": "5, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Five frozen task families from real PRs; seven history conditions resolving to the same final contract (direct, duplicate, split, override, cancellation; controls paraphrase-direct and length-matched-no-revision); 14 configurations (7 models x 2 scaffolds). Held constant within a configuration: repository base, final contract, verifier, scaffold, prompts, tools, retry policy, budget. Acceptance tests: hidden verifier validated (gold passes, base fails, targeted mutants fail, fixed patches give identical signatures across histories). 3 repeats, randomized order (seed 20260729). No human intervention. Provider-limit retries up to three at same budget",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Aggregate FCR nearly unchanged: direct 78.8%; duplicate 75.8%, override 81.1%, cancellation 80.3%, split 77.7% (mean 78.7%). Paired: 127 of 210 blocks complete; direct succeeds in 100, of which 35 fail on at least one equivalent history; any-CPV 36.4% (95% CI 25.6-45.1%). Variant CPV: duplicate 18.3%, override 10.8%, cancellation 14.1%, split 12.2%. Present in every family (16.0%-47.4%). Mini vs OpenHands any-CPV 43.0% vs 30.7%, intervals overlap (scaffold a 'plausible moderator, not a ranked winner'). Controls: length-matched -4.0 pp (CI -8.1 to +0.1), paraphrase -3.1 pp (CI -10.9 to +5.6), both include zero. Sensitivity: metadata regrading any-CPV 38.6%; doubled timeout recovers 26 of 32 scored timeouts",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes for the diagnostic: paired CPV revealed path-conditioned failures that aggregate FCR hid; replicated across all five families and all repeats. Repeatability limits stated: only five task clusters, uneven attrition (only 127 of 210 blocks complete; 170 metadata-invalid), deployment rankings not stable, operator rankings change across repeats; controls cannot isolate revision semantics causally",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: five task/PR clusters only, no population-prevalence claim; missingness concentrated in some deployments (not shown to be missing at random); finite probes support tested realization, not program equivalence; only two families have the uniform v4 construction records; constructable Python PRs; synthetic histories, not real frequencies; mechanism (stale memory, recency, interference) not identified. Gaps: evaluations should report canonical competence (FCR) and conditional robustness (CPV) separately; test a contract-ledger intervention against token-matched summaries",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Artifact: 'exact atoms, commits, and verifier hashes are released with the artifact' (Table 1, p. 4), but no link given. Construction frozen before agent runs (a protocol freeze), but no external pre-registration. Per-configuration results only as a range (0.0%-71.3%); no per-model table. Attrition: 1,470 planned, 1,194 scored (928 success, 266 failure), 276 external invalid (93 provider, 170 metadata, 13 verifier) (Table 3, p. 6). Cost limit applies only to Mini, not OpenHands (p. 5-6). Programming language: Python",
+   "p": "4-6, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): problem (specification-path sensitivity), contributions and RQ1-RQ3 clearly stated",
+   "p": "1-2, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): construction stages, gates, conditions, run cleaning, metrics (with formulas), seeds and bootstrap procedure described in detail",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): scaffold versions (mini-swe-agent 2.4.5, OpenHands CLI 1.16.0 / SDK 1.21.0) and named model deployments given",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): five tasks described (PRs, contracts, Table 1) and said to be released with the artifact, but no link or location given",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden executable verifiers, calibrated against gold patch, base and targeted mutants",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): FCR and CPV formally defined; quality only, no cost metric reported (budgets fixed)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): direct condition and two control conditions run under the same configuration, repository, verifier and budget",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): three repeats, randomized order, task-cluster bootstrap 95% CIs, sensitivity analyses",
+   "p": "5-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions are narrow and explicitly bounded (no mechanism, no prevalence, no rankings), including null control results",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Threats to Validity section (external/statistical, missingness/measurement, construction)",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; none of the evaluated scaffolds or models is theirs (SpecPath is the evaluation method)",
+   "p": "1, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
