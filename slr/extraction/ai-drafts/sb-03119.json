@@ -1,0 +1,381 @@
+{
+ "key": "sb-03119",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Davis, J. C., Kalu, K. G., Peng, H., & Patil, P. V. (2026). Model-Based Agentic Software Engineering. arXiv:2608.25174v1 [cs.SE], 25 Aug 2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2608.25174v1 [cs.SE]; written for the Journal Ahead Workshop (JAWs) to obtain early feedback before a planned TSE manuscript, but acceptance or proceedings are not stated",
+   "p": "1-2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Purdue University (Davis, Kalu, Peng); Amazon Robotics (Patil); mixed academic and industry",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Conceptual — MAGE (Model-Based Agentic Software Engineering), presented as a framework and theory with a practical method, developed by exploratory interpretive theory-building from a longitudinal case (DocAble, built by the lead author with coding agents) and a comparative reconstruction of six first-party industrial accounts (Cloudflare, Spotify, Shopify, Docker, Siemens, Zenseact); proposes falsifiable hypotheses and experimental designs. Group (a): explicit models/specifications governing coding agents, positioned against SDD (Kiro, Spec Kit)",
+   "p": "1, 3-4, 7",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The authors present MAGE mainly as 'a theory' and 'framework' (abstract, s.5, s.9) and only s.6 turns it into 'a practical method'; reading it as Conceptual with secondary Proposes an approach is also defensible. This choice decides whether Q13 applies."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The authors call MAGE 'a theory' and 'a theoretical framework and research agenda' (abstract, s.9), and only s.6 'translate[s] the theory into a practical method'; Conceptual with secondary Proposes an approach is also defensible. Q13 applies either way; the choice matters for whether Q3-Q8 (empirical only) are scored, given the light DocAble grounding and the preliminary experiment."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The authors call MAGE 'a theory' and 'a theoretical framework and research agenda' (abstract, s.9), and only s.6 'translate[s] the theory into a practical method'; Conceptual with secondary Proposes an approach is also defensible. Q13 applies either way; the choice matters for whether Q3-Q8 (empirical only) are scored, given the light DocAble grounding and the preliminary experiment."
+    }
+   ],
+   "warn": "O artigo apresenta o MAGE sobretudo como teoria; só a secção 6 o traduz num método prático. Decide se a natureza principal é Proposes an approach ou Conceptual; isso decide se Q3–Q8 se aplicam."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "MAGE — Model-Based Agentic Software Engineering (authors' own; no version; expanded in an unpublished MAGE book). Includes a Claude skill 'selfgovernance' with a recurring Claude Code hook. Kiro and GitHub Spec Kit mentioned as related SDD systems, not evaluated",
+   "p": "1, 7, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Purposeful models externalising consequential knowledge and intent: e.g. dependency graphs (architecture), state machines (permitted transitions), contracts (interface obligations), quantitative models; structural, behavioural, ownership, decision, measurement and provenance views connected around an engineering question. Alignment mechanisms: constraints, sensors, validators and gates (permission boundaries, tests, lint files, gate scripts, admission rules, deployment gates). In DocAble: project-specific lint files, gate scripts, models with bidirectional code-model linkages",
+   "p": "4-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Start from an engineering question; choose the starting move from a matrix (little vs substantial implementation x intent uncertain vs settled): Explore; Model early; Recover, then explore; Recover, reconcile, govern. Then a cycle: model the reduction that makes the question answerable -> align settled obligations with evidence and authority -> perform the work -> convert recurring reconstruction or judgment into reusable structure (governance conversion, engineering capital) -> reconcile drift. Brownfield migration: Audit -> Drain -> Promote",
+   "p": "6-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Consequential authority retained by humans where the decision is not adequately mechanized (accountable admission decisions); an obligation becomes authoritative only when its meaning is settled and evidence exists; structural diagnosis and governance adaptation by engineers; partial automation shifts human effort toward consequential judgment. No fixed review gates per phase",
+   "p": "4, 7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow applied in one project (DocAble, longitudinal, by the lead author); the comparative stage is document-based (not run); a preliminary in-situ experiment varied only explicit instructions for using the models",
+   "p": "3-4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classified by the authors (Böckeler's levels not used). Authors' wording: models must keep 'correspondence with the realized system'; 'reconcile drift'; 'Bidirectional linkages between code and models'; 'model–code drift' caught by derived checks (closest to spec-anchored); MAGE 'spans a range from lightweight representations of intent and selective checks to formal specifications and trustworthy derivation' (formal end closer to spec-as-source)",
+   "p": "4-8",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The authors do not use Böckeler's levels; the mapping to spec-anchored (models kept in correspondence with code, drift reconciled) is the extractor's reading, and the formal end of the range could be read as spec-as-source."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The authors do not use Böckeler's levels; the mapping to spec-anchored (models kept in correspondence with the realized system, drift reconciled) is the extractor's reading, and the formal end of the range ('formal specifications and trustworthy derivation') could be read as spec-as-source."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The authors do not use Böckeler's levels; the mapping to spec-anchored (models kept in correspondence with the realized system, drift reconciled) is the extractor's reading, and the formal end of the range ('formal specifications and trustworthy derivation') could be read as spec-as-source."
+    }
+   ],
+   "warn": "Os autores não usam os níveis de Böckeler. Confirma nas secções 4.3, 5.1 e 6 se 'spec-anchored' descreve bem o MAGE ou se deve ficar 'not classifiable'."
+  },
+  {
+   "f": "Task type",
+   "v": "New project (DocAble, built from scratch over about 20 weeks); method also described for brownfield projects",
+   "p": "3, 7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "DocAble: about 540,000 lines of production code and 1.6 million lines of governed-environment infrastructure; 6-8 parallel agents, about 200 commits per day and 1,000 per week; 20 weeks of full-time work. Six industrial accounts in the comparative stage",
+   "p": "3-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Document accessibility for public universities (ADA Title II compliance) for DocAble; the six industrial accounts are characterised by engineering pressure, not domain: institutional standards (Cloudflare), fleet migration (Spotify), organisational knowledge (Shopify), delegated authority (Docker), model-first engineering (Siemens), distributed ownership (Zenseact)",
+   "p": "3-4",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "The draft called Zenseact 'automotive', which the paper does not state (Table 1 gives 'Distributed ownership'), and omitted Docker; values now follow Table 1."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single engineer (the lead author, Purdue University) with coding agents as the primary implementation workforce (6-8 agents in parallel); industrial accounts from large organisations",
+   "p": "3-4",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "'Purdue faculty member' is not stated in the text (only the affiliation); the parallel agent count (p. 4) added."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Qualitative: 3-4 Claude Max 20x accounts exhausted most weeks. Preliminary experiment: tokens, turns and elapsed time (direction only, no values). Model maintenance cost proposed as a future measure",
+   "p": "3, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None reported as values; task quality and defect escape proposed for future studies",
+   "p": "7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Repository measures: support ratio (support apparatus vs production source, 0.85x to about 3x, peak 3.68x); project-specific lint files (0 to 747); gate scripts (0 to 102); commits pairing a fix with a lint (208); model-code drift instances caught (6) and recurrence across 56 later features (none); share of unmodeled implementation elements (56% to 7.89% over a nine-stage modeling sequence)",
+   "p": "4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured; human attention and reconstruction cost named as constructs and proposed measures",
+   "p": "5, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Proposed (not measured): reconstruction cost, task scope, correspondence, obligation coverage, churn, defect escape, model maintenance cost",
+   "p": "8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Repository measures from DocAble repository snapshots (automatic counts); earlier case analysis reconstructed episodes from field notes and repository history (manual, reported in a prior study); comparative stage by manual coding of public first-party accounts in a case-by-construct matrix; preliminary experiment measures (tokens, turns, time) collection method not described",
+   "p": "3-4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) MAGE governed environment in DocAble + coding agents (agent not stated; Claude Max 20x accounts; Claude Code hook used for the selfgovernance skill) + model not stated: support ratio 0.85x to about 3x (peak 3.68x), lint files 0 to 747, gate scripts 0 to 102, 6 drift instances caught with no recurrence across 56 features, unmodeled elements 56% to 7.89%; no criterion stated by the authors. (2) Preliminary in-situ experiment (two weeks, DocAble): agents randomly given explicit instructions for using the models vs no instructions, models Sonnet and an unnamed stronger model: instructed agents needed fewer tokens, turns and elapsed time, more so with Sonnet; no values; no criterion stated by the authors. (3) Selfgovernance skill + Claude Code: 'reliably proposes local refinements but rarely major changes' (qualitative); no criterion stated by the authors",
+   "p": "3-4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "No controlled comparison of approaches. Preliminary in-situ experiment within DocAble over two weeks: agents randomly assigned to explicit model-use instructions or none, with bidirectional code-model linkages ensuring all agents had access to the models; task set, number of tasks, repetitions and acceptance tests not reported. Comparative stage: six purposive industrial accounts analysed with a common frame (pressure, representation, action boundaries, evidence, admission authority, inheritance, scope conditions). Proposed future designs: environment-by-agent experiment, representation-integrity intervention, determinization study",
+   "p": "3-4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Preliminary experiment: explicit instructions led to fewer tokens, turns and elapsed time, more pronounced for the weaker model (Sonnet); no magnitudes, no significance test. Comparative stage: recurring structures across accounts (externalised knowledge, bounded action, generation separated from evaluation, retained human authority); supports recurrence and variation, not causal effectiveness",
+   "p": "4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Not assessable: the preliminary experiment is reported only by direction. Authors state the sources support theory development and analytic generalisation, not population estimates or causal claims; industrial accounts give less visibility into internal failures and evolution; several accounts lack model correspondence, longitudinal adaptation or outcome measures; practitioner feedback is not treated as validation",
+   "p": "4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "MAGE is a theoretical framework and research agenda; claims require systematic study of how representations, controls and human decision boundaries shape agent behaviour. Three falsifiable hypotheses (representation leverage, representation integrity, representation-induced determinization) with proposed experiments. Prompts, context and skills alone do not establish correspondence, acceptance evidence or binding obligations; SDD tools (Kiro, Spec Kit) need correspondence with the realized system and evaluation. Limitations stated: sources support theory development and analytic generalisation, not population estimates or causal claims; industrial accounts give less visibility into internal failures and evolution, and several lack model correspondence, longitudinal adaptation or outcome measures; the present study does not independently re-analyse the DocAble field notes; practitioner feedback is not validation",
+   "p": "4, 7-8",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "The draft listed 'single-case grounding by the approach's author' as a limitation stated by the authors; the paper does not say it (it is an extractor observation). Replaced with the limitations the authors do state (pp. 3-4)."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Theory paper with light empirical grounding; the DocAble case analysis comes from a prior study (Cheap Code, arXiv:2607.01087) and the authors do not independently re-analyse its field notes. Preliminary experiment numbers not reported. Further details deferred to an unpublished MAGE book (link given). No replication package or data. No pre-registration. Programming language not stated",
+   "p": "1, 3, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1) — aims (theory of trustworthy agentic SE, representation and authority problems) and contributions stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5) — theory-building stages and the comparative frame are described, but the iterative construct development and the preliminary experiment are not replicable from the text",
+   "p": "3-4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0) — no versions given: 'Claude Max 20x accounts' and a 'Claude Code hook' are named, and 'Sonnet' only as a model family; the agent used for DocAble and the stronger model in the preliminary experiment are not named",
+   "p": "3, 7-8",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "Q3 asks for versions; none is given, so by the missing-information rule the score leans to No; Partly (as in the draft) is defensible because product families are named."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "No agent or model version is given (only 'Claude Max 20x accounts', a 'Claude Code hook' and 'Sonnet'); the missing-information rule points to No, but Partly is defensible because product families are named."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "No agent or model version is given (only Claude Max 20x accounts, a Claude Code hook and Sonnet as a family; the stronger model is unnamed). The missing-information rule points to No; Partly is defensible because product families are named."
+    }
+   ],
+   "warn": "Nenhuma versão de agente ou modelo é dada (só 'Claude Max', 'Claude Code' e 'Sonnet'). Decide se nomear apenas as famílias vale Partly ou No."
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5) — DocAble described (size, domain) but not available; industrial accounts are cited public sources; experiment tasks not described",
+   "p": "3-4, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0) — no independent acceptance criterion; outcomes are repository counts and the authors' interpretation",
+   "p": "4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5) — repository measures defined, cost named (tokens, turns, time) but no values and no quality measure",
+   "p": "4, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Partly (0.5) — preliminary experiment has a no-instruction arm, but conditions and results are only summarised",
+   "p": "7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0) — no repetitions or statistical analysis reported",
+   "p": "8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1) — conclusions are framed as theory and hypotheses; authors explicitly disclaim causal and population claims",
+   "p": "4, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5) — short Validity paragraph and limits of the comparative stage; no discussion of the author-as-developer bias",
+   "p": "4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0) — arXiv preprint; workshop acceptance not stated",
+   "p": "1-2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0) — the authors created MAGE and the lead author built and studied DocAble",
+   "p": "3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5) — scalable from an individual to an organisation and from lightweight to formal, but the only reported instance needed 3-4 Claude Max 20x accounts per week and 1.6M lines of support infrastructure; costs of models not quantified",
+   "p": "3-5, 7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A — not a review",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A — not a review",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A — not a review",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A — not a review",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
