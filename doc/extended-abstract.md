@@ -8,7 +8,7 @@ author: "Bruno de Abreu Lopes (1240441), MEI, ISEP. Supervisor: Paulo Gandra de 
 Draft of 2026-11-30, cut to the published length (course-materials/general/extended-abstract-structure.txt: 8 sections, about 4–5 pages, 10–20 references).
 Language still to confirm with the supervisor (plan §6 Q4).
 Sentences under 30 words, except three quotations of the approved formalisation (problem, research question, main objective).
-[TODO] marks what depends on products not yet done. About 300 words are left for 4.2 and 4.3.
+[TODO] marks citations still to add to Zotero. Sections 4.2 and 4.3 updated on 1 Dec to the 341 studies (synthesis draft, author's check pending).
 -->
 
 # 1 Provisional title
@@ -73,24 +73,27 @@ The author assessed the quality of every included study and extracted it from an
 
 ## 4.2 Approaches compared
 
-<!-- Draft of 30 Nov from slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md; author's check pending. Numbers are for the 246 database studies, before snowballing. -->
-Only 36 of the 246 studies concern SDD with coding agents; 85 study context files such as AGENTS.md, and 125 evaluate coding agents in general.
-Five third-party approaches appear in two or more studies: GitHub Spec Kit [@githubSpecKit2025] (9 studies), Kiro (5), OpenSpec (5), Superpowers (3) and Tessl (2).
-They converge on a specification, often with Given/When/Then scenarios, followed by a design or plan and a task list.
-They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, OpenSpec keeps living specifications, and Tessl tends to spec-as-source [TODO: cite Böckeler (2025)].
+<!-- Draft of 1 Dec from slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md, all 341 studies; author's check pending. -->
+Of the 341 studies, 69 concern SDD with coding agents, 115 study context mechanisms such as AGENTS.md, and 157 evaluate coding agents in general.
+Thirteen third-party approaches are named, in 22 studies.
+Six appear in two or more: GitHub Spec Kit [@githubSpecKit2025] (16 studies), Kiro (6), OpenSpec (6), Superpowers (4), the BMAD Method (3) and GSD (2).
+They converge on a specification, often with Given/When/Then acceptance criteria, followed by a plan or design and a task list.
+They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, while OpenSpec, BMAD and GSD keep it alive (spec-anchored) [@macedoPromptProcessProcess2026; TODO: cite Böckeler (2025)].
 Human review points differ too, from a gate between phases in Kiro to none required in OpenSpec [TODO: cite Agarwal et al. (2026)].
-Most studies propose an approach of their own (77 distinct ones), and third-party tools are described more often than run.
-No peer-reviewed study runs the full workflow of a third-party tool.
+Most studies propose an approach of their own: 63 of the 69 SDD studies, with 61 distinct names.
+Third-party tools are described more often than run; only two peer-reviewed studies run a full third-party workflow, both with Spec Kit [TODO: cite Tkachuk (2026); Takeda (2026)].
 The preliminary comparative framework places the approaches on the six dimensions of @macedoPromptProcessProcess2026; outside the specification itself, the evidence is thin.
 
 ## 4.3 Research gap
 
-Seventeen studies compare an SDD approach with an alternative; eleven report better quality, but all eleven evaluate their authors' own approach.
-Cost results diverge: four studies report higher cost, five lower, one mixed, and seven do not measure it.
-Context files show no consistent effect on correctness in controlled studies [@gloaguenEvaluatingAGENTSmdAre2026].
-Most evaluations use one model, one project and few repetitions, and 10 of the 17 comparative SDD studies are preprints.
-No included study compares two or more independent SDD approaches on the same project with both cost and quality measured.
-The closest compares Kiro, Spec Kit and Antigravity on one migration task, without cost or tests [TODO: cite Grynets et al. (2026)].
+Thirty-five of the 69 SDD studies compare an approach with a vanilla agent, another approach or human work.
+Quality is better in 21, mixed or unchanged in 9 and never worse, but in 28 of the 35 the intervention is the authors' own approach.
+Cost results diverge: 12 report lower cost, 7 higher, 5 mixed or unchanged, and 11 do not measure it.
+Context mechanisms improve adherence more often than task success, often at a higher cost [@gloaguenEvaluatingAGENTSmdAre2026].
+Most evaluations use one model, one project and a single run; 23 of the 35 comparative SDD studies are preprints, and only 8 test significance.
+No included study compares two or more independent SDD approaches on the same project, with the same agent and model, repeated runs, and both cost and quality measured.
+The closest compares Kiro, Spec Kit and Antigravity on one migration, without tests or cost [TODO: cite Grynets et al. (2026)].
+Another runs the authors' own harness against Spec Kit once [TODO: cite Takeda (2026)], and two compare several frameworks from documentation only [@macedoPromptProcessProcess2026; TODO: cite Hartman (2026)].
 The dissertation addresses this gap: several approaches and a no-specification baseline on one reference project, with metrics fixed in advance and repeated runs.
 
 # 5 Proposed method

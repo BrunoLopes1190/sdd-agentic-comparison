@@ -1,4 +1,4 @@
-"""Synthesis tables from the final extractions (protocol §7). Reads slr/extraction/rayyan-*.json, never writes there.
+"""Synthesis tables from the final extractions (protocol §7). Reads slr/extraction/rayyan-*.json and sb-*.json, never writes there.
 
   python slr/synthesis/build_tables.py            studies.csv (one row per study) and tables.md (overview, quality)
   python slr/synthesis/build_tables.py inputs DIR  also one Markdown input file per RQ in DIR, for the drafting agents
@@ -46,7 +46,7 @@ def nature(v):
 
 def load():
     out = []
-    for f in sorted(EXT.glob("rayyan-*.json")):
+    for f in sorted(EXT.glob("rayyan-*.json")) + sorted(EXT.glob("sb-*.json")):  # database and snowballing includes
         d = json.loads(f.read_text(encoding="utf-8"))
         v = {x["f"]: x["v"] or "" for x in d["fields"]}
         dare = [points(v[f"DARE{i}"]) for i in range(1, 5)]
