@@ -1,0 +1,359 @@
+{
+ "key": "sb-02114",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Koch, M. (2026). PrimeAgentOrchestrator: Memory-Primed Agent Spawning for Personal AI Infrastructure. arXiv preprint arXiv:2608.20342v1 [cs.AI]. https://doi.org/10.48550/arxiv.2608.20342",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.20342v1 [cs.AI], 8 May 2026 (paper dated April 2026); no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Peak Summit Labs (industry; single author)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — experience report of a system (PAO) that spawns Claude Code agents pre-loaded with memories compiled from personal databases and delivered through CLAUDE.md; four months of single-user deployment, 5 illustrative cold-vs-primed case studies and a backend precision comparison",
+   "p": "1, 6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "PrimeAgentOrchestrator (PAO): memory-primed agent spawning for Claude Code; two TypeScript CLI tools on Bun, ~1,800 lines (March 2026); context delivery generation V3 (file-based); no version number. Baseline: cold-started Claude Code (empty working directory, no briefing)",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "CONTEXT BRIEFING.md (compiled briefing of retrieved memories from a template with conditional sections) written to the agent's working directory; CLAUDE.md created or appended with a reference to the briefing (auto-read by Claude Code on startup); trust artefacts .claude/settings.local.json (MCP server allowlist) and ~/.claude/projects/{path-key}/; agent registry. Memory sources: PostgreSQL entity-observation database (715 observations, 217 entities) and a Cloudflare Worker semantic index of past Claude Code transcripts",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Seven-step spawn pipeline: (1) topic extraction and validation; (2) parallel memory gathering; (3) prompt composition; (4) file-based context delivery; (5) trust pre-seeding; (6) spawn (Terminal.app or tmux, claude --dangerously-skip-permissions); (7) readiness polling and nudge",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated (the user gives the topic; spawned agents run with --dangerously-skip-permissions, i.e. without permission prompts; no approval of the briefing described)",
+   "p": "4, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (spawn pipeline run in deployment and in 5 cold-vs-primed case studies and 15 pipeline evaluation tasks)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (memory/context-injection mechanism, no specification); authors use 'context engineering', 'memory-primed', 'briefing', not SDD terms",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing work of a single developer (knowledge-recall prompts about the author's own infrastructure, e.g. 'Backchannel architecture', 'MCP server inventory', 'App store notarization', 'Cloudflare infrastructure', 'Agent orchestration'); not stated as new project or existing code base",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "5 case-study tasks (cold vs primed); 15 pipeline/backend evaluation tasks (14 in-domain + 1 out-of-domain control); PAO itself ~1,800 lines, 124 automated tests",
+   "p": "3, 7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Personal AI infrastructure / developer tooling (single developer's daily workflow across diverse domains)",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single developer (the author), one MacBook Pro (Apple M3), personal AI infrastructure with 80+ skills and hooks",
+   "p": "1, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Pipeline latency (average end-to-end 586 ms over 15 tasks); average briefing size 4,816 characters, 11.5 memory items per task. Agent tokens, time or money not measured",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "LLM-judge score of the agent's response on specificity, accuracy and actionability (1-5 each, max 15); briefing delivery rate (15/15)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Retrieval precision of memory items ((relevant + partially relevant) / total items per task, LLM-judged); false positives on an out-of-domain control task; failure modes observed in deployment (qualitative)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: LLM judge (Claude Haiku 4.5, temperature 0) scores responses and rates retrieved items; pipeline latency and delivery logged. Qualitative: failure modes from four months of deployment (Dec 2025 - Mar 2026)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Case studies (5 tasks, LLM judge, /15): (1) Cold Claude Code (baseline; empty directory, no briefing), model not stated: 4, 11, 3, 12, 6, average 7.2; quality and cost verdict: no criterion stated by the authors. (2) PAO-primed Claude Code, model not stated: 9, 8, 10, 10, 11, average 9.6, won 3 of 5; quality and cost verdict: no criterion stated by the authors. Backend evaluation (15 topics, ablation): (3) three backends (incl. SQLite keyword store): in-domain precision 56.9%, 12 false positives on out-of-domain control; (4) two backends (PostgreSQL + History Search): in-domain precision 57.4%, 4 false positives; latency 586 ms, delivery 15/15; verdicts: no criterion stated by the authors",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "5 tasks; two Claude Code agents spawned simultaneously per task, one cold (empty working directory, no briefing), one primed (full PAO pipeline); same task prompt and equal time; both had the same MCP servers; LLM judge Claude Haiku 4.5 at temperature 0; one run per task, no repetitions; model held constant implicitly (not stated); no acceptance tests; rules for human intervention not stated. Backend ablation: same 15 topics and judge prompt for each backend configuration",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Primed won 3 of 5 tasks, average 9.6 vs 7.2 for cold; advantage strongest on tasks needing domain-specific knowledge; cold won two tasks where filesystem exploration compensated. Not significant: authors state N=5 is qualitative, 'not statistically significant findings'. Removing the keyword backend cut out-of-domain false positives from 12 to 4 with in-domain precision stable (57.4% vs 56.9%)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the configurations only directionally (3/5 wins); not repeated. Limitations stated by the authors: 5 tasks too few for significance; LLM judge may be biased (same-vendor Anthropic judge of Anthropic agent); cold agents had the same MCP servers and the priming advantage may diminish over multi-turn interactions; human judges would strengthen it",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Single-user, single-agent-platform design, tightly coupled to Claude Code (CLAUDE.md auto-read not a documented API guarantee); small-scale evaluation (5 tasks, same-vendor LLM judge); schema coupling; limited retrieval quality assessment; no conflict resolution between backends; macOS dependency; --dangerously-skip-permissions inappropriate for shared infrastructure. Future work: larger controlled experiments with cross-vendor judges, memory quality feedback loops, generalization to other coding agents",
+   "p": "5-6, 8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistency: the introduction says 'We do not present controlled experiments comparing primed versus cold agents' (p. 2), while Section 4.1 reports a cold-vs-primed comparison (Table 2, p. 7). The 5 case-study tasks differ from the '15 evaluation tasks' used for latency and precision (p. 7); how the 15 relate to the 5 is not stated. Claude Code version and agent model not stated. Average values from Table 2 (p. 7). No code, data or replication package mentioned; no pre-registration. Programming language of PAO: TypeScript (Bun); tasks are prompts, not code",
+   "p": "2-3, 7",
+   "verdict": "corrected",
+   "why": "Page reference was wrong: the sentence 'We do not present controlled experiments comparing primed versus cold agents' is on PDF page 2 (first paragraph after the page break), not p. 1. Rest of the note unchanged.",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (spawn Claude Code agents pre-loaded with cross-session memory) and three contributions stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): pipeline and mechanisms described step by step, but code, task prompts, memory data and judge prompt not provided; personal infrastructure not reproducible",
+   "p": "4-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): agent (Claude Code) and judge model (Claude Haiku 4.5, temperature 0) named, but Claude Code version and the agent's model not given",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "No (0): tasks given only by short titles; prompts and memory data not described or available",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): scored by an LLM judge (not only the author), but no ground truth, acceptance tests or human expert review; same-vendor judge",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): judge score and precision defined; cost only as pipeline latency and briefing size, no agent token, time or money cost",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): cold Claude Code agent with the same prompt and time as baseline; backend configurations on the same 15 topics",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per task, N=5, no statistical analysis",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): results are hedged as directional and cold wins are reported, but the discussion still speaks of 'initial evidence that priming improves agent responses' from 3 of 5 wins, and the introduction denies running a comparison that is then reported",
+   "p": "2, 7-8",
+   "verdict": "corrected",
+   "why": "Value kept; page fixed: the introduction's denial of a controlled comparison is on p. 2, not p. 1.",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Sections 5.3 and 6 discuss limitations of the evaluation and design",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created PAO, the approach evaluated, but it is compared with cold-started Claude Code (Anthropic), an external baseline the author is independent of",
+   "p": "1, 6-7",
+   "verdict": "corrected",
+   "why": "Per the author's rule of 2026-11-23 in draft-verify.md, when the authors' own approach is compared with external baselines Q12 is Partly, not No. PAO is compared with a cold Claude Code agent (Table 2, p. 7).",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): requirements stated (Claude Code, Bun/TypeScript, PostgreSQL, Cloudflare Worker with D1 and Vectorize, macOS or tmux) and within reach of one developer, but it assumes pre-existing personal memory backends, is tightly coupled to Claude Code and the code is not released",
+   "p": "3-6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

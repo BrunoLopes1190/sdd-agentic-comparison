@@ -1,0 +1,359 @@
+{
+ "key": "sb-04199",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Xie, J., Zhou, Y., Zhang, Y., He, J. (2026). Movie2Game-Bench: Holistic Evaluation of Film-to-Game Adaptation Beyond Playability. arXiv preprint arXiv:2611.24669v1 [cs.AI]. https://doi.org/10.48550/arxiv.2611.24669",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2611.24669v1 [cs.AI], 18 Nov 2026; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Independent (Xie, Zhang); Shanghai Jiao Tong University and Ant Group (Zhou); Shanghai Innovation Institute and Ant Group (He, corresponding author)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — Movie2Game-Bench (M2G-bench), a benchmark of 22 films and 658 source-specific reference items for film-to-game adaptation by coding agents, with General Evaluation, Movie-specific Evaluation and GUI-model playtesting; compares 14 models in their primary harnesses (Claude Code, Codex CLI, DeepSeek Harness) and all 14 models across three harnesses on 8 films",
+   "p": "1-3, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach; coding-agent harnesses compared: Claude Code 2.1.295, Codex CLI 0.154.0, DeepSeek Harness 0.2.1-rc.2 (orchestration via Harbor 0.25.0), each with one or more of 14 models (e.g. claude-opus-5.5, claude-sonnet-5.5, gpt-6-astra, gpt-6.1-sol, gemini-4-argon, kimi-k3.1-pro, deepseek-v4.1-flash)",
+   "p": "3, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no SDD artefacts). Task artifact contract: a self-contained browser game with an HTML entry point and bundled assets, exposing reset, observation and event-recording functions; in the required-engine study the engine choice is recorded in game/ENGINE.md",
+   "p": "3, 12-13, 23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated as a prescribed flow; the agent works unattended (Fig. 1: sample frames, extract assets, write the game, self-test and fix)",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None (each agent works unattended for up to three hours)",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); full agent runs from one task instruction",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no specification; the authors note a film 'supplies narrative events and audiovisual situations rather than an executable specification of game rules')",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (generate a self-contained browser game from a complete audiovisual film, game type and design left to the generator)",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "22 films, 658 reference items (most films 30, two 29); one game per model-harness-film setting; 3-hour agent limit, 4 CPU cores, 7,168 MB, 200,000-token context; game code size not stated",
+   "p": "3, 12-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Game development (film-to-game adaptation, browser games)",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents). Ten human participants played 100 games for the human-agreement study (profile not stated)",
+   "p": "6, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Generation cost per film in USD (model calls plus image and video generation, selected run only); tokens per film (uncached input, cache reads/writes, output, incl. subagents); runtime in minutes (agent execution before validation); native tool-call shares",
+   "p": "7, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "General Evaluation (Playability, Gameplay, Presentation; 15 dimensions, 103 questions, levels 1-5 mapped to 0-100); Movie-specific Evaluation (content presence and interactive realization per reference item; content fidelity and interactive realization diagnostics); Playtesting score from 24-item questionnaire of three GUI model players; Overall = 0.4 G + 0.4 M + 0.2 P; unsuccessful generation scored zero",
+   "p": "3-6, 14-15, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Operation forms of retained content (narrative choice, generic weakly/strongly aligned mechanism, scenario operation, passive); game-design rubric dimensions (mechanic repertoire, art craftsmanship, interface clarity, visual design); evaluator consistency; human-model playtesting agreement; engine and tool adoption",
+   "p": "5, 7-8, 22-24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic, LLM-based: General Evaluation by three evaluators (DeepSeek-V4.1-Flash, Gemini-4-Argon, GPT-6.1-Sol, temperature 0.5) with question-level majority plus one programmatic question; Movie-specific by Claude Opus 5.5 and GPT-6.1-Sol (temperature 0.5), highest interaction level needs a gameplay step and code excerpt; Playtesting by three GUI model players (temperature 1, 400 steps, 180 min); reference inventory built by six LLM extractions merged by Opus and checked against timestamps and dialogue. Cost from a generation cost ledger. Manual: 10 human participants, 100 playthroughs, blind to model scores and identities. Bootstrap over films (10,000, seed 20261110)",
+   "p": "3-6, 12-15, 21-24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Main study, 22 films, primary harness (General total / Movie-specific / Playtesting / Overall; cost USD, tokens M, time min per film): (1) Codex + GPT-6-Astra 82.0 / 26.9 / 59.0 / 55.4; $3.925, 1.38, 16.2; (2) Codex + GPT-6.1-Sol 76.3 / 32.7 / 58.3 / 55.2; $1.129, 3.13, 42.1; (3) DeepSeek Harness + Kimi-K3.1-Pro 69.7 / 27.3 / 54.7 / 49.7; $3.877, 9.95, 70.2; (4) DSH + HY4 60.4 / 33.0 / 52.1 / 47.8; $2.894, 14.75, 97.9; (5) Claude Code + Claude Opus 5.5 57.7 / 33.4 / 49.8 / 46.4; $9.765, 5.12, 68.9; (6) DSH + DeepSeek-V4.1-Flash 60.3 / 29.0 / 48.8 / 45.5; $0.782, 29.31, 100.6; (7) DSH + Grok-4.7 57.1 / 30.6 / 49.6 / 45.0; $4.610, 7.07, 31.8; (8) DSH + Gemini-4-Argon 50.0 / 36.0 / 46.3 / 43.6; $3.984, 2.75, 34.6; (9) Claude Code + Claude Sonnet 5.5 53.6 / 30.1 / 45.4 / 42.6; $4.081, 5.25, 67.0; (10) DSH + Muse-Wonder-1.0 50.1 / 27.4 / 45.5 / 40.1; $12.780, 3.03, 21.9; (11) DSH + Qwen3.8-Max 48.8 / 23.6 / 42.2 / 37.4; $2.318, 6.32, 64.8; (12) DSH + Mimo-V2.6-Pro 42.6 / 26.3 / 37.9 / 35.1; $3.757, 8.40, 66.9; (13) DSH + MiniMax-M3.1-Flash 42.7 / 18.9 / 38.9 / 32.4; $0.434, 17.14, 86.1; (14) DSH + Step-5-Preview 42.9 / 17.0 / 38.3 / 31.6; $15.087, 14.36, 93.4. Cross-harness study, 8 shared films, Overall (Claude Code / Codex / DSH): Astra 62.2 / 55.5 / 58.5; Sol 57.1 / 55.5 / 54.3; Kimi 49.8 / 39.7 / 51.3; HY4 48.3 / 43.8 / 47.9; Opus 48.5 / 45.4 / 44.7; DeepSeek 44.5 / 42.4 / 41.6; Grok 21.5 / 32.0 / 43.9; Gemini 47.4 / 44.7 / 43.7; Sonnet 40.4 / 35.0 / 32.5; Muse 44.0 / 47.4 / 40.4; Qwen 37.1 / 38.2 / 34.5; Mimo 17.9 / 42.1 / 37.0; MiniMax 34.7 / 26.9 / 33.7; Step 24.6 / 30.9 / 38.4. Quality and cost verdicts: no criterion stated by the authors",
+   "p": "6, 21, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 22 films, same task instruction and artifact contract for all systems; each model in its 'selected primary harness' (assignment follows 'the existing experimental setup'); cross-harness comparison holds model and film fixed on 8 films. Held constant: sandbox resources, tools, 3-hour limit, media-generation limits, context budget, evaluators and prompts. Recorded artifact = latest successful artifact per setting (number of attempts not stated); unsuccessful generation scored zero. No acceptance tests; LLM evaluators and GUI model players. No human intervention (unattended). Bootstrap over films for intervals and paired differences",
+   "p": "3, 6, 12, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "GPT-6-Astra (Codex) highest General (82.0), Playtesting (59.0) and Overall (55.4); Gemini-4-Argon highest Movie-specific (36.0); Astra vs Sol Overall difference 0.109, paired 95% CI [-3.055, 3.082] (not distinguishable). Playable sequences have the lowest content presence in all 14 models (mean 37.9 vs 54.4 plot, 54.8 iconic, 52.8 emotional, 46.0 characters). Pareto frontier on cost vs Overall: MiniMax, DeepSeek, Sol, Astra; Sol 71.2% cheaper than Astra at near-equal Overall. Preferred harness depends on the model: Astra +6.8 Overall from Codex to Claude Code, Kimi +11.5 from Codex to DSH (both improve on 7 of 8 films)",
+   "p": "6-7, 21-24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished systems by profile (General, Movie-specific, Playtesting) and cost; top two not separable by bootstrap. Evaluator consistency: Movie-specific evaluators r = 0.91; human vs model-player playtesting Spearman rho = 0.60, model players 11.1 points higher on average, item-level quadratic-weighted kappa 0.44. Repeatability of generation not tested (bootstrap holds artifacts fixed). Limitations of the comparison method: not discussed beyond these notes",
+   "p": "7, 22-23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Stated: the current inventory emphasizes source coverage and interaction, while transformative adaptations can pursue other artistic goals. Future work: generation methods mapping film sequences to player actions, game states and feedback; longer games and more engines; broader human playtesting",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "No threats-to-validity discussion. Assignment of models to primary harnesses 'follow[s] the existing experimental setup' without justification (p. 3). Number of generation attempts per setting not stated ('latest successful artifact', p. 3). Human playtesting covers 13 of 14 models (no Mimo games), one human per game, no inter-human agreement (p. 22). Cost covers the selected run only, excluding other attempts and evaluation (p. 24). Table 1 values cross-checked against the Overall formula (0.4/0.4/0.2). Table S5 values read from the extracted table, with the column headers (Claude Code, Codex, DeepSeek Harness) present (p. 21). Prompt files said to accompany the paper (original Chinese), but no code, data or benchmark link given; no pre-registration. Games in HTML/JavaScript (browser; Babylon.js in the engine study); environment Ubuntu 24.04.1, Node.js 22.23.4, Python 3.12. LLMs evaluate games generated by models of the same vendors (e.g. Sol both generator and evaluator)",
+   "p": "3, 12, 15, 21-24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal (holistic evaluation of film-to-game adaptation beyond playability) and three contributions stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): environment, harness versions, rubrics, scoring formulas and prompt templates described in detail, but benchmark, reference items and code are not stated as available; harness assignment and attempts per setting unclear",
+   "p": "3-6, 12-20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): harness versions (Claude Code 2.1.295, Codex CLI 0.154.0, DeepSeek Harness 0.2.1-rc.2, Harbor 0.25.0) and exact API model identifiers given, with evaluator temperatures",
+   "p": "12, 14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): films and item counts listed and construction described, but reference items and benchmark not stated as available",
+   "p": "3, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): scored by LLM evaluators and GUI model players against a fixed source inventory with required code evidence, partly checked against 100 human playthroughs (rho 0.60); no acceptance tests and LLM evaluators include vendors of evaluated models",
+   "p": "4-6, 22-23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): quality scores defined with formulas; cost in USD, tokens and runtime per film",
+   "p": "3-6, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 14 systems on the same 22 films and instruction; cross-harness comparison with model and films fixed",
+   "p": "3, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): film-bootstrap intervals and paired differences, but one artifact per setting (no repeated generation), so run-to-run variability is not handled",
+   "p": "6, 21-22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions (complementary strengths, playable-sequence gap, cost frontier) follow from the reported means; near tie of Astra and Sol acknowledged",
+   "p": "6-8, 21-24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no limitations or threats-to-validity discussion",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors (academia, Ant Group, independent) are not vendors of the evaluated harnesses or models; the benchmark is an evaluation method, not an evaluated approach",
+   "p": "1, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

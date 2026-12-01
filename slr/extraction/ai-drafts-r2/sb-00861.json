@@ -1,0 +1,359 @@
+{
+ "key": "sb-00861",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Yan, T. (2026). When \"Do Not\" Is Not deny: Security Rules in CLAUDE.md vs. Built-In Controls. arXiv preprint arXiv:2608.23550v1 [cs.HC]. https://doi.org/10.48550/arxiv.2608.23550",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.23550v1 [cs.HC], 24 Aug 2026; IEEE two-column format, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Not stated (single author, Ting Yan; no affiliation in the full text)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining: measures, in 481 public CLAUDE.md files, what share of the security rules retrieved by a rule-word extractor have a matching built-in Claude Code control (permission rules, modes, sandbox); LLM classifier validated against two blind human annotators. No agent run",
+   "p": "1-5, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "CLAUDE.md agent instruction files (natural-language security rules) versus Claude Code built-in controls (allow/ask/deny permission rules, permission modes, filesystem and network sandbox, managed settings), control reference frozen 2026-08-13; Claude Code version number not stated",
+   "p": "1, 4, 10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "CLAUDE.md (one primary file at root or .claude/CLAUDE.md) holding natural-language rules ('must', 'never', 'only', 'do not', 'ask before'); Claude Code settings with permission rules (allow/ask/deny on tools, Bash commands, Read/Edit paths, WebFetch domains), permission modes (default/acceptEdits/plan/bypassPermissions), sandbox settings, managed settings. Hooks are not counted as built-in controls (need added code or model judgment)",
+   "p": "1, 3-4, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated (no flow; the file is read by the agent, controls are applied by the platform)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated as part of an approach; the 'ask' permission rule (require user approval before a matching action) and rules such as 'ask before deleting production data' or 'commit and push only when asked' are observed in the files",
+   "p": "1, 7, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (context file CLAUDE.md, security rules only), observed in repositories and matched against documented controls; not run",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context file, no specification); the author speaks of 'agent instruction files', 'security rules', 'a write-only security channel', not SDD terms",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (public GitHub repositories with CLAUDE.md)",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Frame A: 647 repositories examined, 481 CLAUDE.md files included, 4,661 retrieved segments, 870 security-relevant (classifier) across 201 repositories (median 2, max 78 per repository), 144 with a matching control; 180-item validation sample from 102 repositories; 50-file recall audit (95 in-scope reference segments). Frame B (Agent READMEs dataset, CLAUDE.md subset): 701 files/repositories, 773 security segments",
+   "p": "4-8, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Not stated (public GitHub projects of any domain; 93% of segments from repositories created 2025-2026, 58% of repositories without stars)",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants; files by open-source developers, profile not stated). Annotators: two security practitioners",
+   "p": "5, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None (no agent run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Built-in-control coverage rate (share of retrieved security rules with a matching built-in control) under three matching standards; classifier precision and recall per judgment (security-relevant, matching control); inter-annotator agreement and Cohen's kappa (also Gwet's AC1, positive-specific agreement); extraction recall; coverage by resource family, by first rule word and by cited control; exploratory secondary category (custom / model-mediated / missing-context); sensitivity to duplicates and repository concentration",
+   "p": "4-8, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: GitHub code search (retrieved 2026-08-14), inclusion filters, commit pinning, rule-word parser, LLM classifier (Claude Sonnet 5, one frozen prompt, Appendix B) against a frozen control reference; inverse-probability weights and repository-clustered bootstrap (10,000 replicates, seed 20260813). Manual: two security practitioners label a stratified 180-item sample (60 per classifier stratum) blind to the classifier and to each other, disagreements (22) adjudicated; single-annotator resource-family pass on 91 rows; single-annotator blind whole-file recall audit of 50 files",
+   "p": "3-6, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (observational mining study; no configuration run). Coverage estimates (not configurations): classifier, full corpus 16.6% [12.5, 21.4]; human loose (single annotator) 14.3% [7.6, 23.4]; adjudicated strict (primary) 4.4% [2.6, 6.7], i.e. 95.6% without a matching control; Frame B classifier 25.1% [20.8, 30.0]",
+   "p": "5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared). The measurement compares three matching standards (classifier, loose human, strict adjudicated) and repeats the classifier pipeline on a second sampling frame (Agent READMEs dataset), same instrument and control vocabulary",
+   "p": "5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive: only about 4-16% of retrieved CLAUDE.md security rules have a matching built-in control (primary strict estimate 4.4% [2.6, 6.7]). Classifier over-credits matches (precision 0.350, recall 1.000); security-relevant judgment precision 0.894, recall 0.672. Annotator agreement: matching control 96.5%, kappa 0.89 (115 items); security-relevant 90.0%, kappa 0.77 (180 items). Extraction recall 66.3% [48.8, 82.0]. Classifier coverage by family: destructive 31.5%, egress 26.5%, secrets 20.0%, authorization 6.9%, other 5.8%, PII 5.6% (exploratory, family agreement 57.1%). Cited controls: deny 99 (69%), ask 33 (23%). Frame B coverage 25.1%",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Measures only rules as written in CLAUDE.md and whether Claude Code documents a matching control: not whether teams enforce rules otherwise (CI, hooks), whether repositories configured the control, or whether it works at runtime. LLM classifier checked against a human reference that is not ground truth; rate depends mostly on the matching standard (about 14-17% loose to about 4% strict). Family breakdown exploratory (single human coding, moderate agreement). Results bound to Claude Code and the freeze date; control reference audit found imprecise/missing entries; second corpus reuses the same instrument and does not test other products; convenience, relevance-ranked sample (GitHub search cap 1,000), skewed to recent low-visibility projects; extraction recall 66.3%. Gap/future: platforms should show whether a control backs each rule, mark unenforceable rules as advisory, log when a rule would apply, help turn prose into checks; a confirmed family ranking needs sharper definitions and more coders",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Single author, but the generative-AI statement speaks of 'the human authors' (p. 9). Appendix D says inclusion filters are in 'Section III-C', but they are in III-B (pp. 3, 11). Abstract and conclusion give 'about 4-16%', while Limitations gives 'about 14 to 17% under a loose reading' (p. 8); values taken from Table I (p. 5). The second annotator was 'added post-hoc' (Appendix D, p. 11). Classifier prompt instructs 'if unsure ... set first_class = 1 (so the reported rate is an upper bound)', which the author says the validation does not establish (pp. 10-11). Replication package claimed (frozen frames, manifests with commit SHAs, control reference and audit, scripts, outputs), but no link given (pp. 2, 11). No pre-registration. Analysis code in Python, written with help of OpenAI Codex 5.6 Sol (p. 9); programming languages of the mined repositories not stated",
+   "p": "2, 5, 8-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): one RQ stated explicitly (percentage of retrieved CLAUDE.md security rules with a matching built-in Claude Code control)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): sampling frame, inclusion filters, seed, extractor, frozen classifier prompt, control reference, weighting and bootstrap described in detail",
+   "p": "3-5, 10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): classifier named (Claude Sonnet 5) and Claude Code controls frozen by documentation date (2026-08-13), but no Claude Code version, model snapshot or temperature",
+   "p": "4, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): corpus construction described in detail and release of frozen frames and manifests claimed, but no link or DOI to the package",
+   "p": "3, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): classifier checked against a blind, two-annotator adjudicated human reference (180 items) and a blind whole-file recall audit",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): coverage, precision, recall, agreement defined; no cost or agent-quality outcomes (out of scope)",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): descriptive study, no baseline or alternative configuration (a second sampling frame repeats the same instrument)",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): repository-clustered bootstrap CIs (10,000 replicates), inverse-probability weighting, inter-annotator kappa, sensitivity analyses for duplicates and concentration",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions rest on the 4-16% range across standards; family ranking explicitly kept exploratory",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Section VI discusses scope, instrument, family labels, generality, classification judgment and extraction recall",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the author created no tool evaluated, but no affiliation is given, so independence from Anthropic (vendor of Claude Code) cannot be checked; missing information scores No (author to confirm)",
+   "p": "1",
+   "verdict": "uncertain",
+   "why": "The full text gives no affiliation for the single author (Ting Yan) and no competing-interest statement, so independence from Anthropic, whose Claude Code controls are assessed, cannot be checked. No (0) follows the missing-information rule of §5, but it rests on an absent fact, not on evidence of dependence.",
+   "doubt": "O artigo não indica afiliação nem conflitos de interesse do autor; o No vem só da regra de informação em falta. Confirma a afiliação no arXiv e decide se manténs No."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
