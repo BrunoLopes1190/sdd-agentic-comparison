@@ -1,0 +1,41 @@
+{
+ "key": "sb-02456",
+ "model": "claude-opus-5-5",
+ "check": 2,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Q12",
+   "verdict": "corrected",
+   "sev": "high",
+   "v": "Partly (0.5): the evaluated designer models and harnesses come from third parties and Snorkel AI (affiliation and grant) is not a vendor of any of them, but the authors created the agent-first explicit guidance prompt (Appendix I, Listing 6) that they also evaluate (Section 3.4)",
+   "p": "1, 9, 25",
+   "quote": "We also experiment with giving designers more prescriptive, agent-first guidance and having them test their library with subagents; this improves downstream scores and yields simpler programs.",
+   "where": "Abstract, p. 1; §3.4 Do agentic design patterns work?, p. 9; Appendix I Explicit guidance prompt, p. 25",
+   "why": "The authors wrote and evaluate their own guidance prompt, so under the protocol rule (an author who created an evaluated approach counts as its vendor; Partly when this applies to only some approaches) Q12 is Partly, not Yes.",
+   "doubt": "Os autores criaram e avaliam o seu próprio prompt de orientação 'agent-first' (secção 3.4, Apêndice I, pág. 25). Pela regra do protocolo, isso conta como fornecedor de uma das abordagens avaliadas, por isso Q12 passaria a Parcial (0,5). Vê as págs. 9 e 25 e decide."
+  },
+  {
+   "f": "Q13",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Yes (1): the authors' agent-first guidance prompt is given in full (Appendix I, Listing 6) and only needs to be appended to the library specification; it runs with a commercial agent (GPT-6 Astra in Codex) and its cost is stated ($8.24 vs $4.51 per library design, per-problem cost unchanged), within reach of a typical team",
+   "p": "1, 9, 25",
+   "quote": "LibraryDesignBench provides both a testbed for evaluating library-design practices for agent users and an initial design baseline that improves downstream reuse.",
+   "where": "Abstract, p. 1; §3.4 Do agentic design patterns work?, p. 9; Appendix I, p. 25",
+   "why": "Besides the benchmark, the study proposes and evaluates an approach (the agent-first guidance prompt, presented as an initial design baseline), so Q13 may apply instead of N/A.",
+   "doubt": "O resumo apresenta o prompt de orientação como 'um baseline inicial de design' que melhora a reutilização. Se o contares como abordagem proposta, Q13 aplica-se: o prompt está completo no Apêndice I e o custo vem na pág. 9 ($8,24 vs $4,51), logo Sim. Se não, mantém N/A. Decide."
+  },
+  {
+   "f": "Notes",
+   "verdict": "corrected",
+   "sev": "low",
+   "v": "Table 1 cost columns read from garbled text extraction; the alignment is confirmed only for GPT-6 Astra (Codex) $4.51, stated in the text. Verify the rest against the PDF. Effort-level simplicity values in Table 3 also garbled. Snorkel AI affiliation and grant (Snorkel also authored Senior SWE-bench cited as related work); no evaluated model or harness is by the authors, but the agent-first guidance prompt evaluated in Section 3.4 (Appendix I) is the authors' own. Code and data: github.com/SprocketLab/librarydesignbench. No pre-registration. Programming languages: Python, TypeScript, Rust, Haskell",
+   "p": "2, 7, 9, 10, 11, 25",
+   "quote": "Prompting Interventions. More prescriptive agent-first guidance, combining consumer-first API sketches, runnable usage examples, and testing with subagents, reduces exported-name overlap with production libraries, improves downstream scores, and yields simpler programs",
+   "where": "§1 Introduction, contributions, p. 2",
+   "why": "The note says no evaluated tool is by the authors, but the guidance prompt evaluated in Section 3.4 is the authors' own intervention.",
+   "doubt": "A nota diz que nenhuma ferramenta avaliada é dos autores, mas o prompt de orientação avaliado na secção 3.4 é dos próprios autores (contribuições, pág. 2). Ajusta a nota em linha com a decisão sobre Q12."
+  }
+ ]
+}

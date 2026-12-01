@@ -1,0 +1,19 @@
+{
+ "key": "sb-00011",
+ "model": "claude-opus-5-5",
+ "check": 1,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Evaluation (each configuration)",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Success criterion stated: 'production-ready means the generated workflow executed end to end on the pool'; regeneration equivalence criteria fixed in advance. (1) Spec-driven approach + Claude Code + pegasus-ai skills + Claude Opus 4: 22 files, 5 design decisions surfaced, orchestration options shown, staging resolved initially, 2 sessions, 7 + 45 prompts, ≈109K output tokens, $10-15, 2 days, production-ready Yes, regeneration structurally identical; a silent data-path defect trained all 1,700 jobs on random tensors until found by the conformance pass; quality verdict: works (production-ready and regeneration criteria met); cost verdict: no criterion stated by the authors. (2) Codex + GPT-5.4 (documentation as static context): 33 files, 0 design decisions, features added only after follow-ups, 9 sessions, 7 + 42 prompts, ≈237K tokens, $15-20, 3 weeks, production-ready Yes, reproducibility Low; quality verdict: works (production-ready); cost verdict: no criterion stated by the authors. (3) Opencode + Kimi K2.6 (documentation as static context): 15 files, 4 sessions, 12 + 51 prompts, ≈178K tokens, cost not recorded, 7 days, sub-workflow staging never resolved, production-ready 'Partial' (valid DAG not executed on distributed infrastructure); quality verdict: partly (the authors rate it 'Partial': valid DAG generated but not executed end to end on the pool, so the production-ready criterion is not fully met); cost verdict: no criterion stated by the authors. (4) Manual expert implementation (prior work, estimate): ensemble-manager orchestration, 3-4 months, production-ready Yes; verdicts: N/A (estimated, not run in this study)",
+   "p": "5-6",
+   "quote": "Generates a valid DAG but not yet executed on distributed infrastructure.",
+   "where": "Table IV footnote, §V-B Workflow Generation Comparison, p. 5",
+   "why": "The authors rate Kimi's production-readiness as 'Partial' (and say all three produced functional workflows), so 'does not work' may be stronger than their own verdict.",
+   "doubt": "Os autores classificam o Kimi como 'Partial' na Tabela IV (DAG válido, mas não executado no pool) e dizem que os três produziram workflows funcionais. Vê a Tabela IV e a nota †, pág. 5, e decide se o veredicto de qualidade é 'partly' ou 'does not work'."
+  }
+ ]
+}

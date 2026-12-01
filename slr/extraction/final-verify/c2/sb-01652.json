@@ -1,0 +1,19 @@
+{
+ "key": "sb-01652",
+ "model": "claude-opus-5-5",
+ "check": 2,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "How metrics are collected",
+   "verdict": "corrected",
+   "sev": "low",
+   "v": "Automatic: generated repositories deployed in sandboxed fresh conda environments (Ubuntu 20.04, Python 3.9), start.sh with 10-s warm-up, black-box tests with 5-min limit per repository; AC by regex endpoint extraction from README and static detection of framework routing signatures. Manual: error categorisation of failures; test QA by three LLM reviewers with a human Area Chair",
+   "p": "17",
+   "quote": "callback (eval_callback.py) is tuned for the JVM ecosystem, utilizing mvn clean install -DskipTests for rapid build validation and an extended 30-second timeout window",
+   "where": "Appendix E Details of GenesisAgent (Java Agent Architecture), p. 17",
+   "why": "The 30-second Java timeout belongs to the GenesisAgent's own execution callback during generation (Appendix E), not to the evaluation harness, which uses a 10-s warm-up and a 5-min test limit (H.2, I.2).",
+   "doubt": "O limite de 30 s para o build Java está no Apêndice E (GenesisAgent, eval_callback.py), ou seja, é do agente dos autores durante a geração, não do ambiente de avaliação. Confirma na pág. 17 e retira-o deste campo; o ambiente de avaliação usa 10 s de aquecimento e 5 min por repositório (pág. 20-21)."
+  }
+ ]
+}

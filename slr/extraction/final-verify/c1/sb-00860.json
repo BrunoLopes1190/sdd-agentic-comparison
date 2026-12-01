@@ -1,0 +1,19 @@
+{
+ "key": "sb-00860",
+ "model": "claude-opus-5-5",
+ "check": 1,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Evaluation (each configuration)",
+   "verdict": "corrected",
+   "sev": "high",
+   "v": "No success criterion for configurations stated by the authors; quality and cost verdicts are 'no criterion stated by the authors' for every entry. (1) Novel closed-book, 7 model families (Sonnet, Haiku, Codex, Z.ai, DeepSeek, Qwen, Gemini), no tools: 0/154 complete, every trial 0/12. (2) Novel front-loaded, 5 families: 299/300 at least 9/12, 213/300 all 12; Codex excluded (sandbox), 12/24 at 12/12 under a relaxed sandbox. (3) Pydantic closed-book, seven families: 32 of 36 at the same 53/79 tests. (4) Renamed Pydantic closed-book: 66 of 70 at the same 24/79 tests. (5) Harness spend, 144 trials, all pass: Claude Code + Opus / Fable / Sonnet / Haiku, Codex CLI + GPT-5, opencode + GLM-5.2; cumulative input 293,882-3,752,134 tokens. (6) Withholding k=0/4/8: Claude Code + Opus 100/50/0%, + Fable 100/50/0%, + Sonnet 100/50/0%, + Haiku 100/53/0%, Codex CLI 100/50/0% (opencode excluded). (7) Abstention with all facts withheld: Opus 8/8 blocked, Fable 6/8, Sonnet 2/8, Haiku 1/8 (3 fabricate), Codex CLI + GPT-5 0/8, opencode + GLM-5.2 0/6. (8) Bloat and decomposition (Table 3), Claude Code (Sonnet) / Codex: lean 2/3 / 2/3, document bloat 2/3 / 3/3, in-file bloat 1/6 / 2/6, renamed in-file bloat 0/3 / 2/3; coupled decomposition off 1/3 / 3/3; independent 3/3 in both modes. (9) Cross-harness, Sonnet on code-bloat: Claude Code 1/6, Aider 0/6 (39-70% passing), OpenHands 0/6; Claude Code + Haiku 0/3. (10) Overlay prompts: Claude 1/6, 2/6, 2/3; Codex 2/6, 3/6, 2/3. (11) Conflicting standard vs code, 39 trials, three Claude tiers and a second harness: standard followed on every contested decision. (12) Standard-against-code (agent not stated): correct standard 100%, no standard 33%, stale standard 0% better-form decisions. (13) SWE-bench Verified: Codex CLI + GPT-5 39.4%, Claude Code + Sonnet 31.3%, Claude Code + Haiku 22.2%, Aider + Sonnet 1.0%. (14) Fault injection (agent not stated): 32.0/24.0/16.7/8.0/0.0 tests passed for m=0..8 withheld motifs (15) Supplied-fact distance (Table A6), no criterion stated by the authors: tool-using agent + Sonnet: fact withheld 0/24, source readable 24/24, fact supplied at 0-128K characters 24/24 each; closed-book DeepSeek: withheld 0/80, supplied at 0-200K characters 80/80 each, 0-200K with 32 facts 192/192 each; closed-book Qwen: withheld 2/192, supplied at 0-200K characters 192/192 each (harder arithmetic variant: Qwen 8-19%, no monotone trend). (16) Direct withholding (agent not stated), k of 8 facts withheld by redaction (equal-length stub) or deletion, 6 trials per cell: median tests passed 32/24/16/8/0 (redaction) and -/24/16/8/0 (deletion) for k=0/2/4/6/8, maximum deviation from the linear prediction zero tests",
+   "p": "5, 15-16",
+   "quote": "Table A6: Supplied-fact distance. Withholding the fact floors every arm, and distance changes nothing up to 200,000 characters.",
+   "where": "Appendix G Supplied-Fact Distance, Table A6, p. 15; Appendix J Direct Withholding Sweep, p. 16; §4.3, p. 5",
+   "why": "Two configured sweeps behind confirmatory claims are missing as entries: the supplied-fact distance arms (Sonnet tool-using agent; DeepSeek and Qwen closed-book) and the direct-withholding sweep (redaction vs deletion), each with reported results.",
+   "doubt": "Faltam duas entradas na Avaliação: o teste de distância (Tabela A6, pág. 15: Sonnet com ferramentas, DeepSeek e Qwen sem ferramentas) e a retenção direta por apagar/substituir o ficheiro (pág. 16 e §4.3, pág. 5). Ambas sustentam a tese principal. Vê a Tabela A6 e decide se acrescentas as entradas (15) e (16)."
+  }
+ ]
+}

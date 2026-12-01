@@ -1,0 +1,21 @@
+{"key": "sb-00010", "model": "claude-opus-5-5", "check": 2, "checked": 44,
+ "fields": [
+  {"f": "Q12",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "No (0): the authors (EPAM Systems) created both the semantic-block specification and the benchmark they evaluate; ora2pg is used only as a non-neural reference implementer in the pilot (it does not receive the specification) and the LLMs are implementers, not compared approaches, so the 'Partly' case does not clearly apply",
+   "p": "1, 6, 9",
+   "quote": "Mitigated by a non-neural baseline (ora2pg), an execution judge, and the coverage denominator of Section IX-B, which converts the threat into a measurement and is precisely what revealed the null.",
+   "where": "§XII Threats to Validity, p. 9",
+   "why": "The Partly rule needs the authors' approach compared with external approaches; ora2pg serves as a reference baseline for agreement and the LLM vendors are not evaluated approaches (in sb-00005 the agent was not counted either).",
+   "doubt": "O ora2pg é usado como base de referência no piloto, não como abordagem comparada, e os LLMs são só executores. Decide se isto conta como 'abordagem externa' (Parcial) ou se Q12 é Não; mantém o mesmo critério usado no sb-00005."},
+  {"f": "SDD level",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Not classifiable (not classified by the authors; closest to spec-first): the specification is supplied as context to LLM implementers that generate the migration code and gaps are fixed by one-rule changes, but the authors do not say that code is never edited, and in Study F a code-level repair loop (psql stderr feedback) beats specification patching, with specification and execution loop owning 'disjoint divergence buckets'. Authors' wording: SDD 'treats the specification as the primary operational artifact consumed by large language model (LLM) development agents'; 'the specification is the treatment'",
+   "p": "1, 6, 8",
+   "quote": "one repair round in which each implementer sees its own psql stderr ($0.03) cut broken-code errors",
+   "where": "§IX-F Designed experiments (execution feedback vs specification patching), p. 8",
+   "why": "Spec-as-source requires humans to edit only the specification; the paper evaluates code-level repair as a complement and never states that implementations are regenerated only from the specification.",
+   "doubt": "O artigo não diz que o código só muda através da especificação; no Estudo F a correção pelo erro do psql (no código) é melhor do que corrigir a especificação. Lê a pág. 8 (§IX-F) e decide entre spec-as-source, spec-first ou não classificável."}
+ ]}

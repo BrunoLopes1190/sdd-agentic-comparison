@@ -1,0 +1,30 @@
+{
+ "key": "sb-02456",
+ "model": "claude-opus-5-5",
+ "check": 1,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Q12",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Partly (0.5): the evaluated models and harnesses come from third parties and Snorkel AI is not a vendor of any of them, but the authors wrote the agent-first guidance prompt (Appendix I) that they evaluate in Section 3.4 and present as an initial design baseline",
+   "p": "1, 9, 25",
+   "quote": "LibraryDesignBench provides both a testbed for evaluating library-design practices for agent users and an initial design baseline that improves downstream reuse.",
+   "where": "Abstract, p. 1; §3.4 Do agentic design patterns work?, p. 9; Appendix I, p. 25",
+   "why": "The authors propose and evaluate their own guidance prompt (a contribution, 'Prompting Interventions'), so by the §5 rule an author who created an evaluated approach counts as its vendor for that configuration.",
+   "doubt": "Os autores escreveram o prompt de orientação 'agent-first' (Apêndice I) e avaliam-no na secção 3.4, apresentando-o como contributo. Pela regra do Q12, isso conta como serem 'fornecedores' dessa configuração. Decide se o Q12 passa de Sim para Parcial (como fizeste no SLBench com o SLGuard)."
+  },
+  {
+   "f": "Q13",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Yes (1): the proposed agent-first guidance is a prompt appended to the specification (full text in Appendix I, Listing 6), run with GPT-6 Astra in Codex; its cost is stated (design cost $8.24 vs. $4.51 per library, unchanged per-problem cost), within reach of a typical team",
+   "p": "9, 25",
+   "quote": "Guidance nearly doubles design cost ($8.24 vs. $4.51) with unchanged per-problem cost",
+   "where": "§3.4 Do agentic design patterns work?, p. 9; Appendix I, Listing 6, p. 25",
+   "why": "Q13 applies to studies that propose an approach, and the paper proposes and evaluates an agent-first guidance prompt with its requirements and cost stated, so N/A may not hold.",
+   "doubt": "O artigo propõe um prompt de orientação para quem desenha a biblioteca (texto completo na pág. 25) e dá o custo (8,24 vs. 4,51 USD por biblioteca, pág. 9). Se aceitares isto como 'propõe uma abordagem', o Q13 deixa de ser N/A; decide se fica Sim ou N/A."
+  }
+ ]
+}

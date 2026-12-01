@@ -1,0 +1,19 @@
+{
+ "key": "sb-00011",
+ "model": "claude-opus-5-5",
+ "check": 2,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Cost metrics",
+   "verdict": "corrected",
+   "sev": "low",
+   "v": "Output tokens (≈109K Claude, ≈237K Codex, ≈178K Kimi); estimated cost (USD 10-15 Claude, 15-20 Codex, not recorded for Kimi; Claude Opus 4 at $15/M input, $75/M output); development time (2 days, 3 weeks, 7 days vs 3-4 months manual, estimate); plugin authoring ≈190 prompts over ≈15 developer-days (amortised, separate); execution wall time of the Claude-generated workflow per FL configuration (not per agent): 24.3 h (E1), 30.1 h (E3), 4.6 h (E4)",
+   "p": "3, 5-7",
+   "quote": "Reducing rounds while raising local epochs (E4) matches the fifty round baseline in a fifth of the rounds and 4.6 hours instead of 24.3, at one fifth of the model exchanges.",
+   "where": "§V-E Federated Learning Performance, p. 7 (and Table VII, p. 7)",
+   "why": "The three wall times are listed right after per-agent triples (Claude/Codex/Kimi) but belong to experiments E1/E3/E4 of the Claude-generated workflow, so they can be misread as per-agent costs.",
+   "doubt": "Os tempos 24,3 / 30,1 / 4,6 h são das experiências E1, E3 e E4 (Tabela VII, pág. 7), não do Claude, Codex e Kimi. Como vêm a seguir a valores por agente, podem ser mal lidos. Confirma e identifica as experiências."
+  }
+ ]
+}

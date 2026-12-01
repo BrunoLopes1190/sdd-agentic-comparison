@@ -1,0 +1,30 @@
+{
+ "key": "sb-00843",
+ "model": "claude-opus-5-5",
+ "check": 2,
+ "checked": 44,
+ "fields": [
+  {
+   "f": "Notes",
+   "verdict": "corrected",
+   "sev": "low",
+   "v": "Pre-registration claimed (registered report, confirmatory track; nine hypotheses, variance sub-study and its 80% threshold, H6 threshold of 50% pre-registered); no external registry link. Benchmark, configuration artefacts, task descriptions with review notes, pilot transcripts, analysis code and anonymised session data promised for release; not yet available. Tool and model versions not yet given. Inconsistencies: H4 compares pause-and-ask rates with a chi-square test (§3.3.4) while §3.5 lists pause-and-ask among binary outcomes analysed with logistic mixed-effects models; H5 compares adherence with a Wilcoxon signed-rank test (§3.3.5) while §3.5 lists adherence among binary outcomes analysed with logistic mixed-effects models; §3.4 says that below 80% agreement the protocol expands to three runs per cell 'uniformly across all conditions', while §4 (Internal Validity) says it would be 'expanded to multiple runs on the conditions most affected'; H9 (§3.3.9) first says it will test whether Precision is 'reliably below 1.0', then that H9 'is supported if at least one tool session ... discloses a library name that is absent from the registry or was not actually used' (a single-case criterion, not a statistical test); trials are run on two machines (Mac Studio and Mac Mini) but the time estimate refers to 'this machine'. Programming languages: Python and JavaScript (PyPI and npm)",
+   "p": "6-11",
+   "quote": "Binary outcomes (build-vs-buy decision, adherence, pause-and-ask) will be analyzed using logistic mixed-effects models with condition and language as fixed effects and project-by-stage as a random effect.",
+   "where": "§3.5 Analysis Plan, p. 10 (vs §3.3.4 H4, p. 8)",
+   "why": "The same kind of analysis inconsistency noted for H5 also exists for H4: §3.3.4 uses a chi-square test, while §3.5 puts pause-and-ask under logistic mixed-effects models.",
+   "doubt": "A H4 usa um teste qui-quadrado (§3.3.4, pág. 8), mas a §3.5 (pág. 10) diz que o pause-and-ask é analisado com modelos logísticos de efeitos mistos. É a mesma incoerência que já registaste para a H5. Confirma e acrescenta às Notas."
+  },
+  {
+   "f": "Q11",
+   "verdict": "uncertain",
+   "sev": "high",
+   "v": "Yes (1): registered report in the ESEIW 2026 ESEM Registered Reports Track ('Registered Report – Confirmatory Track', LIPIcs, track editors named); the arXiv v1 does not state acceptance (DOI and article number are placeholders 'XX'), acceptance taken from the citing study sb-01418",
+   "p": "1",
+   "quote": "Digital Object Identifier 10.4230/LIPIcs.ESEIW.2026.XX",
+   "where": "Title page, p. 1",
+   "why": "The value still carries 'author to verify': the text only shows the venue template with placeholders, so peer review (and the Conference publication type) rests on an outside source that must be confirmed.",
+   "doubt": "O PDF tem o modelo LIPIcs do ESEIW 2026 mas com DOI e número de artigo 'XX', e não diz que foi aceite. Se confirmares a aceitação (sb-01418 ou atas), fica Sim e Conference e tira o 'author to verify'. Se não, Q11 Não (0) e tipo Preprint."
+  }
+ ]
+}
