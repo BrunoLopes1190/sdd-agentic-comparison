@@ -1,0 +1,316 @@
+{
+ "key": "sb-02577",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Park, C., Jiang, J., Shen, J., Kim, S. (2026). Do LLM-Generated Web Apps Behave Correctly? A Contract-Grounded Benchmark for Behavioral Conformance. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026), pp. 45959-45992. Association for Computational Linguistics. https://doi.org/10.18653/2026.emnlp-main.2018",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — EMNLP 2026 (main conference), October 24-29, 2026, ACL, pp. 45959-45992",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Research institute and academia: Electronics and Telecommunications Research Institute, Korea (Park); The Hong Kong University of Science and Technology (Guangzhou) and HKUST (Jiang, Shen, Kim)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): ConformWeb, a contract-grounded protocol and benchmark (24 instances = 6 application families x 4 complexity tiers, 756 scenarios, 6,433 semantic steps) that checks LLM-generated web applications against public behavioral contracts with hidden private browser scenarios; nine LLMs from OpenAI, Anthropic and Google compared over 2,160 single-shot generations, plus a backend-backed variant and two-round repair with public execution feedback",
+   "p": "1-2, 5-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Configurations compared: single-shot generation from a fixed prompt template (product premise, public contract, disclosed public scenarios, DSL interpretation instructions) by nine models in three bands: Mini (GPT-5.4-nano, Claude Haiku 4.5, Gemini 3.1 Flash Lite), Turbo (GPT-5.4-mini, Claude Sonnet 4.6, Gemini 3.1 Flash), Frontier (GPT-5.4, Claude Opus 4.6, Gemini 3.1 Pro Preview); variants: backend-backed Express generation and public-feedback repair (two rounds). No coding agent harness: models return index.html, styles.css and app.js as structured JSON. Reference implementations built with Codex + GPT-5.5 (benchmark construction only)",
+   "p": "5-7, 31-33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Benchmark artefacts: public behavioral contract (contract.dsl.yaml, DSL v3.0.0: components and selectors, actions, observable state paths and state probe, routes, roles, service fixtures, uploads, tables, persistence), product premise, public scenarios (disclosed) and private scenarios (held out), compiled browser plans, reference implementation per instance",
+   "p": "3, 13-15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Evaluation protocol in six stages: contract definition → application generation from the public contract → evaluation planning (compile contract and scenarios to browser plans) → scenario execution (Playwright/Chromium) → trace collection → granular diagnostics (surface, scenario and step scores); optional repair rounds with first-failure feedback from public scenarios",
+   "p": "4, 8, 33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None in generation or evaluation (automatic, deterministic). Humans author contracts and scenarios manually during benchmark construction",
+   "p": "9, 31",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); the public contract acts as the generation specification and is supplied in full to each model in one prompt",
+   "p": "3, 31-32",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of single-shot generation; no SDD workflow). Authors' wording: 'The public contract serves simultaneously as the generation specification, the boundary for admissible private tests, and the source of executable browser checks'; a generated application is judged 'as a functional implementation of the declared contract'",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project: generation of a complete stateful web application from scratch per instance",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "24 instances; per instance median 50 observable state paths, 32.5 components, 4.5 pages, 3.5 roles, 6 tables (Tier A median 28 paths and 23 components up to Tier D 68 and 41); 288 public and 468 private scoring scenarios, 6,433 semantic steps",
+   "p": "5, 16-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Web applications in six families: travel concierge, grocery fulfillment, clinical command, campus registrar, media campaign launch, home services repair (HomeFix); four tiers: Consumer, Operational, Regulated, Release-stage",
+   "p": "5-6, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human developers; models generate autonomously)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None reported for the evaluated generations (output-token and timeout budgets kept in metadata, not reported). Benchmark construction: about five to eight hours of agent-assisted iteration per instance (Codex + GPT-5.5)",
+   "p": "31-32",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Full-pass rate (every public and private scoring scenario of an instance passes); scenario-level conformance S_scen (weighted share of fully satisfied scenarios); step-level progress S_step (share of the longest passing prefix); disaggregated by model, band, tier and family",
+   "p": "5, 7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (authors state maintainability is not measured)",
+   "p": "9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "First-failure taxonomy (missing surface, invalid observation, unavailable control, wrong transition, route/persistence drift, projection mismatch) and normalised first-failure position; continuation analysis (51.8% isolated, 26.0% blocked, 20.6% cascading, 1.7% multiple failures); surface-compatibility audit of 253 first failures; contract reference coverage (public+private, private-only, unused); generation variance across 10 samples",
+   "p": "5, 8-9, 22-26",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: deterministic Playwright + Chromium runner, fresh browser context per scenario (1280x900, 5 s action timeout), deterministic service fixtures, rule-based assertions over state probe, browser metadata, rendered tables and service-call log; no source inspection and no LLM judge. Surface-compatibility audit described as 'conservative' (procedure not detailed)",
+   "p": "7-9, 14, 33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Criterion: ConformWeb contract conformance (every scoring scenario passes for full pass); the authors state no rate that counts as success. All single-shot, no agent harness, 10 samples x 24 instances = 240 runs per model. (1) GPT-5.4-nano: full pass 5/240 (2.1%), S_scen 17.5%, S_step 32.0%. (2) Claude Haiku 4.5: 1/240 (0.4%), 14.3%, 31.5%. (3) Gemini 3.1 Flash Lite: 0/240 (0.0%), 0.9%, 10.9%. (4) GPT-5.4-mini: 3/240 (1.2%), 4.3%, 13.5%. (5) Claude Sonnet 4.6: 46/240 (19.2%), 55.0%, 67.4%. (6) Gemini 3.1 Flash: 23/240 (9.6%), 36.5%, 50.9%. (7) GPT-5.4: 47/240 (19.6%), 68.4%, 81.0%. (8) Claude Opus 4.6: 69/240 (28.8%), 70.8%, 82.3%. (9) Gemini 3.1 Pro Preview: 58/240 (24.2%), 62.3%, 74.7%. (10) Backend-backed variant (all nine models, ablation of the substrate): 252/2160 (11.7%), S_scen 36.0%, S_step 45.8%. (11) Public-feedback repair (all nine models): round 1 406/2160 (18.8%), 44.0%, 53.7%; round 2 505/2160 (23.4%), 48.1%, 57.6%. For every entry: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors (no cost reported)",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Tasks: 24 frozen instances (6 families x 4 tiers), each validated by a reference implementation that passes all scoring scenarios. Configurations: 9 models in 3 capability bands; settings single-shot static client, backend-backed (Express, same behavioral instructions) and public-feedback repair (2 rounds). Baseline: none beyond cross-model comparison. Held constant: identical prompt template and public inputs, information boundary (private scenarios never exposed), evaluator, scoring set. Not controlled: temperature, top-p and seed left at provider defaults. Acceptance tests: public plus private contract-grounded browser scenarios. Repetitions: 10 independent generations per model-instance pair (factorial 6x4x9x10 = 2,160). No human intervention",
+   "p": "5-7, 31-34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Overall full pass 11.7% (252/2160), S_scen 36.7%, S_step 49.4%. By band: Mini 0.8%, Turbo 10.0%, Frontier 24.2% full pass (Frontier S_scen 67.2%, S_step 79.3%); best model Claude Opus 4.6 (28.8%). By tier: A 21.5%, B 15.2%, C 8.1%, D 1.9%. Backend separation: no change in full pass (11.7%), S_scen -0.7 and S_step -3.6 points. Repair: 11.7% → 18.8% → 23.4%; Tier D 1.9% → 7.0%. By family: 1.7% (Travel) to 24.0% (Media). Capability raises partial progress more than full conformance. No significance tests ('raw execution counts without statistical inference')",
+   "p": "7-8, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes in discriminating: separated bands, models, tiers and families, and partial from full conformance; Figure 13 shows substantial variance across the 10 generations of the same model. Repeatability of the evaluator is by design (deterministic runner and fixtures); generation repeatability addressed only by sampling. Limitations stated: no measure of design quality, accessibility, security or maintainability; manually designed contract and scenario semantics with limited independent semantic validation; some diagnostics depend on trace artefacts",
+   "p": "7-9, 22-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Full conformance remains rare even for frontier models; generated apps build plausible surfaces but break on stateful, long-horizon dependencies (decoupling between interaction and evidence); server-side persistence does not close the gap and public feedback repair helps only partly. Limitations: does not measure open-ended design quality, accessibility, security or maintainability; suite limited to stateful workflow apps with a public observation surface; contract and scenario semantics manually designed, so independent semantic validation is limited; some diagnostics rely on trace-level artefacts",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Code and data released at github.com/deep-diver/ConformWeb (contracts, scenarios, prompt templates, compiler, evaluator, runners, aggregation code). No pre-registration. The title and abstract speak of coding agents and 'agent-generated applications', but all evaluated configurations are single-shot model calls returning three files; agents (Codex + GPT-5.5) are used only to build reference implementations. Backend-backed full pass is exactly 252/2160, identical to the static setting, while S_scen and S_step differ (Table 3). Text says ten samples 'ensure statistical robustness', but no statistical inference is performed (Table 2 caption). Model versions given by name only; sampling parameters left at provider defaults. Programming language: HTML, CSS, JavaScript (Express/Node.js in the backend variant)",
+   "p": "1, 5-8, 31-34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim and contributions clearly stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): protocol, information boundary, prompts, runner settings and factorial design described, with artefacts released",
+   "p": "31-34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): nine models named, but no API snapshot or date and sampling parameters not set; no agent harness used; Playwright/Chromium versions not given",
+   "p": "5-6, 32-33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 24 instances described in detail and released on GitHub",
+   "p": "1, 16-17, 34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): deterministic browser execution with contract-grounded rule-based assertions, no LLM judge",
+   "p": "7, 14, 33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics formally defined; no cost metric reported",
+   "p": "5, 7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): nine models and three settings evaluated under the same inputs, evaluator and scoring set",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): ten independent generations per model-instance pair and variance shown, but no statistical analysis of differences",
+   "p": "5, 7, 22-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): conclusions follow the results, including negative ones, but the framing as evaluation of coding agents goes beyond the single-shot generation actually evaluated, and 'statistical robustness' is claimed without inference",
+   "p": "1, 5, 9",
+   "verdict": "uncertain",
+   "why": "The reported numbers support the conclusions, including the negative ones (full conformance rare, repair and backend help little). Partly rests only on the framing: title, abstract and conclusion speak of agent-generated apps although only single-shot model calls are evaluated, and p. 6 claims 'statistical robustness' while Table 2 says no inference was done. A reader who weighs only result-conclusion fit would score Yes.",
+   "doubt": "As conclusões batem com os números, incluindo os negativos; o Partly vem do enquadramento como 'agentes' (só há geração single-shot) e da 'robustez estatística' sem inferência (p. 6 vs Tabela 2). Decide entre Partly e Yes."
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short limitations section (scope of metrics, manual semantics), but no discussion of single-shot vs agentic generation, default sampling, data contamination or model versions",
+   "p": "9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): EMNLP 2026 main conference proceedings",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors from ETRI and HKUST, independent of OpenAI, Anthropic and Google; they created the benchmark but evaluate no approach of their own",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes an evaluation method, not an approach",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

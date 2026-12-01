@@ -1,0 +1,316 @@
+{
+ "key": "sb-00812",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Galster, M., Mohsenimofidi, S., Böhme, L., Lulla, J. L., Abubakar, M. A., Treude, C., Baltes, S. (2026). A Dataset of Agentic AI Coding Tool Configurations. In Proceedings of the 3rd ACM International Conference on AI-Powered Software (AIware '26), Montreal, QC, Canada. ACM. https://doi.org/10.1145/3805760.3814922 (also arXiv:2605.08435)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — 3rd ACM International Conference on AI-Powered Software (AIware '26), July 6-7, 2026, Montreal; 9 pages; dataset paper; received 2026-02-15, accepted 2026-03-28; arXiv version 2605.08435v1",
+   "p": "1, 9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia: University of Bamberg (Galster, Abubakar), Heidelberg University (Mohsenimofidi, Baltes), University of Bayreuth (Böhme), Singapore Management University (Lulla, Treude)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining: group (b) dataset paper presenting a curated dataset of agentic AI coding tool configurations from GitHub (40,585-repository sampling frame, 36,710 classified as engineered projects by GPT-5.2, 4,738 repositories with 15,591 configuration artifacts across five tools and eight mechanisms, full content of 18,167 files, 148,519 AI-co-authored commits) and its construction pipeline; extends the authors' prior exploratory study of 2,853 repositories. No agent run; effect of the configurations not measured",
+   "p": "1-3, 5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Configuration mechanisms of agentic AI coding tools (taxonomy from the authors' prior study): Context Files, Skills, Subagents, Commands, Rules, Settings, Hooks, MCP configurations; for five tools: Claude Code, GitHub Copilot, OpenAI Codex, Cursor, Gemini (versions not stated), plus tool-agnostic AGENTS.md",
+   "p": "1, 3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Repository-level configuration artifacts: Context Files (e.g. CLAUDE.md, AGENTS.md, GEMINI.md, Copilot instructions, .cursorrules) loaded into each session; Skills (directory with SKILL.md plus scripts, references, assets); Subagents (e.g. .claude/agents/reviewer.md); Commands (predefined prompts); Rules (system-level instructions); Settings (JSON/TOML); Hooks (scripts at agent lifecycle points); MCP configurations. Authors describe them as documentation for AI agents 'functioning as specifications that encode constraints and expected behaviors'",
+   "p": "1-2, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated (no flow; mechanisms are loaded per session, triggered by the user or run at lifecycle points)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated as part of the mechanisms. Authors note that configuration files may encode 'which actions require human approval' (suggested research use case, not analysed)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based: configuration artifacts detected in repositories by file-naming heuristics and collected with git metadata; no agent executed",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (configuration artifacts, no specification workflow); authors do not use SDD terms. Authors' wording: a 'new category of software engineering documentation written for AI agents', 'functioning as specifications that encode constraints and expected behaviors to guide code generation and modification'",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (actively maintained open-source GitHub repositories)",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "Repositories with ≥352 commits, ≥6 watchers, ≥2 contributors, ≥1 PR, ≥18 months old, commit within 6 months, ≥10 stars; 4,738 configured repositories in ten languages",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software (engineered software projects; tutorials, resource lists and toy repositories excluded)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Open-source teams with at least two contributors; not otherwise characterised",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Descriptive adoption counts: repositories per tool (Claude Code 2,525 = 53.3%, Copilot 1,397, AGENTS.md only 909, Cursor 466, Gemini 183, Codex 53); artifacts per mechanism (Context Files 9,470 files in 4,463 repositories, Skills 2,430/547, Commands 1,098/284, Rules 997/298, Subagents 884/273, Settings 472/447, MCP 138/124, Hooks 102/101); mechanism-by-tool adoption rates; co-occurrence of mechanisms; cumulative adoption over time; reference network between context files (1,306 pairs, AGENTS.md dominant target); AI-co-authored commits (148,519 in 3,392 repositories = 71.6%); per-artifact git metadata and AI authorship of context files",
+   "p": "2-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: GHS metadata query and filters (YAML-configured), GitHub Linguist summaries, GPT-5-nano link summaries, GPT-5.2 classification via OpenAI Batch API (two authors spot-checked a random sample), deterministic file-matching heuristics for artifacts, regex heuristics over author identity, git trailers and message bodies for AI-co-authored commits (unit-tested). Validation by four indirect signals, including the prior study's manual inspection of short files (87.8% substantive)",
+   "p": "4-6, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (dataset / repository-mining paper; no configuration run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive across tools only: Context Files near-universal (70.4-97.7% per tool); Rules used by 63.5% of Cursor repositories vs at most 17.0% elsewhere; Skills and Commands proportionally as common or more common for Cursor and Codex (22.1%/50.9%; 17.8%/28.3%) than for Claude Code (17.1%/10.3%); most repositories use only Context Files",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: public GitHub only (no proprietary code, GitLab or Bitbucket); LLM classification non-deterministic, only spot-checked; tool detection relies on vendor-documented file names (non-standard locations or removed files missed); AI-co-authored commit detection misses tools without attribution markers (underestimate); single March 2026 snapshot. Gaps / future work: continuous updates for new tools and mechanisms; better classification with repository metadata; link configuration practices to downstream outcomes such as code quality and review efficiency",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Dataset and pipeline on Zenodo (CC BY 4.0; doi:10.5281/zenodo.19375880 and 10.5281/zenodo.19375429) plus interactive website (se-uhd.de/ai-config-dataset). No pre-registration. Minor inconsistencies: Figure 6 reports n = 4,572 and Figure 8 n = 148,368 commits from 3,386 repositories (since 2025), against 4,738 repositories and 148,519 commits in the text; spot-check sample size and agreement not reported. Snapshot query 2026-03-16, collection 16-30 March 2026. Programming languages of the repositories: C, C#, C++, Go, Java, JavaScript, PHP, Python, Rust, TypeScript",
+   "p": "2-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (a curated multi-tool dataset of configurations) and contributions clearly stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): sampling, filtering, classification and extraction described step by step, with the pipeline, prompt and regexes archived",
+   "p": "4-6, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): classification models named (GPT-5.2, GPT-5-nano) and auxiliary tools (GHS, GitHub Linguist, lingua); the coding tools whose configurations are mined are named without versions",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): dataset and pipeline publicly available on Zenodo",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): LLM labels spot-checked by two authors (sample size and agreement not reported) and validity argued from indirect signals; no effectiveness measured",
+   "p": "5-6",
+   "verdict": "uncertain",
+   "why": "No effectiveness is measured (dataset paper). The LLM labels were spot-checked by two authors on a random sample with no size or agreement (pp. 5, 8); the other validation signals are indirect (filters, AI-co-authored commits, the prior study's 87.8% manual check of short files, p. 6). Partly is defensible; under the missing-information rule another reader could score No.",
+   "doubt": "Artigo de dataset: não mede eficácia; os rótulos LLM só foram verificados por amostragem sem tamanho nem concordância (pp. 5, 8), e o resto são sinais indiretos (p. 6). Decide entre Partly e No."
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): counts and metadata fields defined; no cost or quality outcomes (out of scope)",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): descriptive dataset, no baseline or alternative",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): descriptive counts only; no statistical analysis; classification non-determinism acknowledged but not measured",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims limited to what the dataset contains and supports",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): limitations section on sampling, classification, detection heuristics and snapshot",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ACM AIware '26 conference paper with received and accepted dates",
+   "p": "1, 9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; no tool of their own evaluated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

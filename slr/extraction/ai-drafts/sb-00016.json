@@ -1,0 +1,331 @@
+{
+ "key": "sb-00016",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Tkachuk, A. (2026). Specification-Driven Development as structured approach for source code generation. No. 4(58), pp. 2631-2644 (journal ISSN 2786-6025 Online; journal title not printed in the text). https://doi.org/10.52058/2786-6025-2026-4(58)-2631-2644",
+   "p": "1, 14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Journal — Ukrainian online journal, ISSN 2786-6025, No. 4(58) 2026, pp. 2631-2644; bilingual abstract (English/Ukrainian); received 08.04.2026, accepted after review 25.04.2026",
+   "p": "1-2, 14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia: Department of System Design, National Technical University of Ukraine 'Igor Sikorsky Kyiv Polytechnic Institute' (single author)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Conceptual — group (a): a single-author case study that runs the full GitHub Spec Kit workflow (constitution, specify, clarify, plan, tasks, autopilot analysis, implement) with GitHub Copilot to build a simple native iOS personal-finance app from scratch, preceded by a conceptual synthesis of SDD (DbC, TDD, BDD, MDE, planning-based generation)",
+   "p": "3-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "GitHub Spec Kit ('SpecKit'), version not stated, installed locally with uv/uvx; agent GitHub Copilot; models Claude Haiku 4.5, Raptor mini and Grok Code Fast 1 (which model ran which step not stated)",
+   "p": "5-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Constitution file (Core Principles; Technology Stack & Deployment Standards; Development Workflow & Code Generation Governance; Governance, 'a non-negotiable contract' with amendment procedures); feature directory specs/001-basic-financetracker/ with spec.md (prioritised user stories with acceptance scenarios, functional requirements, key entities, measurable success criteria, assumptions) and quality checklist requirements.md; plan.md (summary, technical context, constitution compliance check, architecture, data flow, storage, testing approach, project layout, phases); tasks.md (checklist tasks with identifiers, priorities, file-level granularity, phases by user story, dependencies, parallelisation, tests); a git branch per feature is created automatically",
+   "p": "7-11",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Setup (Spec Kit init, agent-specific commands) → constitution → specify (what and why, no 'how') → clarify (agent asks targeted questions, answers merged into spec) → plan (technical prompt: Swift 6, SwiftUI, Combine, SwiftData) → optional research → tasks → analyse / autopilot pre-implementation validation across spec, plan and tasks → implement (iterative). After each stage the agent recommends next steps; commands can be re-run with refined prompts and outputs edited by hand",
+   "p": "6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Iterative refinement of the constitution ('after several iterative refinement cycles'); user may re-run any command and edit outputs manually; user approves script execution during specify; clarify: user answers the agent's questions; user chooses the next step after each stage (here chose autopilot); implementation 'requires continuous user oversight': user reviews, validates and intervenes, with manual code corrections and prompt refinements until the project builds; constitution itself prescribes code review requirements and quality gates",
+   "p": "7-9, 11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow: all Spec Kit stages from constitution to implementation, run once on one greenfield app",
+   "p": "6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-first (not classified by the author; Spec Kit run on a greenfield feature, specification kept in the repository; whether it is maintained after implementation is not reported). The author mentions Böckeler's three levels in general ('spec-first approaches emphasizing strict formalization, spec-anchored approaches balancing guidance with flexibility, and spec-as-source approaches') without placing Spec Kit; author's wording: specifications become 'the primary artifact'; spec artefacts are 'a persistent part of the repository' enabling 'regeneration, refinement, or evaluation of the feature using different AI models'",
+   "p": "3, 5, 9",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The author does not classify Spec Kit. Spec-first fits a single greenfield run where maintenance of the spec after implementation is not reported, but the text says the spec directory is 'a persistent part of the repository' reused for regeneration and refinement, which a reader could take as spec-anchored."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The author names spec-first, spec-anchored and spec-as-source only in general (p. 5) and does not place Spec Kit. The case is one greenfield run where later maintenance of the spec is not observed, which fits spec-first; but p. 9 says the spec directory 'becomes a persistent part of the repository' for regeneration and refinement, which a reader could take as spec-anchored."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The author lists spec-first, spec-anchored and spec-as-source only in general (p. 5) and does not place Spec Kit. The case is a single greenfield run in which later maintenance of the spec is not observed, which fits spec-first; but p. 9 says the feature spec directory 'becomes a persistent part of the repository' for 'regeneration, refinement, or evaluation', and the constitution requires 'continuous alignment between implementation, specifications' (p. 8), which a reader could take as spec-anchored."
+    }
+   ],
+   "warn": "O autor não classifica o Spec Kit; diz só que a pasta da spec fica 'persistente no repositório' para regenerar ou refinar (p. 9), mas a manutenção da spec após implementar não é observada. Escolhe entre spec-first e spec-anchored."
+  },
+  {
+   "f": "Task type",
+   "v": "New project (greenfield): 'the project is developed from scratch'; the author notes brownfield use may need a modified procedure",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "Small: single-screen iOS app, one feature (11 functional requirements, 10 user scenarios); first implementation iteration about 2,800+ lines of code",
+   "p": "8, 11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Mobile app: native iOS personal finance tracking (Swift 6, SwiftUI, Combine, SwiftData, iOS 26)",
+   "p": "5, 7, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single developer (the author) operating the agent; experience not stated",
+   "p": "6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Not measured systematically. Reported values: specify step took about one minute; first implementation iteration consumed 'nearly the entire 160K token context window'",
+   "p": "9, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Compilation / buildability of the generated project (failed after iterations 1 and 2; buildable only after manual corrections); no tests run or reported",
+   "p": "12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None measured; adherence to architectural principles reported from the agent's own pre-implementation analysis (18/20)",
+   "p": "11",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured; qualitative: several refinement cycles for the constitution, two implementation iterations followed by an unquantified loop of manual corrections and prompt refinements",
+   "p": "8, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Consistency and coverage of early artefacts from the Spec Kit autopilot analysis: functional requirements covered 11/11, user scenarios 10/10, architectural principles 18/20, constitution compliance 4/5, plus lists of critical and high-priority gaps; lines of code generated (2,800+); traceability and determinism discussed qualitatively",
+   "p": "11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Coverage and compliance counts produced by the AI agent's own analysis step (automatic, LLM-generated); compilation outcome observed by the author; everything else by the author's qualitative observation. No acceptance tests",
+   "p": "11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Spec Kit + GitHub Copilot + Claude Haiku 4.5 / Raptor mini / Grok Code Fast 1 (assignment of models to steps not stated), iOS finance app: success criterion none stated; spec, plan and tasks judged highly consistent by the agent's analysis (FR 11/11, scenarios 10/10, architecture 18/20, constitution 4/5); implementation of 2,800+ LOC did not compile after the first or second iteration (agent reported all tasks complete); buildable and runnable only after manual corrections, prompt refinements and re-execution of stages; about 160K tokens of context used in the first implementation iteration; quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "6, 11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A: single configuration, no baseline (no comparison with vibe coding or another approach), one run, no repetitions, no acceptance tests; human intervention allowed throughout (manual edits, re-runs)",
+   "p": "6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A: no comparison run. The author claims, without a comparative measurement, that specification-guided approaches 'significantly improve' correctness, consistency and maintainability over vibe coding",
+   "p": "12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Implementation phase gives compilation errors and inconsistencies despite apparent task completion (mismatch between task-level completion and system correctness), attributed to context fragmentation in large output generation; need for validation mechanisms and human-in-the-loop/on-the-loop intervention; effectiveness is context-dependent (task granularity, model capability, greenfield vs brownfield); high upfront specification cost, scalability and synchronisation of specs in large evolving codebases; no standardised metrics for specification quality or adherence; scarce industrial-scale empirical evidence",
+   "p": "5, 12-13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "No replication package, prompts given only for constitution and specify (plan prompt summarised); generated artefacts and code not released. No pre-registration. Spec Kit, Copilot and model versions not given beyond model names; which of the three models produced which output is not stated. Abstract says SDD 'significantly enhances structure, transparency, and maintainability', but no maintainability measurement is reported. Programming language: Swift (SwiftUI, Combine, SwiftData)",
+   "p": "1, 6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim stated (investigate a selected SDD framework for generating specifications and code for a simple application)",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): workflow steps and two prompts are given, but model-to-step assignment, tool versions, the plan prompt, clarify answers and the manual corrections are not reported in enough detail to replicate",
+   "p": "6-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): agent (GitHub Copilot) and models (Claude Haiku 4.5, Raptor mini, Grok Code Fast 1) named, but no Spec Kit or Copilot versions and no mapping of models to steps",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): the app and its requirements are described with the prompts, but no artefacts or code are made available",
+   "p": "7-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): compilation/buildability is an objective check, but there are no acceptance tests, and consistency/coverage figures come from the agent's own analysis",
+   "p": "11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): no metrics are defined; LOC, context tokens and coverage counts are reported incidentally",
+   "p": "11-12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single run, no repetitions or statistics",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): implementation failures are reported honestly, but the conclusion that SDD 'significantly improves code correctness, consistency, and maintainability' over vibe coding is not supported by a single uncontrolled case without a baseline",
+   "p": "12-13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): general limitations of SDD discussed (context dependence, specification overhead, missing metrics, limited large-scale validation), but no threats to validity of this case study",
+   "p": "5, 13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): journal article with dates of receipt and of acceptance after review",
+   "p": "14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): university author, not affiliated with GitHub or the model vendors",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: the study evaluates an existing approach (Spec Kit) and proposes none",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
