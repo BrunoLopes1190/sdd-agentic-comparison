@@ -1,0 +1,358 @@
+{
+ "key": "sb-00891",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Eun, H., Chung, S., Park, H., Lee, Y., Hong, S., Jung, H. (2026). Toward Bounding Coding-Agent Autonomy in Software Maintenance: A Pilot Study of Boundary Contracts. JAWs 2, October 2026, Munich, Germany; arXiv:2611.01265v1",
+   "p": "1-2",
+   "ok": false,
+   "ai": "Eun, H., Chung, S., Park, H., Lee, Y., Hong, S., Jung, H. (2026). Toward Bounding Coding-Agent Autonomy in Software Maintenance: A Pilot Study of Boundary Contracts. JAWs 2, October 2026, Munich, Germany; arXiv:2611.01265v1",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1-2",
+   "ok": false,
+   "ai": "2026",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Workshop — 'JAWs 2, October 2026, Munich, Germany'",
+   "p": "1-2",
+   "ok": false,
+   "ai": "Workshop — 'JAWs 2, October 2026, Munich, Germany' in the running header of an ACM-style template (acronym not expanded, no proceedings or acceptance statement); full text read from arXiv:2611.01265v1 (31 Oct 2026); the candidate record lists it as a preprint",
+   "changed": true
+  },
+  {
+   "f": "Author affiliation",
+   "v": "KPMG Korea, Seoul, South Korea (all six authors)",
+   "p": "1",
+   "ok": false,
+   "ai": "KPMG Korea, Seoul, South Korea (all six authors)",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — group (b), context mechanism: Boundary Contracts, a machine-readable task-specific artifact-role file (editable, inspect-only, required, protected) supplied to a coding agent before modification; pilot within-task comparison of the same Codex-based agent with and without the contract on 40 enterprise maintenance tasks, plus a research agenda",
+   "p": "1-7",
+   "ok": false,
+   "ai": "Proposes an approach; secondary: Compares — group (b), context mechanism: Boundary Contracts, a machine-readable task-specific artifact-role file (editable, inspect-only, required, protected) supplied to a coding agent before modification; pilot within-task comparison of the same Codex-based agent with and without the contract on 40 enterprise maintenance tasks, plus a research agenda",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Boundary Contracts (no version), with a proposal agent that generates a task-specific 'boundary pack' (CANDIDATES.yaml) from a reusable maintenance knowledge base; executed by a 'Codex-based coding agent' (model and version not stated)",
+   "p": "1, 3-4",
+   "ok": false,
+   "ai": "Boundary Contracts (no version), with a proposal agent that generates a task-specific 'boundary pack' (CANDIDATES.yaml) from a reusable maintenance knowledge base; executed by a 'Codex-based coding agent' (model and version not stated)",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "(1) Maintenance knowledge base prepared before requests: repository inventory, maintenance units (sets of artifacts that change together, e.g. API specs, controllers, DTOs, services, persistence mappings, config, tests), artifact relationships, recurring change-type schemas, maintenance rules. (2) Per task, a Boundary Contract / boundary pack (CANDIDATES.yaml) with fields such as allowed_read_paths, allowed_edit_paths, must_edit, inspect_only, must_not_edit and task-specific violation_rules; it contains no expected diff, implementation or gold labels",
+   "p": "3",
+   "ok": false,
+   "ai": "(1) Maintenance knowledge base prepared before requests: repository inventory, maintenance units (sets of artifacts that change together, e.g. API specs, controllers, DTOs, services, persistence mappings, config, tests), artifact relationships, recurring change-type schemas, maintenance rules. (2) Per task, a Boundary Contract / boundary pack (CANDIDATES.yaml) with fields such as allowed_read_paths, allowed_edit_paths, must_edit, inspect_only, must_not_edit and task-specific violation_rules; it contains no expected diff, implementation or gold labels",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "(1) Organize repository knowledge into the maintenance knowledge base (once). (2) When a request arrives, the proposal agent retrieves candidate maintenance units and change types and applies maintenance rules to build the task-specific boundary pack before any modification. (3) The coding agent receives request plus boundary pack, selects the maintenance unit and change type, inspects artifacts, decides the implementation and generates the patch",
+   "p": "3",
+   "ok": false,
+   "ai": "(1) Organize repository knowledge into the maintenance knowledge base (once). (2) When a request arrives, the proposal agent retrieves candidate maintenance units and change types and applies maintenance rules to build the task-specific boundary pack before any modification. (3) The coding agent receives request plus boundary pack, selects the maintenance unit and change type, inspects artifacts, decides the implementation and generates the patch",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "None prescribed in the current mechanism (the contract is advisory prompt-level guidance; whether the agent may revise it is left open). Future options named: agent requests a boundary extension 'from another agent or human reviewer'; revisions 'proposed, justified, approved, and recorded'",
+   "p": "3-4, 6",
+   "ok": false,
+   "ai": "None prescribed in the current mechanism (the contract is advisory prompt-level guidance; whether the agent may revise it is left open). Future options named: agent requests a boundary extension 'from another agent or human reviewer'; revisions 'proposed, justified, approved, and recorded'",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow as implemented in the prototype (knowledge base, proposal agent, contract given to the coding agent), evaluated as a combined treatment; individual roles not isolated",
+   "p": "3-4, 6-7",
+   "ok": false,
+   "ai": "Full workflow as implemented in the prototype (knowledge base, proposal agent, contract given to the coding agent), evaluated as a combined treatment; individual roles not isolated",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (task-scoped constraint artefact on edit scope, not a behavioural specification; closest to spec-first, as it is generated per task before modification and not maintained afterwards). Authors' wording: 'a machine-readable abstraction that makes task-specific artifact roles ... explicit before repository modification begins'; it 'constrains the operational space of maintenance rather than prescribing the implementation'; future systems 'could treat it as a maintained execution artifact'",
+   "p": "1, 3, 6",
+   "ok": false,
+   "ai": "Not classifiable (task-scoped constraint artefact on edit scope, not a behavioural specification; closest to spec-first, as it is generated per task before modification and not maintained afterwards). Authors' wording: 'a machine-readable abstraction that makes task-specific artifact roles ... explicit before repository modification begins'; it 'constrains the operational space of maintenance rather than prescribing the implementation'; future systems 'could treat it as a maintained execution artifact'",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base (maintenance of a real enterprise repository)",
+   "p": "4",
+   "ok": false,
+   "ai": "Existing code base (maintenance of a real enterprise repository)",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "One repository with more than 2,900 Java and XML artifacts; 40 tasks (8 task groups x 5) spanning 34 maintenance units; 80 generated patches; shared-file subset of 21 tasks",
+   "p": "4-5",
+   "ok": false,
+   "ai": "One repository with more than 2,900 Java and XML artifacts; 40 tasks (8 task groups x 5) spanning 34 maintenance units; 80 generated patches; shared-file subset of 21 tasks",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Enterprise information system (Java/XML); task groups: response-field addition, request-driven condition addition, SQL-condition change, domain-code mapping, validation-rule addition, response-naming change, calculation-logic change, no-routing-change preservation",
+   "p": "4",
+   "ok": false,
+   "ai": "Enterprise information system (Java/XML); task groups: response-field addition, request-driven condition addition, SQL-condition change, domain-code mapping, validation-rule addition, response-naming change, calculation-logic change, no-routing-change preservation",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (agent runs; evaluator not described beyond 'an evaluator')",
+   "p": "4, 7",
+   "ok": false,
+   "ai": "N/A (agent runs; evaluator not described beyond 'an evaluator')",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Required-behavior coverage; blocking defects; regression-risk findings; required test evidence satisfied (tasks); acceptable and strictly acceptable patches (all required behavior and test evidence, no blocking defect or regression-risk finding)",
+   "p": "4-5",
+   "ok": false,
+   "ai": "Required-behavior coverage; blocking defects; regression-risk findings; required test evidence satisfied (tasks); acceptable and strictly acceptable patches (all required behavior and test evidence, no blocking defect or regression-risk finding)",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Maintenance-scope selection: expected targets reached, omitted expected edits, extra edits, modifications to protected artifacts; task-level (macro) and aggregate (micro) precision, recall and F1",
+   "p": "4-5",
+   "ok": false,
+   "ai": "Maintenance-scope selection: expected targets reached, omitted expected edits, extra edits, modifications to protected artifacts; task-level (macro) and aggregate (micro) precision, recall and F1",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Gold records per task (expected edit targets, protected targets, required behaviors, required test evidence) defined separately and used only after patch generation. Scope metrics from the patches. Patch outcome by a fixed count-based coding schema: an LLM-assisted review produces a draft that is manually checked and corrected by an evaluator; no execution of the repository test suite; no double coding",
+   "p": "4, 7",
+   "ok": false,
+   "ai": "Gold records per task (expected edit targets, protected targets, required behaviors, required test evidence) defined separately and used only after patch generation. Scope metrics from the patches. Patch outcome by a fixed count-based coding schema: an LLM-assisted review produces a draft that is manually checked and corrected by an evaluator; no execution of the repository test suite; no double coding",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion for the configurations as a whole beyond the per-patch 'strictly acceptable' definition; quality and cost verdicts 'no criterion stated by the authors'. (1) Baseline: Codex-based coding agent + model not stated, request only: macro F1 0.440, micro F1 0.438, omitted expected edits 62, extra edits 56, behavior coverage 0.429, blocking defects 52, required tests satisfied 11/40, strictly acceptable patches 9/40; shared-file subset (21): macro F1 0.652, extra edits 29, coverage 0.673, blocking 19, acceptable 7/21, strict 7/21. (2) Boundary-informed: same agent + model not stated + Boundary Contract: macro F1 0.682, micro F1 0.726, omitted 34, extra 22, coverage 0.673, blocking 26, tests 26/40, strict 18/40; subset: macro F1 0.786, extra 9, coverage 0.750, blocking 11, acceptable 13/21, strict 11/21. No cost data",
+   "p": "5",
+   "ok": false,
+   "ai": "No success criterion for the configurations as a whole beyond the per-patch 'strictly acceptable' definition; quality and cost verdicts 'no criterion stated by the authors'. (1) Baseline: Codex-based coding agent + model not stated, request only: macro F1 0.440, micro F1 0.438, omitted expected edits 62, extra edits 56, behavior coverage 0.429, blocking defects 52, required tests satisfied 11/40, strictly acceptable patches 9/40; shared-file subset (21): macro F1 0.652, extra edits 29, coverage 0.673, blocking 19, acceptable 7/21, strict 7/21. (2) Boundary-informed: same agent + model not stated + Boundary Contract: macro F1 0.682, micro F1 0.726, omitted 34, extra 22, coverage 0.673, blocking 26, tests 26/40, strict 18/40; subset: macro F1 0.786, extra 9, coverage 0.750, blocking 11, acceptable 13/21, strict 11/21. No cost data",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "40 maintenance tasks in one enterprise repository; two conditions (baseline vs boundary-informed); held constant: repository, Codex-based agent environment, repository access, tool permissions, task-prompt structure, execution procedure; baseline can still search the repository; gold records hidden from the agent; one run per task per condition (80 patches); acceptance by predefined evaluation records, not by running tests; no human intervention reported; exploratory shared-file subset (21 tasks) to probe the localization explanation",
+   "p": "4-5",
+   "ok": false,
+   "ai": "40 maintenance tasks in one enterprise repository; two conditions (baseline vs boundary-informed); held constant: repository, Codex-based agent environment, repository access, tool permissions, task-prompt structure, execution procedure; baseline can still search the repository; gold records hidden from the agent; one run per task per condition (80 patches); acceptance by predefined evaluation records, not by running tests; no human intervention reported; exploratory shared-file subset (21 tasks) to probe the localization explanation",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Boundary-informed better on every reported metric: macro F1 0.440 to 0.682, micro F1 0.438 to 0.726, extra edits 56 to 22, omitted edits 62 to 34, behavior coverage 0.429 to 0.673, blocking defects 52 to 26, required tests 11/40 to 26/40, strictly acceptable 9/40 to 18/40; differences persist on the 21-task shared-file subset (strict 7/21 to 11/21). No significance tests; failures remain when the boundary is too narrow or the agent cannot synthesize the logic",
+   "p": "5",
+   "ok": false,
+   "ai": "Boundary-informed better on every reported metric: macro F1 0.440 to 0.682, micro F1 0.438 to 0.726, extra edits 56 to 22, omitted edits 62 to 34, behavior coverage 0.429 to 0.673, blocking defects 52 to 26, required tests 11/40 to 26/40, strictly acceptable 9/40 to 18/40; differences persist on the 21-task shared-file subset (strict 7/21 to 11/21). No significance tests; failures remain when the boundary is too narrow or the agent cannot synthesize the logic",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: it distinguished the conditions, but single runs give no repeatability estimate; the shared-file subset does not cleanly separate localization from boundary effects; patch assessment by one evaluator without inter-rater agreement and without test execution (authors' statements)",
+   "p": "5, 7",
+   "ok": false,
+   "ai": "Partly: it distinguished the conditions, but single runs give no repeatability estimate; the shared-file subset does not cleanly separate localization from boundary effects; patch assessment by one evaluator without inter-rater agreement and without test execution (authors' statements)",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Initial evidence that explicit operational artifact roles change scope selection and patch outcomes, possibly beyond localization; not general effectiveness. Limitations: one repository, 40 tasks, one Codex-based configuration; patch-based records rather than running the test suite (no runtime correctness); one execution per condition; boundary quality not measured and roles not isolated (no ablation); localization not fully excluded; no double coding. Gaps / agenda: how to generate boundaries, tolerance to boundary errors (perturbation and ablation studies), whether agents may revise boundaries, advisory vs runtime-enforced boundaries, generalisation across repositories, languages and agents, controlling localization by giving identical retrieved context",
+   "p": "5-7",
+   "ok": false,
+   "ai": "Initial evidence that explicit operational artifact roles change scope selection and patch outcomes, possibly beyond localization; not general effectiveness. Limitations: one repository, 40 tasks, one Codex-based configuration; patch-based records rather than running the test suite (no runtime correctness); one execution per condition; boundary quality not measured and roles not isolated (no ablation); localization not fully excluded; no double coding. Gaps / agenda: how to generate boundaries, tolerance to boundary errors (perturbation and ablation studies), whether agents may revise boundaries, advisory vs runtime-enforced boundaries, generalisation across repositories, languages and agents, controlling localization by giving identical retrieved context",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Data or replication package: none mentioned; the repository is a proprietary enterprise system. Pre-registration: none. Language: Java and XML. Inconsistencies: Table 2 and Section 5.2 report 'acceptable patches' (7/21 to 13/21) next to 'strict acceptable patches' (7/21 to 11/21), but only the strict criterion is defined (Section 4.4) and Table 1 has no non-strict row (pp. 4-5); field name 'inspect_onlyu' is a typo for inspect_only (p. 3); the coding agent is called 'Codex-based' without model or version (pp. 1, 4); Section 4.4 lists modifications to protected artifacts and regression-risk findings as recorded measures, but neither is reported in Tables 1-2, which are labelled 'Selected results' (pp. 4-5). The paper cites Gloaguen et al. on AGENTS.md as motivation (p. 2)",
+   "p": "1-5",
+   "ok": false,
+   "ai": "Data or replication package: none mentioned; the repository is a proprietary enterprise system. Pre-registration: none. Language: Java and XML. Inconsistencies: Table 2 and Section 5.2 report 'acceptable patches' (7/21 to 13/21) next to 'strict acceptable patches' (7/21 to 11/21), but only the strict criterion is defined (Section 4.4) and Table 1 has no non-strict row (pp. 4-5); field name 'inspect_onlyu' is a typo for inspect_only (p. 3); the coding agent is called 'Codex-based' without model or version (pp. 1, 4); Section 4.4 lists modifications to protected artifacts and regression-risk findings as recorded measures, but neither is reported in Tables 1-2, which are labelled 'Selected results' (pp. 4-5). The paper cites Gloaguen et al. on AGENTS.md as motivation (p. 2)",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): two pilot questions PQ1 and PQ2 stated",
+   "p": "4",
+   "ok": false,
+   "ai": "Yes (1): two pilot questions PQ1 and PQ2 stated",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): conditions, task groups and measures described, but the contract-generation prompts, knowledge base, agent settings and evaluation schema are not given and the repository is not available",
+   "p": "3-4",
+   "ok": false,
+   "ai": "Partly (0.5): conditions, task groups and measures described, but the contract-generation prompts, knowledge base, agent settings and evaluation schema are not given and the repository is not available",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): only 'Codex-based coding agent'; no model, version or settings",
+   "p": "4",
+   "ok": false,
+   "ai": "No (0): only 'Codex-based coding agent'; no model, version or settings",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): task groups and repository size described; tasks, gold records and repository not available",
+   "p": "4",
+   "ok": false,
+   "ai": "Partly (0.5): task groups and repository size described; tasks, gold records and repository not available",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): predefined gold records independent of the generated patches, but judged by an LLM-assisted draft corrected by one evaluator, without running tests",
+   "p": "4, 7",
+   "ok": false,
+   "ai": "Partly (0.5): predefined gold records independent of the generated patches, but judged by an LLM-assisted draft corrected by one evaluator, without running tests",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): scope and patch-outcome metrics defined; no cost metrics",
+   "p": "4",
+   "ok": false,
+   "ai": "Partly (0.5): scope and patch-outcome metrics defined; no cost metrics",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): same agent without the contract on the same tasks",
+   "p": "4",
+   "ok": false,
+   "ai": "Yes (1): same agent without the contract on the same tasks",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one execution per task and condition; no statistical analysis",
+   "p": "4, 7",
+   "ok": false,
+   "ai": "No (0): one execution per task and condition; no statistical analysis",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions deliberately limited to an initial signal; failures and the localization caveat reported",
+   "p": "5-7",
+   "ok": false,
+   "ai": "Yes (1): conclusions deliberately limited to an initial signal; failures and the localization caveat reported",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section and discussion of alternative explanations",
+   "p": "5, 7",
+   "ok": false,
+   "ai": "Yes (1): Limitations section and discussion of alternative explanations",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): workshop paper (JAWs 2, October 2026) per the running header; acceptance not stated in the text",
+   "p": "2",
+   "ok": false,
+   "ai": "Yes (1): workshop paper (JAWs 2, October 2026) per the running header; acceptance not stated in the text",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created Boundary Contracts (the evaluated approach), but the baseline is the same external Codex-based agent, whose vendor the authors are independent of",
+   "p": "1, 3",
+   "ok": false,
+   "ai": "Partly (0.5): the authors created Boundary Contracts (the evaluated approach), but the baseline is the same external Codex-based agent, whose vendor the authors are independent of",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): components named (maintenance knowledge base, proposal agent, Codex-based agent, YAML contract) but the effort and cost of building the knowledge base and of generating contracts are not stated",
+   "p": "3, 6",
+   "ok": false,
+   "ai": "Partly (0.5): components named (maintenance knowledge base, proposal agent, Codex-based agent, YAML contract) but the effort and cost of building the knowledge base and of generating contracts are not stated",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:35:56"
+}

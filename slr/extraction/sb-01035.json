@@ -1,0 +1,358 @@
+{
+ "key": "sb-01035",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Hu, Y., Cai, Y., Du, Y., Zhu, X., Liu, X., Yu, Z., Hou, Y., Tang, S., Chen, S. (2025). Self-Evolving Multi-Agent Collaboration Networks for Software Development. Conference paper (2025); arXiv preprint arXiv:2410.16946. https://doi.org/10.48550/arxiv.2410.16946",
+   "p": "1",
+   "ok": false,
+   "ai": "Hu, Y., Cai, Y., Du, Y., Zhu, X., Liu, X., Yu, Z., Hou, Y., Tang, S., Chen, S. (2025). Self-Evolving Multi-Agent Collaboration Networks for Software Development. Conference paper (2025); arXiv preprint arXiv:2410.16946. https://doi.org/10.48550/arxiv.2410.16946",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2025 (bibliographic record, conference paper); full text read is arXiv v1 of 22 Oct 2024",
+   "p": "1",
+   "ok": false,
+   "ai": "2025 (bibliographic record, conference paper); full text read is arXiv v1 of 22 Oct 2024",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ICLR 2025",
+   "p": "1",
+   "ok": false,
+   "ai": "Conference — listed as a conference paper (2025-05-01) in the search record; the full text read is arXiv 2410.16946v1 (22 Oct 2024), marked 'Preprint.', with no venue named in the text",
+   "changed": true
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia/research institute: Shanghai Jiao Tong University; Beihang University; Shanghai AI Laboratory",
+   "p": "1",
+   "ok": false,
+   "ai": "Academia/research institute: Shanghai Jiao Tong University; Beihang University; Shanghai AI Laboratory",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Proposes an evaluation method — group (c): EvoMAC, a self-evolving multi-agent collaboration (MAC) network for software development that updates agents and workflow at test time by 'textual backpropagation' from compiler feedback on agent-written unit tests; and rSDE-Bench, a requirement-oriented software development benchmark (53 tasks, 616 requirement test cases); compared with 3 single-agent and 5 multi-agent baselines on rSDE-Bench and HumanEval",
+   "p": "1-2, 5-9",
+   "ok": false,
+   "ai": "Proposes an approach; secondary: Proposes an evaluation method — group (c): EvoMAC, a self-evolving multi-agent collaboration (MAC) network for software development that updates agents and workflow at test time by 'textual backpropagation' from compiler feedback on agent-written unit tests; and rSDE-Bench, a requirement-oriented software development benchmark (53 tasks, 616 requirement test cases); compared with 3 single-agent and 5 multi-agent baselines on rSDE-Bench and HumanEval",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "EvoMAC (authors' own; no version) with GPT-4o-Mini (gpt-4o-mini) and Claude-3.5-Sonnet (claude-3-5-sonnet-20240620); baselines: single agents GPT-4o-Mini, Claude-3.5-Sonnet, Gemini-1.5-Flash (gemini-1.5-flash); multi-agent MetaGPT, Autogen, MapCoder, Agentverse, ChatDev, all with GPT-4o-Mini (framework versions not given); seven ablation variants",
+   "p": "8",
+   "ok": false,
+   "ai": "EvoMAC (authors' own; no version) with GPT-4o-Mini (gpt-4o-mini) and Claude-3.5-Sonnet (claude-3-5-sonnet-20240620); baselines: single agents GPT-4o-Mini, Claude-3.5-Sonnet, Gemini-1.5-Flash (gemini-1.5-flash); multi-agent MetaGPT, Autogen, MapCoder, Agentverse, ChatDev, all with GPT-4o-Mini (framework versions not given); seven ablation variants",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Input: software requirement document (objective, language, page/GUI design with element IDs, data storage, log format); coding organizer output: task COMPOSITION and WORKFLOW (DAG of subtasks); generated code files; unit tests written by the testing team (target proxy); compiler execution logs/test reports; textual gradients (per-file/function analysis of errors); updating agent's 'REQUIREMENTS PROGRESS' (achieved, double-checked) and revised composition and workflow. Agent prompts given in Appendix Tables 6-11",
+   "p": "5-7, 16-22",
+   "ok": false,
+   "ai": "Input: software requirement document (objective, language, page/GUI design with element IDs, data storage, log format); coding organizer output: task COMPOSITION and WORKFLOW (DAG of subtasks); generated code files; unit tests written by the testing team (target proxy); compiler execution logs/test reports; textual gradients (per-file/function analysis of errors); updating agent's 'REQUIREMENTS PROGRESS' (achieved, double-checked) and revised composition and workflow. Agent prompts given in Appendix Tables 6-11",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Coding organizer decomposes requirements into subtasks and a workflow; coding team generates code (feed-forward); testing organizer and testing team create unit tests from the requirements (target proxy, fixed); tests run in the compiler (environment feedback); gradient agent analyses logs (textual gradient); updating agent removes completed agents, revises erroneous agents' prompts, adds agents for unmet requirements and restructures the workflow; repeat for K evolving iterations (Algorithm 1)",
+   "p": "4-6, 15-16",
+   "ok": false,
+   "ai": "Coding organizer decomposes requirements into subtasks and a workflow; coding team generates code (feed-forward); testing organizer and testing team create unit tests from the requirements (target proxy, fixed); tests run in the compiler (environment feedback); gradient agent analyses logs (textual gradient); updating agent removes completed agents, revises erroneous agents' prompts, adds agents for unmet requirements and restructures the workflow; repeat for K evolving iterations (Algorithm 1)",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "None: fully automatic test-time evolution; humans only author the initial agent prompts and the benchmark (game requirements and tests manually crafted; website tests LLM-generated then manually corrected)",
+   "p": "5-6, 14",
+   "ok": false,
+   "ai": "None: fully automatic test-time evolution; humans only author the initial agent prompts and the benchmark (game requirements and tests manually crafted; website tests LLM-generated then manually corrected)",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow of the proposed multi-agent approach (coding, testing and updating teams), plus ablations removing evolution, the environment tool, or multi-agent teams",
+   "p": "8-10",
+   "ok": false,
+   "ai": "Full workflow of the proposed multi-agent approach (coding, testing and updating teams), plus ablations removing evolution, the environment tool, or multi-agent teams",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (multi-agent code generation framework; not an SDD approach); authors do not use SDD terms. Authors' wording: rSDE-Bench is 'requirement-oriented'; unit tests serve as the 'target proxy' for requirements",
+   "p": "5-7",
+   "ok": false,
+   "ai": "Not classifiable (multi-agent code generation framework; not an SDD approach); authors do not use SDD terms. Authors' wording: rSDE-Bench is 'requirement-oriented'; unit tests serve as the 'target proxy' for requirements",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "New project: software-level generation of a website or game from a requirement document (rSDE-Bench) and function completion from a docstring (HumanEval)",
+   "p": "6-8",
+   "ok": false,
+   "ai": "New project: software-level generation of a website or game from a requirement document (rSDE-Bench) and function completion from a docstring (HumanEval)",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "rSDE-Bench: 53 tasks (45 websites, 8 games), 616 test cases (website 292 basic + 247 advanced; game 46 + 31); requirements average 507 words (game) and 1011 words (website); HumanEval: 164 problems",
+   "p": "2, 7, 8, 14",
+   "ok": false,
+   "ai": "rSDE-Bench: 53 tasks (45 websites, 8 games), 616 test cases (website 292 basic + 247 advanced; game 46 + 31); requirements average 507 words (game) and 1011 words (website); HumanEval: 164 problems",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Web applications (e.g. DailyHealthTips, RecipeHub, TaskManager) and GUI games (e.g. Sokoban, Tank, Mario); Python function completion",
+   "p": "7, 14-16",
+   "ok": false,
+   "ai": "Web applications (e.g. DailyHealthTips, RecipeHub, TaskManager) and GUI games (e.g. Sokoban, Tank, Mario); Python function completion",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous multi-agent system; human evaluation by two expert code engineers for benchmark validation)",
+   "p": "8",
+   "ok": false,
+   "ai": "N/A (autonomous multi-agent system; human evaluation by two expert code engineers for benchmark validation)",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None (no tokens, time or money reported; human evaluation of the benchmark took around four hours per expert)",
+   "p": "8",
+   "ok": false,
+   "ai": "None (no tokens, time or money reported; human evaluation of the benchmark took around four hours per expert)",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "rSDE-Bench accuracy = proportion of requirement test cases passed (Website/Game x Basic/Advanced), reported as mean ± std; HumanEval Pass@1; failure-case counts by category across evolving times (page display, logic, etc.)",
+   "p": "7-9",
+   "ok": false,
+   "ai": "rSDE-Bench accuracy = proportion of requirement test cases passed (Website/Game x Basic/Advanced), reported as mean ± std; HumanEval Pass@1; failure-case counts by category across evolving times (page display, logic, etc.)",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Alignment of evaluation metrics with human evaluation: correlation coefficient 0.9922 for rSDE-Bench accuracy vs 0.2583 (consistency) and 0.3041 (quality) for SRDD metrics; performance vs evolving times; performance vs task token length",
+   "p": "8-10",
+   "ok": false,
+   "ai": "Alignment of evaluation metrics with human evaluation: correlation coefficient 0.9922 for rSDE-Bench accuracy vs 0.2583 (consistency) and 0.3041 (quality) for SRDD metrics; performance vs evolving times; performance vs task token length",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: black-box test cases paired with each requirement (Selenium-based tests for websites generated by gpt-4o-mini and manually corrected; manually written state-tracking tests for games), HumanEval unit tests. Manual: two expert code engineers verify requirement fulfilment by interacting with the software (benchmark validation only). Number of runs behind the ± values not stated",
+   "p": "7-8, 14",
+   "ok": false,
+   "ai": "Automatic: black-box test cases paired with each requirement (Selenium-based tests for websites generated by gpt-4o-mini and manually corrected; manually written state-tracking tests for games), HumanEval unit tests. Manual: two expert code engineers verify requirement fulfilment by interacting with the software (benchmark validation only). Number of runs behind the ± values not stated",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Values are rSDE-Bench Website Basic / Website Advanced / Game Basic / Game Advanced accuracy (%) and HumanEval Pass@1 (%); the authors state no success criterion, so every quality and cost verdict is 'no criterion stated by the authors'. (1) Single agent + GPT-4o-Mini: 62.90±2.52 / 44.40±4.21 / 42.76±15.50 / 30.10±11.87 / 88.41. (2) Single agent + Claude-3.5-Sonnet: 58.90 / 37.11 / 44.20 / 18.29 / 89.02. (3) Single agent + Gemini-1.5-Flash: 29.79 / 11.61 / 21.74 / 6.45 / 73.17. (4) MetaGPT + GPT-4o-Mini: 15.41 / 0.00 / 16.67 / 0.00 / 88.41. (5) Autogen + GPT-4o-Mini: 25.68 / 5.40 / 17.39 / 0.00 / 85.36. (6) MapCoder + GPT-4o-Mini: 34.70 / 14.57 / 29.71 / 7.52 / 90.85. (7) Agentverse + GPT-4o-Mini: 15.41 / 0.00 / 37.67 / 16.13 / 90.85. (8) ChatDev + GPT-4o-Mini: 62.67 / 43.45 / 53.63 / 32.26 / 70.73. (9) EvoMAC + GPT-4o-Mini: 89.38±1.01 / 65.05±1.56 / 77.54±2.04 / 51.60±4.54 / 94.51. (10) EvoMAC + Claude-3.5-Sonnet: values only in Figure 6 (not readable in the text); the authors say only that the two curves do not intersect and that the variant 'powered by a more powerful single model' is above, without naming which LLM. Ablations (rSDE-Bench, Website B/A, Game B/A): (11a) single coding agent, no testing/evolution/environment 63.70 / 41.70 / 42.76 / 30.10; (11b) multi-agent coding only 67.47 / 39.27 / 68.10 / 41.93; (11c) single coding + single testing, evolution + environment 80.82 / 60.32 / 71.73 / 41.93; (11d) multi coding + single testing 83.90 / 60.72 / 76.08 / 41.93; (11e) single coding + multi testing 83.56 / 61.94 / 73.91 / 45.16; (11f) multi/multi with evolution but LLM critique instead of environment 78.08 / 52.23 / 55.80 / 33.32; (11g) full EvoMAC 90.75 / 67.20 / 77.54 / 51.60",
+   "p": "8-10",
+   "ok": false,
+   "ai": "Values are rSDE-Bench Website Basic / Website Advanced / Game Basic / Game Advanced accuracy (%) and HumanEval Pass@1 (%); the authors state no success criterion, so every quality and cost verdict is 'no criterion stated by the authors'. (1) Single agent + GPT-4o-Mini: 62.90±2.52 / 44.40±4.21 / 42.76±15.50 / 30.10±11.87 / 88.41. (2) Single agent + Claude-3.5-Sonnet: 58.90 / 37.11 / 44.20 / 18.29 / 89.02. (3) Single agent + Gemini-1.5-Flash: 29.79 / 11.61 / 21.74 / 6.45 / 73.17. (4) MetaGPT + GPT-4o-Mini: 15.41 / 0.00 / 16.67 / 0.00 / 88.41. (5) Autogen + GPT-4o-Mini: 25.68 / 5.40 / 17.39 / 0.00 / 85.36. (6) MapCoder + GPT-4o-Mini: 34.70 / 14.57 / 29.71 / 7.52 / 90.85. (7) Agentverse + GPT-4o-Mini: 15.41 / 0.00 / 37.67 / 16.13 / 90.85. (8) ChatDev + GPT-4o-Mini: 62.67 / 43.45 / 53.63 / 32.26 / 70.73. (9) EvoMAC + GPT-4o-Mini: 89.38±1.01 / 65.05±1.56 / 77.54±2.04 / 51.60±4.54 / 94.51. (10) EvoMAC + Claude-3.5-Sonnet: values only in Figure 6 (not readable in the text); the authors say only that the two curves do not intersect and that the variant 'powered by a more powerful single model' is above, without naming which LLM. Ablations (rSDE-Bench, Website B/A, Game B/A): (11a) single coding agent, no testing/evolution/environment 63.70 / 41.70 / 42.76 / 30.10; (11b) multi-agent coding only 67.47 / 39.27 / 68.10 / 41.93; (11c) single coding + single testing, evolution + environment 80.82 / 60.32 / 71.73 / 41.93; (11d) multi coding + single testing 83.90 / 60.72 / 76.08 / 41.93; (11e) single coding + multi testing 83.56 / 61.94 / 73.91 / 45.16; (11f) multi/multi with evolution but LLM critique instead of environment 78.08 / 52.23 / 55.80 / 33.32; (11g) full EvoMAC 90.75 / 67.20 / 77.54 / 51.60",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Tasks: rSDE-Bench (53 tasks, 616 tests) and HumanEval (164). Configurations: EvoMAC vs 3 single-agent and 5 multi-agent baselines; EvoMAC with two driving LLMs; 7 ablation variants; varying evolving times (Figure 6; the number of iterations is not stated in the text, the Figure 5 axes reach 5 for Website and 3 for Game). Baseline: single-agent LLMs and prior MAC frameworks. Held constant: all multi-agent methods including EvoMAC powered by GPT-4o-Mini; same benchmarks and tests. Acceptance tests: requirement-paired black-box tests and HumanEval unit tests. Repetitions: ± values reported on rSDE-Bench but the number of runs is not stated; number of evolving iterations for Table 1 not stated. Human intervention: none during generation",
+   "p": "8-10",
+   "ok": false,
+   "ai": "Tasks: rSDE-Bench (53 tasks, 616 tests) and HumanEval (164). Configurations: EvoMAC vs 3 single-agent and 5 multi-agent baselines; EvoMAC with two driving LLMs; 7 ablation variants; varying evolving times (Figure 6; the number of iterations is not stated in the text, the Figure 5 axes reach 5 for Website and 3 for Game). Baseline: single-agent LLMs and prior MAC frameworks. Held constant: all multi-agent methods including EvoMAC powered by GPT-4o-Mini; same benchmarks and tests. Acceptance tests: requirement-paired black-box tests and HumanEval unit tests. Repetitions: ± values reported on rSDE-Bench but the number of runs is not stated; number of evolving iterations for Table 1 not stated. Human intervention: none during generation",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "EvoMAC + GPT-4o-Mini best on all settings: +26.48 / +20.65 / +34.78 / +21.50 pp (rSDE-Bench Website B/A, Game B/A) and +6.10 pp (HumanEval) over single-agent GPT-4o-Mini; over the best prior multi-agent method ChatDev +26.71 pp (Website Basic) and +23.91 pp (Game Basic); on HumanEval +3.66 pp over MapCoder/Agentverse. Ablation: environment feedback vs LLM critique +12.67/+14.97 (Website) and +21.74/+18.28 (Game); multi-agent coding team +7.19/+5.26 (Website) over single coding agent. Performance rises with evolving times for both LLMs; the curves of the two LLM variants do not intersect and the 'more powerful' model's variant is above, but the text does not say which LLM that is (in Table 1 single-agent GPT-4o-Mini beats Claude-3.5-Sonnet on 3 of 4 rSDE-Bench settings). No significance tests",
+   "p": "8-10",
+   "ok": false,
+   "ai": "EvoMAC + GPT-4o-Mini best on all settings: +26.48 / +20.65 / +34.78 / +21.50 pp (rSDE-Bench Website B/A, Game B/A) and +6.10 pp (HumanEval) over single-agent GPT-4o-Mini; over the best prior multi-agent method ChatDev +26.71 pp (Website Basic) and +23.91 pp (Game Basic); on HumanEval +3.66 pp over MapCoder/Agentverse. Ablation: environment feedback vs LLM critique +12.67/+14.97 (Website) and +21.74/+18.28 (Game); multi-agent coding team +7.19/+5.26 (Website) over single coding agent. Performance rises with evolving times for both LLMs; the curves of the two LLM variants do not intersect and the 'more powerful' model's variant is above, but the text does not say which LLM that is (in Table 1 single-agent GPT-4o-Mini beats Claude-3.5-Sonnet on 3 of 4 rSDE-Bench settings). No significance tests",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: rSDE-Bench separated the configurations widely and its automatic accuracy correlates with human evaluation (0.9922 over four methods), while HumanEval nearly saturates (70.73-94.51); repeatability not reported (runs behind ± not stated); no limitations of the comparison method stated",
+   "p": "8-9",
+   "ok": false,
+   "ai": "Partly: rSDE-Bench separated the configurations widely and its automatic accuracy correlates with human evaluation (0.9922 over four methods), while HumanEval nearly saturates (70.73-94.51); repeatability not reported (runs behind ± not stated); no limitations of the comparison method stated",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations or threats to validity section. Gaps motivating the work: MAC systems rely on human-designed static workflows; benchmarks are function-level or bug-fixing and software-generation benchmarks rely on human or indirect similarity-based evaluation. Future work: a reward model to learn from feedback; extend rSDE-Bench to more software types",
+   "p": "1-3, 11",
+   "ok": false,
+   "ai": "No limitations or threats to validity section. Gaps motivating the work: MAC systems rely on human-designed static workflows; benchmarks are function-level or bug-fixing and software-generation benchmarks rely on human or indirect similarity-based evaluation. Future work: a reward model to learn from feedback; extend rSDE-Bench to more software types",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: (a) Table 1 EvoMAC Website 89.38/65.05 vs ablation full variant g) 90.75/67.20, and single-agent GPT-4o-Mini Website 62.90/44.40 vs ablation a) 63.70/41.70 (Table 1 vs Table 2); (b) intro and abstract call +26.48%, +34.78%, +6.10% gains over 'previous SOTAs', but these are margins over the single-agent GPT-4o-Mini; Claude-3.5-Sonnet scores higher on Game Basic (44.20) and HumanEval (89.02), and ChatDev reaches 53.63 on Game Basic; (c) 'surpassing existing multi-agent methods by over 20%' does not hold on HumanEval (+3.66 pp over MapCoder/Agentverse); (d) intro reports a 'coherence score of 99.22%', Section 5.2 a correlation coefficient of 0.9922; (e) Section 5.4 attributes the g)-vs-d) drop (6.85/6.48) to 'the team' being reduced to a single agent right after discussing the coding team, but Table 2 shows d) as multi-agent coding with single-agent testing (the testing team is reduced); (f) Section 4.3 gives requirement length 507/1011 words (game/website), Table 3 labels 1011/1553 and 507/788 as length in lines of code (Basic/Advanced); (g) Table 1 caption says all methods are 'powered by GPT-4o-Mini', but the single-agent rows use Gemini-1.5-Flash and Claude-3.5-Sonnet. Table 1 is jumbled in the extracted text (ChatDev and EvoMAC rows interleaved; ChatDev Game Advanced 32.26 and HumanEval 70.73, EvoMAC 51.60 and 94.51); values rebuilt by column order, and Table 2 (ablation) is interleaved with Figure 5 labels. Data: rSDE-Bench downloadable (https://yuzhu-cai.github.io/rSDE-Bench/); EvoMAC code not linked; agent prompts in Appendix. No pre-registration. Programming language: Python (websites with Flask-style templates, GUI games, HumanEval)",
+   "p": "1-2, 7-10, 14",
+   "ok": false,
+   "ai": "Inconsistencies: (a) Table 1 EvoMAC Website 89.38/65.05 vs ablation full variant g) 90.75/67.20, and single-agent GPT-4o-Mini Website 62.90/44.40 vs ablation a) 63.70/41.70 (Table 1 vs Table 2); (b) intro and abstract call +26.48%, +34.78%, +6.10% gains over 'previous SOTAs', but these are margins over the single-agent GPT-4o-Mini; Claude-3.5-Sonnet scores higher on Game Basic (44.20) and HumanEval (89.02), and ChatDev reaches 53.63 on Game Basic; (c) 'surpassing existing multi-agent methods by over 20%' does not hold on HumanEval (+3.66 pp over MapCoder/Agentverse); (d) intro reports a 'coherence score of 99.22%', Section 5.2 a correlation coefficient of 0.9922; (e) Section 5.4 attributes the g)-vs-d) drop (6.85/6.48) to 'the team' being reduced to a single agent right after discussing the coding team, but Table 2 shows d) as multi-agent coding with single-agent testing (the testing team is reduced); (f) Section 4.3 gives requirement length 507/1011 words (game/website), Table 3 labels 1011/1553 and 507/788 as length in lines of code (Basic/Advanced); (g) Table 1 caption says all methods are 'powered by GPT-4o-Mini', but the single-agent rows use Gemini-1.5-Flash and Claude-3.5-Sonnet. Table 1 is jumbled in the extracted text (ChatDev and EvoMAC rows interleaved; ChatDev Game Advanced 32.26 and HumanEval 70.73, EvoMAC 51.60 and 94.51); values rebuilt by column order, and Table 2 (ablation) is interleaved with Figure 5 labels. Data: rSDE-Bench downloadable (https://yuzhu-cai.github.io/rSDE-Bench/); EvoMAC code not linked; agent prompts in Appendix. No pre-registration. Programming language: Python (websites with Flask-style templates, GUI games, HumanEval)",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aims stated as three contributions (EvoMAC, rSDE-Bench, experiments)",
+   "p": "2",
+   "ok": false,
+   "ai": "Yes (1): aims stated as three contributions (EvoMAC, rSDE-Bench, experiments)",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): algorithm and all agent prompts given, but number of evolving iterations and runs, test execution setup and code are not reported",
+   "p": "5, 8, 15-22",
+   "ok": false,
+   "ai": "Partly (0.5): algorithm and all agent prompts given, but number of evolving iterations and runs, test execution setup and code are not reported",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model identifiers given (gpt-4o-mini, claude-3-5-sonnet-20240620, gemini-1.5-flash); baseline framework versions not given",
+   "p": "8",
+   "ok": false,
+   "ai": "Partly (0.5): model identifiers given (gpt-4o-mini, claude-3-5-sonnet-20240620, gemini-1.5-flash); baseline framework versions not given",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): rSDE-Bench described (construction, statistics, examples) and downloadable; HumanEval public",
+   "p": "6-7, 14-16",
+   "ok": false,
+   "ai": "Yes (1): rSDE-Bench described (construction, statistics, examples) and downloadable; HumanEval public",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): requirement-paired black-box tests and HumanEval unit tests; human evaluation by two experts used to validate the metric",
+   "p": "7-8",
+   "ok": false,
+   "ai": "Yes (1): requirement-paired black-box tests and HumanEval unit tests; human evaluation by two experts used to validate the metric",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): accuracy and Pass@1 defined; no cost metric",
+   "p": "7-8",
+   "ok": false,
+   "ai": "Partly (0.5): accuracy and Pass@1 defined; no cost metric",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 8 baselines under the same benchmarks, multi-agent ones with the same GPT-4o-Mini model",
+   "p": "8",
+   "ok": false,
+   "ai": "Yes (1): 8 baselines under the same benchmarks, multi-agent ones with the same GPT-4o-Mini model",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): ± standard deviations reported on rSDE-Bench, but the number of runs is not stated and no statistical tests of differences",
+   "p": "8",
+   "ok": false,
+   "ai": "Partly (0.5): ± standard deviations reported on rSDE-Bench, but the number of runs is not stated and no statistical tests of differences",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): main conclusion follows from large margins, but 'outperforms previous SOTAs by 26.48%, 34.78%, 6.10%' and 'by over 20%' overstate gains over the best baselines",
+   "p": "2, 8-9",
+   "ok": false,
+   "ai": "Partly (0.5): main conclusion follows from large margins, but 'outperforms previous SOTAs by 26.48%, 34.78%, 6.10%' and 'by over 20%' overstate gains over the best baselines",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats to validity or limitations discussed; only future work",
+   "p": "11",
+   "ok": false,
+   "ai": "No (0): no threats to validity or limitations discussed; only future work",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): listed as a conference paper in the bibliographic record (2025); the text read is the arXiv preprint and names no venue — author to verify",
+   "p": "1",
+   "ok": false,
+   "ai": "Yes (1): listed as a conference paper in the bibliographic record (2025); the text read is the arXiv preprint and names no venue — author to verify",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created EvoMAC and rSDE-Bench; the baselines (MetaGPT, Autogen, MapCoder, Agentverse, ChatDev, single LLMs) are by others",
+   "p": "1-2, 8",
+   "ok": false,
+   "ai": "Partly (0.5): the authors created EvoMAC and rSDE-Bench; the baselines (MetaGPT, Autogen, MapCoder, Agentverse, ChatDev, single LLMs) are by others",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): runs on commercial APIs (GPT-4o-Mini) with a Python compiler and unit tests, within reach of a team, but token use, run time and cost are not stated and the code is not linked",
+   "p": "8",
+   "ok": false,
+   "ai": "Partly (0.5): runs on commercial APIs (GPT-4o-Mini) with a Python compiler and unit tests, within reach of a team, but token use, run time and cost are not stated and the code is not linked",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:25:20"
+}

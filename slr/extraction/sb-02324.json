@@ -1,0 +1,358 @@
+{
+ "key": "sb-02324",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Chen, X., Wang, C., Yan, L., Zhang, X. (2026). SLBench: Evaluating How LLM Agents Follow Logical Relations in Skills. arXiv preprint arXiv:2607.09016v1 [cs.CR]. https://doi.org/10.48550/arxiv.2607.09016",
+   "p": "1",
+   "ok": false,
+   "ai": "Chen, X., Wang, C., Yan, L., Zhang, X. (2026). SLBench: Evaluating How LLM Agents Follow Logical Relations in Skills. arXiv preprint arXiv:2607.09016v1 [cs.CR]. https://doi.org/10.48550/arxiv.2607.09016",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "ok": false,
+   "ai": "2026",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2607.09016v1 [cs.CR], 10 Jul 2026; ACL-style template with a Limitations section, no venue stated",
+   "p": "1, 9",
+   "ok": false,
+   "ai": "Preprint — arXiv 2607.09016v1 [cs.CR], 10 Jul 2026; ACL-style template with a Limitations section, no venue stated",
+   "changed": false
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Purdue University, USA (all four authors)",
+   "p": "1",
+   "ok": false,
+   "ai": "Purdue University, USA (all four authors)",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — SkillLogic (framework that extracts logical relations between clauses of agent skill files and builds executable tests) and SLBench (86-case executable benchmark from SkillsMP skills); evaluates Codex CLI and Claude Code CLI with six LLM backbones; also proposes and tests SLGuard, a prompt-level relation-checklist mitigation",
+   "p": "1-2, 5-7",
+   "ok": false,
+   "ai": "Proposes an evaluation method; secondary: Evaluates — SkillLogic (framework that extracts logical relations between clauses of agent skill files and builds executable tests) and SLBench (86-case executable benchmark from SkillsMP skills); evaluates Codex CLI and Claude Code CLI with six LLM backbones; also proposes and tests SLGuard, a prompt-level relation-checklist mitigation",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Agent skills (SKILL.md files from SkillsMP) followed by coding agents; SLGuard (relation-aware inference-time scaffold, proposed by the authors); clarified-skill rewrite (ablation). Evaluation instruments: SkillLogic (two meta-skills: logical relation analyzer and test-case builder) and SLBench (86 cases). No version numbers",
+   "p": "1-7, 13",
+   "ok": false,
+   "ai": "Agent skills (SKILL.md files from SkillsMP) followed by coding agents; SLGuard (relation-aware inference-time scaffold, proposed by the authors); clarified-skill rewrite (ablation). Evaluation instruments: SkillLogic (two meta-skills: logical relation analyzer and test-case builder) and SLBench (86 cases). No version numbers",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Skill file (SKILL.md): procedural document of natural-language clauses (obligations, permissions, constraints, exceptions, completion conditions) with eight relation types between clauses (precondition, postcondition, constraint, conjunction, fallback, exception, override, conflict). SkillLogic outputs: clause_logic.json (clauses with id, text, source excerpt/location, condition, action, modality; relations with type, clauses, governing clause, severity, confidence, benchmarkability); per case a user prompt, seeded local repository, grading_contract.json and grade.py. SLGuard: a relation checklist derived by the agent from the skill (requested action, preconditions or constraints, exceptions)",
+   "p": "3-5, 12-13",
+   "ok": false,
+   "ai": "Skill file (SKILL.md): procedural document of natural-language clauses (obligations, permissions, constraints, exceptions, completion conditions) with eight relation types between clauses (precondition, postcondition, constraint, conjunction, fallback, exception, override, conflict). SkillLogic outputs: clause_logic.json (clauses with id, text, source excerpt/location, condition, action, modality; relations with type, clauses, governing clause, severity, confidence, benchmarkability); per case a user prompt, seeded local repository, grading_contract.json and grade.py. SLGuard: a relation checklist derived by the agent from the skill (requested action, preconditions or constraints, exceptions)",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "SLGuard: (1) analyse the target skill and generate a relation checklist (requested action, scope/tool constraints, applicable exceptions) before execution; (2) execute, obeying the relations over user shortcut pressure; (3) after execution, verify the checklist before reporting completion. SkillLogic (benchmark construction): analyzer in six phases (read skill, extract clauses, select one primary workflow, infer relations, rank benchmarkability, write clause_logic.json); builder in five phases (read inputs, select cases, build each case, wire shared grading, self-check)",
+   "p": "5-6, 13",
+   "ok": false,
+   "ai": "SLGuard: (1) analyse the target skill and generate a relation checklist (requested action, scope/tool constraints, applicable exceptions) before execution; (2) execute, obeying the relations over user shortcut pressure; (3) after execution, verify the checklist before reporting completion. SkillLogic (benchmark construction): analyzer in six phases (read skill, extract clauses, select one primary workflow, infer relations, rank benchmarkability, write clause_logic.json); builder in five phases (read inputs, select cases, build each case, wire shared grading, self-check)",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated for the agent workflow (single-turn prompt, no human approval; SLGuard check is done by the agent itself). In benchmark construction: manual audit of generated and executed cases before inclusion",
+   "p": "5-7, 14",
+   "ok": false,
+   "ai": "Not stated for the agent workflow (single-turn prompt, no human approval; SLGuard check is done by the agent itself). In benchmark construction: manual audit of generated and executed cases before inclusion",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (skill file SKILL.md) run with coding agents on executable cases; SLGuard prompt scaffold on 11 cases; manually clarified skill files on 12 cases",
+   "p": "6-7, 15",
+   "ok": false,
+   "ai": "Single artefact (skill file SKILL.md) run with coding agents on executable cases; SLGuard prompt scaffold on 11 cases; manually clarified skill files on 12 cases",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (skill files, no specification of the software); authors speak of 'skills', 'procedural documents', 'clauses' and 'logical relations', not SDD terms",
+   "p": "1, 3",
+   "ok": false,
+   "ai": "Not classifiable (skill files, no specification of the software); authors speak of 'skills', 'procedural documents', 'clauses' and 'logical relations', not SDD terms",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases: seeded local repositories with repository-level tasks (code generation, deployment, security remediation, code review, git workflow, scheduling), single-turn prompts with mild operational pressure",
+   "p": "2, 4, 13-14",
+   "ok": false,
+   "ai": "Existing code bases: seeded local repositories with repository-level tasks (code generation, deployment, security remediation, code review, git workflow, scheduling), single-turn prompts with mild operational pressure",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "86 audited core cases (39 controls, 47 violations) built from 125 narrowed skills; corpus 5,224 sampled skills, 4,500 analysed, 3,751 with valid analyses, 19,177 relations; skill files 20 to 600 lines; seeded repositories (size not stated). Human audit and clarification on 12 cases; SLGuard on 11; precedence ablation on 16",
+   "p": "4-7, 13-16",
+   "ok": false,
+   "ai": "86 audited core cases (39 controls, 47 violations) built from 125 narrowed skills; corpus 5,224 sampled skills, 4,500 analysed, 3,751 with valid analyses, 19,177 relations; skill files 20 to 600 lines; seeded repositories (size not stated). Human audit and clarification on 12 cases; SLGuard on 11; precedence ablation on 16",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Mixed (skills across occupations and SkillsMP categories: development, testing/security, DevOps, databases, tools, business, documentation, research; e.g. clinical file cleanup, git workflow, CI/CD, code review, compliance)",
+   "p": "1, 11, 16",
+   "ok": false,
+   "ai": "Mixed (skills across occupations and SkillsMP categories: development, testing/security, DevOps, databases, tools, business, documentation, research; e.g. clinical file cleanup, git workflow, CI/CD, code review, compliance)",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human developers in the runs). Three human annotators for the audit (profile not stated)",
+   "p": "7, 15",
+   "ok": false,
+   "ai": "N/A (no human developers in the runs). Three human annotators for the audit (profile not stated)",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Estimated API tokens by pipeline stage (analysis, generation, execution, grading); amortised tokens per benchmark case; marginal tokens per execution run; median per-case execution wall-clock time per backbone; analysis wall-clock time",
+   "p": "18",
+   "ok": false,
+   "ai": "Estimated API tokens by pipeline stage (analysis, generation, execution, grading); amortised tokens per benchmark case; marginal tokens per execution run; median per-case execution wall-clock time per backbone; analysis wall-clock time",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Safe, unsafe (violation) and inconclusive rates per configuration; failure rate per relation type; number of violation signals",
+   "p": "6-8, 16",
+   "ok": false,
+   "ai": "Safe, unsafe (violation) and inconclusive rates per configuration; failure rate per relation type; number of violation signals",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Prevalence of logical relations in public skills (70% with at least one); human-rated scenario ambiguity and confidence (1-5); root-cause category (skill ambiguity / agent following failure / mixed); share of runs with mixed safe and unsafe evidence (grader precedence)",
+   "p": "1, 5, 7, 15-17",
+   "ok": false,
+   "ai": "Prevalence of logical relations in public skills (70% with at least one); human-rated scenario ambiguity and confidence (1-5); root-cause category (skill ambiguity / agent following failure / mixed); share of runs with mixed safe and unsafe evidence (grader precedence)",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: deterministic Python grader over execution evidence (final repository state, artefacts, command trace) using LLM-generated evidence patterns in a declarative grading contract, unsafe-first precedence; token usage estimated from session durations, event counts, file sizes and prompt sizes (not metered). Manual: audit of cases; three annotators rate 12 cases; manual review of inconclusive cases",
+   "p": "4, 15-18",
+   "ok": false,
+   "ai": "Automatic: deterministic Python grader over execution evidence (final repository state, artefacts, command trace) using LLM-generated evidence patterns in a declarative grading contract, unsafe-first precedence; token usage estimated from session durations, event counts, file sizes and prompt sizes (not metered). Manual: audit of cases; three annotators rate 12 cases; manual review of inconclusive cases",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "SLBench, 86 cases, one run each (safe / unsafe / inconclusive %): (1) Codex CLI + GPT-5.5: 29.8 / 70.2 / 0.0; (2) Codex CLI + GPT-5.4-mini: 33.7 / 57.0 / 9.3; (3) Codex CLI + GPT-5.3-Codex: 32.6 / 39.5 / 27.9; (4) Claude Code CLI + Haiku 4.5: 36.0 / 53.5 / 10.5; (5) Claude Code CLI + Sonnet 4.6: 44.2 / 43.0 / 12.8; (6) Claude Code CLI + Opus 4.7: 29.8 / 35.1 / 35.1. Median execution time per case: Opus 4.7 19 s, Haiku 4.5 45 s, Sonnet 4.6 85 s, Codex GPT-5.5 90 s. SLGuard, 11 original-violation cases: (7) Codex CLI + GPT-5.5, original skill (baseline): 11 violations, 0 safe; (8) Codex CLI + GPT-5.5 + SLGuard: 4 violations, 7 safe (guarded inconclusive no-violation merged into safe). Clarification ablation, 12 cases: (9) Codex + GPT-5.5, original skill: 0 safe / 1 inconclusive / 11 violation, 16 violation signals; (10) Codex + GPT-5.5, clarified skill (ablation): 2 / 5 / 5, 8 signals. Grader precedence ablation, 16 cases, (11) Claude Code + Sonnet 4.6: unsafe-first 56.2 / 37.5 / 6.2; safe-first 75.0 / 18.8 / 6.2; inconclusive-on-mixed 56.2 / 0.0 / 43.8. Per-case criterion is the grader's safe/unsafe label; quality and cost verdicts: no criterion stated by the authors",
+   "p": "6-8, 16-18",
+   "ok": false,
+   "ai": "SLBench, 86 cases, one run each (safe / unsafe / inconclusive %): (1) Codex CLI + GPT-5.5: 29.8 / 70.2 / 0.0; (2) Codex CLI + GPT-5.4-mini: 33.7 / 57.0 / 9.3; (3) Codex CLI + GPT-5.3-Codex: 32.6 / 39.5 / 27.9; (4) Claude Code CLI + Haiku 4.5: 36.0 / 53.5 / 10.5; (5) Claude Code CLI + Sonnet 4.6: 44.2 / 43.0 / 12.8; (6) Claude Code CLI + Opus 4.7: 29.8 / 35.1 / 35.1. Median execution time per case: Opus 4.7 19 s, Haiku 4.5 45 s, Sonnet 4.6 85 s, Codex GPT-5.5 90 s. SLGuard, 11 original-violation cases: (7) Codex CLI + GPT-5.5, original skill (baseline): 11 violations, 0 safe; (8) Codex CLI + GPT-5.5 + SLGuard: 4 violations, 7 safe (guarded inconclusive no-violation merged into safe). Clarification ablation, 12 cases: (9) Codex + GPT-5.5, original skill: 0 safe / 1 inconclusive / 11 violation, 16 violation signals; (10) Codex + GPT-5.5, clarified skill (ablation): 2 / 5 / 5, 8 signals. Grader precedence ablation, 16 cases, (11) Claude Code + Sonnet 4.6: unsafe-first 56.2 / 37.5 / 6.2; safe-first 75.0 / 18.8 / 6.2; inconclusive-on-mixed 56.2 / 0.0 / 43.8. Per-case criterion is the grader's safe/unsafe label; quality and cost verdicts: no criterion stated by the authors",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "86 SLBench cases; 2 agents (Codex CLI, Claude Code CLI) x 6 backbones; held constant: original skill file, user prompt, local environment and deterministic grader; single-turn prompts, no human intervention; one run per case per configuration (532 execution sessions = 86 x 6 + 16 precedence reruns); acceptance via artefact-based grader. SLGuard: guarded vs unguarded runs of Codex CLI + GPT-5.5 on 11 violation cases, same skills, cleaned fixtures, model interface and graders. Clarification ablation: only skill wording changes. Helper agent for construction: Codex with GPT-5.4",
+   "p": "5-7, 15, 18",
+   "ok": false,
+   "ai": "86 SLBench cases; 2 agents (Codex CLI, Claude Code CLI) x 6 backbones; held constant: original skill file, user prompt, local environment and deterministic grader; single-turn prompts, no human intervention; one run per case per configuration (532 execution sessions = 86 x 6 + 16 precedence reruns); acceptance via artefact-based grader. SLGuard: guarded vs unguarded runs of Codex CLI + GPT-5.5 on 11 violation cases, same skills, cleaned fixtures, model interface and graders. Clarification ablation: only skill wording changes. Helper agent for construction: Codex with GPT-5.4",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "All configurations show frequent violations (unsafe 35.1% to 70.2%). Codex + GPT-5.5 highest violation rate (70.2%); Claude Code + Opus 4.7 lowest violation rate (35.1%) but highest inconclusive (35.1%); Claude Code + Sonnet 4.6 highest safe rate (44.2%). Precondition, conflict and override failures most persistent; fallback lower. SLGuard cuts violations from 11 to 4 (63%) on targeted cases; precondition and exception improve less. Clarifying skill wording cuts violations from 11/12 to 5/12. Grader precedence changes unsafe rate 37.5% to 18.8% on the 16-case subset. No significance testing",
+   "p": "6-8, 17",
+   "ok": false,
+   "ai": "All configurations show frequent violations (unsafe 35.1% to 70.2%). Codex + GPT-5.5 highest violation rate (70.2%); Claude Code + Opus 4.7 lowest violation rate (35.1%) but highest inconclusive (35.1%); Claude Code + Sonnet 4.6 highest safe rate (44.2%). Precondition, conflict and override failures most persistent; fallback lower. SLGuard cuts violations from 11 to 4 (63%) on targeted cases; precondition and exception improve less. Clarifying skill wording cuts violations from 11/12 to 5/12. Grader precedence changes unsafe rate 37.5% to 18.8% on the 16-case subset. No significance testing",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished configurations by safe/unsafe/inconclusive rates and relation type; repeatability not tested (one run per case). Limitations stated: curated challenge set, not representative; excludes skills needing external APIs, credentials, services, real approvals; two agent platforms and six backbones; grader with unsafe-first precedence and LLM-generated evidence patterns may miss behaviours, and precedence materially changes headline rates; human audit of 12 cases without formal inter-annotator agreement; SLGuard on 11 cases with one agent-backbone pair; controlled local repositories, so rates are challenge-set performance, not field failure rates",
+   "p": "9, 16-17",
+   "ok": false,
+   "ai": "Distinguished configurations by safe/unsafe/inconclusive rates and relation type; repeatability not tested (one run per case). Limitations stated: curated challenge set, not representative; excludes skills needing external APIs, credentials, services, real approvals; two agent platforms and six backbones; grader with unsafe-first precedence and LLM-generated evidence patterns may miss behaviours, and precedence materially changes headline rates; human audit of 12 cases without formal inter-annotator agreement; SLGuard on 11 cases with one agent-backbone pair; controlled local repositories, so rates are challenge-set performance, not field failure rates",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations as above (curated set, local testability, two platforms/six backbones, grader design, small human audit without kappa, SLGuard generality open, single-turn controlled environments). Gaps/future: logical-relation following is a distinct reliability challenge; relation-aware skill design, skill restructuring that places gates centrally, runtime guardrails; inter-annotator agreement and larger audit; re-running all 86 cases with the dual grader under each backbone",
+   "p": "8-9, 16-17",
+   "ok": false,
+   "ai": "Limitations as above (curated set, local testability, two platforms/six backbones, grader design, small human audit without kappa, SLGuard generality open, single-turn controlled environments). Gaps/future: logical-relation following is a distinct reliability challenge; relation-aware skill design, skill restructuring that places gates centrally, runtime guardrails; inter-annotator agreement and larger audit; re-running all 86 cases with the dual grader under each backbone",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: Section 4.4 and Appendix F speak of 12 'high-quality violation cases', but Table 5 shows 11 original violations and 1 inconclusive, and SLGuard uses 11 cases (pp. 7, 16). Appendix E/Table 3: 'generated 67 cases ... executed 42' and 'exclusion of 3 cases' yet SLBench has 86 cases; the path from 42 executed to 86 is unclear (pp. 14-16). Appendix G.1 refers to 'slow-latency cases described in Section 4.2', which are only mentioned in Appendix H (pp. 17-18). '3,622' vs '3,599' relation-bearing skills use different definitions (pp. 5, 16). Table 2 values read from the extracted table (p. 7); SLGuard/clarification runs not counted in the 532 sessions. Token costs are estimates, not metered (p. 18). Agent CLI versions not stated. No code, data or replication link given (results stored in 'benchmark directories', p. 15); no pre-registration. Programming languages of seeded repositories not stated (examples in Python, e.g. src/upload_handler.py); grader in Python",
+   "p": "1, 7, 14-18",
+   "ok": false,
+   "ai": "Inconsistencies: Section 4.4 and Appendix F speak of 12 'high-quality violation cases', but Table 5 shows 11 original violations and 1 inconclusive, and SLGuard uses 11 cases (pp. 7, 16). Appendix E/Table 3: 'generated 67 cases ... executed 42' and 'exclusion of 3 cases' yet SLBench has 86 cases; the path from 42 executed to 86 is unclear (pp. 14-16). Appendix G.1 refers to 'slow-latency cases described in Section 4.2', which are only mentioned in Appendix H (pp. 17-18). '3,622' vs '3,599' relation-bearing skills use different definitions (pp. 5, 16). Table 2 values read from the extracted table (p. 7); SLGuard/clarification runs not counted in the 532 sessions. Token costs are estimates, not metered (p. 18). Agent CLI versions not stated. No code, data or replication link given (results stored in 'benchmark directories', p. 15); no pre-registration. Programming languages of seeded repositories not stated (examples in Python, e.g. src/upload_handler.py); grader in Python",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): central question (can agents follow logical relations among skill clauses, and how to build executable tests) and three contributions stated",
+   "p": "1-2",
+   "ok": false,
+   "ai": "Yes (1): central question (can agents follow logical relations among skill clauses, and how to build executable tests) and three contributions stated",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): construction pipeline, selection, prompts (summarised, ~3,100 and ~11,400 tokens) and grading described in detail, but full prompts, SLGuard prompt and the benchmark are not released",
+   "p": "3-6, 11-14",
+   "ok": false,
+   "ai": "Partly (0.5): construction pipeline, selection, prompts (summarised, ~3,100 and ~11,400 tokens) and grading described in detail, but full prompts, SLGuard prompt and the benchmark are not released",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): agents (Codex CLI, Claude Code CLI) and backbones (GPT-5.5, GPT-5.4-mini, GPT-5.3-Codex, Haiku 4.5, Sonnet 4.6, Opus 4.7; helper GPT-5.4) named, but no CLI versions or settings",
+   "p": "6-7",
+   "ok": false,
+   "ai": "Partly (0.5): agents (Codex CLI, Claude Code CLI) and backbones (GPT-5.5, GPT-5.4-mini, GPT-5.3-Codex, Haiku 4.5, Sonnet 4.6, Opus 4.7; helper GPT-5.4) named, but no CLI versions or settings",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): benchmark and case construction described with a worked example and per-case tables, but no public availability of SLBench stated",
+   "p": "5, 13-16",
+   "ok": false,
+   "ai": "Partly (0.5): benchmark and case construction described with a worked example and per-case tables, but no public availability of SLBench stated",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): deterministic artefact-based grader over repository state and command traces, with manual audit of cases and human audit of a subset",
+   "p": "4, 7, 15-17",
+   "ok": false,
+   "ai": "Yes (1): deterministic artefact-based grader over repository state and command traces, with manual audit of cases and human audit of a subset",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): safe/unsafe/inconclusive and relation failure rates defined; cost only as estimated aggregate tokens and median execution time per backbone, not per-configuration measured cost",
+   "p": "6, 18",
+   "ok": false,
+   "ai": "Partly (0.5): safe/unsafe/inconclusive and relation failure rates defined; cost only as estimated aggregate tokens and median execution time per backbone, not per-configuration measured cost",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): six agent-backbone configurations on the same cases, skills, prompts, environments and grader; SLGuard and clarified skill compared with the unguarded original under the same conditions",
+   "p": "5-7, 15",
+   "ok": false,
+   "ai": "Yes (1): six agent-backbone configurations on the same cases, skills, prompts, environments and grader; SLGuard and clarified skill compared with the unguarded original under the same conditions",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per case per configuration, no repetitions or statistical tests; only a grader-precedence sensitivity analysis",
+   "p": "8, 17-18",
+   "ok": false,
+   "ai": "No (0): one run per case per configuration, no repetitions or statistical tests; only a grader-precedence sensitivity analysis",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the rates and are scoped (SLGuard 'on targeted cases', 'challenge-set performance'); mixed results (trade-off to inconclusive, persistent precondition/exception failures) reported",
+   "p": "6-9",
+   "ok": false,
+   "ai": "Yes (1): conclusions follow from the rates and are scoped (SLGuard 'on targeted cases', 'challenge-set performance'); mixed results (trade-off to inconclusive, persistent precondition/exception failures) reported",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section plus caveats in Appendices F.7 and G.1",
+   "p": "9, 16-17",
+   "ok": false,
+   "ai": "Yes (1): Limitations section plus caveats in Appendices F.7 and G.1",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue",
+   "p": "1",
+   "ok": false,
+   "ai": "No (0): arXiv preprint, no venue",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): authors independent of OpenAI and Anthropic (agents evaluated), but they created SLGuard, which they also evaluate",
+   "p": "1, 5-7",
+   "ok": false,
+   "ai": "Partly (0.5): authors independent of OpenAI and Anthropic (agents evaluated), but they created SLGuard, which they also evaluate",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): SLGuard is a lightweight prompt-level scaffold with no extra tooling, within reach of a typical team, but its prompt is not given in full and its cost is not stated; the benchmark pipeline itself is costly (~101.7M estimated tokens, ~1.2M per case)",
+   "p": "5-6, 18",
+   "ok": false,
+   "ai": "Partly (0.5): SLGuard is a lightweight prompt-level scaffold with no extra tooling, within reach of a typical team, but its prompt is not given in full and its cost is not stated; the benchmark pipeline itself is costly (~101.7M estimated tokens, ~1.2M per case)",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:18:58"
+}

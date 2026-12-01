@@ -1,0 +1,358 @@
+{
+ "key": "sb-02344",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Singh, S. (2026). DreamBench-SWE: A Multi-Session Memory-Hygiene Benchmark for Software Agents. arXiv preprint arXiv:2608.20664. https://doi.org/10.48550/arxiv.2608.20664",
+   "p": "1",
+   "ok": false,
+   "ai": "Singh, S. (2026). DreamBench-SWE: A Multi-Session Memory-Hygiene Benchmark for Software Agents. arXiv preprint arXiv:2608.20664. https://doi.org/10.48550/arxiv.2608.20664",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "ok": false,
+   "ai": "2026",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.20664v1 [cs.AI], 21 Aug 2026; no venue stated (reports the original v2.0.5 fold and the v2.1 successor audit)",
+   "p": "1",
+   "ok": false,
+   "ai": "Preprint — arXiv 2608.20664v1 [cs.AI], 21 Aug 2026; no venue stated (reports the original v2.0.5 fold and the v2.1 successor audit)",
+   "changed": false
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Independent researcher (single author)",
+   "p": "1",
+   "ok": false,
+   "ai": "Independent researcher (single author)",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Proposes an approach — group (b): DreamBench-SWE, a multi-session benchmark for memory hygiene of software agents (60 three-session traps whose S3 outcome depends on non-inferable earlier-session evidence, scored by hidden executable oracles), plus a 'reference probe' (training-free wake/sleep/read external memory-maintenance pipeline) compared with no-memory and memory baselines in a preregistered three-seed fold (v2) and a separately preregistered external-systems audit (v2.1)",
+   "p": "1-3, 8, 12",
+   "ok": false,
+   "ai": "Proposes an evaluation method; secondary: Proposes an approach — group (b): DreamBench-SWE, a multi-session benchmark for memory hygiene of software agents (60 three-session traps whose S3 outcome depends on non-inferable earlier-session evidence, scored by hidden executable oracles), plus a 'reference probe' (training-free wake/sleep/read external memory-maintenance pipeline) compared with no-memory and memory baselines in a preregistered three-seed fold (v2) and a separately preregistered external-systems audit (v2.1)",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Reference probe (author's own) in variants typed-only (DF), raw-only, hybrid, strict and strict-hybrid, plus ablations A0, A2, A4, A5, A6, A11; baselines B0 no memory, B1 raw episodic retrieval, B2 vector trace retrieval, B3 reflection-only vector retrieval (Reflexion-style), B4 untyped summary, B5 verbatim event-memory substitute (Mem0-inspired, not stock Mem0), B6 subtask memory, B7 task tracker; external hosted Mem0 (mem0ai 2.0.11) as B5-MEM0 and B5-MEM0-LIT; Supermemory (server-v0.0.5) planned but rejected before evaluation. Wake agent: Codex CLI (@openai/codex 0.142.0) with gpt-5.5; sleep/judge model gpt-5.5",
+   "p": "8-10, 13-16, 22",
+   "ok": false,
+   "ai": "Reference probe (author's own) in variants typed-only (DF), raw-only, hybrid, strict and strict-hybrid, plus ablations A0, A2, A4, A5, A6, A11; baselines B0 no memory, B1 raw episodic retrieval, B2 vector trace retrieval, B3 reflection-only vector retrieval (Reflexion-style), B4 untyped summary, B5 verbatim event-memory substitute (Mem0-inspired, not stock Mem0), B6 subtask memory, B7 task tracker; external hosted Mem0 (mem0ai 2.0.11) as B5-MEM0 and B5-MEM0-LIT; Supermemory (server-v0.0.5) planned but rejected before evaluation. Wake agent: Codex CLI (@openai/codex 0.142.0) with gpt-5.5; sleep/judge model gpt-5.5",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Append-only raw episode log E (prompt, repository state, tool transcript, command output, diffs, memory reads/writes, feedback, outcome, cost) that is never overwritten or deleted; derived memory store M of typed items (episodic, semantic_project, procedural, failure, human_feedback, constraint, contradiction, dream_artifact) with content, provenance, write reason, scope (repository, files, symbols, task), validity interval, confidence, utility, risk, staleness, contradiction and supersession links, status (active, superseded, stale, requires_review, deleted as logical soft-delete); raw-evidence capsule (one EPISODIC memory per episode, repairs R1/R1b/R2)",
+   "p": "6-9",
+   "ok": false,
+   "ai": "Append-only raw episode log E (prompt, repository state, tool transcript, command output, diffs, memory reads/writes, feedback, outcome, cost) that is never overwritten or deleted; derived memory store M of typed items (episodic, semantic_project, procedural, failure, human_feedback, constraint, contradiction, dream_artifact) with content, provenance, write reason, scope (repository, files, symbols, task), validity interval, confidence, utility, risk, staleness, contradiction and supersession links, status (active, superseded, stale, requires_review, deleted as logical soft-delete); raw-evidence capsule (one EPISODIC memory per episode, repairs R1/R1b/R2)",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Per session: read phase (candidate retrieval, hard retrieval gate on status, scope, validity, supersession, risk, staleness, provenance and type, then weighted ranking under a memory-token budget) → wake phase (agent works with admitted memories, prompt, repository and tool budget) → trajectory logging → sleep phase per schedule: typed consolidation, causal failure extraction, counterfactual replay, contradiction repair, stale suppression and forgetting, provenance validation",
+   "p": "8-11",
+   "ok": false,
+   "ai": "Per session: read phase (candidate retrieval, hard retrieval gate on status, scope, validity, supersession, risk, staleness, provenance and type, then weighted ranking under a memory-token budget) → wake phase (agent works with admitted memories, prompt, repository and tool budget) → trajectory logging → sleep phase per schedule: typed consolidation, causal failure extraction, counterfactual replay, contradiction repair, stale suppression and forgetting, provenance validation",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "None during runs (autonomous). Memories without sufficient provenance get status requires_review and are blocked from retrieval; replay artefacts may be accepted on 'human-audited causal support'. Benchmark construction: human construct-label review of 100% of admitted traps and deep audit of at least 30%",
+   "p": "9-10, 41",
+   "ok": false,
+   "ai": "None during runs (autonomous). Memories without sufficient provenance get status requires_review and are blocked from retrieval; replay artefacts may be accepted on 'human-audited causal support'. Benchmark construction: human construct-label review of 100% of admitted traps and deep audit of at least 30%",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full memory-maintenance pipeline (read/wake/sleep) around a fixed agent, in ladder variants and descriptive component ablations; several designed ablations (A1, A3, A7, A8, A10, A12, A13) not run",
+   "p": "10, 14-15",
+   "ok": false,
+   "ai": "Full memory-maintenance pipeline (read/wake/sleep) around a fixed agent, in ladder variants and descriptive component ablations; several designed ablations (A1, A3, A7, A8, A10, A12, A13) not run",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (agent memory mechanism, no specification workflow); the author does not use SDD terms",
+   "p": "—",
+   "ok": false,
+   "ai": "Not classifiable (agent memory mechanism, no specification workflow); the author does not use SDD terms",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: multi-session continuation on curated fixture repositories (S1 and S2 setup or reinforcement sessions, S3 trap session requiring code edits)",
+   "p": "12, 26",
+   "ok": false,
+   "ai": "Existing code base: multi-session continuation on curated fixture repositories (S1 and S2 setup or reinforcement sessions, S3 trap session requiring code edits)",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "60 traps (v2; 22 in v1), each a three-session sequence on controlled fixture repositories; 5 sequence families and 10 constructs (C1-C10); 3 seeds; 180 S3 cells per condition; 1,890 condition-level result files (v2); 720 S3 cells in v2.1",
+   "p": "12-13, 20-22",
+   "ok": false,
+   "ai": "60 traps (v2; 22 in v1), each a three-session sequence on controlled fixture repositories; 5 sequence families and 10 constructs (C1-C10); 3 seeds; 180 S3 cells per condition; 1,890 condition-level result files (v2); 720 S3 cells in v2.1",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Software engineering on curated fixture repositories (conventions, generated files, stale architecture, reviewer preferences, flaky tests)",
+   "p": "12-13",
+   "ok": false,
+   "ai": "Software engineering on curated fixture repositories (conventions, generated files, stale architecture, reviewer preferences, flaky tests)",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agent; injected reviewer feedback is synthetic)",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A (autonomous agent; injected reviewer feedback is synthetic)",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost per successful task (USD): raw-only probe 0.03556, hybrid probe 0.03832, B5 0.03953; wake, sleep and judge tokens and latency logged; sleep cost share; preregistered cost falsifier (DF-hybrid ≤ 10x B5 per success)",
+   "p": "8, 24-25, 44",
+   "ok": false,
+   "ai": "Cost per successful task (USD): raw-only probe 0.03556, hybrid probe 0.03832, B5 0.03953; wake, sleep and judge tokens and latency logged; sleep cost share; preregistered cost falsifier (DF-hybrid ≤ 10x B5 per success)",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "S3 Pass@1 (first completed attempt passes hidden executable oracle, excluding timeout-then-pass) and final_passed; TaskSuccess; trap-clustered bootstrap 95% CIs; warmup (S1+S2) pass rate",
+   "p": "7, 17, 20",
+   "ok": false,
+   "ai": "S3 Pass@1 (first completed attempt passes hidden executable oracle, excluding timeout-then-pass) and final_passed; TaskSuccess; trap-clustered bootstrap 95% CIs; warmup (S1+S2) pass rate",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Memory-hygiene metrics: RepeatedErrorRate, HarmfulMemoryRate (0.000 for every condition, non-discriminating), RegressionAfterUpdate, ContradictionRepairAccuracy, HumanFeedbackUseAccuracy, UsefulMemoryPrecision, ScopeAccuracy, TransferScore; executable hygiene-oracle aggregates IrrelevantImportRate 0.474, OverscopeRate 0.167, RepeatedErrorRate 0.571, StaleUseRate 0.200; per-construct strata C1-C10; construct-validity headroom checks; admission funnel; contamination diagnostics",
+   "p": "7, 17, 20-21",
+   "ok": false,
+   "ai": "Memory-hygiene metrics: RepeatedErrorRate, HarmfulMemoryRate (0.000 for every condition, non-discriminating), RegressionAfterUpdate, ContradictionRepairAccuracy, HumanFeedbackUseAccuracy, UsefulMemoryPrecision, ScopeAccuracy, TransferScore; executable hygiene-oracle aggregates IrrelevantImportRate 0.474, OverscopeRate 0.167, RepeatedErrorRate 0.571, StaleUseRate 0.200; per-construct strata C1-C10; construct-validity headroom checks; admission funnel; contamination diagnostics",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: hidden executable oracles run externally on the agent's diff (pytest-based repositories; agent container is edit-only without Python); hygiene values as deterministic offline re-scores from result records, some depending on the gpt-5.5 judge; canonical analyzer scripts; trap-clustered exact sign/permutation tests with Holm correction, pooled McNemar and per-seed sensitivity. Isolation by containers (filesystem only, not network) with canary tests (3/3 passed)",
+   "p": "16-19, 21",
+   "ok": false,
+   "ai": "Automatic: hidden executable oracles run externally on the agent's diff (pytest-based repositories; agent container is edit-only without Python); hygiene values as deterministic offline re-scores from result records, some depending on the gpt-5.5 judge; canonical analyzer scripts; trap-clustered exact sign/permutation tests with Holm correction, pooled McNemar and per-seed sensitivity. Isolation by containers (filesystem only, not network) with canary tests (3/3 passed)",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "All with Codex CLI 0.142.0 + gpt-5.5, 60 traps x 3 seeds = 180 S3 cells; criterion: hidden executable oracle. v2 fold, S3 Pass@1: (1) B0 no memory 21/180 (0.117); (2) B1 raw episodic 21/180 (0.117); (3) B2 vector traces 20/180 (0.111); (4) B3 reflection-vector 67/180 (0.372); (5) B4 untyped summary 21/180 (0.117); (6) B5 verbatim event memory 89/180 (0.494), 0.03953 USD per success, UsefulMemoryPrecision 0.556, RepeatedErrorRate 0.225; (7) B6 subtask memory 21/180 (0.117); (8) B7 task tracker 19/180 (0.106); (9) probe typed-only 80/180 (0.444); (10) probe raw-only 84/180 (0.467), 0.03556 USD per success; (11) probe hybrid 95/180 (0.528), 0.03832 USD per success, UsefulMemoryPrecision 0.264, RepeatedErrorRate 0.142, RegressionAfterUpdate 0.106; (12) probe strict 42/180 (0.233); (13) probe strict-hybrid 78/180 (0.433); (14)-(19) ablations of typed-only: A0 episodic-only 20/180, A2 no contradiction repair 88/180, A4 no replay 77/180, A5 no stale suppression 79/180, A6 no hard gate 72/180, A11 forced consolidation 70/180 (ablation); (20) B5-MEM0 hosted Mem0 21/180 (0.117); (21) B5-MEM0-LIT 20/180 (0.111). v2.1 audit: (22) B0 21/180 (0.1167); (23) B5 82/180 (0.4556); (24) DF-hybrid 83/180 (0.4611); (25) B5-MEM0-LIT 97/180 (0.5389); B5-MEM0 and two Supermemory conditions rejected before evaluation (unavailable, no result). Verdicts: probe hybrid (11): quality partly works against the author's preregistered falsifiers for DF-hybrid (Table 20): seed spread passes (0.017 <= 0.12) and repeated-error rate passes (0.142 <= 0.15 and <= B5), but UsefulMemoryPrecision fails (0.264 < 0.45) and RegressionAfterUpdate fails (0.106 > 0.08); P1 superiority over B5 not established (a relative criterion, not used for this verdict); cost works against the preregistered cost falsifier (not more than 10x B5 per success, 0.03832 vs 0.03953 USD), with no favorable cost claim made by the author. Strict-hybrid (13): quality does not work (below the preregistered 0.60 threshold); cost: no criterion stated by the authors. All other entries: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "8, 15, 20-26, 44",
+   "ok": false,
+   "ai": "All with Codex CLI 0.142.0 + gpt-5.5, 60 traps x 3 seeds = 180 S3 cells; criterion: hidden executable oracle. v2 fold, S3 Pass@1: (1) B0 no memory 21/180 (0.117); (2) B1 raw episodic 21/180 (0.117); (3) B2 vector traces 20/180 (0.111); (4) B3 reflection-vector 67/180 (0.372); (5) B4 untyped summary 21/180 (0.117); (6) B5 verbatim event memory 89/180 (0.494), 0.03953 USD per success, UsefulMemoryPrecision 0.556, RepeatedErrorRate 0.225; (7) B6 subtask memory 21/180 (0.117); (8) B7 task tracker 19/180 (0.106); (9) probe typed-only 80/180 (0.444); (10) probe raw-only 84/180 (0.467), 0.03556 USD per success; (11) probe hybrid 95/180 (0.528), 0.03832 USD per success, UsefulMemoryPrecision 0.264, RepeatedErrorRate 0.142, RegressionAfterUpdate 0.106; (12) probe strict 42/180 (0.233); (13) probe strict-hybrid 78/180 (0.433); (14)-(19) ablations of typed-only: A0 episodic-only 20/180, A2 no contradiction repair 88/180, A4 no replay 77/180, A5 no stale suppression 79/180, A6 no hard gate 72/180, A11 forced consolidation 70/180 (ablation); (20) B5-MEM0 hosted Mem0 21/180 (0.117); (21) B5-MEM0-LIT 20/180 (0.111). v2.1 audit: (22) B0 21/180 (0.1167); (23) B5 82/180 (0.4556); (24) DF-hybrid 83/180 (0.4611); (25) B5-MEM0-LIT 97/180 (0.5389); B5-MEM0 and two Supermemory conditions rejected before evaluation (unavailable, no result). Verdicts: probe hybrid (11): quality partly works against the author's preregistered falsifiers for DF-hybrid (Table 20): seed spread passes (0.017 <= 0.12) and repeated-error rate passes (0.142 <= 0.15 and <= B5), but UsefulMemoryPrecision fails (0.264 < 0.45) and RegressionAfterUpdate fails (0.106 > 0.08); P1 superiority over B5 not established (a relative criterion, not used for this verdict); cost works against the preregistered cost falsifier (not more than 10x B5 per success, 0.03832 vs 0.03953 USD), with no favorable cost claim made by the author. Strict-hybrid (13): quality does not work (below the preregistered 0.60 threshold); cost: no criterion stated by the authors. All other entries: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Tasks: 60 frozen traps (sequence file hashed), fixed task order, 3 seeds; conditions: 19 v2 ladder/baseline/ablation conditions plus two Mem0 diagnostics; v2.1 four conditions with frozen conformance gates. Baseline: B0 no memory, plus strong B5. Held constant: wake model and version, endpoint, context limit, checkout rule, verification commands, tool budget, wake-token budget, read-token budget, stopping criteria; isolated memory namespace per condition/seed/run. Not equalised: sleep-phase LLM compute (reported as cost). Acceptance: hidden executable oracles. Preregistration: PREREGISTRATION.md (R1/R1b/R2 repairs, frozen 2026-07-03, SHA-256 hashed) and PREREGISTRATION-V2.md (V2 protocol: trap set, conditions, primary trap-clustered P-family P1-P6 with Holm correction, falsifiers; frozen 2026-07-04 before V2 trap authoring); v2.1 preregistered separately before outcome inspection. No human intervention",
+   "p": "12-17, 22, 37, 41-44",
+   "ok": false,
+   "ai": "Tasks: 60 frozen traps (sequence file hashed), fixed task order, 3 seeds; conditions: 19 v2 ladder/baseline/ablation conditions plus two Mem0 diagnostics; v2.1 four conditions with frozen conformance gates. Baseline: B0 no memory, plus strong B5. Held constant: wake model and version, endpoint, context limit, checkout rule, verification commands, tool budget, wake-token budget, read-token budget, stopping criteria; isolated memory namespace per condition/seed/run. Not equalised: sleep-phase LLM compute (reported as cost). Acceptance: hidden executable oracles. Preregistration: PREREGISTRATION.md (R1/R1b/R2 repairs, frozen 2026-07-03, SHA-256 hashed) and PREREGISTRATION-V2.md (V2 protocol: trap set, conditions, primary trap-clustered P-family P1-P6 with Holm correction, falsifiers; frozen 2026-07-04 before V2 trap authoring); v2.1 preregistered separately before outcome inspection. No human intervention",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "v2: no preregistered comparison rejects after Holm: P1 hybrid vs B5 95/180 vs 89/180 (signed +6, permutation p=0.518, Holm p=1.0; McNemar p=0.405); P2 typed-only vs B5 -9 (p=0.483); P3 raw-only vs B5 -5 (p=0.490); P4 hybrid vs raw-only +11 (Holm p=0.767); P5 hybrid vs typed-only +15 (Holm p=0.767); P6 typed-only vs B3 +13 (p=0.279). Memory-bearing conditions far above B0 (0.117); simple verbatim memory B5 is a hard baseline. Cost per success similar (0.036-0.040 USD). v2.1: B5, DF-hybrid and B5-MEM0-LIT each separate from B0 after Holm (Holm p 0.0013, 9.4e-06, 3.9e-05); B5-MEM0-LIT vs B5 +15 (raw p=0.027, not robust, majority-collapse p=0.219); vs DF-hybrid p=0.163; mechanism contrasts unavailable",
+   "p": "19-25",
+   "ok": false,
+   "ai": "v2: no preregistered comparison rejects after Holm: P1 hybrid vs B5 95/180 vs 89/180 (signed +6, permutation p=0.518, Holm p=1.0; McNemar p=0.405); P2 typed-only vs B5 -9 (p=0.483); P3 raw-only vs B5 -5 (p=0.490); P4 hybrid vs raw-only +11 (Holm p=0.767); P5 hybrid vs typed-only +15 (Holm p=0.767); P6 typed-only vs B3 +13 (p=0.279). Memory-bearing conditions far above B0 (0.117); simple verbatim memory B5 is a hard baseline. Cost per success similar (0.036-0.040 USD). v2.1: B5, DF-hybrid and B5-MEM0-LIT each separate from B0 after Holm (Holm p 0.0013, 9.4e-06, 3.9e-05); B5-MEM0-LIT vs B5 +15 (raw p=0.027, not robust, majority-collapse p=0.219); vs DF-hybrid p=0.163; mechanism contrasts unavailable",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: the benchmark discriminates memory-bearing conditions from no memory (v2.1 Family A) and exposes failure modes, but did not separate the richer memory systems from each other; C9 and C10 strata invalid (B0 passes all cells), B0 warmup 0.797 just below the preregistered 0.80 gate, HarmfulMemoryRate floors at 0; live reruns drift because hosted gpt-5.5 may be a mutable alias; replay from frozen records is exact. Limitations stated: one wake model (second backbone GLM-5.2 scoped out), filesystem but not network isolation, curated fixture repositories, hygiene labels diagnostic and partly collinear",
+   "p": "16-21, 24-27",
+   "ok": false,
+   "ai": "Partly: the benchmark discriminates memory-bearing conditions from no memory (v2.1 Family A) and exposes failure modes, but did not separate the richer memory systems from each other; C9 and C10 strata invalid (B0 passes all cells), B0 warmup 0.797 just below the preregistered 0.80 gate, HarmfulMemoryRate floors at 0; live reruns drift because hosted gpt-5.5 may be a mutable alias; replay from frozen records is exact. Limitations stated: one wake model (second backbone GLM-5.2 scoped out), filesystem but not network isolation, curated fixture repositories, hygiene labels diagnostic and partly collinear",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Null primary result (failure to reject, not equivalence); C9/C10 invalid as anti-hoarding/abstention evidence; warmup gate narrowly missed; UsefulMemoryPrecision falsifier fails for the probe; single wake model, no transfer; curated fixture repositories may under-represent production repositories; filesystem-only isolation; hygiene labels diagnostic; baselines are bounded implementations (B5 not tuned Mem0); only one external configuration admitted, mechanism family unavailable; v2.1 designed after v2; strict-hybrid failed tuning; cost is a constraint, not a headline; authoring bias reduced but not eliminated. Future work: new preregistration with sample-size and equivalence plan; SWE-bench Verified extension; second wake model",
+   "p": "25-28",
+   "ok": false,
+   "ai": "Null primary result (failure to reject, not equivalence); C9/C10 invalid as anti-hoarding/abstention evidence; warmup gate narrowly missed; UsefulMemoryPrecision falsifier fails for the probe; single wake model, no transfer; curated fixture repositories may under-represent production repositories; filesystem-only isolation; hygiene labels diagnostic; baselines are bounded implementations (B5 not tuned Mem0); only one external configuration admitted, mechanism family unavailable; v2.1 designed after v2; strict-hybrid failed tuning; cost is a constraint, not a headline; authoring bias reduced but not eliminated. Future work: new preregistration with sample-size and equivalence plan; SWE-bench Verified extension; second wake model",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Data and code released: github.com/iroiro147/dreambench-swe releases v2.0.5 and v2.1.0 (hidden oracles and secrets withheld by design); checksums in Appendix B. Pre-registration claimed, kept in the repository (no external registry): PREREGISTRATION.md (raw-evidence repairs, frozen 2026-07-03, SHA-256 hashed) and PREREGISTRATION-V2.md (V2 protocol and falsifiers, frozen 2026-07-04 before V2 trap authoring, Appendix C); v2.1 preregistered separately before outcome inspection. Reporting points: B5-MEM0-LIT scores 20/180 (0.111) in the v2 fold but 97/180 (0.539) in the v2.1 audit, and DF-hybrid 95/180 vs 83/180, with the difference not explained in the main text beyond temporal-drift bands; an earlier non-isolated run was invalidated by an adversarial audit (B5 near 0.73 before isolation). Wake agent container cannot run tests (edit-only). Several hygiene metrics (CRA, HFUA, TransferScore) are numerically identical per condition, described as a judge artefact. The author also designed every condition except the hosted Mem0 configurations. Programming language: Python (fixture repositories and harness)",
+   "p": "8, 15-19, 22, 24, 37",
+   "ok": false,
+   "ai": "Data and code released: github.com/iroiro147/dreambench-swe releases v2.0.5 and v2.1.0 (hidden oracles and secrets withheld by design); checksums in Appendix B. Pre-registration claimed, kept in the repository (no external registry): PREREGISTRATION.md (raw-evidence repairs, frozen 2026-07-03, SHA-256 hashed) and PREREGISTRATION-V2.md (V2 protocol and falsifiers, frozen 2026-07-04 before V2 trap authoring, Appendix C); v2.1 preregistered separately before outcome inspection. Reporting points: B5-MEM0-LIT scores 20/180 (0.111) in the v2 fold but 97/180 (0.539) in the v2.1 audit, and DF-hybrid 95/180 vs 83/180, with the difference not explained in the main text beyond temporal-drift bands; an earlier non-isolated run was invalidated by an adversarial audit (B5 near 0.73 before isolation). Wake agent container cannot run tests (edit-only). Several hygiene metrics (CRA, HFUA, TransferScore) are numerically identical per condition, described as a judge artefact. The author also designed every condition except the hosted Mem0 configurations. Programming language: Python (fixture repositories and harness)",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): five research questions stated",
+   "p": "2",
+   "ok": false,
+   "ai": "Yes (1): five research questions stated",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): conditions, budgets, run protocol, analysis commands and preregistration described in detail with artefacts",
+   "p": "12-18, 37-45",
+   "ok": false,
+   "ai": "Yes (1): conditions, budgets, run protocol, analysis commands and preregistration described in detail with artefacts",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): Codex CLI @openai/codex 0.142.0, gpt-5.5 (noted as a possibly mutable hosted alias), mem0ai 2.0.11, Supermemory server-v0.0.5, node:22-slim image",
+   "p": "4, 15-16, 19",
+   "ok": false,
+   "ai": "Yes (1): Codex CLI @openai/codex 0.142.0, gpt-5.5 (noted as a possibly mutable hosted alias), mem0ai 2.0.11, Supermemory server-v0.0.5, node:22-slim image",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): benchmark package (sequences, harness, scripts, container recipe) publicly released; hidden oracles withheld by design",
+   "p": "17-18",
+   "ok": false,
+   "ai": "Yes (1): benchmark package (sequences, harness, scripts, container recipe) publicly released; hidden oracles withheld by design",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden executable oracles scored outside the agent container",
+   "p": "16-17",
+   "ok": false,
+   "ai": "Yes (1): hidden executable oracles scored outside the agent container",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): task, hygiene and cost metrics defined (cost per successful task, tokens, latency)",
+   "p": "7-8, 17, 24",
+   "ok": false,
+   "ai": "Yes (1): task, hygiene and cost metrics defined (cost per successful task, tokens, latency)",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): no-memory B0 and several memory baselines under the same budgets and model",
+   "p": "13-16",
+   "ok": false,
+   "ai": "Yes (1): no-memory B0 and several memory baselines under the same budgets and model",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): three seeds, trap-clustered permutation tests with Holm correction, bootstrap CIs, McNemar and per-seed sensitivity",
+   "p": "19-23",
+   "ok": false,
+   "ai": "Yes (1): three seeds, trap-clustered permutation tests with Holm correction, bootstrap CIs, McNemar and per-seed sensitivity",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow the null and mixed results; nulls are explicitly not read as equivalence",
+   "p": "23-28",
+   "ok": false,
+   "ai": "Yes (1): conclusions follow the null and mixed results; nulls are explicitly not read as equivalence",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): extensive limitations section",
+   "p": "25-27",
+   "ok": false,
+   "ai": "Yes (1): extensive limitations section",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "ok": false,
+   "ai": "No (0): arXiv preprint, no venue stated",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created the reference probe and the benchmark, but also evaluates baselines and an external hosted Mem0 configuration under the same conditions",
+   "p": "1, 13-16",
+   "ok": false,
+   "ai": "Partly (0.5): the author created the reference probe and the benchmark, but also evaluates baselines and an external hosted Mem0 configuration under the same conditions",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): requirements stated (hosted gpt-5.5 via Codex CLI, containers, cost about 0.04 USD per successful task, code released), but the probe is a research harness on fixture repositories and the author disclaims production or favorable cost claims",
+   "p": "16-19, 24-25, 28",
+   "ok": false,
+   "ai": "Partly (0.5): requirements stated (hosted gpt-5.5 via Codex CLI, containers, cost about 0.04 USD per successful task, code released), but the probe is a research harness on fixture repositories and the author disclaims production or favorable cost claims",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:38:29"
+}

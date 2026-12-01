@@ -1,0 +1,358 @@
+{
+ "key": "sb-00716",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Zhao, W., Jiang, N., Lee, C., Chiu, J. T., Cardie, C., Gallé, M., Rush, A. M. (2025). Commit0: Library Generation from Scratch. Conference paper per the candidate record (2025-05-01); text read: arXiv:2412.01769v1 (2 Dec 2024)",
+   "p": "1",
+   "ok": false,
+   "ai": "Zhao, W., Jiang, N., Lee, C., Chiu, J. T., Cardie, C., Gallé, M., Rush, A. M. (2025). Commit0: Library Generation from Scratch. Conference paper per the candidate record (2025-05-01); text read: arXiv:2412.01769v1 (2 Dec 2024)",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2025 (candidate record, conference paper 2025-05-01); arXiv v1 read is dated 2 Dec 2024",
+   "p": "1",
+   "ok": false,
+   "ai": "2025 (candidate record, conference paper 2025-05-01); arXiv v1 read is dated 2 Dec 2024",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ICLR 2025",
+   "p": "1",
+   "ok": false,
+   "ai": "Conference — listed as a conference paper (2025-05-01) in the candidate record; the full text read is arXiv:2412.01769v1 with header 'Arxiv' and no venue named",
+   "changed": true
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Cornell University (Zhao, Jiang, Lee, Cardie, Rush); Cohere (Chiu, Gallé)",
+   "p": "1",
+   "ok": false,
+   "ai": "Cornell University (Zhao, Jiang, Lee, Cardie, Rush); Cohere (Chiu, Gallé)",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — group (c): Commit0 benchmark in which agents implement Python libraries from scratch from a specification document and unit tests, with an interactive environment (unit test, lint, coverage feedback); evaluated with the authors' prototype agent SDE-I (on Aider) across LLMs, ablations and OpenHands",
+   "p": "1-2, 5-8",
+   "ok": false,
+   "ai": "Proposes an evaluation method; secondary: Evaluates — group (c): Commit0 benchmark in which agents implement Python libraries from scratch from a specification document and unit tests, with an interactive environment (unit test, lint, coverage feedback); evaluated with the authors' prototype agent SDE-I (on Aider) across LLMs, ablations and OpenHands",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. SDE-I, the authors' prototype interactive agent built on the Aider framework (3 stages); models: GPT-4o-mini, o1-preview, Claude 3.5 Sonnet, DeepSeek-V2.5, Llama-3.1-8B/70B/405B-Instruct, Codestral; also OpenHands (model not stated) with unit test IDs, lint and test commands shared",
+   "p": "2, 5-8",
+   "ok": false,
+   "ai": "No SDD approach. SDE-I, the authors' prototype interactive agent built on the Aider framework (3 stages); models: GPT-4o-mini, o1-preview, Claude 3.5 Sonnet, DeepSeek-V2.5, Llama-3.1-8B/70B/405B-Instruct, Codestral; also OpenHands (model not stated) with unit test IDs, lint and test commands shared",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per library (benchmark input): specification document in PDF (crawled documentation: user guide and API reference, 10k-300k tokens), starter repository with public function bodies replaced by 'pass' and private functions removed, unit test suite; per-library annotations (commit, Python version, install and pytest commands, directories)",
+   "p": "1, 3-5, 14",
+   "ok": false,
+   "ai": "Per library (benchmark input): specification document in PDF (crawled documentation: user guide and API reference, 10k-300k tokens), starter repository with public function bodies replaced by 'pass' and private functions removed, unit test suite; per-library annotations (commit, Python version, install and pytest commands, directories)",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "SDE-I: Stage 1 draft each module in topological order of imports (module as generation unit, imported modules in context, specification text added); Stage 2 revise from static analysis (ruff linting, type checking) until clean or a run cap; Stage 3 revise from unit test results one test module at a time until tests pass or a limit. Benchmark: agent output committed and evaluated by running the unit tests in a clean clone",
+   "p": "3, 5-6",
+   "ok": false,
+   "ai": "SDE-I: Stage 1 draft each module in topological order of imports (module as generation unit, imported modules in context, specification text added); Stage 2 revise from static analysis (ruff linting, type checking) until clean or a run cap; Stage 3 revise from unit test results one test module at a time until tests pass or a limit. Benchmark: agent output committed and evaluated by running the unit tests in a clean clone",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A (fully automated; no human in the loop)",
+   "p": "11",
+   "ok": false,
+   "ai": "N/A (fully automated; no human in the loop)",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach)",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A (no SDD approach)",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark). Authors' wording: agents 'are provided with a specification document outlining the library's API as well as a suite of interactive unit tests'; agents 'must process long-form natural language specifications'; setting 'closely aligned with the principles of test-driven development (TDD)'",
+   "p": "1, 11",
+   "ok": false,
+   "ai": "Not classifiable (benchmark). Authors' wording: agents 'are provided with a specification document outlining the library's API as well as a suite of interactive unit tests'; agents 'must process long-form natural language specifications'; setting 'closely aligned with the principles of test-driven development (TDD)'",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "New project in a prepared starter repository (re-implement a library's API from scratch)",
+   "p": "1, 3-5",
+   "ok": false,
+   "ai": "New project in a prepared starter repository (re-implement a library's API from scratch)",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "54 Python libraries (lite split: 16); specifications from over 10,000 to 300,000 tokens; most libraries under 50 files and 1,000 unit tests (long tail, e.g. babel 5,663 tests); public functions to implement up to more than 1,300 per library",
+   "p": "3-4, 7",
+   "ok": false,
+   "ai": "54 Python libraries (lite split: 16); specifications from over 10,000 to 300,000 tokens; most libraries under 50 files and 1,000 unit tests (long tail, e.g. babel 5,663 tests); public functions to implement up to more than 1,300 per library",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Python libraries (machine learning, networking, databases, data visualization, etc.)",
+   "p": "3",
+   "ok": false,
+   "ai": "Python libraries (machine learning, networking, databases, data visualization, etc.)",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "API cost in US dollars per configuration (Tables 1 and 3); cost-constrained test-time scaling curves",
+   "p": "7-8",
+   "ok": false,
+   "ai": "API cost in US dollars per configuration (Tables 1 and 3); cost-constrained test-time scaling curves",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Unit test pass rate (only performance measure)",
+   "p": "3, 7",
+   "ok": false,
+   "ai": "Unit test pass rate (only performance measure)",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "N/A (lint feedback is given to the agent but not reported as an outcome)",
+   "p": "5",
+   "ok": false,
+   "ai": "N/A (lint feedback is given to the agent but not reported as an outcome)",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "10-gram overlap between generated and reference functions (memorization); per-library pass counts per stage",
+   "p": "7, 9",
+   "ok": false,
+   "ai": "10-gram overlap between generated and reference functions (memorization); per-library pass counts per stage",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: unit tests run in per-library Docker images; access to the original GitHub repositories blocked during web lookup; costs from API usage",
+   "p": "3, 5, 7",
+   "ok": false,
+   "ai": "Automatic: unit tests run in per-library Docker images; access to the original GitHub repositories blocked during web lookup; costs from API usage",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated beyond the pass rate (the goal of passing all unit tests is reached by no configuration); quality and cost verdicts 'no criterion stated by the authors'. Commit0 lite, SDE-I (Aider) + model, pass rate % (cost $) at Stage 1 / 2 / 3: o1-preview 17.34 (105.92) / skipped / 21.46 (913.35); Claude 3.5 Sonnet 17.80 (1.55) / 18.79 (12.47) / 29.30 (99.39); DeepSeek-V2.5 16.55 (1.43) / 11.61 (10.21) / 25.43 (26.41); Llama-3.1-8B 6.03 (1.47) / 0.23 (1.78) / 0.37 (2.77); Llama-3.1-70B 7.10 (10.85) / 1.83 (11.25) / 2.49 (24.82); Llama-3.1-405B 8.08 (7.94) / 1.76 (12.20) / 4.95 (29.10); Codestral 6.34 (0.30) / 6.34 (0.36) / 7.41 (1.99) [column assignment reconstructed from the extracted Table 1]. Commit0 all: GPT-4o-mini 2.87 (8.73) / 1.42 (27.22) / 4.24 (123.74); Claude 3.5 Sonnet 6.12 (20.46) stage 1 only; DeepSeek-V2.5 2.33 (14.94) / 2.95 (22.58) / 4.93 (84.11) [Table 3 costs read from the extracted subscripts; the text gives GPT-4o-mini stage 1 as under $1]. OpenHands + model not stated: 42.95% lite, 15.25% all. Ablations (stage 1, Claude 3.5 Sonnet): first 10k spec tokens and test info lower the pass rate, BM25-retrieved 10k spec tokens raise it vs first 10k; random module order 22% vs 17% topological; removing imports lowers it; module-level filling 17.80 vs per-pass-statement 12.42",
+   "p": "7-9, 14-15",
+   "ok": false,
+   "ai": "No success criterion stated beyond the pass rate (the goal of passing all unit tests is reached by no configuration); quality and cost verdicts 'no criterion stated by the authors'. Commit0 lite, SDE-I (Aider) + model, pass rate % (cost $) at Stage 1 / 2 / 3: o1-preview 17.34 (105.92) / skipped / 21.46 (913.35); Claude 3.5 Sonnet 17.80 (1.55) / 18.79 (12.47) / 29.30 (99.39); DeepSeek-V2.5 16.55 (1.43) / 11.61 (10.21) / 25.43 (26.41); Llama-3.1-8B 6.03 (1.47) / 0.23 (1.78) / 0.37 (2.77); Llama-3.1-70B 7.10 (10.85) / 1.83 (11.25) / 2.49 (24.82); Llama-3.1-405B 8.08 (7.94) / 1.76 (12.20) / 4.95 (29.10); Codestral 6.34 (0.30) / 6.34 (0.36) / 7.41 (1.99) [column assignment reconstructed from the extracted Table 1]. Commit0 all: GPT-4o-mini 2.87 (8.73) / 1.42 (27.22) / 4.24 (123.74); Claude 3.5 Sonnet 6.12 (20.46) stage 1 only; DeepSeek-V2.5 2.33 (14.94) / 2.95 (22.58) / 4.93 (84.11) [Table 3 costs read from the extracted subscripts; the text gives GPT-4o-mini stage 1 as under $1]. OpenHands + model not stated: 42.95% lite, 15.25% all. Ablations (stage 1, Claude 3.5 Sonnet): first 10k spec tokens and test info lower the pass rate, BM25-retrieved 10k spec tokens raise it vs first 10k; random module order 22% vs 17% topological; removing imports lowers it; module-level filling 17.80 vs per-pass-statement 12.42",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same libraries, specifications, starter repositories and unit tests for all; SDE-I held constant while the model varies; staged ablations (stage 1, 1+2, 1+2+3), context ablations and test-time scaling (1, 3, 10 samples or iterations); OpenHands as an external agent; baseline: stage 1 without feedback; no repetitions reported; no human intervention; budget limited most evaluation to the lite split and some runs (o1-preview stage 2, Claude on all) were skipped for cost",
+   "p": "4, 6-9",
+   "ok": false,
+   "ai": "Same libraries, specifications, starter repositories and unit tests for all; SDE-I held constant while the model varies; staged ablations (stage 1, 1+2, 1+2+3), context ablations and test-time scaling (1, 3, 10 samples or iterations); OpenHands as an external agent; baseline: stage 1 without feedback; no repetitions reported; no human intervention; budget limited most evaluation to the lite split and some runs (o1-preview stage 2, Claude on all) were skipped for cost",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "No configuration reproduces a full library. Unit test feedback (stage 3) consistently improves pass rates, while lint feedback (stage 2) lowers them for open-weight models; Claude 3.5 Sonnet best (29.30% lite at about $99); OpenHands 42.95% lite (+13.65 points over SDE-I) and 15.25% all, attributed to better debugging; relevant (retrieved) specification context helps, raw specification and tests distract; more test-time compute improves pass rates. No significance tests",
+   "p": "7-9",
+   "ok": false,
+   "ai": "No configuration reproduces a full library. Unit test feedback (stage 3) consistently improves pass rates, while lint feedback (stage 2) lowers them for open-weight models; Claude 3.5 Sonnet best (29.30% lite at about $99); OpenHands 42.95% lite (+13.65 points over SDE-I) and 15.25% all, attributed to better debugging; relevant (retrieved) specification context helps, raw specification and tests distract; more test-time compute improves pass rates. No significance tests",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: the benchmark separated models and stages and showed feedback effects, but results are single runs with high cost limiting coverage. Limitations stated: Python only; assumes complete specifications and tests; unit tests may not cover all cases and say nothing about readability or maintainability; memorization checked and judged not a major factor",
+   "p": "9-11",
+   "ok": false,
+   "ai": "Partly: the benchmark separated models and stages and showed feedback effects, but results are single runs with high cost limiting coverage. Limitations stated: Python only; assumes complete specifications and tests; unit tests may not cover all cases and say nothing about readability or maintainability; memorization checked and judged not a major factor",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Current agents pass some unit tests but none fully reproduces a library; interactive execution feedback is useful. Limitations: Python only; requires well-specified documents and full test suites, unlike typical development; over-reliance on unit tests; generated code may be hard to read or maintain; no human oversight in the benchmark",
+   "p": "10-11",
+   "ok": false,
+   "ai": "Current agents pass some unit tests but none fully reproduces a library; interactive execution feedback is useful. Limitations: Python only; requires well-specified documents and full test suites, unlike typical development; over-reliance on unit tests; generated code may be hard to read or maintain; no human oversight in the benchmark",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Data and code released: huggingface.co/datasets/commit0/commit0, github.com/commit-0/commit0, leaderboard commit-0.github.io; annotation guidelines linked. Pre-registration: none. Language: Python. Inconsistencies: introduction says test feedback raises the pass rate to 26% on the easier libraries, while Table 1 gives 29.30% for Claude 3.5 Sonnet stage 3 (pp. 2, 7); 'Among the three models' although seven are in Table 1 (p. 6); text names parsel among the libraries with 'the greatest improvement from execution feedback', but Table 2 shows parsel falling from 10 passed tests (stages 1-2) to 0 at stage 3 (p. 7); Table 3 caption says 'at the first stage' but reports three stages (p. 7); text says GPT-4o-mini stage 1 on all is under $1 but the extracted Table 3 subscript reads 8.73 (pp. 7-8); Section 4 lists GPT-4o-mini but Table 1 does not include it (pp. 6-7); OpenHands model not stated (p. 8); Cohere annotators and Cohere authors involved, Cohere models not evaluated, while the ethics statement says no human task workers were used for data collection (p. 11)",
+   "p": "2, 6-8, 11",
+   "ok": false,
+   "ai": "Data and code released: huggingface.co/datasets/commit0/commit0, github.com/commit-0/commit0, leaderboard commit-0.github.io; annotation guidelines linked. Pre-registration: none. Language: Python. Inconsistencies: introduction says test feedback raises the pass rate to 26% on the easier libraries, while Table 1 gives 29.30% for Claude 3.5 Sonnet stage 3 (pp. 2, 7); 'Among the three models' although seven are in Table 1 (p. 6); text names parsel among the libraries with 'the greatest improvement from execution feedback', but Table 2 shows parsel falling from 10 passed tests (stages 1-2) to 0 at stage 3 (p. 7); Table 3 caption says 'at the first stage' but reports three stages (p. 7); text says GPT-4o-mini stage 1 on all is under $1 but the extracted Table 3 subscript reads 8.73 (pp. 7-8); Section 4 lists GPT-4o-mini but Table 1 does not include it (pp. 6-7); OpenHands model not stated (p. 8); Cohere annotators and Cohere authors involved, Cohere models not evaluated, while the ethics statement says no human task workers were used for data collection (p. 11)",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal of a benchmark beyond expert ability and of testing interactive agents stated",
+   "p": "1-2",
+   "ok": false,
+   "ai": "Yes (1): goal of a benchmark beyond expert ability and of testing interactive agents stated",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): library selection, preparation, environment, SDE-I stages and prompt described; benchmark and code released",
+   "p": "4-6, 14",
+   "ok": false,
+   "ai": "Yes (1): library selection, preparation, environment, SDE-I stages and prompt described; benchmark and code released",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model names given; Aider and OpenHands versions not given and the OpenHands model is not stated",
+   "p": "6, 8",
+   "ok": false,
+   "ai": "Partly (0.5): model names given; Aider and OpenHands versions not given and the OpenHands model is not stated",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): benchmark described with statistics and publicly released",
+   "p": "1, 3-5",
+   "ok": false,
+   "ai": "Yes (1): benchmark described with statistics and publicly released",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): the libraries' own unit tests",
+   "p": "3",
+   "ok": false,
+   "ai": "Yes (1): the libraries' own unit tests",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): pass rate and US-dollar cost reported",
+   "p": "7",
+   "ok": false,
+   "ai": "Yes (1): pass rate and US-dollar cost reported",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): models, stages and context ablations compared under the same agent and tasks; OpenHands as an alternative",
+   "p": "6-9",
+   "ok": false,
+   "ai": "Yes (1): models, stages and context ablations compared under the same agent and tasks; OpenHands as an alternative",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single runs per configuration; no repetitions or statistical analysis (test-time sampling is a method, not a repetition)",
+   "p": "7-9",
+   "ok": false,
+   "ai": "No (0): single runs per configuration; no repetitions or statistical analysis (test-time sampling is a method, not a repetition)",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): main conclusions follow and the negative effect of lint feedback is reported, but the text misquotes its own numbers (26% vs 29.30%; 'three models')",
+   "p": "2, 6-7",
+   "ok": false,
+   "ai": "Partly (0.5): main conclusions follow and the negative effect of lint feedback is reported, but the text misquotes its own numbers (26% vs 29.30%; 'three models')",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section and memorization analysis",
+   "p": "9-11",
+   "ok": false,
+   "ai": "Yes (1): Limitations section and memorization analysis",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): recorded as a conference paper (2025) in the candidate record; the text read is the arXiv version with no venue",
+   "p": "1",
+   "ok": false,
+   "ai": "Yes (1): recorded as a conference paper (2025) in the candidate record; the text read is the arXiv version with no venue",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): independent of the model vendors and of Aider/OpenHands, but SDE-I, one of the evaluated agents, was built by the authors",
+   "p": "2, 5",
+   "ok": false,
+   "ai": "Partly (0.5): independent of the model vendors and of Aider/OpenHands, but SDE-I, one of the evaluated agents, was built by the authors",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes a benchmark; SDE-I is a prototype baseline agent introduced to test the benchmark, not a development approach)",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A (proposes a benchmark; SDE-I is a prototype baseline agent introduced to test the benchmark, not a development approach)",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:37:51"
+}
