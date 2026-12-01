@@ -1,0 +1,358 @@
+{
+ "key": "sb-01652",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Peng, Z., Yin, X., Zhao, P., Yang, F., Wang, L., Jia, R., Chen, X., Lin, Q., Rajmohan, S., Zhang, D. (2026). RepoGenesis: Benchmarking End-to-End Microservice Generation from Readme to Repository. In: Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 9161-9189, ACL 2026, July 2-7, 2026",
+   "p": "1",
+   "ok": false,
+   "ai": "Peng, Z., Yin, X., Zhao, P., Yang, F., Wang, L., Jia, R., Chen, X., Lin, Q., Rajmohan, S., Zhang, D. (2026). RepoGenesis: Benchmarking End-to-End Microservice Generation from Readme to Repository. In: Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 9161-9189, ACL 2026, July 2-7, 2026",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "ok": false,
+   "ai": "2026",
+   "changed": false
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ACL 2026, Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 9161-9189",
+   "p": "1",
+   "ok": false,
+   "ai": "Conference — ACL 2026, Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 9161-9189",
+   "changed": false
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Shanghai Jiao Tong University (Peng); Zhejiang University (Yin); Microsoft (Zhao, Yang, Wang, Jia, Chen, Lin, Rajmohan, Zhang); corresponding author at Microsoft",
+   "p": "1",
+   "ok": false,
+   "ai": "Shanghai Jiao Tong University (Peng); Zhejiang University (Yin); Microsoft (Zhao, Yang, Wang, Jia, Chen, Lin, Rajmohan, Zhang); corresponding author at Microsoft",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — RepoGenesis, a multilingual benchmark (106 repositories, Python and Java) for repository-level end-to-end web microservice generation from a README, with Pass@1, API Coverage and Deployment Success Rate; compares four open-source coding agents and three commercial IDEs across several models; also fine-tunes Qwen3-8B with a proposed GenesisAgent",
+   "p": "1-3, 6",
+   "ok": false,
+   "ai": "Proposes an evaluation method; secondary: Compares — RepoGenesis, a multilingual benchmark (106 repositories, Python and Java) for repository-level end-to-end web microservice generation from a README, with Pass@1, API Coverage and Deployment Success Rate; compares four open-source coding agents and three commercial IDEs across several models; also fine-tunes Qwen3-8B with a proposed GenesisAgent",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "N/A as SDD approach. Configurations compared: open-source coding agents DeepCode, MetaGPT, MS-Agent, Qwen-Agent; commercial IDEs Antigravity, Cursor, GitHub Copilot (agent/IDE versions not stated); GenesisAgent (authors' extension of MS-Agent) for trajectory collection and fine-tuning (GenesisAgent-8B)",
+   "p": "2, 6-7, 13-14, 17",
+   "ok": false,
+   "ai": "N/A as SDD approach. Configurations compared: open-source coding agents DeepCode, MetaGPT, MS-Agent, Qwen-Agent; commercial IDEs Antigravity, Cursor, GitHub Copilot (agent/IDE versions not stated); GenesisAgent (authors' extension of MS-Agent) for trajectory collection and fine-tuning (GenesisAgent-8B)",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Benchmark input: a requirement document (README.md) specifying service functionality, API endpoints with input/output schemas, authentication, error handling, data models and operational constraints (ports, deployment), plus pom.xml (Java) or requirements.txt (Python); output: complete repository with source, configuration, dependency files and a start.sh startup script. Agent-internal artefacts noted: DeepCode's initial_plan.txt",
+   "p": "3, 12-13",
+   "ok": false,
+   "ai": "Benchmark input: a requirement document (README.md) specifying service functionality, API endpoints with input/output schemas, authentication, error handling, data models and operational constraints (ports, deployment), plus pom.xml (Java) or requirements.txt (Python); output: complete repository with source, configuration, dependency files and a start.sh startup script. Agent-internal artefacts noted: DeepCode's initial_plan.txt",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (benchmark task: README -> repository generation -> sandboxed post-generation evaluation of deployment, API coverage and black-box tests). Agent prompts ask to analyse the README, design the structure, implement all files and write start.sh; MetaGPT run with n_round=5 and code_review=True",
+   "p": "3-4, 14-15",
+   "ok": false,
+   "ai": "N/A (benchmark task: README -> repository generation -> sandboxed post-generation evaluation of deployment, API coverage and black-box tests). Agent prompts ask to analyse the README, design the structure, implement all files and write start.sh; MetaGPT run with n_round=5 and code_review=True",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "None during generation: when an IDE asked for clarification, the uniform reply 'Please decide on your own' was given. Human review only in benchmark construction (human-authored requirements; Area Chair in the review-rebuttal QA of test cases)",
+   "p": "4-5, 21",
+   "ok": false,
+   "ai": "None during generation: when an IDE asked for clarification, the uniform reply 'Please decide on your own' was given. Human review only in benchmark construction (human-authored requirements; Area Chair in the review-rebuttal QA of test cases)",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach; agents and IDEs run end-to-end from a README specification)",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A (no SDD approach; agents and IDEs run end-to-end from a README specification)",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of agents generating a repository from a README requirement document; authors do not use SDD terms)",
+   "p": "—",
+   "ok": false,
+   "ai": "Not classifiable (benchmark of agents generating a repository from a README requirement document; authors do not use SDD terms)",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "New project: 'Zero2One' generation of a complete web microservice repository from scratch from a README",
+   "p": "1, 3, 12",
+   "ok": false,
+   "ai": "New project: 'Zero2One' generation of a complete web microservice repository from scratch from a README",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "106 repositories (30 Verified for evaluation: 6 real-world GitHub + 24 expert-supervised; 76 Train: 44 real-world + 32 expert-supervised); 1,258 API endpoints and 2,335 test cases in total; Verified: 294 APIs, 805 tests; difficulty 6 Easy, 16 Medium, 8 Hard",
+   "p": "1, 3, 5",
+   "ok": false,
+   "ai": "106 repositories (30 Verified for evaluation: 6 real-world GitHub + 24 expert-supervised; 76 Train: 44 real-world + 32 expert-supervised); 1,258 API endpoints and 2,335 test cases in total; Verified: 294 APIs, 805 tests; difficulty 6 Easy, 16 Medium, 8 Hard",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Web microservices (RESTful APIs) across 18 domains (e.g., auth and CRUD, gaming backends, file management, CMS, chat, scheduling, task management) and 11 frameworks (Flask, FastAPI, Django REST, Eve, Synapse, Javalin, Micronaut, Quarkus, Spark, Spring Boot)",
+   "p": "1, 3",
+   "ok": false,
+   "ai": "Web microservices (RESTful APIs) across 18 domains (e.g., auth and CRUD, gaming backends, file management, CMS, chat, scheduling, task management) and 11 frameworks (Flask, FastAPI, Django REST, Eve, Synapse, Javalin, Micronaut, Quarkus, Spark, Spring Boot)",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human participants in generation). Benchmark construction: two senior researchers authored requirement documents; Area Chair a senior code-generation PhD researcher; 2 PhD annotators with at least three years of coding experience",
+   "p": "4-5, 26",
+   "ok": false,
+   "ai": "N/A (no human participants in generation). Benchmark construction: two senior researchers authored requirement documents; Area Chair a senior code-generation PhD researcher; 2 PhD annotators with at least three years of coding experience",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None (no tokens, time or money reported per configuration; agent inference via Azure API over about two weeks)",
+   "p": "20",
+   "ok": false,
+   "ai": "None (no tokens, time or money reported per configuration; agent inference via Azure API over about two weeks)",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Pass@1 (repository passes all black-box test cases; unbiased estimator of Kulal et al., n=10, k<=10); API Coverage (share of README endpoints implemented, by static analysis of routing signatures); Deployment Success Rate (repository installs, initialises and starts without errors)",
+   "p": "3, 6, 13, 16-17, 20",
+   "ok": false,
+   "ai": "Pass@1 (repository passes all black-box test cases; unbiased estimator of Kulal et al., n=10, k<=10); API Coverage (share of README endpoints implemented, by static analysis of routing signatures); Deployment Success Rate (repository installs, initialises and starts without errors)",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (maintainability, readability and design not measured; listed as limitation)",
+   "p": "9",
+   "ok": false,
+   "ai": "None (maintainability, readability and design not measured; listed as limitation)",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Error analysis of critical deficiencies: cross-file consistency 50.2%, architectural coherence 26.0%, dependency management 23.8% (277 failures); DSR by language and by Java framework; Pass@1 by difficulty level; test-suite quality scores and inter-annotator agreement (Krippendorff's alpha 0.69, Spearman rho 0.61)",
+   "p": "2, 5, 8, 20",
+   "ok": false,
+   "ai": "Error analysis of critical deficiencies: cross-file consistency 50.2%, architectural coherence 26.0%, dependency management 23.8% (277 failures); DSR by language and by Java framework; Pass@1 by difficulty level; test-suite quality scores and inter-annotator agreement (Krippendorff's alpha 0.69, Spearman rho 0.61)",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: generated repositories deployed in sandboxed fresh conda environments (Ubuntu 20.04, Python 3.9), start.sh with 10-s warm-up (30-s timeout for Java build), black-box tests with 5-min limit per repository; AC by regex endpoint extraction from README and static detection of framework routing signatures. Manual: error categorisation of failures; test QA by three LLM reviewers with a human Area Chair",
+   "p": "3-5, 17, 20-21",
+   "ok": false,
+   "ai": "Automatic: generated repositories deployed in sandboxed fresh conda environments (Ubuntu 20.04, Python 3.9), start.sh with 10-s warm-up (30-s timeout for Java build), black-box tests with 5-min limit per repository; AC by regex endpoint extraction from README and static detection of framework routing signatures. Manual: error categorisation of failures; test QA by three LLM reviewers with a human Area Chair",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "RepoGenesis (Verified); Pass@1 Python / Java; DSR and AC Python / Java. No success criterion stated by the authors for any configuration; quality and cost verdicts: no criterion stated by the authors. (1) DeepCode + GPT-5.1: 0.81% / 0.00%; DSR 4.55% / 0.00%; AC 26.96% / 0.00%. (2) DeepCode + Claude Sonnet 4.5: 1.95% / 0.85%; DSR 16.50% / 28.50%; AC 36.00% / 10.50%. (3) DeepCode + Qwen3-30B: 0.00% / 0.00%; DSR 0.00% / 0.00%; AC 12.00% / 1.50%. (4) MS-Agent + GPT-5.1: 7.83% / 4.76%; DSR 18.18% / 37.50%; AC 65.22% / 47.41%. (5) MS-Agent + Claude: 9.50% / 5.95%; DSR 12.00% / 16.00%; AC 69.00% / 66.50%. (6) MS-Agent + Qwen3-30B: 3.56% / 1.25%; DSR 2.27% / 10.00%; AC 55.00% / 15.50%. (7) MetaGPT + GPT-5.1: 1.46% / 1.14%; DSR 4.55% / 62.50%; AC 70.43% / 68.10%. (8) MetaGPT + Claude: 2.85% / 2.10%; DSR 13.00% / 54.00%; AC 73.04% / 74.14%. (9) MetaGPT + Qwen3-30B: 0.15% / 0.00%; DSR 0.00% / 0.00%; AC 60.00% / 40.00%. (10) Qwen-Agent + GPT-5.1: 10.89% / 6.29%; DSR 13.64% / 25.00%; AC 37.39% / 41.38%. (11) Qwen-Agent + Claude: 12.65% / 7.80%; DSR 17.00% / 28.00%; AC 60.50% / 60.00%. (12) Qwen-Agent + Qwen3-30B: 0.35% / 4.12%; DSR 2.27% / 7.50%; AC 50.00% / 35.00%. (13) Antigravity + Claude: 19.17% / 17.82%; DSR 13.64% / 50.00%; AC 60.00% / 27.59%. (14) Cursor + Claude: 22.15% / 20.10%; DSR 68.18% / 75.00%; AC 73.91% / 68.97%. (15) Copilot + Claude: 23.67% / 21.45%; DSR 95.45% / 62.50%; AC 69.57% / 68.10%. Appendix K adds GPT-5 mini, Claude Haiku 4.5, Qwen3-Coder-30B for the agents and other IDE models (e.g., Copilot + GPT-5 mini DSR 100% Java / 90.91% Python; Cursor + GPT-4.1 0% DSR, 'phantom generation'). (16) Fine-tuning (Table 8, values rebuilt from the jumbled table, see Notes), DSR / AC / Pass@1: GenesisAgent-8B (fine-tuned Qwen3-8B) Java 37.12% / 46.55% / 1.69%, Python 30.15% / 63.42% / 4.38%; base Qwen3-8B Java 0.00% / 16.38% / 0.00%, Python 4.55% / 30.43% / 0.00%; GPT-5 mini Java 25.00% / 17.24% / 1.71%, Python 4.55% / 60.87% / 4.46%. Authors: performance 'comparable to GPT-5 mini'; no criterion stated by the authors",
+   "p": "6-8, 16, 21-22",
+   "ok": false,
+   "ai": "RepoGenesis (Verified); Pass@1 Python / Java; DSR and AC Python / Java. No success criterion stated by the authors for any configuration; quality and cost verdicts: no criterion stated by the authors. (1) DeepCode + GPT-5.1: 0.81% / 0.00%; DSR 4.55% / 0.00%; AC 26.96% / 0.00%. (2) DeepCode + Claude Sonnet 4.5: 1.95% / 0.85%; DSR 16.50% / 28.50%; AC 36.00% / 10.50%. (3) DeepCode + Qwen3-30B: 0.00% / 0.00%; DSR 0.00% / 0.00%; AC 12.00% / 1.50%. (4) MS-Agent + GPT-5.1: 7.83% / 4.76%; DSR 18.18% / 37.50%; AC 65.22% / 47.41%. (5) MS-Agent + Claude: 9.50% / 5.95%; DSR 12.00% / 16.00%; AC 69.00% / 66.50%. (6) MS-Agent + Qwen3-30B: 3.56% / 1.25%; DSR 2.27% / 10.00%; AC 55.00% / 15.50%. (7) MetaGPT + GPT-5.1: 1.46% / 1.14%; DSR 4.55% / 62.50%; AC 70.43% / 68.10%. (8) MetaGPT + Claude: 2.85% / 2.10%; DSR 13.00% / 54.00%; AC 73.04% / 74.14%. (9) MetaGPT + Qwen3-30B: 0.15% / 0.00%; DSR 0.00% / 0.00%; AC 60.00% / 40.00%. (10) Qwen-Agent + GPT-5.1: 10.89% / 6.29%; DSR 13.64% / 25.00%; AC 37.39% / 41.38%. (11) Qwen-Agent + Claude: 12.65% / 7.80%; DSR 17.00% / 28.00%; AC 60.50% / 60.00%. (12) Qwen-Agent + Qwen3-30B: 0.35% / 4.12%; DSR 2.27% / 7.50%; AC 50.00% / 35.00%. (13) Antigravity + Claude: 19.17% / 17.82%; DSR 13.64% / 50.00%; AC 60.00% / 27.59%. (14) Cursor + Claude: 22.15% / 20.10%; DSR 68.18% / 75.00%; AC 73.91% / 68.97%. (15) Copilot + Claude: 23.67% / 21.45%; DSR 95.45% / 62.50%; AC 69.57% / 68.10%. Appendix K adds GPT-5 mini, Claude Haiku 4.5, Qwen3-Coder-30B for the agents and other IDE models (e.g., Copilot + GPT-5 mini DSR 100% Java / 90.91% Python; Cursor + GPT-4.1 0% DSR, 'phantom generation'). (16) Fine-tuning (Table 8, values rebuilt from the jumbled table, see Notes), DSR / AC / Pass@1: GenesisAgent-8B (fine-tuned Qwen3-8B) Java 37.12% / 46.55% / 1.69%, Python 30.15% / 63.42% / 4.38%; base Qwen3-8B Java 0.00% / 16.38% / 0.00%, Python 4.55% / 30.43% / 0.00%; GPT-5 mini Java 25.00% / 17.24% / 1.71%, Python 4.55% / 60.87% / 4.46%. Authors: performance 'comparable to GPT-5 mini'; no criterion stated by the authors",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Task set: 30 Verified repositories (Python and Java); configurations: 4 open-source agents x models (main text GPT-5.1, Claude Sonnet 4.5, Qwen3-30B; appendix also GPT-5 mini, Claude Haiku 4.5, Qwen3-Coder-30B) and 3 commercial IDEs with their officially supported models (default configurations); baseline: none (comparison across agents/models; Qwen3-8B as base for the fine-tuning). Held constant: README input, standardised system prompt across open-source agents, IDE prompt, evaluation harness and environment. Acceptance: black-box test suites from review-rebuttal QA. Repetitions: 'averaged across five independent runs' (Pass@k estimator uses n=10). Human intervention: none; uniform reply 'Please decide on your own' to IDE questions",
+   "p": "6, 14-16, 20-22",
+   "ok": false,
+   "ai": "Task set: 30 Verified repositories (Python and Java); configurations: 4 open-source agents x models (main text GPT-5.1, Claude Sonnet 4.5, Qwen3-30B; appendix also GPT-5 mini, Claude Haiku 4.5, Qwen3-Coder-30B) and 3 commercial IDEs with their officially supported models (default configurations); baseline: none (comparison across agents/models; Qwen3-8B as base for the fine-tuning). Held constant: README input, standardised system prompt across open-source agents, IDE prompt, evaluation harness and environment. Acceptance: black-box test suites from review-rebuttal QA. Repetitions: 'averaged across five independent runs' (Pass@k estimator uses n=10). Human intervention: none; uniform reply 'Please decide on your own' to IDE questions",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Commercial IDEs outperform open-source agents on Pass@1 (best Copilot + Claude 23.67% Python, 21.45% Java) and DSR; open-source agents such as MetaGPT reach comparable AC (up to 73-74%) but low DSR (AC-DSR gap); Claude Sonnet 4.5 is the strongest model across agents; Python Pass@1 generally above Java but Java DSR higher (41.67% vs 28.41%); sharp degradation with difficulty (e.g., Qwen-Agent + GPT-5.1 25.00% Easy to 4.86% Hard on Python). GenesisAgent-8B comparable to GPT-5 mini. No significance tests",
+   "p": "6-8, 22",
+   "ok": false,
+   "ai": "Commercial IDEs outperform open-source agents on Pass@1 (best Copilot + Claude 23.67% Python, 21.45% Java) and DSR; open-source agents such as MetaGPT reach comparable AC (up to 73-74%) but low DSR (AC-DSR gap); Claude Sonnet 4.5 is the strongest model across agents; Python Pass@1 generally above Java but Java DSR higher (41.67% vs 28.41%); sharp degradation with difficulty (e.g., Qwen-Agent + GPT-5.1 25.00% Easy to 4.86% Hard on Python). GenesisAgent-8B comparable to GPT-5 mini. No significance tests",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished configurations clearly on all three metrics and difficulty levels; repeatability addressed by averaging runs and the unbiased Pass@k estimator. Limitations of the method stated: idealised complete READMEs (no ambiguity), no maintainability metrics, only RESTful Python/Java microservices; Train split lacks human Area Chair; IDE model rosters differ, so 'underlying models may vary'",
+   "p": "5-6, 9",
+   "ok": false,
+   "ai": "Distinguished configurations clearly on all three metrics and difficulty levels; repeatability addressed by averaging runs and the unbiased Pass@k estimator. Limitations of the method stated: idealised complete READMEs (no ambiguity), no maintainability metrics, only RESTful Python/Java microservices; Train split lacks human Area Chair; IDE model rosters differ, so 'underlying models may vary'",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Microservice-specific scope (no event-driven, WebSocket, GraphQL, gRPC); only Python and Java; idealised requirement specifications leave requirements engineering and ambiguity to future work; tests do not capture maintainability, readability, modular design or idiomatic use. Train subset without human adjudication may underrepresent hard cases. Future work: more languages (Go) and architectures, code-quality metrics, agent architectures that close the AC-DSR gap",
+   "p": "5-6, 9",
+   "ok": false,
+   "ai": "Microservice-specific scope (no event-driven, WebSocket, GraphQL, gRPC); only Python and Java; idealised requirement specifications leave requirements engineering and ambiguity to future work; tests do not capture maintainability, readability, modular design or idiomatic use. Train subset without human adjudication may underrepresent hard cases. Future work: more languages (Go) and architectures, code-quality metrics, agent architectures that close the AC-DSR gap",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Reporting inconsistencies: (a) 'All results are averaged across five independent runs' (p. 6) vs n=10 samples per problem for Pass@k (p. 16); (b) real-world filtering 'yielded 9 repositories' (p. 4) but Verified has 6 and Train 44 real-world repositories; (c) experts 'author 97 requirement documents' (p. 4) vs 24 + 32 = 56 expert-supervised repositories; (d) '11 frameworks' vs Table 3 total '9 Stacks' for Verified; (e) J.2.1 mentions Copilot with GPT-4o, which is not in the model lists; (f) the snowball record's abstract names the fine-tuned model 'RepoGenesis-8B', the paper 'GenesisAgent-8B'. 80% of Verified repositories are expert-supervised with LLM-generated tests (Gemini 3 Pro). Table 8 (GenesisAgent-8B) rebuilt from the jumbled extracted text: the column order (Java DSR, AC, Pass@1; Python DSR, AC, Pass@1) was inferred from the token groups and the GPT-5 mini row matches MS-Agent + GPT-5 mini in the appendix tables (Java 25.00% / 17.24% / 1.71%, Python 4.55% / 60.87% / 4.46%). Benchmark released at https://github.com/pzy2000/RepoGenesis under MIT licence; prompts and agent configurations given in the appendix. Agent/IDE versions not stated. No pre-registration. Programming languages: Python, Java",
+   "p": "1, 3-6, 16, 21-23",
+   "ok": false,
+   "ai": "Reporting inconsistencies: (a) 'All results are averaged across five independent runs' (p. 6) vs n=10 samples per problem for Pass@k (p. 16); (b) real-world filtering 'yielded 9 repositories' (p. 4) but Verified has 6 and Train 44 real-world repositories; (c) experts 'author 97 requirement documents' (p. 4) vs 24 + 32 = 56 expert-supervised repositories; (d) '11 frameworks' vs Table 3 total '9 Stacks' for Verified; (e) J.2.1 mentions Copilot with GPT-4o, which is not in the model lists; (f) the snowball record's abstract names the fine-tuned model 'RepoGenesis-8B', the paper 'GenesisAgent-8B'. 80% of Verified repositories are expert-supervised with LLM-generated tests (Gemini 3 Pro). Table 8 (GenesisAgent-8B) rebuilt from the jumbled extracted text: the column order (Java DSR, AC, Pass@1; Python DSR, AC, Pass@1) was inferred from the token groups and the GPT-5 mini row matches MS-Agent + GPT-5 mini in the appendix tables (Java 25.00% / 17.24% / 1.71%, Python 4.55% / 60.87% / 4.46%). Benchmark released at https://github.com/pzy2000/RepoGenesis under MIT licence; prompts and agent configurations given in the appendix. Agent/IDE versions not stated. No pre-registration. Programming languages: Python, Java",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim stated (benchmark for repository-level microservice generation) with explicit contributions",
+   "p": "1-3",
+   "ok": false,
+   "ai": "Yes (1): aim stated (benchmark for repository-level microservice generation) with explicit contributions",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): benchmark construction, QA process, metrics, prompts, agent configurations and environment described in detail, with benchmark released",
+   "p": "3-6, 13-21",
+   "ok": false,
+   "ai": "Yes (1): benchmark construction, QA process, metrics, prompts, agent configurations and environment described in detail, with benchmark released",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models identified (GPT-5.1, GPT-5 mini, claude-sonnet-4.5, claude-haiku-4.5, Qwen3-30B-A3B-Instruct-2507, Qwen3-Coder-30B-A3B-Instruct), but agent frameworks and IDEs (Cursor, Copilot, Antigravity) have no versions, and IDE models 'may vary due to platform-specific availability'",
+   "p": "6, 22-23",
+   "ok": false,
+   "ai": "Partly (0.5): models identified (GPT-5.1, GPT-5 mini, claude-sonnet-4.5, claude-haiku-4.5, Qwen3-30B-A3B-Instruct-2507, Qwen3-Coder-30B-A3B-Instruct), but agent frameworks and IDEs (Cursor, Copilot, Antigravity) have no versions, and IDE models 'may vary due to platform-specific availability'",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): tasks described (Table 3, statistics, data format) and benchmark publicly released",
+   "p": "1, 3, 17",
+   "ok": false,
+   "ai": "Yes (1): tasks described (Table 3, statistics, data format) and benchmark publicly released",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): black-box test suites and deployment checks as independent criteria; test quality controlled by review-rebuttal QA with human Area Chair (though tests are LLM-generated)",
+   "p": "3-5",
+   "ok": false,
+   "ai": "Yes (1): black-box test suites and deployment checks as independent criteria; test quality controlled by review-rebuttal QA with human Area Chair (though tests are LLM-generated)",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics (Pass@1, AC, DSR) formally defined, but no cost metric (tokens, time, money)",
+   "p": "13, 16-17",
+   "ok": false,
+   "ai": "Partly (0.5): quality metrics (Pass@1, AC, DSR) formally defined, but no cost metric (tokens, time, money)",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): all agent/IDE/model configurations evaluated under the same benchmark, prompts and harness; base Qwen3-8B as baseline for the fine-tuned model",
+   "p": "6, 14-16",
+   "ok": false,
+   "ai": "Yes (1): all agent/IDE/model configurations evaluated under the same benchmark, prompts and harness; base Qwen3-8B as baseline for the fine-tuned model",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): results averaged across independent runs and unbiased Pass@k estimator, but no variance reported and no statistical tests of differences",
+   "p": "6, 16",
+   "ok": false,
+   "ai": "Partly (0.5): results averaged across independent runs and unbiased Pass@k estimator, but no variance reported and no statistical tests of differences",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the results, including the low Pass@1 of all systems and the AC-DSR gap",
+   "p": "8",
+   "ok": false,
+   "ai": "Yes (1): conclusions follow from the results, including the low Pass@1 of all systems and the AC-DSR gap",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): dedicated Limitations section plus discussion of Train-split reliability",
+   "p": "5-6, 9",
+   "ok": false,
+   "ai": "Yes (1): dedicated Limitations section plus discussion of Train-split reliability",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ACL 2026 main conference long paper",
+   "p": "1",
+   "ok": false,
+   "ai": "Yes (1): ACL 2026 main conference long paper",
+   "changed": false
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): most authors are from Microsoft, which owns GitHub Copilot (the best-performing system), and the authors created GenesisAgent; the other agents, IDEs and models are independent of the authors",
+   "p": "1, 6-7",
+   "ok": false,
+   "ai": "Partly (0.5): most authors are from Microsoft, which owns GitHub Copilot (the best-performing system), and the authors created GenesisAgent; the other agents, IDEs and models are independent of the authors",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes a benchmark, not a development approach)",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A (proposes a benchmark, not a development approach)",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T08:52:58"
+}

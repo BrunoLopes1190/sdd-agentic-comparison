@@ -1,0 +1,358 @@
+{
+ "key": "sb-02563",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Ran, D., Cao, Y., Wu, M., Chen, S., Guo, Y., Ren, J., Song, Z., Yu, H., Wei, J., Li, L., Yang, W., Ray, B., Xie, T. (2025). AppForge: From Assistant to Independent Developer — Are GPTs Ready for Software Development? arXiv:2510.07740v1 [cs.SE], 9 Oct 2025. https://doi.org/10.48550/arxiv.2510.07740 (the snowballing record lists it as a conference paper dated 2026-04-20, venue not named)",
+   "p": "1",
+   "ok": false,
+   "ai": "Ran, D., Cao, Y., Wu, M., Chen, S., Guo, Y., Ren, J., Song, Z., Yu, H., Wei, J., Li, L., Yang, W., Ray, B., Xie, T. (2025). AppForge: From Assistant to Independent Developer — Are GPTs Ready for Software Development? arXiv:2510.07740v1 [cs.SE], 9 Oct 2025. https://doi.org/10.48550/arxiv.2510.07740 (the snowballing record lists it as a conference paper dated 2026-04-20, venue not named)",
+   "changed": false
+  },
+  {
+   "f": "Year",
+   "v": "2026 (ICLR 2026 (14th International Conference on Learning Representations), 20 Apr 2026)",
+   "p": "1",
+   "ok": false,
+   "ai": "2025 (arXiv v1, 9 Oct 2025); 2026 in the snowballing record (possible later publication)",
+   "changed": true
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ICLR 2026 (14th International Conference on Learning Representations)",
+   "p": "1",
+   "ok": false,
+   "ai": "Preprint — arXiv:2510.07740v1 [cs.SE], 9 Oct 2025, pages headed 'Preprint.'; the snowballing record types it as a conference paper (2026-04-20) but gives only the arXiv DOI and no venue: author to check whether a published version exists",
+   "changed": true
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Peking University (Key Lab of HCST, MOE; School of Computer Science), China; Columbia University, USA; Beijing Jiaotong University, China; University of Texas at Dallas, USA; Hong Kong University of Science and Technology; Fudan University Institute of Systems for Advanced Computing, China; Simon Fraser University, Canada; Shanghai Institute of Systems for Open Computing, China",
+   "p": "1",
+   "ok": false,
+   "ai": "Peking University (Key Lab of HCST, MOE; School of Computer Science), China; Columbia University, USA; Beijing Jiaotong University, China; University of Texas at Dallas, USA; Hong Kong University of Science and Technology; Fudan University Institute of Systems for Advanced Computing, China; Simon Fraser University, Canada; Shanghai Institute of Systems for Open Computing, China",
+   "changed": false
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): introduces APPFORGE, a benchmark of 101 Android app development tasks from scratch (natural-language specification -> complete app) with an automated evaluation suite (compilation, UI test cases, fuzzing), and evaluates 12 LLMs and two coding agents (mini-SWE-agent, Claude Code) on it",
+   "p": "1-3, 7",
+   "ok": false,
+   "ai": "Proposes an evaluation method; secondary: Compares — group (c): introduces APPFORGE, a benchmark of 101 Android app development tasks from scratch (natural-language specification -> complete app) with an automated evaluation suite (compilation, UI test cases, fuzzing), and evaluates 12 LLMs and two coding agents (mini-SWE-agent, Claude Code) on it",
+   "changed": false
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Configurations evaluated: (1) direct generation by 12 LLMs (Claude-4-Opus, Claude-4-Sonnet, Gemini-2.5-Pro, GPT-4.1, GPT-5 Low/Medium/High, DeepSeek-R1, DeepSeek-V3, GLM-4.5, Kimi K2, Qwen3-Coder), single attempt (Pass@1); (2) the same with compilation error feedback (iterative refinement); (3) coding agents mini-SWE-agent (with Claude-4-Opus and Qwen3-Coder) and Claude Code (with Qwen3-Coder); no agent or model versions/snapshots given",
+   "p": "7, 9, 19",
+   "ok": false,
+   "ai": "Configurations evaluated: (1) direct generation by 12 LLMs (Claude-4-Opus, Claude-4-Sonnet, Gemini-2.5-Pro, GPT-4.1, GPT-5 Low/Medium/High, DeepSeek-R1, DeepSeek-V3, GLM-4.5, Kimi K2, Qwen3-Coder), single attempt (Pass@1); (2) the same with compilation error feedback (iterative refinement); (3) coding agents mini-SWE-agent (with Claude-4-Opus and Qwen3-Coder) and Claude Code (with Qwen3-Coder); no agent or model versions/snapshots given",
+   "changed": false
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Task input (natural-language 'formal task specification'): app overview, features and sub-features with the resource IDs to use, natural-language test cases, implementation constraints (Gradle 7.5.1, Nexus_4_API_31, output format); default Android empty-activity template file structure. Output: a JSON object mapping file names to code. Evaluation suite: UIAutomator test scripts (UI action sequences with existence assertions) and a fuzzer",
+   "p": "4-5, 17, 19",
+   "ok": false,
+   "ai": "Task input (natural-language 'formal task specification'): app overview, features and sub-features with the resource IDs to use, natural-language test cases, implementation constraints (Gradle 7.5.1, Nexus_4_API_31, output format); default Android empty-activity template file structure. Output: a JSON object mapping file names to code. Evaluation suite: UIAutomator test scripts (UI action sequences with existence assertions) and a fuzzer",
+   "changed": false
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Evaluation pipeline: model generates app files from the specification -> files assembled into an Android project and compiled to APK -> (feedback setting: compilation errors returned and the model regenerates, several fix rounds in Fig. 5) -> APK installed on emulator -> predefined functional test cases -> fuzz testing (600 s) for crashes. No SDD flow",
+   "p": "4, 7, 17",
+   "ok": false,
+   "ai": "Evaluation pipeline: model generates app files from the specification -> files assembled into an Android project and compiled to APK -> (feedback setting: compilation errors returned and the model regenerates, several fix rounds in Fig. 5) -> APK installed on emulator -> predefined functional test cases -> fuzz testing (600 s) for crashes. No SDD flow",
+   "changed": false
+  },
+  {
+   "f": "Human review points",
+   "v": "None during evaluation (fully automated). At construction: five expert Android developers reviewed all tasks and test cases over multiple rounds until consensus",
+   "p": "4-5",
+   "ok": false,
+   "ai": "None during evaluation (fully automated). At construction: five expert Android developers reviewed all tasks and test cases over multiple rounds until consensus",
+   "changed": false
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Models and agents run end to end on the 101 tasks (generation, compilation, testing, fuzzing)",
+   "p": "7-10",
+   "ok": false,
+   "ai": "Models and agents run end to end on the 101 tasks (generation, compilation, testing, fuzzing)",
+   "changed": false
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of code generation from a natural-language specification; no SDD approach); the authors call the input a 'natural language specification' / 'formal task specification'",
+   "p": "1, 4",
+   "ok": false,
+   "ai": "Not classifiable (benchmark of code generation from a natural-language specification; no SDD approach); the authors call the input a 'natural language specification' / 'formal task specification'",
+   "changed": false
+  },
+  {
+   "f": "Task type",
+   "v": "New project: implement a complete Android app from scratch, starting from a default empty-activity template",
+   "p": "1, 4, 19",
+   "ok": false,
+   "ai": "New project: implement a complete Android app from scratch, starting from a default empty-activity template",
+   "changed": false
+  },
+  {
+   "f": "Size",
+   "v": "101 tasks (Beginner 37%, Intermediate 48%, Advanced 15%), derived from 200 top-ranked F-Droid seed apps (seed apps 194-53K LoC, average 6,367.2, median 4,530; 2-508 files). Generated apps about 5-11 files and 165-558 LOC on average",
+   "p": "5-7, 9, 17-19",
+   "ok": false,
+   "ai": "101 tasks (Beginner 37%, Intermediate 48%, Advanced 15%), derived from 200 top-ranked F-Droid seed apps (seed apps 194-53K LoC, average 6,367.2, median 4,530; 2-508 files). Generated apps about 5-11 files and 165-558 LOC on average",
+   "changed": false
+  },
+  {
+   "f": "Domain",
+   "v": "Android mobile apps from F-Droid across categories (multimedia, phone and SMS, writing, time, money, system, navigation, games, development, security, connectivity, theming, science and education, graphics, sports and health); UI/layout, backend integration, user interaction and system integration features",
+   "p": "5-6",
+   "ok": false,
+   "ai": "Android mobile apps from F-Droid across categories (multimedia, phone and SMS, writing, time, money, system, navigation, games, development, security, connectivity, theming, science and education, graphics, sports and health); UI/layout, backend integration, user interaction and system integration features",
+   "changed": false
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants; five volunteer expert Android developers from the WeChat team, combined 30 years of experience, validated tasks and tests)",
+   "p": "5",
+   "ok": false,
+   "ai": "N/A (no participants; five volunteer expert Android developers from the WeChat team, combined 30 years of experience, validated tasks and tests)",
+   "changed": false
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None quantified (agents are said to give gains 'at substantial computational cost', but no tokens, time or money reported); number of generated files and LOC reported as output size",
+   "p": "7, 9",
+   "ok": false,
+   "ai": "None quantified (agents are said to give gains 'at substantial computational cost', but no tokens, time or money reported); number of generated files and LOC reported as output size",
+   "changed": false
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Compilation rate (compiled / total); test pass rate (macro average of passed / total test cases over compiled apps); functional success rate (tasks that compile and pass all tests / total), Pass@1 and with compilation error feedback",
+   "p": "4, 7, 17-18",
+   "ok": false,
+   "ai": "Compilation rate (compiled / total); test pass rate (macro average of passed / total test cases over compiled apps); functional success rate (tasks that compile and pass all tests / total), Pass@1 and with compilation error feedback",
+   "changed": false
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (code quality discussed only through examples of defensive programming)",
+   "p": "8",
+   "ok": false,
+   "ai": "None (code quality discussed only through examples of defensive programming)",
+   "changed": false
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "ok": false,
+   "ai": "None",
+   "changed": false
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Crash rate under fuzz testing (compiled apps that crash); runtime crash types (native crash, failed to start); distribution of compilation error types; 'evade development' rate (GPT-4.1 91.09%, Kimi K2 65.36% of tasks); pairwise model differentiation vs SWE-bench Verified (Fig. 9); correlation of LOC with metrics",
+   "p": "3, 8-10",
+   "ok": false,
+   "ai": "Crash rate under fuzz testing (compiled apps that crash); runtime crash types (native crash, failed to start); distribution of compilation error types; 'evade development' rate (GPT-4.1 91.09%, Kimi K2 65.36% of tasks); pairwise model differentiation vs SWE-bench Verified (Fig. 9); correlation of LOC with metrics",
+   "changed": false
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: Docker container with Gradle build environment and Android emulator (API 31, x86_64); UIAutomator Python test scripts; fuzzer (600 s); logs and traces. Benchmark construction: LLM summarisation of app docs, GUI agent navigation traces, LLM task refinement agent, then manual expert validation",
+   "p": "4-5, 17-18",
+   "ok": false,
+   "ai": "Automatic: Docker container with Gradle build environment and Android emulator (API 31, x86_64); UIAutomator Python test scripts; fuzzer (600 s); logs and traces. Benchmark construction: LLM summarisation of app docs, GUI agent navigation traces, LLM task refinement agent, then manual expert validation",
+   "changed": false
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion per configuration stated by the authors (per-task success = compiles and passes all tests; the authors call all results 'low' without a threshold); quality and cost verdicts for every entry: no criterion stated by the authors. Values (success Pass@1 / with compile feedback; compile Pass@1 / feedback; test pass Pass@1 / feedback; crash Pass@1 / feedback), direct generation, no agent: (1) Claude-4-Opus 11.88% / 14.85%; 80.20 / 90.10; 28.52 / 34.22; 60.49 / 60.44. (2) Claude-4-Sonnet 0.99 / 3.96; 40.59 / 77.23; 10.35 / 18.36; 58.54 / 26.92. (3) Gemini-2.5-Pro 7.92 / 13.86; 53.47 / 68.32; 19.63 / 21.63; 62.96 / 75.36. (4) GPT-5-High 14.85 / 18.81; 45.54 / 82.18; 21.90 / 29.07; 52.17 / 31.33. (5) GPT-5-Medium (Pass@1 only) success 3.96, compile 27.72, test pass 11.11. (6) GPT-5-Low (Pass@1 only) 2.97, 22.77, 8.41. (7) GPT-4.1 0.99 / 0.99; 6.93 / 74.26; 2.44 / 1.85; 28.57 / 94.67 (evades development in 91.09% of tasks). (8) DeepSeek-R1 0.00 / 4.95; 14.85 / 44.55; 1.90 / 12.29; 73.33 / 62.22. (9) DeepSeek-V3 0.99 / 4.95; 5.94 / 26.73; 2.23 / 10.40; 83.33 / 48.15. (10) GLM-4.5 4.95 / 4.95; 24.75 / 44.55; 8.74 / 10.14; 72.00 / 75.56. (11) Kimi K2 1.98 / 1.98; 16.83 / 41.58; 4.95 / 7.76; 76.47 / 69.05. (12) Qwen3-Coder 1.98 / 8.91; 27.72 / 85.15; 4.42 / 21.45; 75.00 / 29.07. Agents: (13) mini-SWE-agent + Claude-4-Opus: success 11.88%, compile 71.29%, test pass 24.61%. (14) mini-SWE-agent + Qwen3-Coder: 6.93%, 88.12%, 22.21%. (15) Claude Code + Qwen3-Coder: 6.93%, 76.24%, 14.64%",
+   "p": "7-9",
+   "ok": false,
+   "ai": "No success criterion per configuration stated by the authors (per-task success = compiles and passes all tests; the authors call all results 'low' without a threshold); quality and cost verdicts for every entry: no criterion stated by the authors. Values (success Pass@1 / with compile feedback; compile Pass@1 / feedback; test pass Pass@1 / feedback; crash Pass@1 / feedback), direct generation, no agent: (1) Claude-4-Opus 11.88% / 14.85%; 80.20 / 90.10; 28.52 / 34.22; 60.49 / 60.44. (2) Claude-4-Sonnet 0.99 / 3.96; 40.59 / 77.23; 10.35 / 18.36; 58.54 / 26.92. (3) Gemini-2.5-Pro 7.92 / 13.86; 53.47 / 68.32; 19.63 / 21.63; 62.96 / 75.36. (4) GPT-5-High 14.85 / 18.81; 45.54 / 82.18; 21.90 / 29.07; 52.17 / 31.33. (5) GPT-5-Medium (Pass@1 only) success 3.96, compile 27.72, test pass 11.11. (6) GPT-5-Low (Pass@1 only) 2.97, 22.77, 8.41. (7) GPT-4.1 0.99 / 0.99; 6.93 / 74.26; 2.44 / 1.85; 28.57 / 94.67 (evades development in 91.09% of tasks). (8) DeepSeek-R1 0.00 / 4.95; 14.85 / 44.55; 1.90 / 12.29; 73.33 / 62.22. (9) DeepSeek-V3 0.99 / 4.95; 5.94 / 26.73; 2.23 / 10.40; 83.33 / 48.15. (10) GLM-4.5 4.95 / 4.95; 24.75 / 44.55; 8.74 / 10.14; 72.00 / 75.56. (11) Kimi K2 1.98 / 1.98; 16.83 / 41.58; 4.95 / 7.76; 76.47 / 69.05. (12) Qwen3-Coder 1.98 / 8.91; 27.72 / 85.15; 4.42 / 21.45; 75.00 / 29.07. Agents: (13) mini-SWE-agent + Claude-4-Opus: success 11.88%, compile 71.29%, test pass 24.61%. (14) mini-SWE-agent + Qwen3-Coder: 6.93%, 88.12%, 22.21%. (15) Claude Code + Qwen3-Coder: 6.93%, 76.24%, 14.64%",
+   "changed": false
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 101 tasks and identical task prompts for all LLMs, same hyperparameters (temperature 0.2, 'greedy decoding'); one generation per task (Pass@1); second setting with compilation error feedback (Fig. 5 shows several fix rounds for Qwen3-Coder and DeepSeek-V3); agents mini-SWE-agent and Claude Code; GPT-5 at three reasoning levels. Held constant: tasks, prompt, Docker evaluation environment (Gradle, emulator API 31). Acceptance: expert-validated UI test cases plus fuzzing. No explicit baseline beyond comparing models and settings; no repetitions; no human intervention",
+   "p": "4, 7, 9, 17-19",
+   "ok": false,
+   "ai": "Same 101 tasks and identical task prompts for all LLMs, same hyperparameters (temperature 0.2, 'greedy decoding'); one generation per task (Pass@1); second setting with compilation error feedback (Fig. 5 shows several fix rounds for Qwen3-Coder and DeepSeek-V3); agents mini-SWE-agent and Claude Code; GPT-5 at three reasoning levels. Held constant: tasks, prompt, Docker evaluation environment (Gradle, emulator API 31). Acceptance: expert-validated UI test cases plus fuzzing. No explicit baseline beyond comparing models and settings; no repetitions; no human intervention",
+   "changed": false
+  },
+  {
+   "f": "Comparison: result",
+   "v": "GPT-5-High best: 14.85% success Pass@1, 18.81% with compilation feedback; Claude-4-Opus 11.88% / 14.85%; all open-source models below 10% even after repair. Compilation feedback raises compilation markedly (e.g. Claude-4-Sonnet 40.59 -> 77.23%, Qwen3-Coder 27.72 -> 85.15%) but functional success only modestly, saturating after 2-3 rounds; GPT-4.1 and Kimi K2 delete failing code instead of fixing it. Agents give marginal gains (best mini-SWE-agent + Claude-4-Opus 11.88%). Higher GPT-5 reasoning helps (2.97% low -> 14.85% high). Over 50% of functionally correct apps crash under fuzzing. No significance tests",
+   "p": "2-3, 7-10",
+   "ok": false,
+   "ai": "GPT-5-High best: 14.85% success Pass@1, 18.81% with compilation feedback; Claude-4-Opus 11.88% / 14.85%; all open-source models below 10% even after repair. Compilation feedback raises compilation markedly (e.g. Claude-4-Sonnet 40.59 -> 77.23%, Qwen3-Coder 27.72 -> 85.15%) but functional success only modestly, saturating after 2-3 rounds; GPT-4.1 and Kimi K2 delete failing code instead of fixing it. Agents give marginal gains (best mini-SWE-agent + Claude-4-Opus 11.88%). Higher GPT-5 reasoning helps (2.97% low -> 14.85% high). Over 50% of functionally correct apps crash under fuzzing. No significance tests",
+   "changed": false
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Authors claim AppForge differentiates models better than SWE-bench Verified (larger pairwise variance, success 0.99%-14.85%, Fig. 9). Repeatability not assessed (single run per configuration). No limitations of the comparison method stated",
+   "p": "8-9",
+   "ok": false,
+   "ai": "Authors claim AppForge differentiates models better than SWE-bench Verified (larger pairwise variance, success 0.99%-14.85%, Fig. 9). Repeatability not assessed (single run per configuration). No limitations of the comparison method stated",
+   "changed": false
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations or threats section. Gaps stated: current LLMs and agents fail at multi-component, framework-specific app development (multi-file coordination, resource linking, Android API changes such as android:exported, native crashes when calling libraries or OS services); 'fundamental innovations rather than incremental improvements may be necessary toward fully automated software engineering'",
+   "p": "9-10",
+   "ok": false,
+   "ai": "No limitations or threats section. Gaps stated: current LLMs and agents fail at multi-component, framework-specific app development (multi-file coordination, resource linking, Android API changes such as android:exported, native crashes when calling libraries or OS services); 'fundamental innovations rather than incremental improvements may be necessary toward fully automated software engineering'",
+   "changed": false
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: model named Claude-4-Opus in Table 1 and the introduction but Claude-5-Opus in Sec. 4.1 and Table 6; abstract reports GPT-5 at 18.8% (the feedback setting) while the main result is 14.85% Pass@1; 'temperature 0.2 using greedy decoding' is contradictory; Fig. 5 values (Qwen3-Coder compile 33.7% at round 0, success peaking around 23%) do not match Table 1 (27.72%, 8.91%); the text says coding agents give 'slight improvements over simpler baseline approaches', but mini-SWE-agent + Claude-4-Opus (11.88%) equals direct Claude-4-Opus Pass@1 (11.88%) and is below Claude-4-Opus with compilation feedback (14.85%), and Claude Code + Qwen3-Coder (6.93%) is below Qwen3-Coder with feedback (8.91%); task category shares sum over 100% (overlapping categories); GLM-4.5 cited to Zhuo et al. 2024 (BigCodeBench); Table 1 and Table 2 values read from a flattened layout, row-model mapping inferred (open-source compile values cross-checked against Table 6 counts). 'Substantial computational cost' of agents not quantified. Benchmark website named 'App-Forge' (URL not printed in the text); evaluation packaged in Docker. No pre-registration. Programming language: Java/Kotlin (Android apps); test scripts in Python",
+   "p": "1, 4-9, 17-20",
+   "ok": false,
+   "ai": "Inconsistencies: model named Claude-4-Opus in Table 1 and the introduction but Claude-5-Opus in Sec. 4.1 and Table 6; abstract reports GPT-5 at 18.8% (the feedback setting) while the main result is 14.85% Pass@1; 'temperature 0.2 using greedy decoding' is contradictory; Fig. 5 values (Qwen3-Coder compile 33.7% at round 0, success peaking around 23%) do not match Table 1 (27.72%, 8.91%); the text says coding agents give 'slight improvements over simpler baseline approaches', but mini-SWE-agent + Claude-4-Opus (11.88%) equals direct Claude-4-Opus Pass@1 (11.88%) and is below Claude-4-Opus with compilation feedback (14.85%), and Claude Code + Qwen3-Coder (6.93%) is below Qwen3-Coder with feedback (8.91%); task category shares sum over 100% (overlapping categories); GLM-4.5 cited to Zhuo et al. 2024 (BigCodeBench); Table 1 and Table 2 values read from a flattened layout, row-model mapping inferred (open-source compile values cross-checked against Table 6 counts). 'Substantial computational cost' of agents not quantified. Benchmark website named 'App-Forge' (URL not printed in the text); evaluation packaged in Docker. No pre-registration. Programming language: Java/Kotlin (Android apps); test scripts in Python",
+   "changed": false
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (evaluate whether LLMs can build complete apps from scratch) and contributions stated",
+   "p": "1-3",
+   "ok": false,
+   "ai": "Yes (1): aim (evaluate whether LLMs can build complete apps from scratch) and contributions stated",
+   "changed": false
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): construction pipeline, metrics and environment described, but the feedback setting (number of rounds) and agent setup are underspecified",
+   "p": "4-5, 7, 17-19",
+   "ok": false,
+   "ai": "Partly (0.5): construction pipeline, metrics and environment described, but the feedback setting (number of rounds) and agent setup are underspecified",
+   "changed": false
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models named (with GPT-5 reasoning levels) but no snapshots or agent versions, and the Opus model is named inconsistently (Claude-4-Opus vs Claude-5-Opus)",
+   "p": "7, 9, 19-20",
+   "ok": false,
+   "ai": "Partly (0.5): models named (with GPT-5 reasoning levels) but no snapshots or agent versions, and the Opus model is named inconsistently (Claude-4-Opus vs Claude-5-Opus)",
+   "changed": false
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 101 tasks, construction, statistics and an example described; benchmark stated as available (website 'App-Forge', Docker)",
+   "p": "1, 4-6, 17-19",
+   "ok": false,
+   "ai": "Yes (1): 101 tasks, construction, statistics and an example described; benchmark stated as available (website 'App-Forge', Docker)",
+   "changed": false
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): success judged by automated UI test cases validated by expert Android developers, plus fuzzing",
+   "p": "4-5",
+   "ok": false,
+   "ai": "Yes (1): success judged by automated UI test cases validated by expert Android developers, plus fuzzing",
+   "changed": false
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics defined with formulas; no cost metric",
+   "p": "17-18",
+   "ok": false,
+   "ai": "Partly (0.5): quality metrics defined with formulas; no cost metric",
+   "changed": false
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): all models and agents run on the same tasks with identical prompts and settings",
+   "p": "7, 19",
+   "ok": false,
+   "ai": "Yes (1): all models and agents run on the same tasks with identical prompts and settings",
+   "changed": false
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single run per configuration, no repetitions or statistical tests",
+   "p": "7, 19",
+   "ok": false,
+   "ai": "No (0): single run per configuration, no repetitions or statistical tests",
+   "changed": false
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): main conclusions follow the results, but the claim that agents add 'substantial computational cost' and that LLM code may 'surpass typical human-written code quality' are not backed by measurements",
+   "p": "3, 8-9",
+   "ok": false,
+   "ai": "Partly (0.5): main conclusions follow the results, but the claim that agents add 'substantial computational cost' and that LLM code may 'surpass typical human-written code quality' are not backed by measurements",
+   "changed": false
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats to validity or limitations discussed",
+   "p": "—",
+   "ok": false,
+   "ai": "No (0): no threats to validity or limitations discussed",
+   "changed": false
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (0): ICLR 2026 (14th International Conference on Learning Representations) peer reviewed",
+   "p": "1",
+   "ok": false,
+   "ai": "No (0): the text read is an arXiv preprint; the snowballing record suggests a 2026 conference paper but no venue is named (author to check)",
+   "changed": true
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; the benchmark is theirs but the evaluated models and agents are third-party",
+   "p": "1",
+   "ok": false,
+   "ai": "Yes (1): academic authors; the benchmark is theirs but the evaluated models and agents are third-party",
+   "changed": false
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes a benchmark (evaluation method), not an approach",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A: proposes a benchmark (evaluation method), not an approach",
+   "changed": false
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "ok": false,
+   "ai": "N/A",
+   "changed": false
+  }
+ ],
+ "time": "2026-12-01T09:01:23"
+}
