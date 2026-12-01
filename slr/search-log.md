@@ -236,7 +236,7 @@ Pass by priority group: 2 or more links 238 of 856, forward 169 of 787, rest 149
 | Changed after seeing the AI suggestion | 0 |
 | Blind decision equal to the AI majority | 123 of 140 |
 
-## PRISMA 2020 (final, 2026-12-01)
+## PRISMA 2020 (final, 2026-12-01; updated the same day for 2 EC4 duplicates)
 
 Counted by `python slr/prisma.py` from the decision files (last decision per record); figure `doc/figures/prisma.svg` and `prisma.png` (rendered with Edge headless, command in the script). Snowballing records excluded by the AI pre-filter and the AI full-text filter are shown as removed or excluded by an automation tool, with their blind samples (protocol §4.2 step 8).
 
@@ -249,6 +249,8 @@ Counted by `python slr/prisma.py` from the decision files (last decision per rec
 | Reports sought for retrieval | 328 | 521 |
 | Reports not retrieved | 1 | 63 |
 | Reports assessed for eligibility | 327 | 458 |
-| Reports excluded | 81 (EC6 48, IC1 11, EC3 10, EC5 9, EC4 2, EC1 1) | 363 (IC1 202, EC6 94, EC5 34, EC3 16, EC1 13, EC2 2, EC4 1, IC3 1): by the AI full-text filter 318, by the author 45 (blind sample of 30 AI-excluded: 0 included) |
-| Studies included | 246 | 95 |
-| **Total studies included** | **341** | |
+| Reports excluded | 81 (EC6 48, IC1 11, EC3 10, EC5 9, EC4 2, EC1 1) | 365 (IC1 202, EC6 94, EC5 34, EC3 16, EC1 13, EC4 3, EC2 2, IC3 1): by the AI full-text filter 318, by the author 47 (blind sample of 30 AI-excluded: 0 included) |
+| Studies included | 246 | 93 |
+| **Total studies included** | **339** | |
+
+Update (1 Dec, author): two snowballing includes were duplicates of database includes and are excluded as EC4: sb-00425 (same arXiv 2603.24755v2 as rayyan-800486172, SlopCodeBench) and sb-03370 (arXiv version of rayyan-800486810, published at ACM REP 2026). Their extractions moved to `slr/extraction/excluded/`.

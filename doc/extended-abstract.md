@@ -65,7 +65,7 @@ IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 
 Included are studies on SDD or context files with coding agents, or on project-level agent evaluation; single-function generation and agent-free formal specification are excluded.
 
 Of 2131 records, 1858 remained after deduplication, 328 reached full text and 246 were included.
-One iteration of backward and forward snowballing found 4364 new records and added 95 studies, so 341 studies were included (Figure 1).
+One iteration of backward and forward snowballing found 4364 new records and added 93 studies, so 339 studies were included (Figure 1).
 In snowballing, an AI majority vote pre-filtered titles and full texts; a blind random sample of each AI exclusion set was read, and none was included.
 The author assessed the quality of every included study and extracted it from an AI draft; two independent AI checks then flagged fields for the author to decide.
 
