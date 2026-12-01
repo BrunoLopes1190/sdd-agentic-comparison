@@ -1,0 +1,225 @@
+{
+ "key": "sb-02535",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Wang, Y., Fang, R., Yu, W., Wei, X., Gu, T., Yang, D., Zhang, H., Liu, D., Li, H., & Bai, S. (2026). RefCraft: Benchmarking Visual-Reference-Conditioned Agentic Generation through Web Development. arXiv:2610.26826v2 [cs.CL], 4 Nov 2026 (preprint under review)",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.26826v2 [cs.CL], 'Preprint Under Review'; no published venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "MMLab, CUHK; Alibaba Token Foundry; The Chinese University of Hong Kong; Fudan University; The University of Sydney. Mixed academia and industry (Alibaba; first author's work done during an internship at Alibaba; corresponding author Shuai Bai at Alibaba)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — RefCraft, a benchmark of 300 multimodal webpage-development tasks (natural-language instruction plus screenshots of one to five reference webpages) with verified keypoints and dual-track (programmatic and VLM) judging; evaluation of nine frontier (M)LLMs as coding agents in a shared OpenCode harness, with reference and inspection ablations, human-agreement study, judge and harness sensitivity",
+   "p": "1-3, 6-9, 15-19"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Coding agents: nine models in OpenCode v1.18.25 (GPT-6 Astra, Qwen3.8-Max, Grok 4.6, Kimi K3, Claude Fable 5, GLM-5.3, DeepSeek-V4-Pro, Seed2.1 Pro, Gemini 3.1 Pro), high reasoning effort, 100-turn cap; inspect-and-iterate workflow (draft -> screenshot -> compare -> fix). Cross-harness sample: Claude Code and Codex (no versions) with GPT-6 Astra and Kimi K3",
+   "p": "7, 19, 22"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Task inputs: natural-language user request (prose, casual message, requirement list or structured PRD with acceptance criteria) plus ordered reference screenshots; hidden evaluation keypoints derived from a reference-use specification (copy, adapt, invert, specify, ignore per visual dimension). Output: a single self-contained index.html",
+   "p": "4-5, 21-22"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Agent: receives request, references and environment brief -> builds the page -> renders and inspects via a Playwright helper at three widths -> revises -> submits index.html. Benchmark construction: reference pool curation -> controllable query synthesis (specification-first) -> verifiable keypoint construction and review",
+   "p": "3-6, 22"
+  },
+  {
+   "f": "Human review points",
+   "v": "None during agent runs (autonomous). In benchmark construction, ten web-development experts review and revise the keypoints",
+   "p": "5, 26"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); models run end-to-end as coding agents on all 300 tasks",
+   "p": "6-7"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of coding agents; the authors call their query synthesis a 'specification-first approach', but it describes benchmark construction, not the agent's development flow)",
+   "p": "5"
+  },
+  {
+   "f": "Task type",
+   "v": "New project (generate a new webpage from scratch, conditioned on references)",
+   "p": "4, 6"
+  },
+  {
+   "f": "Size",
+   "v": "300 tasks; 8 domains, 40 subdomains, 186 webpage types; 1-5 references per task (534 distinct pages, 972 reference assignments, 3,491 frames) from a 744-page pool; 151 English and 149 Chinese requests; 12,082 score-bearing criteria (10,542 VLM, 1,540 programmatic)",
+   "p": "15-16, 22"
+  },
+  {
+   "f": "Domain",
+   "v": "Web front-end development (content/media, commerce, organizations, branding, events/community, data/monitoring, tools/apps, personal/portfolio)",
+   "p": "15-16"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no developers; ten web-development experts as keypoint reviewers and human evaluators)",
+   "p": "5, 9"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Total tokens per task from API usage reports (input, cache-read, cache-write, output, reasoning), mean agent turns, tool calls per task; no money or time",
+   "p": "7-8"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Overall task score S = min{B, C, R} (or min{B, C} when R undefined); base keypoint score B (mean of normalised keypoint scores); core-function score C (minimum completion rate across core goals, including renderability); reference-following score R",
+   "p": "6-7"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Scores by visual dimension and requirement type, by domain and evidence source; pairwise win/tie/loss rates; human-evaluator agreement (Krippendorff alpha, weighted Cohen kappa, Pearson r); rank correlation with the Arena.AI Image-to-Webdev leaderboard (Spearman 0.89); unresolved cases under protocol ablations",
+   "p": "8-9, 15-18"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: Playwright/Chromium evidence collection (keypoint-guided action planner, measurements at 1280/768/390 px, stress fixtures); programmatic judge (binary) and VLM judge Gemini 3.1 Pro (0-3 rubric, expected/observed/deviation) on evidence, not HTML or solver identity; tokens from API usage. Keypoints generated by Claude Opus 5 and reviewed by GPT-5.6 Sol, then revised by ten experts. Manual: ten experts independently rated 100 model-task artifacts for agreement (weighted kappa 0.64 overall)",
+   "p": "5-7, 9, 22-23"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors (scores 0-100, no pass threshold). OpenCode v1.18.25, one official run per model-task pair, 300 tasks (Table 1), Overall / B / C / R / turns / total tokens / tool calls: (a) GPT-6 Astra 52.12 / 75.68 / 94.89 / 57.93 / 21.7 / 1.40M / 30.1; (b) Qwen3.8-Max 48.95 / 73.86 / 85.56 / 62.61 / 9.8 / 0.68M / 11.3; (c) Grok 4.6 48.83 / 72.96 / 81.17 / 66.25 / 21.2 / 1.28M / 41.2; (d) Kimi K3 47.55 / 72.74 / 85.00 / 61.33 / 25.4 / 2.09M / 31.3; (e) Claude Fable 5 44.61 / 72.05 / 77.83 / 61.44 / 15.2 / 1.10M / 16.9; (f) GLM-5.3 42.60 / 71.23 / 83.56 / 55.77 / 38.3 / 2.99M / 42.2; (g) DeepSeek-V4-Pro 37.09 / 71.16 / 71.72 / 53.46 / 25.3 / 1.12M / 25.6; (h) Seed2.1 Pro 32.06 / 69.00 / 56.56 / 58.67 / 22.7 / 1.01M / 21.8; (i) Gemini 3.1 Pro 19.01 / 61.45 / 33.44 / 65.00 / 26.7 / 2.34M / 25.9. Ablations (Table 2): GPT-6 Astra without references 17.3 (vs 52.1), initial artifact 47.4; DeepSeek-V4-Pro without references 11.1 (vs 37.1), initial 30.7. Cross-harness, 32-task sample (Table 7): GPT-6 Astra OpenCode 49.2, Claude Code 51.3, Codex 53.0; Kimi K3 OpenCode 48.2, Claude Code 49.4, Codex 43.1. For every configuration: quality: no criterion stated by the authors; cost: no criterion stated by the authors",
+   "p": "7-8, 19"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 300 tasks, same OpenCode v1.18.25 harness with identical tools, workspace, environment brief and output requirements, high reasoning effort, 100-turn cap; keypoints hidden; access to benchmark repository denied and audited; network allowed but fetching reference sources invalidates the run. Acceptance by programmatic probes and a VLM judge (Gemini 3.1 Pro) over separately collected evidence. One run per model-task pair; judge repeatability checked (3 runs, r 0.92) and judge sensitivity (three judges) on a 32-task sample; pairwise task-level comparisons; no significance tests. No human intervention",
+   "p": "6-7, 15-17, 22"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "GPT-6 Astra best (52.12), most models around 40, Gemini 3.1 Pro lowest (19.01). Reference following R is the lowest component for seven of nine models; Gemini 3.1 Pro has high R (65.00) but low C (33.44). More tokens/turns do not yield better scores (Qwen3.8-Max beats Grok 4.6 with 0.68M vs 1.28M tokens; GLM-5.3 uses most tokens, 2.99M). Removing references cuts scores by 26-35 points; inspection and revision add 4.7-6.4 points. Interaction dimension lowest (43.6), adapt hardest requirement type (75.49). Pairwise: close-ranked models show many ties and losses. Rankings agree with experts (task-level r 0.74) and Arena.AI (Spearman 0.89). Harness changes absolute scores but kept GPT-6 Astra above Kimi K3",
+   "p": "7-9, 15-19"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "The benchmark separated models (19.01 to 52.12) and agreed with human experts and an external leaderboard; judge choice and repeated judging gave similar patterns on a 32-task sample. Limits: one agent run per model-task pair (agent non-determinism not measured); close-ranked models largely tied in paired comparisons; holistic rating would inflate scores by 42.3 points and screenshot-only evaluation leaves many cases unresolved; the inspection gain is not causally isolated (final artifacts also benefit from more tool calls). No dedicated limitations section",
+   "p": "9, 15-18"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Stated caveats: the initial-vs-final comparison does not rigorously isolate the causal contribution of visual inspection; holistic-vs-protocol gap alone cannot establish which protocol better captures quality; more subjective criteria (visual character) show greater disagreement; harness affects absolute scores. Gap: visual-reference-conditioned agentic generation remains far from solved; agents reproduce salient attributes but struggle with instruction-dependent reference relationships, interactions and adapting references",
+   "p": "8-10, 17-19"
+  },
+  {
+   "f": "Notes",
+   "v": "Cross-harness text inconsistent with Table 7: 'GPT-6 Astra ranges from 49.2 to 53.0, a spread of 2.8 points' (3.8 by the table) and 'Kimi K3 ranges from 43.1 to 49.4, a spread of 1.1 points' (6.3 by the table). Task-level Pearson r reported as 0.74 (Table 3) and 0.747 (text). Webpage types: 186 (A.1) vs 206 site types in the construction taxonomy (B.2). Possible conflicts: Alibaba-affiliated authors evaluate Qwen3.8-Max (an Alibaba model, ranked second); Gemini 3.1 Pro is both the VLM judge and an evaluated model (ranked last); Gemini 3.1 Pro and other evaluated vendors' models also generated references and queries. Release of tasks, scripts, artifacts and run records planned 'upon publication' (project page https://wangyuchi369.github.io/RefCraft/). No pre-registration. Programming language: HTML/CSS/JavaScript (single self-contained HTML file)",
+   "p": "1, 8-10, 15, 19-21"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim to evaluate visual-reference-conditioned agentic generation through web development stated, with benchmark and evaluation contributions",
+   "p": "2-3"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): construction, harness settings, evidence collection, judging rubric and aggregation detailed with prompts in the appendix",
+   "p": "4-7, 19-29"
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): harness version given (OpenCode v1.18.25) and model names, but no dated API snapshots; Claude Code and Codex versions not given",
+   "p": "7, 19, 22"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): tasks described in detail, but release is planned 'upon publication' (not yet available)",
+   "p": "10, 15-16"
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): programmatic checks plus a VLM judge validated against ten experts (weighted kappa 0.64), but 87% of criteria are VLM-judged and the judge (Gemini 3.1 Pro) is also an evaluated model",
+   "p": "9, 16"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): scores B, C, R and S defined; cost reported as tokens, turns and tool calls",
+   "p": "6-7"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): nine models under the same harness, tasks and limits; ablations without references and initial vs final artifacts",
+   "p": "7-8"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): one agent run per model-task pair and no significance tests; judge repeatability (3 runs) and paired win/tie/loss rates reported",
+   "p": "16-17, 22"
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): main conclusions follow from Table 1 and caveats are noted for the inspection ablation, but the cross-harness spreads in the text contradict Table 7",
+   "p": "7-9, 19"
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): no limitations or threats section; caveats scattered in analyses (causal isolation, protocol comparison, subjective criteria)",
+   "p": "9, 17"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint under review, no peer-reviewed venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): authors from Alibaba evaluate Qwen3.8-Max (an Alibaba model) among nine models; independent of the other vendors and of the OpenCode harness",
+   "p": "1, 7"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes an evaluation method (benchmark), not an approach",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "key": "sb-01660",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Tan, Z., Gu, P., Li, Z., Hu, Y., He, X., Li, D., Hao, J. (2026). From Memory to Guide: Spatio-Temporal Composer for Procedural Coding Memory. arXiv preprint arXiv:2610.04868 (v1, 4 Oct 2026); MemoraX AI Technical Report V1.0, Sep 2026. https://doi.org/10.48550/arxiv.2610.04868",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2610.04868v1 [cs.AI]; company technical report ('MemoraX AI V 1.0 · Sep 2026', 'Technical Report'); no venue",
+   "p": "1-2"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Industry and academia: The Chinese University of Hong Kong, Shenzhen (Tan); MemoraX AI (Gu, Li Z., Hu, He, Li D., Hao); corresponding author's e-mail at tju.edu.cn",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — group (b), skills / procedural memory as a context mechanism: the Spatio-Temporal Composer turns Skills retrieved from a fixed Skill Bank into bounded 'Runtime Guides' (local goal, actions, boundaries, termination) at the coding agent's request, compared with native Codex + Skills on 13 long-horizon EngramBench tasks, plus component controls and ablations",
+   "p": "1-3, 7-9"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "'From Memory to Guide' paradigm instantiated as the Spatio-Temporal Composer for Procedural Coding Memory (Composer), report V1.0; baseline 'Codex + Skills' (Codex's native Skill mechanism with the same Skill Bank); controls 'Selector-only' and 'Generic Advisor'; ablations 'w/o Dynamic Evidence' and 'w/o Lifecycle'. Execution agent: Codex with GPT-5.5 at medium reasoning effort; the auxiliary model running Selector and Composer is not named",
+   "p": "1, 3, 8-9"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Skill Bank K of 18 reusable engineering Skills (fixed); a compact Catalog of available capabilities given to the agent; task profile (project objectives, business rules, interface constraints, tool conditions; README and linked contracts); Selector output with 'decision', 'skillRefs' and 'whyNow'; Runtime Guide g = (local goal, state-conditioned recommended actions, behavioral boundaries and applicability prerequisites, termination conditions) with 'Applies When, Verification, and Termination clauses'",
+   "p": "5-8"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Runtime loop (Algorithm 1): the agent identifies the current local goal; when it requests guidance, execution evidence is extracted; the Selector decides whether a new Guide is needed and which Skills to use; the Composer composes the Runtime Guide (spatial composition to project entities, temporal lifecycle); the agent executes and validates under the active Guide; when the Guide terminates (goal met, stage change or blocker), 'requirement re-entry' (rereading the README and referenced requirements) leads to the next request",
+   "p": "5-8"
+  },
+  {
+   "f": "Human review points",
+   "v": "None: runs are autonomous; no human review is described",
+   "p": "8"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full mechanism (Selector + Composer + Runtime Guide lifecycle with a fixed Skill Bank) in the main comparison; components isolated in controls (Selector-only, Generic Advisor) and ablations (no dynamic evidence, no lifecycle)",
+   "p": "8-9"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (procedural memory / skills mechanism; no product specification). Authors' wording: Runtime Guide as 'a structured policy interface'; Composer as 'an active policy compiler, transforming rigid, static skills into dynamic, context-aware execution strategies'",
+   "p": "3, 5"
+  },
+  {
+   "f": "Task type",
+   "v": "New project (probable, not stated): each EngramBench task 'requires sustained implementation, testing, and repair against its project requirements' over hours, building APIs, persistence and UI (DockChain); whether runs start from an empty or a starter repository is not stated",
+   "p": "7-8"
+  },
+  {
+   "f": "Size",
+   "v": "13 EngramBench transfer tasks; main comparison 78 development runs (13 tasks x 2 conditions x 3 runs), more than 335 cumulative run-hours, about 4.3 h per run (longest over 12 h); four hardest tasks average 8.48 h per run; controls and ablations on 4 tasks with 44-49 scheduled tests per run (555 scheduled test executions per condition)",
+   "p": "3, 8-9, 11"
+  },
+  {
+   "f": "Domain",
+   "v": "Diverse business domains with interface contracts and state-transition requirements (e.g. DockChain port calls, CarbonLedger, EscrowGuard, FlagFoundry, AccessSentinel, CreatorRightsExchange)",
+   "p": "7-9, 11"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agent runs)",
+   "p": "—"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Main Coding Agent's cumulative input and output tokens across development ('distinct from auxiliary-model orchestration costs', which are not reported); per-run and cumulative development time including tool execution and Guide waiting",
+   "p": "9"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Confirmed-pass rate per task (mean over three runs): confirmed passed outcomes divided by all scheduled test executions, 'including excluded and diagnostic instances'; cumulative confirmed passes; hidden tests run by task-specific evaluators",
+   "p": "8-9"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "None beyond a qualitative example of a Guide cycle (DockChain)",
+   "p": "7, 11"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: final project artefacts assessed by task-specific evaluators with hidden tests reserved for evaluation; token counts of the main agent and run durations logged per run",
+   "p": "8-9"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors. Execution agent in all: Codex + GPT-5.5 (medium effort). (1) Codex + Skills (baseline, native Skill mechanism): four hardest tasks aggregate confirmed-pass rate 29.9%; nine other tasks 458 confirmed passes; Table 1 four tasks 173 passes (31.17%; DockChain 64, CarbonLedger 49, EscrowGuard 21, FlagFoundry 39). Quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors. (2) Composer + Codex + GPT-5.5 (auxiliary model not stated): four hardest tasks 37.1% with main-agent tokens −32.2% vs baseline; nine other tasks 563 passes (+22.9%) with tokens −6.86%; Table 1 229 passes (41.26%; 69, 80, 32, 48). Quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors (auxiliary-model cost not measured). (3) Selector-only (control): 149 passes (26.85%; 33, 75, 7, 34). Verdicts: no criterion stated by the authors; cost not reported. (4) Generic Advisor (control): 157 (28.29%; 49, 62, 3, 43). Verdicts: no criterion stated by the authors; cost not reported. (5) Composer w/o Dynamic Evidence (ablation): 190 (34.23%; 65, 81, 9, 35). Verdicts: no criterion stated by the authors; cost not reported. (6) Composer w/o Lifecycle (ablation): 173 (31.17%; 55, 67, 23, 28). Verdicts: no criterion stated by the authors; cost not reported",
+   "p": "9-11"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Project or tasks: all 13 EngramBench transfer tasks for the main comparison; DockChain, CarbonLedger, EscrowGuard and FlagFoundry for controls and ablations. Configurations: Codex + Skills vs Composer; plus Selector-only, Generic Advisor, w/o Dynamic Evidence, w/o Lifecycle. Baseline: native Codex + Skills. Held constant: execution model (Codex, GPT-5.5, medium effort), the 18-Skill Bank 'constructed before transfer evaluation and held fixed', task requirements, hidden tests and evaluators; ablations retain the other components. Acceptance tests: hidden tests by task-specific evaluators. Repetitions: three runs per task and condition. Human intervention: none stated",
+   "p": "8-9"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Composer better than Codex + Skills: +7.2 pp confirmed-pass rate on the four hardest tasks (29.9% -> 37.1%) with 32.2% fewer main-agent tokens; +22.9% confirmed passes on the remaining nine with 6.86% fewer tokens; on the Table 1 tasks +32.37% passes (173 -> 229), above Selector-only (+80) and Generic Advisor (+72) on each task. Ablations: dynamic evidence +7.03 pp (34.23% -> 41.26%, better on three of four tasks); lifecycle +10.09 pp (31.17% -> 41.26%, better on all four). No significance tests",
+   "p": "3, 9-11"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "It separated the configurations in aggregate, with three runs per condition shown as dots in Figure 3; variability is not quantified and no statistical test is applied. The authors state no limitations of the comparison method",
+   "p": "9-11"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Gaps: memory-augmented agents 'still treat procedural memory as a static text repository' and delegate adaptation to the agent's implicit reasoning ('the illusion of direct applicability'); future work: use Guides' explicit goals and stopping points to compare ways of applying a skill, fine-tune the Composer from outcomes and text feedback, and move toward recursive self-improvement",
+   "p": "2, 11"
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: (1) abstract and introduction claim higher pass rates 'across all tasks' and 'robustly prevents context mismatch', but per-task results are given for at most 8 of 13 tasks (Figure 3: four tasks, of which the text names only AccessSentinel and CreatorRightsExchange; Table 1: four tasks); the nine tasks outside Figure 3 are reported only in aggregate (p 1, 3, 9). (2) The Figure 3 tasks differ at least in part from the Table 1 tasks (AccessSentinel and CreatorRightsExchange are not in Table 1, and the baseline and Composer rates differ: 29.9%/37.1% vs 31.17%/41.26%), so the main comparison and the controls rest on different task subsets (p 9-11). (3) The ablation is named 'w/o Dynamic Evidence' in §4.2 and 'w/o Direct Evidence' in Table 1 (p 8, 11). (4) The conclusion says both spatial and temporal mechanisms are 'indispensable', yet w/o Direct Evidence scores higher than the full Composer on CarbonLedger (81 vs 80) (p 11-12). (5) Token savings exclude the auxiliary model's orchestration tokens, and the auxiliary model is not named (p 9). Table 1 values reconstructed from the extracted table text (column order checked against the stated totals 173/149/157/190/173/229). EngramBench is the same authors' benchmark (Z. Tan et al. 2026). No code, data or Skill Bank release mentioned; no pre-registration. Programming languages not stated",
+   "p": "1-12"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim stated: whether runtime policy adaptation improves the use of a fixed Skill Bank in long-horizon software engineering, and which components contribute",
+   "p": "7"
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): architecture, Guide structure and Algorithm 1 described; Selector and Composer prompts, the auxiliary model, the 18 Skills and the task contents are not given",
+   "p": "5-9"
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): Codex with GPT-5.5 at medium effort named; Codex version and the auxiliary model are not stated",
+   "p": "8"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): EngramBench cited and task names given, but the tasks are not described here and availability is not stated",
+   "p": "8-9"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden tests assessed by task-specific evaluators",
+   "p": "8"
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): confirmed-pass rate, main-agent tokens and development time defined, but the cost of the Composer's own auxiliary model is excluded",
+   "p": "9"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): native Codex + Skills baseline with the same execution model and Skill Bank, plus controls and ablations",
+   "p": "8"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three runs per task and condition with individual runs plotted; no variance figures or statistical tests",
+   "p": "8-10"
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): gains follow from the reported aggregates, but claims of consistent gains on all tasks and of indispensable components go beyond the per-task data shown, and token savings omit auxiliary cost",
+   "p": "9-12"
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no limitations or threats-to-validity discussion",
+   "p": "—"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): company technical report on arXiv",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors (MemoraX AI) created Composer and the EngramBench benchmark; the baseline Codex + Skills is by OpenAI",
+   "p": "1, 8, 13"
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): needs Codex with GPT-5.5, a Skill Bank and an unnamed auxiliary model; runs last 4-12 hours; the auxiliary model, its cost and how to build the Skill Bank are not stated",
+   "p": "8-9"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

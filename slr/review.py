@@ -31,6 +31,7 @@ def read(path):
 
 def includes():
     last = {d["key"]: d for d in read(os.path.join(HERE, "ft-decisions.csv"))}
+    last.update({d["id"]: d for d in read(os.path.join(HERE, "snowball", "ft-decisions.csv"))})  # snowballing includes
     return sorted(k for k, d in last.items() if d["final"] == "Include")
 
 
@@ -129,6 +130,7 @@ def log(key, field, action, value, prev):
 
 def queue():
     titles = {r["key"]: r["title"] for r in read(os.path.join(HERE, "pass3-queue.csv"))}
+    titles.update({r["id"]: r["title"] for r in read(os.path.join(HERE, "snowball", "ft-queue.csv"))})
     dec = decisions()
     out = []
     for k in includes():

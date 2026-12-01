@@ -1,0 +1,225 @@
+{
+ "key": "sb-00813",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Sun, S., Akhoundali, J., Kudriavtseva, A., Karayalcin, S., and Gadyatskaya, O. (2026). A Study of Cursorrules Files in GitHub Open Source Projects. arXiv:2608.10622v1 [cs.SE], 11 Aug 2026; DOI 10.5220/0015072600004088",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — SCITEPRESS proceedings (DOI 10.5220/0015072600004088, from the queue record); full text is the arXiv version 2608.10622v1, venue name not given in the text",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Leiden Institute of Advanced Computer Science, Leiden University, The Netherlands (all five authors)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining of 12,110 .cursorrules files from 11,427 GitHub repositories (distribution, evolution, maintenance), mixed methods with thematic analysis of 65 prompt files (51 .cursorrules, 14 .mdc) producing a 65-code codebook",
+   "p": "1-4"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Cursor rule files: legacy .cursorrules (free-format, deprecated February 2025) and newer .mdc project rules in .cursor/rules; AGENTS.md mentioned as the current universal format. No versions",
+   "p": "2-3"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "A single static prompt configuration file (.cursorrules) included at the start of the LLM context, with free formatting and no prescribed structure; .mdc files add frontmatter metadata (description, globs, scopes). Observed content themes (Table 5): Code Quality and Engineering Practices 30.4%, Project Structure and Configuration 18.3%, Maintainability and Evolution 14.4%, Cursor Behaviors and Role Context 8.2%, System Input/Data Flow/State 7.3%, Testing and Error Handling 6.0%, Architecture and Integration 5.8%, Security 4.2%, Build/Deployment/CI-CD 2.8%, Access Control 1.0%",
+   "p": "2-3, 9"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated (no flow; the rule file is loaded into context at the start of every interaction)",
+   "p": "2"
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated",
+   "p": "—"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (context file .cursorrules / .mdc), observed in repositories, not run by the authors",
+   "p": "3-4"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context/rule file, no specification); authors do not use SDD terms. Authors' wording: 'static prompt configuration files ... provide project context and shape agent behavior for all interactions within the given project'",
+   "p": "1"
+  },
+  {
+   "f": "Task type",
+   "v": "N/A (mining study); files found in existing open-source repositories, 40.7% added within 24 hours of repository creation",
+   "p": "7"
+  },
+  {
+   "f": "Size",
+   "v": "12,110 files from 11,427 repositories (15 April 2024 to 30 September 2025); repositories mostly small (75.0% under 11 MB, median 29 commits); qualitative sample 65 files",
+   "p": "3-5"
+  },
+  {
+   "f": "Domain",
+   "v": "Mostly web development (JavaScript 15.8%, CSS 13.7%, TypeScript 13.2%, HTML 9.0%; 51.7% combined); 250 languages in total",
+   "p": "5"
+  },
+  {
+   "f": "Team profile",
+   "v": "Open-source GitHub repositories: 68.5% single contributor, 31.5% multiple maintainers, 3.4% more than ten contributors; 95.8% of files handled by one contributor",
+   "p": "5-6"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "File creation over time; file size (median 3.26 KB); share of files modified after creation (32.7%); commit intervals; lines changed per commit and relative change ratio; co-changed files per commit; delay between repository and file creation; theme and code frequencies; security content (about 4.4%) and security smells (1.5% of coded instances)",
+   "p": "5-10"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: GitHub Code Search and REST/GraphQL API (76 attributes, counts capped at 100), commit diffs. Manual: thematic analysis in Atlas.ti without AI features by a single coder, second coder on 2 x 5 files (Krippendorff's alpha 0.674 then 0.897)",
+   "p": "3-4"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (observational mining study; no configuration run)",
+   "p": "—"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared); qualitative cross-type comparison of 51 .cursorrules vs 14 .mdc files with the same codebook",
+   "p": "4"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A for configurations. Descriptive: themes continue from .cursorrules to .mdc; .mdc files contain more coding examples (6.8% vs 1.9%) including paired correct/incorrect examples; Security Awareness code 3.0% in .cursorrules vs 0.6% in .mdc; Agent Behavior & Rule Files Structure 18.4% in .mdc vs 13.0% in .cursorrules",
+   "p": "8-9"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: GitHub API incomplete results and 1,000-result limit, some files may be missing; two merged snapshots (April and October 2025) add uncertainty to temporal trends; public repositories only; composite maturity indicator is coarse; repository attributes capped at 100; small, non-representative qualitative sample (65); codebook reflects the authors' interpretations; thematic findings not generalisable. Findings: adoption concentrated in small, low-activity, single-maintainer (toy) projects; security rarely addressed. Future work: LLM coding of all files; other prompt configuration file types",
+   "p": "10-11"
+  },
+  {
+   "f": "Notes",
+   "v": "Replication material (76 attributes, full codebook, top-10 codes) at an anonymous repository (anonymous.4open.science/r/cursorrules/). Sample sizes vary across analyses (e.g. 12,085 files for size, 11,780 for last-update). Reporting inconsistencies between text and Table 5: the text gives 'Agent Behavior & Rule Files Structure' 14.1% as the third-largest theme, while Table 5 lists 'Cursor Behaviors and Role Context' 8.2% and Maintainability and Evolution 14.4% as third; the text gives Access Control 1.9% (combined security about 4.4%), while Table 5 gives Access Control 1.0% and Security 4.2%; values in this form taken from Table 5 for themes and from the text for the security shares. Abstract says 'over 12,110' files, the method section 12,110. Construct-validity paragraph mentions a 'composite indicator of repository completeness and maturity' not reported in the results. Figures 3, 4, 7, 8 garbled in text extraction. No pre-registration. Programming language: mostly web (JavaScript, TypeScript, CSS, HTML)",
+   "p": "1, 3, 5, 7-10, 12"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four research questions with sub-questions stated",
+   "p": "2"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): search, API collection, metric definitions and coding procedure described step by step",
+   "p": "3-4"
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): Cursor named without version; no agent or model version identified",
+   "p": "2-3"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): dataset construction described and replication material in an anonymous repository, but the dataset itself is not stated to be released",
+   "p": "3, 12"
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): second coder and Krippendorff's alpha for the codebook; no effectiveness measured",
+   "p": "4"
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): structural and evolution metrics defined; no cost or quality outcomes",
+   "p": "3-4"
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): descriptive study, no baseline or alternative",
+   "p": "—"
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): descriptive statistics only, no statistical analysis of differences",
+   "p": "5-10"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions are descriptive and follow from the data; non-generalisability of themes stated",
+   "p": "10-11"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity for quantitative and qualitative parts",
+   "p": "10"
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published in SCITEPRESS conference proceedings (DOI 10.5220/0015072600004088)",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors (Leiden University); no tool by the authors evaluated",
+   "p": "1"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

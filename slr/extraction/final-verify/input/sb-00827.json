@@ -1,0 +1,225 @@
+{
+ "key": "sb-00827",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "He, K., Zhang, X., Chen, Z., Treude, C., Liu, M. (2026). Acquiring and Verifying Repository Norms for Coding Agents. arXiv preprint arXiv:2610.07757. https://doi.org/10.48550/arxiv.2610.07757",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2610.07757v1 [cs.SE], 6 Oct 2026; ACM-style template, no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Sun Yat-sen University, China (He, Zhang, Chen, Liu; academic); Singapore Management University, Singapore (Treude; academic)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Proposes an evaluation method — group (b): RepoNorm, a task-independent method that acquires explicit and implicit repository norms, verifies their content and applicability against repository evidence (and Git history) and delivers them to existing coding agents as a static Markdown norm package (an alternative to hand-written CLAUDE.md/AGENTS.md guidance); plus RepoNormBench (121 tasks derived from CooperBench with norm-compliance checks) and an evaluation against Raw and CodeWiki with three coding models",
+   "p": "1-3, 10-11"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "RepoNorm (authors' own; Accepted-Only View used in the coding experiments; Accepted-after-Review View assessed for norm quality only); compared with Raw (task and repository, no generated guidance) and CodeWiki (generated repository documentation). Both generated resources built with DeepSeek V4.1 Flash, thinking disabled",
+   "p": "9-11, 16"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Canonical norm records: norm semantics (rule, governed artifacts as repository-relative paths or globs, activation condition, exception), supporting evidence and counterevidence with provenance, decision status (accepted/review/rejected), normative strength (required/recommended/observed) and delivery policy (conditional, reference-only); delivered as a static Markdown norm package with a navigation entry START.md, norm pages organised by applicability path, detail pages and a complete catalog. Internal audit records stay outside the delivered view",
+   "p": "5, 9-10"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Before any coding task: (1) candidate discovery by explicit extraction (deterministic scan of docs, configs, workflows plus a bounded discovery agent; LLM extraction of rule/scope/conditions/exceptions; grounding and LLM check) and implicit inference (AST indexing, semantic observations, hypotheses checked against an enumerated code population, counterexample analysis, at most one local refinement); (2) unified verification (evidence assembly, deterministic routing, candidate-conditioned Git history retrieval, LLM case verifier with a deterministic decision policy, one refinement round); (3) packaging and delivery (view selection, path-organised Markdown package); optional developer review; at task time the coding agent reads the package as read-only files, selects norms and runs its own generation and execution loop",
+   "p": "4-10"
+  },
+  {
+   "f": "Human review points",
+   "v": "Optional developer review: a web interface lets developers and maintainers inspect norms with review status and evidence, accept or reject items and publish an Accepted-after-Review View. Not used in the coding experiments (Accepted-Only View); the Accepted-after-Review View evaluated for norm quality was produced by an automated reviewer (GPT-5.6-Sol-high)",
+   "p": "10, 16"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact: the generated norm package (Accepted-Only View) supplied as read-only files to mini-swe-agent on each task; the full acquisition pipeline is run to produce the 14 packages; the developer-review step is not exercised by humans",
+   "p": "10-11, 16"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context mechanism, not SDD: reusable repository guidance prepared before tasks; the task description is the only specification). Authors' wording: 'task-independent approach to repository norm acquisition for coding agents'; norms delivered 'through a norm package'; 'One way to help agents follow these norms is through repository-level instruction files, such as CLAUDE.md or AGENTS.md'",
+   "p": "1-2"
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: feature implementation in existing Python repositories (each task asks one agent to implement one feature from a feature description and a repository checkout)",
+   "p": "10"
+  },
+  {
+   "f": "Size",
+   "v": "121 tasks across 14 versions of 6 Python repositories (Outlines 22, DSPy 23, Tiktoken 10, Click 27, Jinja 30, Dirty Equals 9 tasks); 3.00k-57.58k text lines per repository version; 160 reference norms with 1,024 task-norm associations; 14 norm packages (1,990 Accepted-Only and 6,277 Accepted-after-Review entries)",
+   "p": "10-11, 16"
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source Python libraries (text generation/LLM frameworks, tokenisation, CLI, templating, testing utilities) from CooperBench",
+   "p": "10-11"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agent runs; reference norms annotated by the authors with model assistance; two human reviewers for a reliability subsample)",
+   "p": "11, 16"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Recorded input and output tokens and cumulative execution time: norm acquisition 134.52M input / 7.67M output tokens / 2.14 h for 14 packages (mean 9.18 min, median 8.86 min per package; 23.0% of combined tokens with RepoNorm); coding over 121 tasks x 3 models: Raw 346.45M / 10.10M / 53.56 h, CodeWiki 391.73M / 10.89M / 63.72 h, RepoNorm 463.83M / 12.70M / 67.12 h (CodeWiki +12.92% and RepoNorm +33.65% coding tokens, +18.98% and +25.33% time vs Raw). Token records incomplete. No money cost",
+   "p": "17"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Functional success: fraction of the 121 tasks whose solutions pass all functional tests (evaluation-owned, strengthened test suite); joint success: functional success and every applicable norm check passed (at least one applicable norm)",
+   "p": "10, 15"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Norm Compliance Rate (NCR), task-weighted mean of passing/(passing+failing) applicable norm decisions, in four scopes: Overall; Contribution (authored tests, documentation, changelogs, inline changes, style, typing); Behavioral (runtime behavior, public exports, public interfaces, compatibility, dependencies); Prompt-omitted (norms not stated in the task description)",
+   "p": "12"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Norm quality: sampled precision (entry correct only if all fields accurate; Accepted-Only 258/300 = 86.00%, Accepted-after-Review 451/600 = 75.17%) and coverage of the 160 reference norms (full 21.88% / 52.50%; full+partial 39.38% / 78.13%); reliability of the LLM assessor (two human reviewers agree on 126/140, match GPT-6-Astra on 114/126 = 90.48%); norm-check reliability (all 1,010 expected-compliant checks passed, 302/341 expected violations detected)",
+   "p": "14, 16"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: functional tests; automated norm checks (runtime checks, static tools for formatting/typing, patch-content and documentation-change checks; documentation checks use a change signal as proxy), calibrated on 455 constructed patches; tokens and execution time from recorded usage (incomplete). Norm precision and coverage judged by an LLM (GPT-6-Astra) on seeded samples, validated by two independent human reviewers on 140 entries. Reference norms built by the authors with model assistance (GPT-5.6-Sol, GPT-6-Astra), checked on a stratified sample of 42 norms and 84 associations",
+   "p": "11-12, 14, 16-17"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "All on RepoNormBench (121 tasks), harness mini-swe-agent v2.1.0, temperature 0, 300 calls per task, one run each; NCR Overall/Contribution/Behavioral/Prompt-omitted, functional and joint success. (1) Raw + mini-swe-agent + DeepSeek V4 Flash (0423): 65.58/33.82/96.46/52.07; functional 59.50%, joint 3.31%. (2) CodeWiki + mini-swe-agent + DeepSeek V4 Flash: 65.66/34.75/95.45/52.41; 66.94%, 4.13%. (3) RepoNorm + mini-swe-agent + DeepSeek V4 Flash: 72.64/49.19/96.03/61.28; 68.60%, 8.26%. (4) Raw + mini-swe-agent + Qwen 3.5 Flash: 63.93/32.15/94.75/50.12; 44.63%, 2.48%. (5) CodeWiki + Qwen 3.5 Flash: 62.18/29.31/93.03/48.53; 44.63%, 0.83%. (6) RepoNorm + Qwen 3.5 Flash: 68.67/43.39/93.77/55.81; 52.07%, 4.96%. (7) Raw + mini-swe-agent + Gemini 3.1 Flash-Lite: 57.61/25.28/87.60/43.36; 30.58%, 0.83%. (8) CodeWiki + Gemini 3.1 Flash-Lite: 58.36/25.63/87.84/42.79; 37.19%, 0.83%. (9) RepoNorm + Gemini 3.1 Flash-Lite: 63.38/33.28/90.28/49.68; 36.36%, 1.65%. Costs only aggregated over the three models per condition (see Cost metrics). For every entry: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "11, 13, 15, 17"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "121 RepoNormBench tasks (refined descriptions, strengthened functional tests; hidden tests, reference solutions and reference norms excluded from acquisition and agent inputs); three conditions (Raw baseline, CodeWiki, RepoNorm) per model; held constant within each model: harness mini-swe-agent v2.1.0, task descriptions, functional tests, temperature 0, 300-call limit, reasoning settings; generated resources built with the same model (DeepSeek V4.1 Flash, thinking disabled) without task access; acceptance: functional tests plus automated norm checks; one run per model-condition-task; paired BCa bootstrap 95% CIs (100,000 resamples) for NCR differences and exact McNemar tests with Holm correction for functional/joint success; sensitivity analyses (benchmark revisions, excluding documentation checks); rules for human intervention not stated (autonomous harness runs)",
+   "p": "10-12, 14-15"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "RepoNorm highest Overall NCR for all models: +7.42-10.77% relative vs Raw, +8.61-10.64% vs CodeWiki; Contribution NCR +31.64-45.44% vs Raw and +29.86-48.03% vs CodeWiki; Prompt-omitted +11.34-17.69% vs Raw and +15.00-16.93% vs CodeWiki; paired 95% CIs entirely positive in all 18 comparisons for these three measures; Behavioral NCR mixed and CIs include zero. CodeWiki Overall NCR vs Raw +0.12%, -2.72%, +1.31%. Functional success RepoNorm +9.09, +7.44, +5.79 pp over Raw; vs CodeWiki +1.65, +7.44, -0.83 pp; joint success highest with RepoNorm; none of the 12 McNemar comparisons significant after Holm correction. Gains persist in sensitivity analyses. Costs: RepoNorm +33.65% coding tokens and +25.33% time vs Raw, plus acquisition",
+   "p": "12-15, 17"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the conditions on norm compliance (consistent, CIs positive) but not on functional or joint success (not significant). Repeatability not measured: one recorded execution per model-condition-task. Authors' stated limitations: tasks share repository versions so task-level intervals may understate uncertainty; pointwise intervals; exploratory category-group analyses; reference norms may be incomplete and reflect author judgment; documentation checks are a proxy; incomplete token records may bias cost comparisons",
+   "p": "14, 17-18"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Six relatively small Python repositories, three models and one agent harness; other languages, larger repositories and other agent configurations untested; source analysis supports Python only; component contributions and parameter settings not isolated; fixed analysis budgets may miss norms; packages can go stale and incremental updating is not optimised; benefits depend on agents selecting relevant norms among many entries; no repeated runs. Gap: contribution completeness remains a distinct challenge even when functional tests pass; repository obligations should be explicit in agent guidance and evaluated alongside functional correctness",
+   "p": "17-19"
+  },
+  {
+   "f": "Notes",
+   "v": "Data and code released: https://github.com/SYSUSELab/RepoNorm. No pre-registration. Language: Python. Benchmark constructed and norm checks added 'with assistance from GPT-5.6-Sol and GPT-6-Astra'; norm precision judged by GPT-6-Astra. Abstract's '5.79-9.09 percentage points' and text agree with Table 3. Relative-change figures are relative to each baseline, not percentage points. Token records incomplete (Table 5 note). Per-model cost not reported; only aggregates per condition. Related to Gloaguen et al. (2026) on AGENTS.md",
+   "p": "10-11, 15-17, 19"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four research questions (compliance, functional correctness, norm quality, cost) and three contributions stated",
+   "p": "3, 10"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): pipeline, benchmark construction, conditions, model settings and statistics described in detail; code and data released",
+   "p": "4-12, 19"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): mini-swe-agent v2.1.0; DeepSeek V4 Flash (0423), Qwen 3.5 Flash, Gemini 3.1 Flash-Lite with reasoning settings; DeepSeek V4.1 Flash for resource generation (CodeWiki version not stated)",
+   "p": "11"
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): RepoNormBench described (Table 1, construction steps) and released in the public repository",
+   "p": "10-11, 19"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): functional tests and automated norm checks calibrated on 455 compliant and violating patches; reference norms built by the authors but checked on a sample; LLM quality judgments validated by two human reviewers",
+   "p": "11-12, 14, 16"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): NCR, functional and joint success, precision and coverage defined; cost as tokens and execution time",
+   "p": "12, 15-17"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): Raw baseline and CodeWiki under the same model, harness, tasks and tests",
+   "p": "11"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): paired bootstrap CIs and McNemar tests with Holm correction, but one run per model-condition-task, so run-to-run variation is not measured",
+   "p": "12, 15, 18"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): non-significant functional results and mixed Behavioral NCR reported and reflected in the conclusions",
+   "p": "14-16, 18-19"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Section 5 Threats to Validity (measurement, statistical inference, external validity, practical limitations)",
+   "p": "17-18"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created RepoNorm, but it is compared with Raw and with CodeWiki, an external approach the authors did not create",
+   "p": "2-3"
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): open-source implementation, a low-cost Flash model for acquisition, about 9 minutes and about 10M input tokens per repository package, reusable across tasks; limited to Python and packages need refreshing as repositories change; money cost not stated",
+   "p": "11, 17-19"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

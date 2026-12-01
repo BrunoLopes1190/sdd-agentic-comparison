@@ -1,0 +1,225 @@
+{
+ "key": "sb-00620",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Deng, G., Chen, Z., Yu, Z., Fan, H., Liu, Y., Yang, Y., Parikh, D., Kannan, R., Cong, L., Wang, M., Zhang, Q., Prasanna, V., Tang, X., Wang, X. (2026). SWE-Milestone: Evaluating AI Agents on Continuous Software Evolution. arXiv preprint arXiv:2603.13428v4 [cs.SE], 21 Jul 2026. https://doi.org/10.48550/arxiv.2603.13428",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ICML 2026 (43rd International Conference on Machine Learning)",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "USC (Deng, Fan, Liu, Yang, Parikh, Prasanna); UCR (Chen, Zhang); UCSD (Yu); Army Research Office (Kannan); Stanford (Cong); Princeton (Wang M.); Haven (Tang, corresponding); OpenHands (Wang X.). Mixed academic and industry, including the vendor of an evaluated framework (OpenHands)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): introduces DeepCommit, an agentic pipeline that reconstructs verifiable Milestone DAGs from commit histories, and SWE-Milestone, a benchmark of 98 milestones over 7 repositories evaluating agents on continuous, dependency-driven software evolution; compares 15 agent-model configurations (12 models, 4 frameworks) under continuous vs independent task evaluation",
+   "p": "1-3, 11"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Evaluated agent frameworks with a unified system prompt: Claude Code v2.1.50 (Claude Opus 4.5, Sonnet 4.5, Opus 4.6, Sonnet 4.6); Codex CLI v0.105.0 (GPT 5.2, GPT 5.2-Codex, GPT 5.3-Codex, xhigh reasoning); Gemini CLI v0.29.5 (Gemini 3 Pro, 3.1 Pro, 3 Flash, 1M context); OpenHands v1.2.1 (Claude Opus 4.6, GPT 5.3-Codex, Gemini 3 Flash, Kimi K2.5, MiniMax M2.5). Benchmark construction pipeline DeepCommit powered by Claude Opus 4.5",
+   "p": "3, 11, 29-31"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per milestone a reverse-engineered Software Requirements Specification (SRS, mean 1,348 words) organised as Feature Requirements with Problem, Requirements (implementation-agnostic) and Acceptance (observable pass criteria without test artefacts), plus environment dependency changes; a TASK_QUEUE.md updated by an external DAG-based planner; the unified agent system prompt; git commit and tag agent-impl-{milestone_id} as submission. Evaluation: Fail-to-Pass and Pass-to-Pass tests in Docker images per milestone",
+   "p": "8-9, 28-32"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Agent loop from the system prompt: monitor task queue -> read SRS -> plan and implement in the source dirs, verify with existing tests or reproduction scripts -> refine -> commit and tag (one-shot submission triggers external evaluation and unlocks dependent milestones) -> loop until the queue is empty. Framework: dependency-driven task stream, persistent codebase, snapshot-based isolated evaluation ('develop-in-place, evaluate-in-isolation'). Benchmark construction (DeepCommit): commit history preprocessing -> Milestone DAG construction (seed discovery, consolidation, dependency inference, decomposition) -> runtime environment resolution -> quality assurance -> SRS reverse-engineering -> human-in-the-loop verification",
+   "p": "5-9, 32"
+  },
+  {
+   "f": "Human review points",
+   "v": "None during agent runs (fully autonomous, tag is the only completion signal). In benchmark construction: human-expert guidance of the MainAgent at key decision points of runtime environment resolution; expert annotators verify each SRS (static verification, independent and continuous dry runs) and a final end-to-end review by an independent senior expert",
+   "p": "7, 9, 20, 29"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full continuous evaluation run end to end for all 15 configurations on 98 graded milestones (plus 3 non-graded) across 7 repositories; independent task evaluation for the vendor-framework configurations",
+   "p": "11-12, 33"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of coding agents; specifications are task inputs, not an SDD approach). Authors' wording: 'software requirements specifications (SRSs)' written as 'a minimally solvable behavior- and contract-level specification rather than a patch-reconstruction hint'",
+   "p": "9, 28"
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: agents evolve real open-source repositories from a base release snapshot through a stream of dependency-constrained milestones (feature, enhancement, bugfix, refactor)",
+   "p": "8-10"
+  },
+  {
+   "f": "Size",
+   "v": "98 graded milestones (101 total) over 7 repositories, 109 inter-milestone dependencies, 9-23 milestones per repository; gold patches mean 570 LoC (from <100 to >1,500), 27.4 files; 17.1 F2P and 6,218 P2P tests on average; codebases 48K-476K LoC (12,040 files, 1.67M LoC in total); estimated human dev time 1-3 days per milestone; a full evaluation costs about $500 with Claude Opus 4.5",
+   "p": "3, 9-10, 33"
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source software in Go (go-zero, navidrome), Rust (ripgrep, nushell), Java (dubbo), TypeScript (element-web) and Python (scikit-learn): microservice framework, RPC, search tool, shell, chat client, music server, ML library",
+   "p": "9-10, 33"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents; no developer participants)",
+   "p": "—"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost ($) per evolution range, output tokens (K, including reasoning), time (h), turns (Table 2); continuous-to-independent turns ratio; context token usage over time",
+   "p": "12, 16-17"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Recall (fixed F2P / required F2P), Precision ((fixed + ε)/(fixed + broken P2P + ε), ε = 1), Score = harmonic mean, macro-averaged over milestones and ranges (primary); Milestone Resolve Rate (all F2P and P2P pass)",
+   "p": "10-11"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None as metrics; qualitative code-quality anti-patterns from case studies (responsibility boundary misplacement, shotgun fixes, API signature degradation)",
+   "p": "34"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None (estimated human development and SRS writing times only describe the dataset)",
+   "p": "33"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Saturation-curve ceilings of cumulative score; cumulative Recall vs Precision over progress; error chains by propagation type (P0 root cause, P0 induced, P1 inherited, PX missing/build, PH healed) and root cause type (logic error, omission, extraneous); exploration and verification tool-call counts; repeat-edit ratio; performance by gold patch LoC, SRS length, execution order and DAG layer",
+   "p": "13-18"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: snapshots of tagged submissions run in isolated Docker containers against F2P and P2P tests (flaky tests filtered by three runs, P2F ≤0.026%, environment errors ≤0.10%); cost, tokens, time and turns from agent logs; tool calls instrumented; root-cause classification by Claude Sonnet 4.6 as reviewer agent comparing the agent's changes with ground-truth patch, SRS and evaluation artefacts. Manual: qualitative case analysis of code quality",
+   "p": "7-9, 11, 16, 27-28, 34"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors; quality and cost verdicts for every entry: no criterion stated by the authors. Continuous evaluation, Score / Precision / Recall / Resolve (%), cost $, output tokens K, time h, turns (Table 2). Claude Code: (1) Sonnet 4.5 15.16 / 18.88 / 28.50 / 5.49, $27.02, 243K, 2.06 h, 770; (2) Opus 4.5 25.85 / 28.04 / 40.80 / 6.28, $71.10, 309K, 2.35 h, 999; (3) Sonnet 4.6 29.58 / 29.62 / 47.63 / 5.88, $68.88, 852K, 4.41 h, 1,538; (4) Opus 4.6 36.29 / 37.84 / 56.32 / 11.57, $88.22, 578K, 2.73 h, 1,891. Codex CLI: (5) GPT 5.2-Codex 13.46 / 12.65 / 26.65 / 4.78, $38.11, 701K, 3.56 h, 1,259; (6) GPT 5.2 23.30 / 20.89 / 45.76 / 8.18, $56.90, 814K, 5.35 h, 1,717; (7) GPT 5.3-Codex 28.88 / 27.81 / 49.70 / 9.58, $25.01, 392K, 8.23 h, 1,109. Gemini CLI: (8) Gemini 3 Pro 24.25 / 25.46 / 32.70 / 13.37, $114.96, 294K, 3.65 h, 676; (9) Gemini 3.1 Pro 23.32 / 21.59 / 37.22 / 10.95, $62.97, 207K, 3.89 h, 1,208; (10) Gemini 3 Flash 24.22 / 24.31 / 42.12 / 8.37, $12.10, 255K, 5.02 h, 1,512. OpenHands: (11) MiniMax M2.5 17.60 / 22.48 / 34.60 / 1.30, $3.57, 598K, 11.88 h, 1,846; (12) Kimi K2.5 20.20 / 26.29 / 31.37 / 8.49, $4.32, 279K, 6.85 h, 800; (13) Gemini 3 Flash 22.32 / 25.20 / 37.13 / 6.59, $16.90, 1,516K, 7.16 h, 2,632; (14) GPT 5.3-Codex 26.47 / 25.01 / 37.32 / 12.50, $30.13, 553K, 18.75 h, 1,047; (15) Claude Opus 4.6 38.03 / 37.33 / 55.21 / 8.46, $75.73, 524K, 7.54 h, 1,970. Independent evaluation (baseline setting): over 80% Score on isolated milestones (per repository in Figure 5 only; e.g. Claude Code + Sonnet 4.6 on scikit-learn 93.2% independent vs 21.1% continuous)",
+   "p": "12-13"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 98 milestones, SRSs, unified system prompt and identical sandboxed Docker environments for all 15 configurations; frameworks keep their own context compaction settings; OpenHands allows up to 3,000 iterations per milestone with automatic session resumption. Two settings: continuous task evaluation (persistent codebase, DAG-unlocked stream) vs independent task evaluation (canonical snapshot per milestone, SWE-bench-like) as baseline. Acceptance: F2P and P2P tests from the real repositories. Repetitions: none stated (one run per configuration). No human intervention during runs. Several models run in two frameworks (Opus 4.6, GPT 5.3-Codex, Gemini 3 Flash)",
+   "p": "8, 10-13, 31-32"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Best Score: OpenHands + Claude Opus 4.6 38.03% and Claude Code + Opus 4.6 36.29%, then Sonnet 4.6 29.58% and GPT 5.3-Codex 28.88%; best Resolve 13.37% (Gemini 3 Pro). Scores drop from >80% (independent) to at most 38.03% (continuous). Newer generations improve (Claude 4.6 over 4.5; GPT 5.3-Codex over 5.2); GPT 5.2-Codex scores below GPT 5.2. Gemini 3 Flash matches Gemini 3 Pro at one-ninth of the cost; Gemini 3 Flash ($12, 24.2%) and GPT 5.3-Codex ($25, 28.9%) on the Pareto frontier. OpenHands runs take longer without consistent gains. Recall grows near-linearly while Precision saturates; execution order and DAG layer correlate negatively with score ('statistically significant'); logic errors are about 57% of error-chain events; higher exploration and moderate verification associate with higher scores. No significance tests between configurations",
+   "p": "3, 11-19"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished configurations and exposed a large continuous vs independent gap; independent scores of 80-90% are used to argue milestones are individually solvable. SRS refinement shifted per-milestone scores by about 5 pp in the first round and at most 2 pp in the second. Limitations stated: depends on repositories with executable test suites; filtering biases toward dependency-rich evolution; data contamination risk; human-in-the-loop reliance in DeepCommit; scale limit (gold patch under about 30k LoC). Case study: DeepCommit DAG covers 201 of 373 commits of the human DAG, ARI 0.538",
+   "p": "12-13, 19-20, 29, 42-45"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: test-suite dependency; filtering bias toward dependency-rich evolution, underrepresenting independent maintenance; data contamination risk from public repositories; human-in-the-loop reliance (MainAgent scheduling, SRS verification); scale limit (~30k LoC). Gap: 'sustained, maintainable repository evolution' is 'a central open challenge'; agents implement features but fail to prevent regressions (snowball effect); independent-task evaluation is an optimistic upper bound",
+   "p": "19-20, 39"
+  },
+  {
+   "f": "Notes",
+   "v": "Pipeline github.com/DeepCommit-ai/DeepCommit, benchmark github.com/DeepCommit-ai/SWE-Milestone, data huggingface.co/datasets/DeepCommit-ai/SWE-Milestone-data, leaderboard swe-milestone.com; no pre-registration. OpenHands provided the API credits for most evaluations and an OpenHands author is a co-author. Inconsistencies: conclusion says 'even the strongest agents resolve only ∼13%' but the 13.37% Resolve belongs to Gemini 3 Pro, not the top-Score configuration; independent-task scores are given only in a figure and narrative ('over 80%'); Section 5.2 says 'Claude Sonnet 4.6 (29.58%)' without the framework; Figures 1, 2 and 4 are garbled in the extraction. Programming languages: Go, Rust, Java, TypeScript, Python",
+   "p": "1, 11-13, 19-20"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (evaluate agents on continuous, dependency-driven software evolution) and findings stated",
+   "p": "1-3"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): pipeline, benchmark construction, metrics with formulas, framework configurations and system prompt given; code, data and leaderboard released",
+   "p": "5-11, 25-32"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): framework versions (Claude Code v2.1.50, Codex CLI v0.105.0, Gemini CLI v0.29.5, OpenHands v1.2.1), models, reasoning effort and context/compaction settings stated",
+   "p": "11, 29-31"
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 7 repositories with release ranges, per-repository statistics and full SRSs released on Hugging Face",
+   "p": "9-10, 30, 33"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): real F2P and P2P tests from the repositories, with flaky-test filtering",
+   "p": "7, 10-11, 28"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): Recall, Precision, Score and Resolve defined; cost, tokens, time and turns reported",
+   "p": "10-12"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 15 configurations under the same SRSs, prompt and Docker environment, plus the independent-task setting as baseline",
+   "p": "10-12, 31"
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per configuration, no repetitions or significance tests between configurations (only correlations of score with order and DAG layer)",
+   "p": "11-13"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the results and report negative findings (low continuous scores, cost not buying performance)",
+   "p": "12-19"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section (test-suite dependency, filtering bias, contamination, human reliance, scale)",
+   "p": "19-20"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint; no peer-reviewed venue named in the full text",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): a co-author is from OpenHands, one of the four evaluated frameworks, and OpenHands provided the API credits; the other frameworks and models are third-party",
+   "p": "1, 20"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes a benchmark and its construction pipeline (evaluation method), not a development approach",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

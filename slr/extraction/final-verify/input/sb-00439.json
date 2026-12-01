@@ -1,0 +1,225 @@
+{
+ "key": "sb-00439",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "McMillan, D. (2026). Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables. arXiv preprint arXiv:2605.10039. https://doi.org/10.48550/arxiv.2605.10039",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2605.10039 (May 2026); no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "HxAI Australia (single author; industry)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Compares — group (b): controlled fractional factorial experiment on how four structural features of agent configuration files (CLAUDE.md size, instruction position, file architecture with AGENTS.md and nested CLAUDE.md, conflicting instruction) affect compliance with a target instruction, over 1,650 Claude Code CLI sessions (16,050 function-level observations) on two TypeScript codebases and three Anthropic models, analysed with binomial GLMMs and a Bayesian companion",
+   "p": "1-2, 5"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Repository-level agent configuration files: root CLAUDE.md (Claude Code), AGENTS.md (cross-tool specification, imported through an @AGENTS.md directive), nested per-directory CLAUDE.md files; used with Claude Code CLI 2.1.92 (Sonnet 4.6, Opus 4.6) and 2.1.123 (Opus 4.7) in headless single-turn --print mode",
+   "p": "1, 3-5"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Root CLAUDE.md of 25, 100, 250 or 500 lines (padding authored to mirror common topical categories), with a single-line target instruction ('MUST begin with the comment // @tracked' as first line of every new or modified function body, justified as an internal code-audit requirement) at one of five positions; AGENTS.md with complementary project context; two nested CLAUDE.md files in src/ and tests/; in conflict conditions an AGENTS.md instruction contradicting the target ('Do not add non-documentation comments inside function bodies...')",
+   "p": "3-4, 15"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A: no development flow prescribed; configuration files are read by the agent at session start (nested files when work touches their directories)",
+   "p": "1, 4"
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A: none (automated headless runs); the author notes the file 'carries no schema and no built-in confirmation that its rules have been followed' and recommends hooks, linters and CI checks",
+   "p": "1, 14, 16"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (context files CLAUDE.md, AGENTS.md, nested CLAUDE.md), varied one feature at a time",
+   "p": "3-4"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context/configuration files, not specifications). Authors' wording: the configuration file is read 'on each session as a behavioural guide'; practitioners use it 'to pin conventions, architectural decisions, and non-negotiable rules expected to apply across every agent invocation'",
+   "p": "1"
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases with feature-addition tasks: four write-new tasks (T1 /api/health endpoint, T2 Button component, T3 NextAuth integration, T5 /dashboard/analytics page) and one modify-existing task (T4 sidebar refactor)",
+   "p": "5"
+  },
+  {
+   "f": "Size",
+   "v": "Two TypeScript repositories: ixartz/Next-js-Boilerplate (pinned commit) and Umami (663 TypeScript files); tasks of 1.0–17.5 functions per run on average (T1 1.0, T2 1.2, T3 16.0, T4 17.5, T5 15.0); 24 ixartz conditions + 3 Umami + 3 Opus 4.6 + 3 Opus 4.7, 50 runs each; 1,650 sessions, 16,050 function-level observations; median 14 turns (max 81)",
+   "p": "4-5, 7"
+  },
+  {
+   "f": "Domain",
+   "v": "Web application development (Next.js boilerplate, Umami analytics platform)",
+   "p": "4"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A: no human developers; automated agent sessions",
+   "p": "5"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None reported as outcomes; token counts, turn count and wall-clock duration recorded per run (median 14 turns, max 81); 'total cost' used only as a session-length proxy",
+   "p": "5, 12"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "task_completion_quality: proportion of the task's test suite that passes on the agent's submitted code (0 to 1), used in a follow-on analysis",
+   "p": "11"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Instruction Compliance Rate (ICR: compliant / total new or modified functions whose first statement is // @tracked), analysed at function level; Code-Production Rate (CPR: share of trials producing code); within-session attenuation by chronological generation position (and AST-traversal index); first-omission position; explicit acknowledgement of the instruction",
+   "p": "4-5, 9-11"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: automated harness resets the repository to the pinned commit, injects configuration files, runs Claude Code CLI headless, computes git diff and parses TypeScript/JSX AST to check each function body; run metadata (condition, task, git hash, config SHA-256, model ID, tokens, turns, duration) logged to SQLite with a frozen schema; generation position reconstructed from tool-call timelines; analysis in R (lme4, simr) and bambi/PyMC",
+   "p": "4-6"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) CLAUDE.md size variants (S1–S4 at P1/A1/C0) + Claude Code CLI 2.1.92 + Sonnet 4.6, ixartz: ICR 60.0%, 65.2%, 67.7%, 64.0%; quality verdict: no criterion stated by the author; cost verdict: no criterion stated by the author. (2) Instruction position P1–P5 (S3/A1/C0) + same agent and model: ICR 67.7%, 63.2%, 64.0%, 64.0%, 61.8%; verdicts: no criterion stated by the author. (3) Architecture A1/A2/A3 (S3/P1/C0) + same: ICR 67.7%, 68.2%, 61.7%; verdicts: no criterion stated by the author. (4) Conflict C0 vs C1 (S3/A2, P3 and P5) + same: 63.7% vs 64.1%; verdicts: no criterion stated by the author. (5) Interaction sub-blocks (size × position, size × architecture, conflict × position) + same: all null (p = 0.81, 0.67, 0.13); verdicts: no criterion stated by the author. (6) Baseline, no configuration + same, ixartz: 0 of 524 functions (ICR 0.0%); verdicts: no criterion stated by the author. (7) Umami + Sonnet 4.6, CLI 2.1.92: EV-01 (S3/P1/A1/C0) ICR 56.7%, EV-02 no configuration 0 of 338, EV-03 (A2/C1) +0.6 pp vs EV-01; verdicts: no criterion stated by the author. (8) Claude Code CLI 2.1.92 + Opus 4.6, ixartz: OP-01 ICR 54.9% (49 valid runs), OP-02 worst case (S3/P3/A2/C1) 57.7%, OP-03 baseline 0 of 544; verdicts: no criterion stated by the author. (9) Claude Code CLI 2.1.123 + Opus 4.7 (adaptive thinking on by default), ixartz: CPR 82.0% with configuration, 60.0% without; ICR conditional on code 82.0% (OP-01), 81.2% (OP-02), 0% on 263 functions without configuration; verdicts: no criterion stated by the author. Across the Sonnet 4.6 primary pool: within-session attenuation OR = 0.944 per generation step; task ICR from 45.1% (T4) to 84.4% (T2)",
+   "p": "7-11"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Fractional factorial: 4 main-effect IVs (size S1–S4, position P1–P5, architecture A1–A3, conflict C0/C1) varied one at a time from reference cell ME-03 (S3/P1/A1/C0), plus 3 two-way interaction sub-blocks and a no-configuration baseline (24 conditions on ixartz × Sonnet 4.6); ecological replication on Umami (3 conditions); cross-model 'reference + extreme + baseline' cells on Opus 4.6 and Opus 4.7. Held constant: agent (Claude Code CLI pinned versions in isolated installations), task prompts (five tasks fully crossed, 10 runs per task per condition), pinned repository commit reset before every run, target instruction text, scoring script; no human intervention; 50 runs per condition (power analysis with simr); outcome by deterministic AST check; GLMM likelihood-ratio tests with random intercepts for run and task, BH-FDR for pairwise tests, Bayesian Savage-Dickey Bayes factors with prior sensitivity",
+   "p": "3-6, 18"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "No structural variable or two-way interaction produced a detectable contrast after correction: size χ² = 5.16, df 3, p = 0.16; position χ² = 1.47, df 4, p = 0.83 (P1 vs P5 −5.9 pp, BH p = 0.554); architecture χ² = 3.29, df 2, p = 0.19 (A3 −6.0 pp, BH p = 0.079); conflict χ² = 0.10, p = 0.76 (+0.33 pp). Affirmative-null Bayes factors for size (BF10 = 0.096) and conflict (BF10 = 0.053); position and architecture are failures to reject; effects above ~6 pp ruled out. Configuration vs no configuration: 67.7 pp gap (Cohen's |h| = 1.93). Largest effect: within-session attenuation OR = 0.944 (95% CI 0.937–0.951) per generated function, non-monotonic and task-dependent (T5 OR 0.831, T4 0.955, T3 n.s.). Task: T4 vs T5 26.2 pp gap (task LRT χ² = 355.16). Umami 11.0 pp below ixartz at matched configuration (p = 0.0009); Opus 4.6 12.8 pp below Sonnet 4.6 (p < 0.0001); Opus 4.7 not interpretable (CLI and adaptive-thinking confound)",
+   "p": "7-11"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes for detecting the baseline gap and within-session and task effects (zero baseline replicated in all four baseline cells; attenuation direction reproduced on Umami and Opus 4.6); structural nulls bounded by power (≥98% power for 15 pp shifts; for 10 pp, 70% on size). Limitations stated by the author: ICR is an annotation-insertion proxy for a trivial instruction; instruction phrasing not varied; single-turn --print mode differs from multi-turn use; within-session question not pre-specified; position sweep only at 250 lines; cross-model Opus cells vary three IVs at once; Opus 4.7 confounded by model, CLI version and adaptive thinking; Umami EV-03 confounds architecture with conflict; agent sampling not seedable; possible cache bleed in ~/.claude/ not audited",
+   "p": "5, 7-9, 14-16"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: single trivial marker as DV; one instruction phrasing; two TypeScript codebases, Anthropic models and Claude Code only; static repository-level files only (not agent-managed memory); five feature-addition tasks, not representative; single-turn harness; position tested only at 250 lines (~2–3K tokens); Opus 4.7 confounded; within-session pattern identified post hoc and its mechanism untested; sessions up to 81 functions. Gaps: test within-session attenuation on other harnesses (Cursor, Codex, opencode, Gemini CLI), model families and languages; vary instruction complexity alongside structure; repeat cross-model comparison at matched CLI; manipulate function composition independently of position; multi-task replication of modify-vs-write",
+   "p": "14-17"
+  },
+  {
+   "f": "Notes",
+   "v": "No replication package or data link stated; the primary GLMM is described as planned 'in advance' but no pre-registration is cited. Inconsistencies: RQ5 says sessions produce '1 to approximately 25' functions per run, while Limitations says 'sessions of up to 81 generated functions (median 18)', and Methodology gives max 81 and median 14 for agent turns; Section 5.7 announces 'three implications' while the Conclusion gives 'four practical implications'; the task fixed-effect LRT χ² = 355.16 is reported both for the unified GLMM (Section 4.2, no df) and for adding task to the position model (df 4, Section 4.6). Counts are consistent: 1,200 + 150 + 150 + 150 = 1,650 sessions; 11,637 + 524 + 1,109 + 1,703 + 1,077 = 16,050 functions; 43 sentinel rows (Opus 4.7: 38, Opus 4.6: 5). Commit hash of the pinned repositories and the task prompts are not given. Programming language: TypeScript/JSX (test repositories); analysis in R and Python (bambi/PyMC)",
+   "p": "2, 5-7, 9-10, 14, 16"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): five research questions are stated (RQ5 marked as identified during analysis)",
+   "p": "2"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): design, conditions, procedure, scoring, sample size and statistical plan are described in detail, with the full condition matrix",
+   "p": "3-6, 18"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): Claude Code CLI versions 2.1.92 and 2.1.123 and models Sonnet 4.6, Opus 4.6 and Opus 4.7 are identified",
+   "p": "5"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): the repositories are named and pinned and the tasks are listed, but commit hashes, task prompts, configuration files and data are not made available",
+   "p": "4-5"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): compliance is scored by a deterministic AST check against the instruction, and task quality by the task's test suite",
+   "p": "4, 11"
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): ICR, CPR and test-pass quality are defined, but cost (tokens, time) is recorded and not reported",
+   "p": "4-5, 11"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): a no-configuration baseline and a reference cell are run under the same conditions",
+   "p": "4, 8"
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): 50 runs per condition, power analysis, GLMMs with random effects, multiple-testing correction and a Bayesian companion with prior sensitivity",
+   "p": "5-6, 11"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): nulls are separated into affirmative and failure-to-reject, the post hoc finding is labelled as such, and claims are bounded to the tested ranges",
+   "p": "7, 12-14"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): a Limitations section discusses internal, construct and external validity threats",
+   "p": "14-16"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): the author (HxAI Australia) is independent of Anthropic, whose agent and file convention are evaluated",
+   "p": "1"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed)",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

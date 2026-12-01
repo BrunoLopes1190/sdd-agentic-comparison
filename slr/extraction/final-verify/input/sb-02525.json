@@ -1,0 +1,225 @@
+{
+ "key": "sb-02525",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Mehta, A. (2026). The reach of a verification tool decides its value: A controlled study of verification surface, artifact quality, and cost in AI coding agents. Preprint, arXiv:2608.28795 (DOI 10.48550/arxiv.2608.28795, from the candidate record)",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1, 7"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv (DOI 10.48550/arxiv.2608.28795 in the candidate record); typeset in an IEEE journal template (index terms, author biography, running header) but no venue, volume or acceptance is stated in the text",
+   "p": "1, 27"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Single author, no institutional affiliation given; the biography describes 20+ years in industry (telecommunications, cybersecurity), currently a Senior R&D Manager developing cloud-native security solutions (company not named)",
+   "p": "1, 27"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares — group (c), evaluation of coding agents: controlled dose-response experiment that varies only the verification tools (verification surface) of a custom minimal coding agent across eight tool configurations, six models and seven web applications (1,116 builds), with condition-blind human grading, automatic API probes and token cost; six pre-specified hypotheses tested with stratified permutation tests and Holm correction",
+   "p": "1, 3-12"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Configurations compared are eight verification-tool sets ('verification surface') given to the author's own minimal coding agent (fixed base prompt and environment briefing; basic file tools read/write/edit/list in every condition): no_verification, static (linter + type checker), boot_check (install dependencies, start server, report whether it listens), execution (full shell), visual (shell + passive Playwright/headless-Chromium screenshot tool), visual_no_shell (screenshots + app launcher, no shell), delayed_verification (file tools only until first finish, then a shell unlocks), behavioral (run-tests tool only). Models: claude-4.6-sonnet, claude-4.6-opus, claude-4.8-opus, gpt-5.5, gemini-3.1-pro, grok-4.3",
+   "p": "1, 3-5, 7"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per application, a frozen written specification ('the spec') with an explicit 'Acceptance criteria' section; specs do not mention tools. Fixed base prompt template and universal environment briefing (reproduced byte-exact in Appendix A). No other artefacts prescribed to the agent",
+   "p": "3, 7, 25"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Single agent loop: the model receives prompt, spec and tool schemas, calls tools until it calls 'finish'; at most one fixed nudge if it goes idle. In delayed_verification: author with file tools, declare finish, then shell unlocks and the model is asked to verify and fix before finishing again",
+   "p": "3-5"
+  },
+  {
+   "f": "Human review points",
+   "v": "None during runs (hands-off; 1,116 runs with no human in the loop). Human involvement is only post hoc grading by the author against a frozen rubric",
+   "p": "2, 8"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); the full agent loop is run on each task under each tool configuration",
+   "p": "3-6"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (study of verification tools, not of an SDD approach). Authors' wording: each application 'was defined as a frozen written specification (the spec) with an explicit \"Acceptance criteria\" section'; 'The specs did not mention tools, so the same spec was valid in every condition'",
+   "p": "3"
+  },
+  {
+   "f": "Task type",
+   "v": "New project for six applications (greenfield); existing code base for one (kanban-labels-brownfield: add colored labels and filtering to an existing working kanban app without breaking anything)",
+   "p": "3-4"
+  },
+  {
+   "f": "Size",
+   "v": "1,116 builds: 7 applications x 6 models x 8 configurations (targeted conditions only on subsets), 4-5 replicates per cell; 192 runs each in no_verification, static, boot_check, execution; 174 visual, 90 visual_no_shell, 60 delayed_verification, 24 behavioral. Small apps: mean 716 to 800 lines of code per build across core conditions; brownfield starter of six files",
+   "p": "1, 5-6, 19, 23"
+  },
+  {
+   "f": "Domain",
+   "v": "Full-stack web applications with a mandated stack (server-sent events, a database): real-time message board, kanban board, seat booking with holds and concurrency, calendar week view, metrics dashboard, kanban labels change, log explorer over 100,000 rows with latency targets",
+   "p": "3-4, 9"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agent runs; single author as grader)",
+   "p": "8"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Tokens per build (median per condition; total, input and output tokens; log tokens for P3), run-to-run cost spread (median per-cell standard deviation of tokens), steps per run",
+   "p": "2, 10, 15-16, 21"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Survival (whole application comes up through a path its own files declare; 0-1); functional score = percentage of weighted automatic API probe weight passed (races, kill-and-restart persistence, ordering under load, live delivery) on message-board, kanban-board, seat-booking and the brownfield regression half; human interface score (0-100, weighted rubric items scored pass/partial/fail) on every application",
+   "p": "8-9, 13-14"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Architectural fidelity by static scan (8 points: mandated stack, real-time channel); launch-configuration integrity scanners (frontend wiring/proxy defects, data-directory creation bug); structural choices (manifest layout, module system, TypeScript, tests, README) with Cramér's V; lines of code",
+   "p": "9-10, 22-23"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Tool uptake per run (how often each granted tool was called; non-use counts); nudges needed (29 runs); rewrite vs extension of the brownfield starter; screenshot workaround behaviour (URLs, harness pages); defect catalogue; grader repeatability (98.8% item agreement, weighted kappa 0.973, ICC 0.997)",
+   "p": "3, 7-9, 19, 21-24"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: token counts and tool-call logs recorded by the harness; API probes run on a fresh staged copy; static scanners over all builds; survival computed twice by two independent routes (machine record corrected by hand audits; human scorecard) that agreed on all 1,116 runs. Manual: single human grader (the author) scored every app against a frozen rubric in fixed-seed shuffled order with model/condition fields stripped (procedural blinding); 10% blind regrade (112 runs) four weeks later under opaque identifiers. Statistics: stratified permutation tests (10,000 permutations), Holm correction over six primary hypotheses, stratified bootstrap 95% CIs (5,000 resamples), sign test, mixed-effects regression cross-check",
+   "p": "7-9, 11-12"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Each entry = custom minimal agent + tool configuration, pooled over six models (per-model values in the released data). No per-configuration success criterion stated by the authors (support criteria apply only to the pre-specified contrasts), so quality and cost verdicts are 'no criterion stated by the authors' for every entry. (1) no_verification: survival 86.5% (166/192); functional 81.9; human score on visual tasks 72.8 (calendar 81.4, dashboard 64.3); median 262k tokens; cost spread 81k. (2) static (linter + type checker): survival 84.4% (162/192); functional 78.3; human 72.6 (84.8, 60.4); 276k tokens; spread 77k; linter unused in 44 of 192 runs; 5 of the 10 never-rendering frontends. (3) boot_check: survival 99.5% (191/192); functional 91.7; human 89.5 (96.6, 82.5); log explorer 84.8; 214k tokens (lowest); spread 47k (lowest). (4) execution (shell): survival 99.0% (190/192); functional 94.2 (seat-booking 87.3); human 89.2 (86.4, 92.0); log explorer 93.8; 615k tokens; spread 149k. (5) visual (shell + screenshots): survival 99.4% (173/174); functional 92.6; human 96.1 (97.3, 94.9); log explorer 91.7; 674k tokens; spread 188k; screenshot tool unused in 47 of 174 runs. (6) visual_no_shell (calendar, dashboard, log explorer; 90 runs): human 90.7, 97.7, log explorer 91.2; 659k tokens; spread 301k. (7) delayed_verification (kanban-board, seat-booking; 60 runs): 1,199k tokens (most expensive); spread 408k; 45 of 60 changed code after the shell unlocked; the 15 unchanged scored about 7 functional points higher. (8) behavioral (run-tests only; seat-booking; 24 runs): survival 83%; functional 71.2; 375k tokens (369k in text, median convention); spread 91k; 22 steps vs 49 for execution; 4 of 24 never ran their tests",
+   "p": "13-21"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Seven frozen specs (six greenfield, one brownfield); eight tool configurations as the single controlled variable (five core on all apps; three targeted on subsets: Table I); six models, every model in every condition; held constant: agent harness, base prompt, environment briefing and task text (verified by hashing for all 1,116 runs), API gateway, temperature 0.0/top_p 1.0 where accepted (provider defaults for Claude Opus models and gpt-5.5), no reasoning carried across turns; 4-5 replicates per cell (fifth runs added in waves; verdicts unchanged without them); comparisons always within model and task; acceptance: frozen human rubric plus weighted API probes; intention-to-treat (non-users of a tool graded by assigned condition; non-starting builds scored zero); hands-off, one fixed nudge maximum; analysis plan written before any inferential statistic but after grading",
+   "p": "3-12"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Supported after Holm correction: P1 execution vs no_verification functional +12.26 [+7.04, +17.47], Holm p 0.0006 (positive for 5 of 6 models); P2 boot_check vs no_verification survival +0.13 [+0.10, +0.16], Holm p 0.0006 (gemini +50 points, gpt-5.5 +20, others at ceiling); P3 execution vs no_verification log tokens +0.80, Holm p 0.0006 (2.35x tokens). Not supported: P4 visual vs execution human score on visual tasks +6.88 [+0.83, +13.41], p 0.041, Holm p 0.083 (gain driven by grok-4.3, which took 1 and 0 screenshots; screenshot use did not track gain); P5 brownfield vs greenfield tool gap -0.67 [-13.67, +12.67], p 0.999 (null as expected); P6 log explorer execution vs no_verification human +15.33 [+7.33, +24.00], p 0.023, Holm p 0.068 (almost all from gemini-3.1-pro, whose blind builds never started). Secondary (uncorrected): S1 execution vs boot_check functional +2.41 [-0.38, +5.21] at 2.9x tokens; S2 visual_no_shell vs execution +4.98 [-1.42, +11.75]; S3 visual vs execution on log explorer -2.17 (negative control passed); S4 static vs no_verification -3.60 functional, -0.02 survival; S5 behavioral vs execution -16.07 [-31.67, -1.70], p 0.043. Mixed-effects regression agrees with every primary estimate. Model identity predicts launch defects and 7 of 10 structural choices better than tool condition",
+   "p": "10-23"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes for the coarse effects: the ladder separated configurations on survival, functional score and cost with significant, consistent effects, and the negative control (S3) behaved as designed; repeatability of the human grade measured (98.8% item agreement). Limits stated by the author: single grader (stability, not correctness), passive screenshot tool gives a lower bound on sight, rubric-only tasks can over-score functionally empty apps, replicates are not independent (power comes from six models; per-model results only descriptive), two effects not surviving correction, wide brownfield interval, no reasoning carried across turns, three models at provider-default sampling, plan finalized after grading so 'pre-specified' rather than pre-registered",
+   "p": "9-10, 23-24"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "A tool improves the artifact only where its reach covers how the application fails: a cheap boot probe removes nearly all launch failures at the lowest cost; a shell buys behavioral depth at 2.35x cost; screenshots help only on visibly failing tasks and the effect is not established; linter gave no benefit; self-written tests are not a substitute for a shell; verification budget is best decided per model. Limitations: passive screenshot tool (cannot click), reasoning not carried across turns, single grader, three rubric-only tasks, limited statistical power, nulls do not show zero effect, non-customizable sampling for three models, small and well-structured brownfield starter; no tool measured the log explorer's speed targets. Open questions: real size of the sight effect and whether it works through looking; generalisation to larger or messier codebases",
+   "p": "18-19, 20, 23-25"
+  },
+  {
+   "f": "Notes",
+   "v": "Data and code: Zenodo DOI 10.5281/zenodo.21961590 and github.com/achintmehta/coding-eval-agent-runs (all 1,116 builds, tool-call logs, grades, regrade, stats plan and code, prompts and tool schemas; the harness itself is documented through prompts, tool schemas and traces). Pre-registration: not claimed; the analysis plan (stats-plan.md) is 'pre-specified rather than pre-registered', finalized after grading but before inferential statistics. Language: JavaScript/TypeScript web stack (Vite frontend, server-sent events). Inconsistencies: Section II-F says 'the analysis plan was frozen before the full condition-blind grading began' (p. 6), while Section III says the plan 'was finalized after grading was complete' (p. 10); Section II-J first says blinding 'was procedural rather than enforced by concealment' and then that 'Blinding was enforced by the setup ... under opaque identifiers' (p. 8); running headers alternate between the paper title and 'Verification helps only where it can see' (pp. 3-25); behavioral median tokens 375k vs 369k (explained by median conventions, Table VI note, p. 16); Vite misconfiguration counts differ between the grader's hazard log (52 runs: 20 + 32) and the static scanner (45 wiring defects: 22 + 16), explained as different instruments (p. 22); Section IV-B gives the boot_check log explorer score as 84.8 (vs 93.8 for execution), a value not in Table VII and equal to the static calendar score there (pp. 15, 17). The author's own earlier study [11] (arXiv:2607.02436) motivated this one; no data shared",
+   "p": "2-3, 6, 8, 10, 15-17, 22, 25"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal stated and six primary hypotheses plus secondary contrasts defined",
+   "p": "1, 10-11"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): agent loop, prompts (byte-exact), tool configurations, run counts, grading, survival rules and statistics described; full archive with reproduction recipes released",
+   "p": "3-12, 25"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): own harness documented (prompts, per-condition tool schemas, traces released); six model identifiers recorded per run; sampling settings stated; run dates given",
+   "p": "1, 7, 25"
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): seven specs described and released with the 1,116 builds and rubric cards",
+   "p": "3-4, 25"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): frozen rubric applied condition-blind plus automatic API probes and survival checks; the human grader is the author, with a blind 10% regrade for repeatability",
+   "p": "8-9"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): token cost and cost spread plus survival, functional and human quality scores, all defined",
+   "p": "8-9, 15-16"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): no_verification baseline and all configurations run with the same agent, prompts and models",
+   "p": "3-7"
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): 4-5 replicates per cell, stratified permutation tests with Holm correction, bootstrap CIs, mixed-effects cross-check, cost spread reported",
+   "p": "5-6, 10-12, 16"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow the tests; non-significant P4/P6 reported as suggestive, P5 null with its interval, per-model attribution problems for sight stated",
+   "p": "12-21, 24"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section (passive screenshot, reasoning, single grader, rubric-only tasks, power, correction and nulls, sampling)",
+   "p": "23-24"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint; no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): independent author, not affiliated with the six model vendors; the minimal agent and its tool configurations (including the boot probe) are the author's experimental instrument, not a promoted approach",
+   "p": "1, 3, 27"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no development approach proposed; evaluates tool configurations)",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "key": "sb-00121",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Tacheny, N., Mens, T., Mahmoudi, S. (2026). Mind the Intent Gap: A Methodology for Collaborative Agent-Driven Software Engineering. arXiv:2610.37340v1 [cs.SE], 27 Oct 2026",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.37340v1 [cs.SE] (short paper, 4 pages of text plus references; no venue stated)",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of Mons (UMONS), Belgium (Tacheny, Mens, Mahmoudi); Ni2 Innovation Lab, Belgium (Tacheny)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach — CAIA (Collaborative Agentic Intent Alignment), a team methodology for bringing agents into software teams; current use at Ni2 described only informally (subjective feedback); a controlled experiment with students is planned, not run",
+   "p": "1, 4"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "CAIA (Collaborative Agentic Intent Alignment), with a supporting automation platform built at Ni2; no version. Positioned against spec-driven development (GitHub Spec Kit, AWS Kiro): 'CAIA shares the idea of writing the intent down before the agent builds'",
+   "p": "1-2"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Stated Intent of each Change (the 'human- and agent-readable form' of the team's intent, built block by block, one block per Alignment step: description, analyses per discipline, reviews with approved/rejected verdict, Align decisions and go/no-go verdict); Knowledge Base describing the Product ('what the Product is for, how it is organised, the conventions it follows and the decisions that shaped it, together with their reasons', extending architecture decision records to the whole product); Briefs given to agents (relevant parts of the Stated Intent and Knowledge Base plus task instructions): build brief and knowledge brief; Knowledge Base update proposals from the knowledge agent",
+   "p": "2-4"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Three phases, seven steps per Change: Alignment (Describe by the Project Master; Analyse by analyst Leads per discipline; Review by independent reviewer Leads and the Change Master; Align meeting with go/no-go verdict, may send back to Analyse); Building (Build: Change Master drives the build agent from the build brief, solo or joint build; Validate: micro-team checks the Product against the Stated Intent, minor loop back to Build or major loop back to Alignment); Consolidation (Update Knowledge: knowledge agent proposes Knowledge Base changes, Change Master reviews and applies). Rules: one driver (only the Change Master operates build and knowledge agents); a Change that does not update the Knowledge Base is not finished; a step advances only when complete; Stated Intent and micro-team frozen once Build starts; may move back to any earlier step",
+   "p": "3-4"
+  },
+  {
+   "f": "Human review points",
+   "v": "Review step: each reviewer Lead (not an analyst of the Change) reviews independently with an approved/rejected verdict, written before the meeting; Change Master's review of the whole Stated Intent; Align: Change Master's final go/no-go verdict before Build; during Build the agent asks the Change Master when the intent left a decision open (joint build: Leads discuss each choice); Validate: micro-team checks the evolved Product against the Stated Intent; Update Knowledge: Change Master (with Leads when needed) reviews the knowledge agent's proposed Knowledge Base changes before applying them",
+   "p": "3-4"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based: methodology described; in use at Ni2 (about ten employees, 19 Changes across 4 Projects since early 2026) but no data or evaluation reported beyond 'most team members describe the approach as positive'",
+   "p": "4"
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-anchored (extractor's reading): the Stated Intent is written before the build agent acts and frozen during Build, and the Knowledge Base is kept up to date by every Change (Rule 2: 'A Change that does not update the Knowledge Base is not finished'), so the product description evolves with the code; code is still the product. Authors do not use Böckeler's terms; their wording: 'a knowledge base remembers what every change decided, not only one specification'; 'CAIA shares the idea of writing the intent down before the agent builds'",
+   "p": "2, 4"
+  },
+  {
+   "f": "Task type",
+   "v": "Changes to an existing product (add a capability, rework a part, fix a defect); at Ni2, e.g. a new feature for a digital twin. Planned experiment: 'a series of evolutions to carry out end to end on an existing piece of software'",
+   "p": "2, 4"
+  },
+  {
+   "f": "Size",
+   "v": "Not stated (Ni2 use: about ten employees, 19 Changes across 4 Projects; product size not reported)",
+   "p": "4"
+  },
+  {
+   "f": "Domain",
+   "v": "Industrial: software to manage digital infrastructure (data centres to subsea cables) at Ni2; planned experiment in university courses",
+   "p": "4"
+  },
+  {
+   "f": "Team profile",
+   "v": "Multi-disciplinary teams with micro-teams per Change (Project Master, Change Master, Leads for business, UX, architecture, development, quality); Ni2: about 50 employees, geographically dispersed (Belgium, Canada), about ten using the platform. Planned: engineering students (CS and management) and CS master students",
+   "p": "3-4"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None (planned experiment: time each evolution takes)",
+   "p": "4"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None (planned experiment: accuracy, 'how well each result matches the intended change'; fewer corrections)",
+   "p": "4"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "None (only subjective feedback: 'most team members describe the approach as positive')",
+   "p": "4"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "N/A (no measurement reported; informal subjective feedback at Ni2)",
+   "p": "4"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (no configuration run or measured; methodology paper with planned evaluation)",
+   "p": "—"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (none run). Planned: controlled experiment in two university courses; student groups receive the same problem (series of evolutions on an existing piece of software); some groups follow CAIA, others build freely with or without agents; compared on time per evolution and accuracy against the intended change. Agent, model, repetitions not stated",
+   "p": "4"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no comparison run). Hypothesis: 'the CAIA groups will deliver results closer to the intended change, with fewer corrections, in comparable time'",
+   "p": "4"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations or threats section. Only a first subjective evaluation at Ni2; an objective evaluation on an independent instantiation is planned (controlled experiment at UMONS). Gap stated: 'no existing methodology combines a collective alignment on intent, a single driver for the agents that change the product and a knowledge base that every change keeps up to date'",
+   "p": "2, 4"
+  },
+  {
+   "f": "Notes",
+   "v": "Short position/methodology paper. Agents, models and the Ni2 platform are not named or versioned. First author works at Ni2, where the methodology emerged and is used. Motivation cites METR 2025 (19% slower) and Cursor adoption study. No data or replication package; no pre-registration. Programming language: Not stated",
+   "p": "1, 4"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim stated (present CAIA, a methodology for teams bringing agents into their work) with challenges C1-C3 and requirements R1-R3",
+   "p": "1-2"
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): the methodology (roles, steps, rules) is described in enough detail to apply it, but there is no study method; the Ni2 use and its feedback are not described methodically",
+   "p": "2-4"
+  },
+  {
+   "f": "Q3",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q4",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q5",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q6",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q7",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q8",
+   "v": "N/A (not an empirical study)",
+   "p": "—"
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): claims about the methodology follow from the argument, but the abstract's 'already in use' and 'most team members describe the approach as positive' rest on an unreported subjective evaluation; the authors do say an objective evaluation is still needed",
+   "p": "1, 4"
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats to validity or limitations discussed beyond noting that an evaluation is planned",
+   "p": "4"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "N/A: proposes CAIA and evaluates no approach (first author, affiliated with Ni2, is CAIA's creator)",
+   "p": "1, 4"
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): the process needs no special compute and is in use at a ~50-person company with about ten users, but it relies on a purpose-built automation platform that is not described or available, agents and models are not stated, and the roles (Project Master, Change Master, several discipline Leads) presuppose a multi-disciplinary team; cost not stated",
+   "p": "3-4"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

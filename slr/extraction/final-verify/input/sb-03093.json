@@ -1,0 +1,225 @@
+{
+ "key": "sb-03093",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Kim, T. S., Wu, T., Kim, J. (2026). SWE-WhatIf: Simulating Real Users of Coding Agents from Recorded Sessions. arXiv preprint arXiv:2611.21095v1 [cs.CL], 16 Nov 2026. https://doi.org/10.48550/arxiv.2611.21095",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2611.21095v1 [cs.CL], 16 Nov 2026; no published venue stated (consent text anonymised 'for anonymous review')",
+   "p": "1, 23"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "KAIST and SkillBench (Kim T. S., Kim J.); Carnegie Mellon University (Wu). Academic, with a second affiliation (SkillBench) not described",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): introduces SWE-WhatIf, a framework that turns recorded user-agent sessions into replay tasks with a user simulator driven by an intent model (intents, criteria, conditions) and a style profile; validates it against three other simulators on 89 real sessions (replication, robustness, adaptation), ranks five LLMs as coding agents on 58 tasks, and runs a user study with 16 coding-agent users",
+   "p": "1-3"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Evaluated coding agents: opencode 1.18.29 (High reasoning, via Amazon Bedrock) with Claude Opus 5.5, Claude Sonnet 5.5, GPT-6 Sol, GPT-6 Luna, Kimi K3 (LLM ranking); Claude Code 2.1.220 + Claude Sonnet 5.5 with an observed policy (repeat actions the user pushed back on) and a proactive policy (avoid them) in the adaptation test; user study: Claude Code with Claude Opus 5.5, Claude Haiku 4.5, Claude Sonnet 5.5 and Codex 0.154.0 with GPT-6 Sol, GPT-6 Luna. User simulators compared (all on GPT-5.6 Luna): SWE-WhatIf with and without style profile, SWE-Together, SWE-Interact, goal-prompted",
+   "p": "4-6, 19, 21, 26"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per recorded session an intent model hidden from agents: intents (outcomes or information the user wanted), criteria for satisfying each, conditions for raising or dropping each, grounded in the user's own turns; intent states (blocked, open, raised, dropped, abandoned); a style profile computed by deterministic code; task goals written by an LLM from the recorded session for scoring; starting environment (repository at its starting commit and runtime). Agents receive only the starting environment and the user's opening request",
+   "p": "2-3, 13-15, 17"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Build intent model (drafting, reviewing, revising agents, Claude Code on Claude Opus 5.5) -> replay: agent receives the opening request -> after each agent turn the simulator (1) assesses the agent's actions against criteria and conditions (LLM), (2) updates intent states (rule-based), (3) responds by choosing intents to express and writing the reply in the user's style -> replay ends when every intent is satisfied, dropped or abandoned or no intent changes for seven turns -> LLM judge scores goals met and burden",
+   "p": "2-3, 13-15"
+  },
+  {
+   "f": "Human review points",
+   "v": "None in the replays (the user is simulated). In the user study, real participants review the anonymised replays, mark each simulated reply and rank the agents",
+   "p": "7, 21"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full replays: adaptation test on 89 tasks (each simulator x 2 policies x 2 replays), LLM ranking on 58 tasks once per model, user study replays of up to three turns with three agents per participant",
+   "p": "4-7, 16-19, 21"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (evaluation method for interactive coding agents; the intent model is a hidden simulator input, not a specification given to the agent). Authors' wording: 'the outcomes or information the user wanted (intents), the criteria by which they accepted or rejected the agent's work, and the conditions under which each intent was raised or dropped'",
+   "p": "2"
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: real-world tasks replayed from recorded sessions in public repositories (repository at its starting commit), e.g. bug fixes, small patches, refactors",
+   "p": "2, 15"
+  },
+  {
+   "f": "Size",
+   "v": "89 tasks (65 from SWE-Together, 24 from SWE-chat), 569 user replies; per session median 6 user messages (2-27), median 5 intents (1-16), 10 criteria (2-41); 491 intents in all; LLM ranking on 58 tasks; user study with 16 participants",
+   "p": "4, 13, 16, 19"
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source projects from public session datasets (e.g. CLI tools in Go, ComfyUI, pi-mono, sd-scripts, triton, dataclaw); participants' own projects in the user study; sessions in English, Chinese and Vietnamese",
+   "p": "13-16"
+  },
+  {
+   "f": "Team profile",
+   "v": "Recorded users: developers who published their sessions (mostly early adopters on open-source code). User study: 16 Prolific participants (4 software engineers, 2 researchers, 1 data scientist/ML, others), 9 using coding agents a year or more, 8 daily; 7 Claude Code and 9 Codex sessions",
+   "p": "9, 21-22"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Total experiment cost about $3,700 at API prices; about $3 per intent model, under $0.01 per simulator turn; no per-configuration token or money cost reported for the agents",
+   "p": "26"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Success s: percentage of LLM-written task goals met, judged by an LLM (GPT-6.1 Sol, run twice) from the replay's repository changes and agent messages; burden-adjusted success s x (n_real + 1)/(n_sim + 1); win rate of the proactive policy (Vargha-Delaney, tie = 0.5)",
+   "p": "3, 5, 17"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "User burden as the number of messages the simulated user sends after the opening request, compared with the real user; in the user study, participant rankings and Likert agreement ratings (not effort)",
+   "p": "3, 6-8"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Simulator similarity to real users (content and style, 1-5 scaled to 0-100) in single and multi-turn replication and robustness; simulator error types (premature, extra, passive, omitted); Turing distance; Kendall's τb agreement with published rankings (Agent Arena, SWE-Together, DeepSWE); user-study ranking changes and themes",
+   "p": "5-8, 17-19"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic with LLM judges: similarity by GPT-6.1 Sol (run twice, averaged), goals written by GPT-5.6 Terra from the recorded session alone, success by GPT-6.1 Sol not seeing user messages, errors labelled by Claude Sonnet 5.5, Turing test by GPT-6 Luna; messages counted; two-sided sign tests with Holm correction. Manual: user study questionnaire (rankings, per-reply 'Sounds like me' marks, 5-point agreement, open answers) via a web interface",
+   "p": "5-7, 16-21"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors; quality and cost verdicts for every entry: no criterion stated by the authors. LLM ranking, opencode 1.18.29 (High reasoning), 58 tasks, one replay each, success % / simulated messages / burden-adjusted score: (1) Claude Opus 5.5 65.3 / 6.4 / 81.6 (rank 1); (2) Claude Sonnet 5.5 65.1 / 6.7 / 78.0 (2); (3) GPT-6 Sol 61.9 / 6.3 / 77.2 (3); (4) GPT-6 Luna 57.9 / 6.2 / 71.7 (4); (5) Kimi K3 58.7 / 7.1 / 66.2 (5); τb with Agent Arena .80. Adaptation test, Claude Code 2.1.220 + Claude Sonnet 5.5, win rate of proactive over observed policy by simulator: (6) SWE-WhatIf 66.3 (p = .001; 52 won, 23 lost); (7) SWE-WhatIf without style profile 62.9 (p = .012); (8) SWE-Together 55.6 (p = .314); (9) SWE-Interact 50.6 (p = 1.00); (10) goal-prompted 55.1 (p = .306). Simulator replication avg / robustness avg: SWE-WhatIf 49.1 / 45.1; without style 46.9 / 43.7; SWE-Together 45.9 / 44.7; SWE-Interact 33.2 / 33.1; goal-prompted 25.6 / 25.2. User study (Claude Code/Codex agents): 14 of 16 changed their ranking, 10 changed the top agent",
+   "p": "6-7, 19-20"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Simulators: same 89 tasks, same LLM (GPT-5.6 Luna), same agent; proactive vs observed policy written by GPT-5.6 Terra from actions the user pushed back on; each simulator replays each policy twice; sign tests with Holm correction across five simulators. LLM ranking: same harness (opencode, High reasoning, Amazon Bedrock), same SWE-WhatIf simulator, 58 tasks, one replay per model, 40-minute turn time limit (7 tasks excluded); compared with three published rankings by Kendall's τb; subgroup analysis by reactive intents and detailed vs brief opening requests. No human intervention in replays. User study: 16 participants, three agents per participant chosen by harness, replays up to three turns in reconstructed environments without dependencies or network, agents hidden while ranking",
+   "p": "4-5, 16-21"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "SWE-WhatIf gave the most similar replies on recorded sessions (single 53.2 vs 51.3 for SWE-Together; multi 44.9 vs 40.4), matched SWE-Together on rewritten sessions (45.1 vs 44.7) and was the only family with a significant proactive-policy win rate (66.3, 62.9). Model ranking: Opus 5.5 > Sonnet 5.5 > GPT-6 Sol > GPT-6 Luna > Kimi K3; Opus and Sonnet met similar goals (65.3% vs 65.1%) but Opus needed fewer messages; ranking closer to Agent Arena (τb .80) than SWE-Together (.60) or DeepSWE (.53). Rankings depend on user steering: GPT-6 Sol first without reactive intents and fourth with them; GPT models more efficient with detailed requests, Claude models better with brief ones. User study: 14/16 changed rankings, 12/16 learned a smaller model sufficed, 15 learned something, 14 said it would help them decide; 49% of simulated replies rated 'Sounds like me'",
+   "p": "5-8"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "The adaptation test distinguished proactive from observed agents significantly only with SWE-WhatIf; ranking agreed with real-user rankings (τb .80). Limitations stated: user assumed to interact only through the conversation, to accept any outcome not objected to, to react only to evidence in the recording and to read every tool call; sessions only from developers who published them; five models in a single harness; burden approximated by message counts; goals based on where the session ended; user study with three chosen agents, up to three turns, partially reconstructed environments. Error analysis: SWE-WhatIf asks for extra work in 52.2% of replays",
+   "p": "6, 8-9"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Assumptions to relax in future work: conversation-only interaction, implicit acceptance, no reaction without evidence in the recording, no new requests beyond the recording, reading every tool call. Limitations: public sessions only (early adopters, open-source code), five models in one harness (opencode), message-count burden proxy, goals tied to where the recorded session ended, small user study with partial environments. Ethical risks: sensitive information in sessions and imitation of real users",
+   "p": "8-9"
+  },
+  {
+   "f": "Notes",
+   "v": "No artifact package released ('We do not release an artifact package containing the source sessions, code, intent models, style profiles, goals, or simulated replays'); tasks rebuildable from SWE-Together and SWE-chat with session IDs (Table 4); prompts in Appendix E; no pre-registration; KAIST IRB approval; participants paid £11. AI assistants used to implement the simulator, build the study interface, revise the manuscript and search literature. Possible inconsistency: Appendix A.1 says 291 of 491 intents had a raising condition but counts 'Most conditions (137 of 230)'; Table 9 layout garbled in the extraction (published-ranking columns not reliably readable). Programming languages of tasks not summarised (e.g. Go, Python, TypeScript repositories)",
+   "p": "9, 13, 15-16, 20, 26"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (replay recorded sessions with new agents via a faithful, adaptive user simulator) and contributions stated",
+   "p": "1-2"
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): method, models and prompts described in detail, but no code or artefacts released",
+   "p": "13-17, 26-27"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): harness versions (Claude Code 2.1.220, Codex 0.154.0, opencode 1.18.29), models and reasoning settings stated",
+   "p": "19, 26"
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 89 tasks identified by task/session IDs from public releases and described with statistics",
+   "p": "4, 13, 15-16"
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): success judged by an LLM against LLM-written goals rather than tests; external check against real-user rankings (Agent Arena) and a user study",
+   "p": "3, 6, 17"
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): success, burden-adjusted success and similarity defined; cost only as a total for the experiments, not per configuration",
+   "p": "3, 5, 26"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): three baseline simulators under the same LLM and tasks; five models in the same harness",
+   "p": "4-6"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): two replays per policy, judges run twice, sign tests with Holm correction; model ranking from one replay per task without significance tests",
+   "p": "5-6, 16-19"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow, with simulator errors and robustness parity acknowledged",
+   "p": "5-8"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations and Ethical Considerations sections",
+   "p": "8-9"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors' own simulator (SWE-WhatIf) is evaluated against baselines; the coding agents and models ranked are third-party",
+   "p": "1, 4-6"
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes an evaluation method (replay framework and user simulator), not a development approach",
+   "p": "—"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

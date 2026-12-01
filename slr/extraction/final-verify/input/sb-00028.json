@@ -1,0 +1,225 @@
+{
+ "key": "sb-00028",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Zhang, H., Liu, Q., Zou, M., Du, D., Xia, Y., Chen, H. (2026). OSFoundry: Building and Evolving Operating Systems with Specification-Guided Agents. arXiv preprint arXiv:2609.25018. https://doi.org/10.48550/arxiv.2609.25018",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2609.25018v1 [cs.OS] (8 Aug 2026); no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia: Institute of Parallel and Distributed Systems and Advanced Research Center for Agent-Oriented OS, Shanghai Jiao Tong University (all six authors)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — group (a): OSFoundry, an OS-specialized agent harness built around SysSpec* (task-bounding Plan + OS-specific Specification) with four agents (specification, implementation, review, refinement); evaluated in two case studies: constructing and evolving SpecOS (xv6-riscv reimplementation, 259 modules) with Normal and Oracle prompt baselines across three models, and 11 Linux-kernel bug-fix tasks against Codex with GPT-5.5",
+   "p": "1-3, 17"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "OSFoundry with SysSpec* (authors' own; extends SysSpec of SpecFS, FAST 26, by the same group; version not stated). Implemented as four agent skills in a Rust CLI with an Orchestrator, deployed in a container. Baselines: Codex (general-purpose coding agent, version not stated) with GPT-5.5 high reasoning effort; 'Normal' (natural-language module description + dependency API signatures) and 'Oracle' (Normal + full ground-truth dependency source) prompts",
+   "p": "7-8, 16-18, 21"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "SysSpec*: (1) task-bounding Plan with goals and non-goals, scope (subsystems, modules, files, symbols, permitted dependencies, stable boundaries) and success criteria (observable conditions, build/boot/test/review outcomes); (2) OS-specific Specification organised as dependency-aware, context-bounded SpecModules, each with a functionality specification (Hoare-style pre- and post-conditions incl. system state, Level 1/Level 2 with system algorithm, invariants), a modularity specification (rely clauses: component and platform relies; guarantee clauses), and a concurrency specification (locking protocol, locking logic); DAG-structured specification patches for changes; review reports; verification reports; shared OS knowledge base (OSKB) with Linux-derived review prompts; task.md in the Linux evaluation",
+   "p": "8-14, 16, 21"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Closed loop of three stages: (1) specification stage: specification agent runs an analysis–grilling loop (code analysis + focused questions to the developer) and authors SysSpec* (Plan + Specification), checking it for omissions and contradictions; (2) implementation stage: implementation agent runs an implement–verify loop within the Plan's scope, checking conformance to the Specification and the Plan's success criteria using build, QEMU boot, tests and GDB in the OS Environment; (3) refinement stage: review agent performs general and OS-specific review (OSKB) and writes a structured report; refinement agent updates SysSpec* from the review report and developer feedback and returns it to the implementation agent. Evolution through specification patches that propagate updated guarantees to dependent SpecModules",
+   "p": "8-9, 13-15"
+  },
+  {
+   "f": "Human review points",
+   "v": "Developer answers the specification agent's grilling questions until a shared interpretation is reached; for SpecOS a developer 'inspects the resulting Specification to confirm that it captures the intended semantics' before it is fixed; during refinement the Orchestrator 'presents the review report, collects developer feedback' before the refinement agent updates SysSpec*. Implementation, verification and review run automatically between these points. In the Linux evaluation no human feedback was given (task.md used as fixed feedback source, no grilling)",
+   "p": "14, 16-18, 21"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow for SpecOS evolution (GUI and three performance optimizations) and for Linux tasks (single-pass SysSpec* generation without grilling, then implementation, verification, review, refinement); implementation agent only for SpecOS construction (fixed SysSpec* as input); specification format only (module-level prompts) for the Normal/Oracle/SysSpec* comparison",
+   "p": "17-21"
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-as-source for SpecOS (code generated module by module from a complete specification and evolved by specification patches); spec-anchored for existing kernels (task-scoped SysSpec* kept and refined with the code). Authors' wording: 'SYSSPEC treats the specification, rather than generated C code, as the primary design artifact'; 'a generative OS ... a family of implementations that can be synthesized, customized for a target, and evolved by updating specifications'; 'keeping specifications synchronized with code through implementation, execution, and review feedback'",
+   "p": "7-8, 23"
+  },
+  {
+   "f": "Task type",
+   "v": "New project (SpecOS: complete OS generated from SysSpec* derived from xv6-riscv) and existing code base (evolution of SpecOS; 11 Linux-kernel bug-fix tasks from commits merged in the three months before the evaluation)",
+   "p": "17, 19, 21"
+  },
+  {
+   "f": "Size",
+   "v": "SpecOS: 11 logical components, 259 modules, about 8K lines of SysSpec* and 13K lines of generated C, 70 xv6 functional tests; evolution: GUI stack in three phases (kernel support, window service, SDL compatibility layer) plus 3 performance optimizations; Linux: 11 tasks touching 1–4 files each across networking, filesystems, memory management, security, tracing",
+   "p": "17-21"
+  },
+  {
+   "f": "Domain",
+   "v": "Operating systems / systems software (xv6-riscv on QEMU, Linux kernel)",
+   "p": "17, 21"
+  },
+  {
+   "f": "Team profile",
+   "v": "Not stated; 'a developer' participates in grilling and inspects the specification (presumably the authors, systems researchers)",
+   "p": "17-18"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Boot and pass rate on the 70-case xv6 functional test suite (also as regression check after evolution); module-level generation accuracy (fraction of 259 modules judged semantically equivalent to ground truth by an LLM judge); Linux task success (task-specific test when available, otherwise LLM judge against the ground-truth patch); execution of GUI applications (game, launcher, multi-window, terminal)",
+   "p": "18-21"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Performance of generated optimizations: allocator throughput (ops/ms) under 1/2/4 CPUs and global kmem lock spin count; fork-exec time vs parent memory (2–32 MB); pipe transfer throughput/time vs chunk size (64–4,096 B)",
+   "p": "20-21"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: xv6 functional test suite and task-specific tests run in QEMU in the OS Environment; benchmarks run under the same QEMU environment; GPT-5.4 used as LLM judge for module-level equivalence; an LLM judge (model not stated) for Linux tasks without a test; GUI validation by running applications (screenshots)",
+   "p": "18-21"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) OSFoundry (implementation agent only, fixed SysSpec*) + model not stated, SpecOS construction: boots on QEMU, runs xv6 user space, passes all 70 functional tests; quality verdict: works (authors' criterion: complete bootable OS passing the functional tests); cost verdict: N/A (no cost measured). (2) OSFoundry full workflow + model not stated, SpecOS evolution: GUI stack runs game, launcher, multi-window and terminal and still passes the 70 tests; per-CPU allocator +19.2% at 4 CPUs, COW fork 3.12×–4.41×, batched pipe 2.74× at 4,096 B (−63.5% time), all passing the test suite; quality verdict: works (criterion: applications run and test suite passes); cost verdict: N/A. (3) SysSpec* module specification + Qwen3.6-Plus / GPT-5.4 / Qwen3.6-35B-A3B (module-level generation, agent not stated): 100% / 100% / 90.3% of 259 modules judged equivalent; quality verdict: works for Qwen3.6-Plus and GPT-5.4, partly for Qwen3.6-35B-A3B (criterion: module counted correct only if judged equivalent); cost verdict: N/A. (4) Baseline Normal prompt + the same three models: values shown only in Fig. 10, 'less reliable'; quality verdict: partly (not all modules correct); cost verdict: N/A. (5) Baseline Oracle prompt + the same three models: values only in Fig. 10, 'less reliable', below SysSpec* with Qwen3.6-35B-A3B; quality verdict: partly; cost verdict: N/A. (6) OSFoundry (single-pass SysSpec*, no grilling) + GPT-5.5 high, 11 Linux tasks: 9/11 accepted; quality verdict: partly (criterion per task: accepted by test or judge; IPVS and NTFS failed); cost verdict: N/A. (7) Baseline Codex + GPT-5.5 high, same 11 tasks: 5/11 accepted; quality verdict: partly; cost verdict: N/A",
+   "p": "18-22"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Two case studies. Module-level: 259 SpecOS modules generated from three input forms (Normal, Oracle, SysSpec* Specification) with three models (Qwen3.6-Plus, GPT-5.4, Qwen3.6-35B-A3B); ground truth = original xv6 modules; GPT-5.4 judge. Linux: 11 bug-fix tasks from recent commits postdating the model release; both conditions start from the same base commit, receive the same task.md (goal, required behaviour, correctness criteria), run in the same isolated os-env with GPT-5.5 high reasoning; 'the development harness is the primary difference'; acceptance by task-specific test or LLM judge against the ground-truth patch; no human feedback during patch generation. Performance variants compared with the original SpecOS in the same QEMU environment. Repetitions: not stated (single run per task)",
+   "p": "18-21"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "SysSpec* better than Normal and Oracle on module-level accuracy for all three models (100% with Qwen3.6-Plus and GPT-5.4; 90.3% with Qwen3.6-35B-A3B, exceeding Oracle with stronger models; baseline values only in Fig. 10). Linux: OSFoundry 9/11 vs Codex 5/11, '1.8× the accuracy of Codex'; OSFoundry solved eprobe, request-key, lockd and fanotify where Codex failed; neither solved IPVS resize livelock and NTFS validation. No significance test",
+   "p": "18-22"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the configurations (module-level accuracy and 9 vs 5 tasks); repeatability not assessed (single runs, no repetitions). Limitations stated by the authors: functional tests give 'end-to-end functional evidence rather than a proof of correctness'; independent review 'does not guarantee correctness'; in the Linux evaluation grilling was disabled; no further limitations of the comparison method stated",
+   "p": "18, 21-22"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "OSFoundry gives no machine-checked proof or formal correctness; when a task leaves important semantics implicit, especially concurrency logic, it may fail to derive a correct SysSpec* (IPVS); it cannot reliably infer domain invariants that are implicit and distributed across data representations and their consumers (NTFS). Gap: generic SDD tools (Spec Kit, Kiro) do not encode OS functional, modular and concurrency semantics",
+   "p": "6, 22-24"
+  },
+  {
+   "f": "Notes",
+   "v": "No replication package, code or artefact link stated; no pre-registration. Model used for SpecOS construction and evolution not stated (models named only for the module-level comparison and the Linux tasks); LLM judge model for the Linux tasks not stated; number of Linux tasks validated by test vs judge not stated. Normal and Oracle accuracy values given only in Fig. 10, not in text. Section 5 calls the Linux tasks 'eleven representative development tasks' while Table 3 and §5.2.1 describe them as bug-fix tasks. 1.8× is consistent with Table 3 (9 vs 5). Programming languages: C (SpecOS, Linux), Rust CLI; SpecModules can target C and Rust",
+   "p": "17-22"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three RQs (full-system construction, controlled evolution, existing-kernel development) and contributions are stated",
+   "p": "3, 17"
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): artefacts, agents and evaluation setup are described in detail, but prompts, OSKB content, SysSpec* and code are not released, and the construction model is not stated",
+   "p": "9-21"
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models named for the comparisons (GPT-5.5 high, GPT-5.4, Qwen3.6-Plus, Qwen3.6-35B-A3B), but the Codex version and the model used for SpecOS construction and evolution are not identified",
+   "p": "18, 21"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): xv6-riscv basis and the 11 Linux tasks are described (Table 3), but commits, task.md files and SysSpec* are not made available",
+   "p": "17, 21"
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): xv6 functional tests and task-specific tests where available, but module accuracy and some Linux tasks rely on an LLM judge against ground truth",
+   "p": "18, 21"
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): accuracy and performance metrics are defined, but no cost metric (tokens, time, money)",
+   "p": "18-21"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): Codex with the same model, base commit, task.md and environment; Normal and Oracle prompt baselines with the same models",
+   "p": "18, 21"
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single runs per task, no repetitions or statistical analysis",
+   "p": "18-21"
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): failures are analysed, but the claim that OSFoundry makes kernel development 'more accurate and reliable' rests on 11 single-run tasks with no statistics",
+   "p": "3, 21-22, 24"
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): failure analysis states two limitations of the approach, but there is no threats-to-validity discussion",
+   "p": "22"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created OSFoundry, SysSpec* and SysSpec (SpecFS) that they evaluate, but compare them with an external baseline, Codex (and Normal/Oracle prompts)",
+   "p": "1, 7"
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): requirements are partly stated (container with Rust CLI, QEMU, GDB, frontier models such as GPT-5.5), but cost is not given, the tool is not stated as released, and authoring or checking SysSpec* needs OS expertise",
+   "p": "16-17, 21"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "key": "sb-00817",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Chakrabarti, K. (2026). Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding. arXiv:2608.11095v2 [cs.AI], 20 Nov 2026",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2608.11095v2 [cs.AI]; no published venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "South Park Commons (single author)",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — prompt comments that record each instruction's latent reasoning in agentic prompts (CLAUDE.md, AGENTS.md, copilot-instructions.md), motivated by a theory of prompt maintenance ('catastrophic remembering'); repository mining of 247,694 instruction lifetimes in 1,867 GitHub repositories (growth, deletion hazard, rival mechanisms); controlled experiments on an inverted-IFEval testbed, inverted WildIFEval and CodeIF against context-maintainer baselines (ACE-style, Dynamic Cheatsheet), and a small pruning experiment on 11 real repositories",
+   "p": "1-3, 5-9"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "PROMPTCOMMENTS (prompt comments with latent reasoning; the author's own, called 'just a prototype'); arms and baselines: NONE (no comments), WRITEONLY, SHUFFLEDNOISE, FIXEDNOISE, FREEFORM and field ablations; ACE-style (Zhang et al., 2025) and Dynamic Cheatsheet (Suzgun et al., 2025) maintainers 'adapted to binding directives'. Context files studied: CLAUDE.md, AGENTS.md, copilot-instructions.md. No versions",
+   "p": "6-8, 10, 19-22"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "An agentic prompt (numbered list of directives) in which every instruction carries a one-line comment after '#' (at most 1,024 characters) in a fixed form: round, one checkable hypothesis with evidence, the failure that prompted it (quoted, round first seen), what would refute it, hypotheses already ruled out, text of any instruction it replaces; a deletion records the hypothesis dropped and why. The harness strips comments before the executor reads the prompt; the next maintainer reads instructions and comments",
+   "p": "2, 7, 19-21"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Iterative maintenance loop: write the prompt (t=0) -> each round the executor answers tasks under the current prompt -> the harness verifies hidden constraints and returns censored feedback (complaints) -> a fresh maintainer reads instructions and comments and adds or deletes instructions (no rewording), writing a comment for each operation. Real-repository variant: comments reconstructed from history, then one pruning step",
+   "p": "2-3, 7, 19, 23"
+  },
+  {
+   "f": "Human review points",
+   "v": "None in the evaluated loop (maintainer is an LLM). Ethics statement: 'Deployments should keep a person in the deletion path and exclude safety-relevant instructions'",
+   "p": "11"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (context file / agentic prompt) maintained by an LLM maintainer; the executor is a model call, not a coding agent harness. Real context files mined from repositories (not run) for the observational part",
+   "p": "5, 7-8, 19, 23"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context-file maintenance, not SDD; the author speaks of 'agentic prompts' and 'If English is the new code, why don't we have comments yet?')",
+   "p": "1, 10"
+  },
+  {
+   "f": "Task type",
+   "v": "Observational: existing code bases (public GitHub repositories with context files). Experiments: IFEval/WildIFEval writing tasks, CodeIF programming tasks with coding conventions, and 37 real repository tasks reconstructed from commits co-authored by Claude Code (executor returns a commit message, commands and a diff)",
+   "p": "6, 8, 15, 23"
+  },
+  {
+   "f": "Size",
+   "v": "Corpus: 1,867 repositories, 1,801 multi-version files, 299,440 tracked transitions, 247,694 instruction spells, 40,355 deletions. Testbed: 64 worlds x 3 seeds x 15 rounds (Table 1); 184 worlds x 51 rounds (Table 14); 32 worlds per suite x 6 rounds (Table 3); real repositories: 680 task-instruction pairs, 37 tasks, 11 agentic prompts (Dpre under 200 instructions)",
+   "p": "5-8, 11, 15, 19, 21, 23"
+  },
+  {
+   "f": "Domain",
+   "v": "General (instruction following; coding conventions; public GitHub repositories)",
+   "p": "6, 8, 15"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human participants; LLM maintainers; repository maintainers only observed)",
+   "p": "—"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Maintainer tokens per round (Table 3: e.g. CodeIF NONE 2.9K, ACE-style 10.9K, Dynamic Cheatsheet 8.3K, PROMPTCOMMENTS 5.7K); canonical run 49,680 model calls, 37.9M tokens, 45 model-hours; maintainer input tokens 7.0M to 9.9M by arm",
+   "p": "8, 11"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Constraint satisfaction: share of hidden constraints met (programmatic IFEval verifiers; LLM judges for WildIFEval, CodeIF and real repositories), at t=0 and over the last 3 rounds",
+   "p": "3, 6, 8-9"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Excess size |Dt|/|D*| - 1 (prompt size beyond the reference or verified minimum cover); instruction count; growth per commit; deletion hazard by instruction age (geometric decay b, half-life, Rw2 of hazard families); rewrite rate (mass rewrites per world, rewrite hazard); share of instructions recording a reason",
+   "p": "3, 5-7, 15-18, 23"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: corpus pipeline segments instructions and matches them across versions (matcher precision 1.000, recall 0.933 on a 50-transition hand-annotated pool), survival/hazard estimators, bootstrap CIs; IFEval verifiers reimplemented (20); arm-blind LLM judges (WildIFEval, CodeIF), two reasoning judges (gpt-5.6-luna, gemini-3.8-flash) for real repositories, checked against hand labels on 25 disagreement pairs (labels side with gpt-5.6-luna on 22). Tokens from API calls. Manual: hand-coding of 100 reason-phrase matches",
+   "p": "11, 15, 17, 19, 23"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the author for a configuration on its own: the stated rule 'Maintenance regimes win by improving one axis without degrading the other' (p. 3) is comparative (one regime against another), so no per-configuration verdict is given. Inverse-IFEval, 15 rounds, 64 worlds, 3 seeds, executor and maintainer claude-haiku-4-5 (Table 1), instruction count / excess vs DV / satisfaction t=T (t=0): (1) D* IFEval reference, no maintainer: 2.2, +28.0%, 85.6%; (2) DV verified minimum cover: 1.8, +0.0%, 85.4%; (3) NONE: 2.9, +56.0%, 40.2% (22.7%); (4) WRITEONLY (ablation): 2.4, +35.9%, 41.9% (22.9%); (5) SHUFFLEDNOISE (ablation): 1.8, -0.2%, 37.8% (24.0%); (6) PROMPTCOMMENTS: 2.0, +12.7%, 43.0% (23.4%). Long horizon, 51 rounds, 184 worlds, 1 seed (Table 14), |DT| / excess vs D* / satisfaction t=T: NONE 6.6, +211.3%, 44.0%; FIXEDNOISE (ablation) 5.3, +147.9%, 42.6%; PROMPTCOMMENTS 2.2, +1.4%, 44.0%. Maintainer tiers, Haiku 4.5 executor, 15 rounds, 64 worlds, 1 seed (Table 2): NONE |DT|/|D*| 1.68 (Haiku 4.5), 3.07 (Sonnet 5), 6.72 (Opus 5), satisfaction 40.9, 38.5, 45.3%; PROMPTCOMMENTS minus NONE excess -70.6, -189.3, -351.3pp, satisfaction -1.8, +2.9, +8.3pp. CodeIF / WildIFEval, 32 worlds, 6 rounds, 1 seed (Table 3), excess / satisfaction / maintainer tokens per round: NONE +1.7% / +38.5%, 34.4% / 42.7%, 2.9K / 2.4K; ACE-style +29.9% / +95.7%, 28.3% / 40.9%, 10.9K / 8.7K; Dynamic Cheatsheet +101.0% / +305.7%, 33.2% / 48.8%, 8.3K / 6.2K; PROMPTCOMMENTS -32.7% / +14.5%, 35.7% / 47.8%, 5.7K / 4.7K. Comment ablations, 64 worlds, 15 rounds, 1 seed (Table 15), excess vs D* / satisfaction: NONE +84.1%, 38.3%; FREEFORM +83.6%, 38.5% (gives back 99.4% of the gain); PROMPTCOMMENTS -6.0%, 39.8%; w/o subsequent performance +15.9%, 39.6%; w/o ruled-out hypotheses +10.2%, 37.0%; w/o restore quote -5.2%, 37.2%. Further ablations: inline exposure of comments to the executor (B.5, 184 worlds, one seed): +28.5% vs -0.1% excess with comments stripped, satisfaction difference -1.7pp; CodeIF with feedback naming the failing rule (B.9, 32 worlds, 6 rounds): PROMPTCOMMENTS -26.8pp of |D*| vs NONE, satisfaction -2.9pp. Earlier comment protocols, each its own run (Table 17), worlds / excess / satisfaction / share ending empty: FREEFORM 184, +70.0%, 0.377, 2.7%; LEDGER 184, +42.8%, 0.407, 4.9%; TALLY 64, +57.8%, 0.411, 3.1%; WINDOW 184, -1.9%, 0.361, 17.9%; CALIBRATED 64, -4.7%, 0.333, 14.1% (uncommented controls +56.2% to +84.1%). Real repositories, 11 worlds, 680 pairs, maintainer claude-sonnet-5, executor claude-haiku-4-5 (Table 4), instructions / satisfaction: Dpre 111.4, 42.1%; Dpost 27.4, 37.5%; NONE 104.7, 37.6%; PROMPTCOMMENTS 92.4, 44.2%. For every configuration: quality: no criterion stated by the authors; cost: no criterion stated by the authors",
+   "p": "3, 6-9, 21-22"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Inverse-IFEval testbed: IFEval items with hidden verifiers, objective summarised by a stronger model, fresh maintainer each round adds/deletes instructions from censored complaints; one shared maintainer system prompt for every arm, arms differ only in comments written/read; same executor, judge, worlds, feedback and round count across arms (Table 3); executor sees comment-stripped prompt. Baselines: no comments (NONE), noise comments, ACE-style and Dynamic Cheatsheet. Acceptance: IFEval verifiers (programmatic) or arm-blind LLM judges. Repetitions: 3 seeds for Table 1, one seed elsewhere; bootstrap CIs and paired tests. Model versions pinned, API default decoding. No human intervention. Real repositories: one pruning step per arm, compared with the repositories' actual pre/post-rewrite files",
+   "p": "6-8, 11, 19-23"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "PROMPTCOMMENTS yields the smallest prompts at matched satisfaction: 51 rounds +1.4% vs +211.3% excess (both 44.0%), removing 99.3% of excess; 15 rounds +12.7% vs +56.0% above DV; mass rewrites 0.14 vs 0.41 per world (paired p=0.002). Stronger maintainers ratchet harder (uncommented excess +67.7% to +571.9%) and gain more from comments. On CodeIF/WildIFEval smallest prompts (62.6pp to 291.2pp of |D*| below ACE and Dynamic Cheatsheet) at satisfaction no baseline beats (paired differences -0.9pp to +7.4pp), with fewer tokens than either baseline. Real repositories: +6.7pp satisfaction over the post-rewrite file (p=0.001), +6.6pp over uncommented pruning (p=0.003); headline '17.7%' improvement. Observational: prompts more than triple (+226%), +4.7 net instructions per commit, 67.2% of deaths in rewrites, geometric hazard decay (b=0.222, half-life 3.1 commits, 74.5% never deleted)",
+   "p": "1, 5-9, 23"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "The testbed distinguished arms on size (paired p<0.05 for several arms) but not much on satisfaction (all maintainer arms 37.8%-43.0%, far below D*'s 85.6%, a ceiling attributed to learning from censored feedback). Repeatability limited: most experiments run one seed; small stationary worlds (covers of 2-3 instructions), one model family; LLM judges, not code verifiers, for WildIFEval, CodeIF and live tasks; live-repository prune is a single step with reconstructed comments",
+   "p": "6-8, 14-15"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: Section 3 is observational (correlational); Section 4 isolates the mechanism in small, stationary worlds (covers of 2-3 instructions, 51 rounds, one model family, dense verifiable feedback); task drift, rarely triggered instructions and executor upgrades not covered; maintainer arms do not reach D*'s satisfaction; most results one seed; live prune is one step with comments reconstructed from history; LLM judges; scope limited to public GitHub agentic prompts, no result on non-English instructions, system prompts or agent skill files. Gaps: comment syntax for coding agent prompts; best practices for maintaining agentic prompts; methods that beat comments (rehearsal/regularisation analogues); benchmarks at representative constraint counts and for non-verifiable constraints",
+   "p": "10, 14-15"
+  },
+  {
+   "f": "Notes",
+   "v": "Headline '+17.7%' instruction-following improvement in the abstract and introduction is not shown as such in Table 4 (44.2 vs 37.5 = +6.7pp, i.e. about +17.9% relative; check which comparison gives 17.7%). Abstract says comments remove 99.3% of excess (+211.3% to +1.4%), consistent with Table 14. Table 2 caption: uncommented excess '+67.7% to +571.9%' in text vs |DT|/|D*| 1.68-6.72 in the table (consistent as ratios minus 1). Model roles in Table 5 read from a garbled extraction (haiku-4-5 executor everywhere and maintainer in 4.1-4.2; sonnet-5 maintainer in 4.3-4.4; opus-5 top-tier maintainer; opus-5-5 reconstructs comments; gpt-5.6-luna and gemini-3.8-flash live-repository judges); check against the PDF. Code and derived per-instruction tables released (no URL in the text); package versions pinned in env.lock (Table 5). Extensive generative-AI use declared (including an auto-research pipeline to select the comment protocol). No pre-registration. Programming language: N/A (natural-language prompts; repositories in various languages)",
+   "p": "1-2, 7-9, 11-12, 21"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): question (why agentic prompts grow) and four contributions (theory, signature, evaluation, fix) stated",
+   "p": "1-3"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): corpus pipeline, thresholds, testbed construction, verbatim prompts, comment schema, model and package versions given in appendices",
+   "p": "15-23"
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): pinned model snapshots (claude-haiku-4-5, claude-sonnet-5, claude-opus-5, claude-opus-5-5, gpt-5.6-luna, gemini-3.8-flash) and package versions (Table 5); no coding agent harness used",
+   "p": "12"
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): benchmarks (IFEval, WildIFEval, CodeIF) public and transformation described; sampling frame from Chatlatanagulchai et al.; code and derived tables said to be released but no location given",
+   "p": "6, 8, 11, 15"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): programmatic IFEval verifiers; arm-blind LLM judges validated against hand labels for real repositories",
+   "p": "6, 8, 19, 23"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): excess size and constraint satisfaction defined; maintainer tokens per round and total run cost reported",
+   "p": "3, 8, 11"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): uncommented maintainer, noise-comment controls, ACE-style and Dynamic Cheatsheet baselines under the same executor, judge, worlds, feedback and rounds",
+   "p": "6, 8"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): bootstrap CIs and paired tests throughout, 3 seeds for Table 1, but most experiments (51-round headline, tiers, ablations, CodeIF/WildIFEval, live prune) one seed",
+   "p": "6-9, 15"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims qualified ('at small scale', 'consistent with', observational vs causal), the satisfaction ceiling and null single-field ablations reported",
+   "p": "5-9, 14-15"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): dedicated limitations section (observational part, small stationary worlds, one seed, LLM judges, scope)",
+   "p": "14-15"
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created PROMPTCOMMENTS, the evaluated approach; independent of the ACE and Dynamic Cheatsheet baselines and of the model vendors",
+   "p": "8, 10"
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): writing comments in a context file is cheap and the canonical run cost is stated (37.9M tokens), but current agents lack a comment syntax (comments must be stripped by a harness; 'our prototype ... is just a prototype') and comment reconstruction for existing files needs a reasoning model over 256 commits",
+   "p": "10-11, 23"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}

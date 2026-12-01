@@ -1,0 +1,225 @@
+{
+ "key": "sb-02476",
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Wan, Y., Liang, T., Xu, J., Xiao, J., Huo, Y., Lyu, M. R. (2026). From Runnable Code to Shippable Applications: Test-Driven Development for Full-Stack Web Application Generation. In: Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26), October 12-16, 2026, Munich, Germany. ACM, 13 pages. https://doi.org/10.1145/3832783.3834388 (also arXiv:2605.17242v2)",
+   "p": "1"
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1"
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ASE '26, 41st IEEE/ACM International Conference on Automated Software Engineering, Munich (received 2026-03-27, accepted 2026-06-18); arXiv:2605.17242v2",
+   "p": "1, 13"
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Chinese University of Hong Kong (Wan, Liang, Xiao, Lyu); Columbia University (Xu); Singapore Management University (Huo, corresponding); all academic",
+   "p": "1"
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares; secondary: Proposes an approach — group (c), close to (a): presents TDDev, an 'experimental instrument' that automates acceptance-test derivation, browser-based interactive validation and failure translation for closed-loop TDD, and runs 'the first controlled study of TDD for full-stack web application generation' comparing three TDD implementations (Incremental, Whole-Project, Agentic) against a Vanilla agent across 20 WebGen-Bench apps, three backbones and two coding agents, plus a 3-developer user study",
+   "p": "1-3, 5"
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "TDDev (no version) composed into three TDD implementations ordered by enforcement: Incremental TDD (one feature at a time with regression suite), Whole-Project TDD (implement all, then deploy-test-repair over the full suite), Agentic TDD (agent given start_app, run_tests, stop_app tools and TDD workflow instructions, decides itself); baseline Vanilla agent (requirements and acceptance tests only, no TDD tools or loop). Coding agents: a minimal agent built on Anthropic's Claude Agent SDK (write_file, read_file, bash) and OpenCode (TDDev tools via an MCP server under Agentic TDD); versions not given. Backbones: Claude Sonnet 4.6, MiniMax-M3, Qwen3.5-397B-A17B (temperature 0.0, reasoning off)",
+   "p": "3-6"
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Acceptance test suite derived before any code from the natural-language requirement: one structured record per distinct behaviour with feature description, ordered interaction steps and expected outcome observable in the rendered page; structured failure reports (feature, failed at, observation, steps completed) built from the browser agent's trajectory; regression suite of admitted features (Incremental); application source. In the controlled experiments, human-authored WebGen-Bench tests converted to the acceptance-test format replace the generated tests",
+   "p": "3-5, 7"
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Stage 1 acceptance test generation (before implementation; user review) -> coding agent implements -> Stage 2 deployment and interactive browser validation (LLM testing agent reads the accessibility tree and generates Playwright actions, verdict Pass/Fail/Partial) -> Stage 3 failure translation into a repair report -> repair; loop capped at K = 5 rounds for Incremental and Whole-Project. Incremental: per feature implement -> deploy -> test feature plus regression suite -> admit or repair. Whole-Project: implement all -> deploy -> run all tests -> repair whole app. Agentic: single invocation, agent decides when to deploy, test and stop",
+   "p": "3-6"
+  },
+  {
+   "f": "Human review points",
+   "v": "Generated acceptance tests 'are presented for user review before development begins' (the stage is an authoring aid, the user verifies the suite before it enters the loop); none afterwards ('minimal human mediation'). In the controlled study the review is simulated by human-authored WebGen-Bench tests used as a proxy; in the user study participants 'revised the proposed test cases' and then were fully disengaged",
+   "p": "1, 3, 7, 11"
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow: all three TDD implementations and Vanilla run end to end on 20 apps with each agent/backbone combination; test-generation module evaluated separately on 101 apps (RQ1) and the testing agent on 40 fixture evaluations; Agentic TDD tools via MCP with Bolt.diy in the user study",
+   "p": "5-7, 11"
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (TDD, not framed as spec-driven development). Closest to spec-first: executable acceptance tests are specified 'before any code is written' and serve as 'the development target'; authors' wording: 'by specifying executable acceptance tests before any code is written, TDD makes requirements concrete and gives the agent an unambiguous target'",
+   "p": "1, 3"
+  },
+  {
+   "f": "Task type",
+   "v": "New project: generate a full-stack web application from a high-level textual requirement",
+   "p": "2, 6"
+  },
+  {
+   "f": "Size",
+   "v": "20 web applications randomly sampled (seed 42) from the 101 WebGen-Bench tasks; 6.4 ground-truth test cases per app on average (647 over 101 apps); generated suites average 23.5 tests per app; application size not stated",
+   "p": "6-7"
+  },
+  {
+   "f": "Domain",
+   "v": "Full-stack web applications (WebGen-Bench tasks, e.g. shopping, login, todo, calculator fixtures)",
+   "p": "2, 6"
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A for the controlled study (autonomous agents). User study: three professional developers (two research staff with at least two prior web application projects, one front-end developer from a startup)",
+   "p": "11"
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Build tokens per application (input and output, development and loop testing, excluding final oracle evaluation); additional tokens vs Vanilla; cost efficiency CostEff = (Acc - AccVanilla) / ((Tok - TokVanilla)/10^6) in pp per million tokens; calls per application and tokens per call; session time in the user study",
+   "p": "7, 10"
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Oracle accuracy (headline): acc = (N_Pass + 0.5 N_Partial) / N_Total x 100% on the original human-authored WebGen-Bench tests judged once by a fixed tester (Claude Sonnet 4.6); loop-internal tester accuracy per repair attempt; RQ1: test-generation coverage of ground-truth criteria and testing-agent accuracy on correct/broken fixtures",
+   "p": "6-7"
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—"
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "User study: manual intervention time / total time (min), number of interventions, extra prompt length (words)",
+   "p": "10-11"
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Failure-verdict rate, feature-admission rate, feature-abandonment rate, regression rate (Table 7); number of applications regressing between attempts (Table 8); run_tests invocations under Agentic TDD; qualitative developer perceptions",
+   "p": "8-11"
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: LLM browser testing agent with Playwright executes acceptance tests on the deployed app; final oracle accuracy measured once after development with a fixed independent model (Claude Sonnet 4.6) on the human-authored tests; tokens from runs; coverage judged by semantic matching with Claude-Sonnet-5; paired one-sided Wilcoxon signed-rank tests vs Vanilla and 95% percentile-bootstrap CIs (10,000 resamples). Manual: user-study timing, intervention counts and prompt words recorded; hand-written correct/broken fixture apps for oracle validation",
+   "p": "6-7, 11"
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors; quality and cost verdicts for every entry: no criterion stated by the authors. Oracle accuracy %, Δ vs Vanilla in pp, cost efficiency pp/Mtoken (additional build tokens M). Minimal agent + MiniMax M3: (1) Vanilla 65.1; (2) Incremental 86.6, +21.5, 2.85 (7.54M); (3) Whole-Project 80.9, +15.8, 6.34 (2.49M); (4) Agentic 87.3, +22.3, 2.97 (7.52M). OpenCode + MiniMax M3: (5) Vanilla 72.0; (6) Incremental 89.2, 2.90 (5.90M); (7) Whole-Project 88.8, 4.97 (3.36M); (8) Agentic 88.9, 2.33 (7.20M); gains 16.7-17.1 pp, p < .01. Minimal agent + Claude Sonnet 4.6: (9) Vanilla 67.8 [58.3, 77.0]; (10) Incremental 84.6, +16.8***, 3.94 (4.26M); (11) Whole-Project 83.2, +15.5**, 10.33 (1.50M); (12) Agentic 91.5, +23.7***, 5.88 (4.03M). Minimal agent + Qwen3.5-397B-A17B (self feedback): (13) Vanilla 75.0; (14) Incremental 79.8, +4.8 (n.s.), 0.80 (5.99M); (15) Whole-Project 70.6, -4.4, -2.36 (1.86M); (16) Agentic 74.2, -0.8, -0.23 (3.46M). Minimal agent + Qwen3.5 developer with Sonnet feedback (hybrid): (17) Incremental 84.4, +9.4 (p = .056), 4.29 (2.19M); (18) Whole-Project 81.8, +6.8 (p = .092), 5.71 (1.19M); (19) Agentic 84.4, +9.4*, 3.50 (2.69M). User study (n = 3 developers x 2 sessions): (20) Bolt.diy: manual 4.7 / total 15.2 min, 3.0 interventions, 74 extra words; (21) Bolt.diy + TDDev: 0.0 / 18.7 min, 0 interventions, 0 words",
+   "p": "8-10"
+  },
+  {
+   "f": "Comparison: design",
+   "v": "20 WebGen-Bench apps (random, seed 42); factorial design of five agent/model combinations x four conditions (Vanilla, Incremental, Whole-Project, Agentic) = 20 cells; within a cell the same acceptance tests, coding agent and backbone ('isolating the enforcement level as the sole variable'); Vanilla baseline gets the same requirements and acceptance tests without TDD tools or loop; feedback loop capped at 5 rounds; acceptance: original human-authored WebGen-Bench tests judged once by a fixed oracle (Claude Sonnet 4.6), oracle validated on 40 fixture evaluations; temperature 0.0, reasoning off; one run per app and cell (no repetitions stated); no human intervention in the loop. User study: three developers, each one app built with and without TDDev in Bolt.diy",
+   "p": "5-7, 11"
+  },
+  {
+   "f": "Comparison: result",
+   "v": "With capable backbones every TDD implementation beats Vanilla: Sonnet +15.5 to +23.7 pp (p < .01), MiniMax minimal agent +15.8 to +22.3 pp, OpenCode +16.7 to +17.1 pp (p < .01). With Qwen3.5 self-feedback no significant gain (Incremental +4.8) and losses for Whole-Project (-4.4) and Agentic (-0.8); replacing only the tester with Sonnet restores +6.8 to +9.4 pp (Agentic p < .05, others p = .056 and .092). Qwen3.5 feedback labels 56.2% of executions Fail vs 21.3% with Sonnet, abandons 48.8% vs 12.1% of features. Agentic best with the most capable model (91.5%), Incremental safest for weaker models, Whole-Project most cost-efficient in four of five configurations (4.97-10.33 pp/Mtoken) but regression-prone (14/20 apps regress with MiniMax). 96.3% of build tokens are input. User study: zero interventions with TDDev vs 3.0 and 4.7 min manual time with Bolt.diy, total time 18.7 vs 15.2 min",
+   "p": "8-11"
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished conditions and backbones with paired Wilcoxon tests and bootstrap CIs; the hybrid tester configuration isolated feedback quality as the bottleneck. Oracle reliability checked: 100% detection on broken fixtures, 75% on correct ones (5 false positives), 87.5% overall. Limitations stated: 20-application sample limits power and may under-represent rare tasks; results may not generalise to other models, agents or domains; browser testing agents may give wrong verdicts",
+   "p": "7-8, 11"
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Threats: generalisability to other models, agent architectures and application domains; sample size of 20 apps limits statistical power; test-oracle reliability of browser-based testing agents. TDD effectiveness depends on model capability, feedback reliability and implementation strategy; Whole-Project should keep the best checkpoint because later rounds regress. User-study suggestions: reduce time on non-essential features, add headless-browser support",
+   "p": "9-11"
+  },
+  {
+   "f": "Notes",
+   "v": "Code and data at https://github.com/yxwan123/TDD; no pre-registration. Inconsistencies: Section 5.3.3 says Agentic TDD with OpenCode gives Δ = 16.8 while Section 5.2.1 gives 88.9 vs 72.0 (16.9) and a 16.7-17.1 range, although 89.2 - 72.0 = 17.2 for Incremental; Δ 22.3 for minimal + MiniMax Agentic vs 87.3 - 65.1 = 22.2 (rounding); RQ1 semantic matching uses 'Claude-Sonnet-5' while all other runs use Claude Sonnet 4.6; the controlled study replaces generated tests with converted WebGen-Bench tests, and the same human-authored tests are both given to the agents and used by the final oracle; 'each conclusion ... evaluated using an appropriate statistical significance test' but Figure 2 values are read from text only; call counts in Section 5.4 are garbled in the extraction ('2˜85', '1˜3K'). User study n = 3, one session per tool. Programming language of generated apps not stated (web stack); TDDev uses Playwright",
+   "p": "6-11"
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim and RQ1-RQ4 plus two discussion questions stated",
+   "p": "2, 5"
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): stages, algorithms (Alg. 1-3), sampling seed, budgets, models and settings described; code and data released",
+   "p": "3-7, 11"
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models named (Claude Sonnet 4.6, MiniMax-M3, Qwen3.5-397B-A17B) with temperature and reasoning settings; OpenCode, Claude Agent SDK and Bolt.diy versions not given",
+   "p": "6"
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 20 tasks sampled with a fixed seed from the public WebGen-Bench; fixtures described; data released",
+   "p": "6-7, 11"
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): final accuracy on human-authored WebGen-Bench tests judged by a fixed independent oracle model, validated on correct/broken fixtures (zero false negatives)",
+   "p": "7"
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): oracle accuracy and token-based cost efficiency defined with formulas; human effort in the user study",
+   "p": "7, 10"
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): Vanilla baseline with the same tests, agent and backbone in each cell",
+   "p": "5"
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): paired one-sided Wilcoxon tests and bootstrap CIs over 20 apps, but a single run per app and cell",
+   "p": "6-7"
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions qualified by model capability and feedback reliability, negative Qwen3.5 results reported; the user-study claim ('eliminates all post-setup intervention') rests on n = 3",
+   "p": "8-11"
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Threats to Validity section (generalisability, sample size, oracle reliability)",
+   "p": "11"
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ASE '26 (peer-reviewed conference)",
+   "p": "1"
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created TDDev and the three TDD implementations evaluated (and the minimal agent), and compare them with a Vanilla baseline run on third-party OpenCode and, in the user study, with vanilla Bolt.diy; backbones are third-party",
+   "p": "2, 5-6"
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): requirements stated (any MCP-compatible coding agent, Playwright, API models) with additional token cost per app (1.19-7.54M) reported; code released",
+   "p": "6, 10-11"
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—"
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—"
+  }
+ ]
+}
