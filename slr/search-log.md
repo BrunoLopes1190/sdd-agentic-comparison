@@ -235,3 +235,20 @@ Pass by priority group: 2 or more links 238 of 856, forward 169 of 787, rest 149
 | Excluded | 15 (IC1 8, EC6 6, EC5 1) |
 | Changed after seeing the AI suggestion | 0 |
 | Blind decision equal to the AI majority | 123 of 140 |
+
+## PRISMA 2020 (final, 2026-12-01)
+
+Counted by `python slr/prisma.py` from the decision files (last decision per record); figure `doc/figures/prisma.svg` and `prisma.png` (rendered with Edge headless, command in the script). Snowballing records excluded by the AI pre-filter and the AI full-text filter are shown as removed or excluded by an automation tool, with their blind samples (protocol §4.2 step 8).
+
+| PRISMA 2020 | Databases | Citation searching |
+|---|---|---|
+| Records identified | 2131 (arXiv 1605, IEEE Xplore 167, Web of Science 133, ACM DL 226) | 4364 new records (backward and forward, one iteration from the 246 included) |
+| Removed before screening | duplicates 273 | published before 2023 (IC2, by script) 1032; excluded by the AI pre-filter (majority of 3 runs) 2776 (IC1 1843, EC1 367, EC6 304, EC5 152, EC3 53, IC3 37, EC2 20); blind sample of 50: 0 included by the author |
+| Records screened | 1858 | 556 |
+| Records excluded | 1530 | 35 (IC1 19, EC5 6, EC6 5, EC1 2, EC2 1, EC3 1, Other 1) |
+| Reports sought for retrieval | 328 | 521 |
+| Reports not retrieved | 1 | 63 |
+| Reports assessed for eligibility | 327 | 458 |
+| Reports excluded | 81 (EC6 48, IC1 11, EC3 10, EC5 9, EC4 2, EC1 1) | 363 (IC1 202, EC6 94, EC5 34, EC3 16, EC1 13, EC2 2, EC4 1, IC3 1): by the AI full-text filter 318, by the author 45 (blind sample of 30 AI-excluded: 0 included) |
+| Studies included | 246 | 95 |
+| **Total studies included** | **341** | |

@@ -64,9 +64,12 @@ The strings combine SDD or context-file terms ("spec-driven", OpenSpec, "AGENTS.
 IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 18 Nov 2026; arXiv is needed because peer-reviewed SDD work is scarce.
 Included are studies on SDD or context files with coding agents, or on project-level agent evaluation; single-function generation and agent-free formal specification are excluded.
 
-Of 2131 records, 1858 remained after deduplication, 328 reached full text and 246 were included, each quality-assessed and extracted.
-One snowballing iteration is in progress: of 4364 candidates, 521 were kept at title and abstract, and full-text filtering is under way.
-[TODO: snowballing includes and final PRISMA 2020 diagram, by 2 Dec.]
+Of 2131 records, 1858 remained after deduplication, 328 reached full text and 246 were included.
+One iteration of backward and forward snowballing found 4364 new records and added 95 studies, so 341 studies were included (Figure 1).
+In snowballing, an AI majority vote pre-filtered titles and full texts; a blind random sample of each AI exclusion set was read, and none was included.
+The author assessed the quality of every included study and extracted it from an AI draft; two independent AI checks then flagged fields for the author to decide.
+
+![PRISMA 2020 flow diagram of the review.](figures/prisma.png)
 
 ## 4.2 Approaches compared
 
