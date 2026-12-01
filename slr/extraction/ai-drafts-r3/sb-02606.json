@@ -1,0 +1,359 @@
+{
+ "key": "sb-02606",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Marceca, M., Rossi, M. T., Mariani, L. (2026). Generation of Web Apps with Agentic IDEs: An Empirical Assessment. In Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26), October 12-16, 2026, Munich, Germany. ACM, 12 pages. DOI 10.1145/3832783.3837506",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ASE '26 (41st IEEE/ACM International Conference on Automated Software Engineering), Munich, Germany, ACM, DOI 10.1145/3832783.3837506",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of Milano-Bicocca, Italy (Marceca, Mariani); Gran Sasso Science Institute, L'Aquila, Italy (Rossi)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares — group (c): controlled comparative study of three agentic IDEs (GitHub Copilot, Cursor, Windsurf) generating five full-stack web applications from scratch, three repetitions each, with a shared generate-validate-correct protocol; RQ4 repeats one app with a newer model",
+   "p": "1-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Agentic IDEs compared: GitHub Copilot (plugin-based agentic system), Cursor (AI-native IDE), Windsurf (Cascade agent); IDE versions not stated. Model: Claude Sonnet 3.5 for all (RQ1-RQ3), Claude Sonnet 4.5 for the RQ4 repetition. Common 4-stage protocol: initial generation, validation, correction, data collection",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per application, a natural-language prompt with 'high-level functional specifications' plus strict boundaries on API endpoints, entity schemas and testing requirements (pytest suite, minimum test counts); fixed stack (FastAPI backend, plain HTML/CSS/JavaScript frontend, SQLite/JSON persistence) and repository layout (backend/, frontend/, tests/, requirements.txt, README); structured corrective prompts listing observed deviations and expected behavior",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Stage 1 initial generation from the full prompt; Stage 2 validation on six dimensions (installation, frontend acceptance tests, backend API tests, persistence check, agent-generated tests, project structure); Stage 3 correction with a structured corrective prompt, repeated until all requirements are met or 10 corrective iterations; Stage 4 data collection throughout",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "The researchers validate every generated version with the validation protocol (manual browser acceptance tests, manual structure inspection) and write each corrective prompt; this is the experimental protocol, not one prescribed by the IDEs",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); full agentic generation and correction loop in each IDE",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (comparison of agentic IDEs). Authors' wording: 'we have intentionally written high-level functional specifications for the software to be implemented, so that the agentic IDEs are free to decide how to implement the system'",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (complete applications from scratch)",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Five full-stack applications of increasing complexity (Note Manager CRUD, Authentication Module, File Hosting, Real-time Chat with WebSocket, Task Queue with async workers); 48 generated projects (5 x 3 IDEs x 3 repetitions + 3 Note Manager runs with Claude Sonnet 4.5); code size not reported",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Full-stack web applications (Python FastAPI backend, plain HTML/CSS/JavaScript frontend)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Researchers acting as the supervising developer (validation and corrective prompting); experience not described",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Agent execution time (minutes, time the agent is actively generating or modifying code, idle time excluded); no tokens or money",
+   "p": "6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Errors per project by functional area (API/backend, persistence, frontend, tests, project structure, other) from the validation protocol; backend statement coverage of the agent-generated tests; number of corrective iterations to full compliance; regressions (requirement satisfied in one iteration and violated in the next)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "SonarQube (default configuration) backend issues: reliability, maintainability, security, duplication (%), security hotspots; Lighthouse frontend scores 0-100: performance, accessibility, best practices, SEO (only accessibility reported, the others were identical)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Manual verification time (minutes) to apply the validation protocol, as a proxy for residual human effort",
+   "p": "6, 8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Observed biases (similar frontend templates and blue-violet palettes, reliance on Linux command-line conventions); unrequested markdown documentation",
+   "p": "7-8, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Mixed: backend API test scripts implemented from the API contracts, pytest run of agent tests with coverage, SonarQube and Lighthouse (automatic); frontend acceptance tests executed manually in the browser, persistence check by restart, manual structure inspection; times logged by the researchers; iterations and regressions counted manually across iterations",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion: a generated project is valid when it passes the full validation protocol within at most 10 corrective iterations; all 48 projects converged. Cost: no criterion stated by the authors. Averages over five apps (RQ1-RQ3). (1) GitHub Copilot + Claude Sonnet 3.5: errors/project 1.67; accessibility 88.4; reliability issues 3.2; maintainability issues 4.4; coverage 71.2%; corrective iterations 1.13; regressions 0.8; agent time 9:43; manual verification 12:22. Quality: works (all projects valid); cost: no criterion stated by the authors. (2) Cursor + Claude Sonnet 3.5: errors 2.87; accessibility 87.87; reliability 3.93; maintainability 4.86; coverage 77.7%; iterations 1.73; regressions 0.8; agent time 6:33; verification 11:40. Quality: works; cost: no criterion stated by the authors. (3) Windsurf + Claude Sonnet 3.5: errors 1.93; accessibility 87.73; reliability 1.33; maintainability 3.6; coverage 66.94%; iterations 1.67; regressions 0.8; agent time 14:07; verification 12:24. Quality: works; cost: no criterion stated by the authors. RQ4, Note Manager only (Sonnet 3.5 to Sonnet 4.5): (4) Copilot + Sonnet 4.5: errors 2.00 to 0.00, coverage 63.46 to 96.86, iterations 1.67 to 0, regressions 2 to 0, accessibility 95 to 88, reliability issues 0 to 0.66, maintainability issues 1.33 to 2, agent time 17:38 to 02:44, verification 14:00 to 03:51; (5) Cursor + Sonnet 4.5: errors 6.33 to 2.00, coverage 51.06 to 95.8, iterations 3.33 to 0.33, regressions 2 to 0, accessibility 94.25 to 88, reliability 1.33 to 0.66, maintainability 2.33 to 2.33, agent time 05:20 to 03:36, verification 19:05 to 05:50; (6) Windsurf + Sonnet 4.5: errors 3.67 to 0.00, coverage 48.1 to 99.63, iterations 3.33 to 0, regressions 4 to 0, accessibility 94.25 to 93.33, reliability 0.66 to 0, maintainability 3 to 2, agent time 17:39 to 02:56, verification 15:37 to 04:30; accessibility lower for all three; backend reliability and maintainability mixed. Quality: works (all valid); cost: no criterion stated by the authors",
+   "p": "4-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Five applications from the same prompts (released on Zenodo); three agentic IDEs; held constant: model (Claude Sonnet 3.5 for RQ1-RQ3), prompts, technology stack, repository layout, validation protocol and measurement procedures; no external baseline; acceptance: frontend acceptance tests derived from requirements, backend API tests from the API contracts, persistence check, agent test execution, structure check; three repetitions per app and IDE; human intervention limited to structured corrective prompts (max 10 iterations; only interactions with corrective actions counted); campaign April 2025 to January 2026, RQ4 repetition with Claude Sonnet 4.5 and updated IDE versions",
+   "p": "3-6, 9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Differences between IDEs are narrow and no IDE is universally superior: Copilot fewest errors (1.67 vs 1.93 Windsurf, 2.87 Cursor) and fewest iterations (1.13); Cursor fastest (6:33, Copilot x1.48, Windsurf x2.16) with highest coverage (77.7%) and slightly lower verification time; Windsurf fewest backend reliability and maintainability issues. Per-project winners vary (Copilot on established domains, Cursor/Windsurf on chat and task queue). Tests account for 49.6% of errors; persistence and structure always correct; Task Queue worst. Model evolution (Sonnet 3.5 to 4.5) cut errors, iterations, regressions and times sharply and raised coverage to 95-99%, with slight accessibility decreases. Descriptive only; no significance tests",
+   "p": "2, 6-9, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: the protocol produced comparable measurements across IDEs, but differences were narrow and analysed descriptively on three runs. Authors' threats: error counts depend on requirement interpretation and classification; time includes human validation and depends on evaluator; timeline confounds model, IDE versions and tasks; residual stochastic variance; five apps and one stack limit generalisation; small dataset and descriptive analysis limit claims",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Agentic IDEs reliably generate established patterns (CRUD, authentication) but struggle with distributed and asynchronous architectures; automated test generation is the main weakness; iterations are needed but few and regressions rare; human validation effort is as large as or larger than agent time; model evolution is a key factor. Limitations: construct, internal (evolving models/IDEs, stochasticity), external (five web apps, FastAPI/plain JS stack, one model family) and conclusion validity. Future: other domains, requirements at different granularity and the ability to follow fine-grained specifications; tool support for systematic validation and test-oracle construction",
+   "p": "9-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Replication package: https://zenodo.org/records/19208143 (prompts, tools, scripts, data). Pre-registration: none. Language: Python (FastAPI, pytest) and JavaScript. Inconsistencies: the Introduction says Windsurf produces 'more complete solutions that require fewer corrective iterations', but Table 3 and Section 4.2 show Copilot with the fewest iterations (1.13 vs Windsurf 1.67, Cursor 1.73) (pp. 2, 7-8); Note Manager accessibility in Table 5 (Copilot 95, Cursor 94.25, Windsurf 94.25) differs from Table 1 (90.67, 88, 91) (pp. 6, 9); Section 5 says IDEs 'consistently fail to achieve high coverage', while Table 1 shows 83.8-91.0% on File Hosting and Real-time Chat and 91.7% for Cursor on the Authentication Module (pp. 6, 10); tests are said to account for 49.6% of errors (p. 2), but Table 2 gives 1.06 of 2.16 errors per project (about 49.1%) (p. 7); Table 5 reports improvements as positive deltas even for decreases (e.g. errors 2.00 to 0.00 '+100%') (p. 9); internal validity says 'the set of evaluated IDEs is not constant across all experiments', not explained elsewhere (p. 10); Windsurf coverage average printed as '66,94' without % (p. 6). IDE versions not reported",
+   "p": "2-4, 6-10, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four research questions stated",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): protocol, validation steps, metrics and stack described; prompts and material released",
+   "p": "4-6, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): IDEs and models (Claude Sonnet 3.5, 4.5) named, but IDE versions are not given",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): five applications described; full prompts on Zenodo",
+   "p": "4, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): acceptance tests derived from requirements, API contract tests, SonarQube and Lighthouse; some steps manual",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): metrics defined; cost as agent execution time plus human verification time, and quality metrics",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): three IDEs evaluated under the same model, prompts and protocol (no non-agent baseline)",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three repetitions per configuration; descriptive averages only, no variance or statistical tests",
+   "p": "4, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): conclusions are mostly cautious and mixed results reported, but some claims go beyond the data (coverage 'consistently' low; generated code 'potentially eligible for professional development') and per-IDE strengths rest on three runs without tests",
+   "p": "7, 10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (construct, internal, external, conclusion)",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ASE '26 (ACM)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): university authors independent of GitHub, Cursor, Windsurf and Anthropic",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
