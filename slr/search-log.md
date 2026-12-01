@@ -254,3 +254,13 @@ Counted by `python slr/prisma.py` from the decision files (last decision per rec
 | **Total studies included** | **339** | |
 
 Update (1 Dec, author): two snowballing includes were duplicates of database includes and are excluded as EC4: sb-00425 (same arXiv 2603.24755v2 as rayyan-800486172, SlopCodeBench) and sb-03370 (arXiv version of rayyan-800486810, published at ACM REP 2026). Their extractions moved to `slr/extraction/excluded/`.
+
+## Author's checks after the synthesis (2026-12-01)
+
+Decided by the author on the synthesis notes; applied by script.
+
+- Duplicates (EC4): sb-00425 and sb-03370, see the PRISMA update above. 339 studies.
+- Groups: 6 studies regrouped (sb-00816 a to b; rayyan-800497945 a to b; rayyan-800485906, rayyan-800486351, rayyan-800486313, rayyan-800498229 a to c). The other borderline codings kept. Groups: a 63, b 117, c 159 (`slr/synthesis/groups.csv`; the coding files match).
+- Coding: document-based comparisons (sb-00012, sb-00013) are not comparative studies; the two protocols not yet run (sb-00843, sb-01418) are not comparative in RQ3; sb-00029 quality "mixed"; rayyan-800486416 "tested not significant" (90% interval only); sb-00870 comparator "none" (informal remark only); observational studies with Q7 Partly stay comparative.
+- Extraction inconsistencies: 17 cases checked against the full text by an AI agent (quotes and pages; it changed nothing), decided by the author. Changed: rayyan-800485907 result and Q9 ("7%" is a relative gain, +4.2 points); rayyan-800486186 result and notes (+8.8 points; "+11.8pp" is relative); sb-00328 result wording (-75% computed, -51% reported); rayyan-800485910 result and notes (blinded humans preferred Full 19 to 8, the opposite of the LLM judge; SWE-bench ran only Baseline and Augmented) and RQ4 quality "mixed"; sb-00332 RQ4 comparator "human"; rayyan-800486694 Q7 Partly (scores from published leaderboards). Kept: the other 11 (the inconsistency is in the paper and the extraction records it).
+- Q7 with a historical or before/after baseline is scored Partly in all cases: rayyan-800485903 changed from No to Partly.
