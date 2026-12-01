@@ -8,7 +8,7 @@ author: "Bruno de Abreu Lopes (1240441), MEI, ISEP. Supervisor: Paulo Gandra de 
 Draft of 2026-11-30, cut to the published length (course-materials/general/extended-abstract-structure.txt: 8 sections, about 4–5 pages, 10–20 references).
 Language still to confirm with the supervisor (plan §6 Q4).
 Sentences under 30 words, except three quotations of the approved formalisation (problem, research question, main objective).
-[TODO] marks citations still to add to Zotero. Sections 4.2 and 4.3 updated on the evening of 1 Dec to the 339 studies (synthesis draft after the author's decisions).
+All citations resolve against doc/references.bib (22 references after the Zotero additions of 1 Dec). Sections 4.2 and 4.3 updated on the evening of 1 Dec to the 339 studies (synthesis draft after the author's decisions).
 -->
 
 # 1 Provisional title
@@ -37,7 +37,7 @@ The main research question comes from the approved formalisation:
 > Which Spec-Driven Development approaches exist for development with agents, how do they differ, and how do they affect the total cost and the quality of development when applied to the same project?
 
 <!-- BEGIN sub-questions: swap this block with variant A or B of planning/rq-reduction-contingency.md -->
-It is broken down into five sub-questions, each typed with Shaw's classification and linked to an objective.
+It is broken down into five sub-questions, each typed with Shaw's classification [@shawWhatMakesGood2002] and linked to an objective.
 
 | | Sub-question | Obj. | Answered in |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Each objective yields one contribution.
 
 ## 4.1 Search process
 
-The state of the art is a systematic literature review [TODO: cite Kitchenham and Charters (2007)], reported with PRISMA 2020 [TODO: cite Page et al. (2021)].
+The state of the art is a systematic literature review [@kitchenhamGuidelinesPerformingSystematic2007], reported with PRISMA 2020 [@pagePRISMA2020Statement2021].
 The protocol was piloted and frozen on 11 Nov 2026; the author is the single reviewer, and AI never decided eligibility.
 The review questions ask which SDD approaches are described (RQ1), how cost, quality and effort are measured (RQ2), how conditions are made comparable (RQ3), and what effects are reported (RQ4).
 The strings combine SDD or context-file terms ("spec-driven", OpenSpec, "AGENTS.md") with coding-agent terms, and these with evaluation and metric terms (benchmark\*, "token usage").
@@ -78,28 +78,28 @@ Of the 339 studies, 63 concern SDD with coding agents, 117 study context mechani
 Thirteen third-party approaches are named, in 22 studies.
 Six appear in two or more: GitHub Spec Kit [@githubSpecKit2025] (16 studies), Kiro (6), OpenSpec (6), Superpowers (4), the BMAD Method (3) and GSD (2).
 They converge on a specification, often with Given/When/Then acceptance criteria, followed by a plan or design and a task list.
-They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, while OpenSpec, BMAD and GSD keep it alive (spec-anchored) [@macedoPromptProcessProcess2026; TODO: cite Böckeler (2025)].
-Human review points differ too, from a gate between phases in Kiro to none required in OpenSpec [TODO: cite Agarwal et al. (2026)].
+They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, while OpenSpec, BMAD and GSD keep it alive (spec-anchored) [@macedoPromptProcessProcess2026; @bockelerUnderstandingSpecDrivenDevelopmentKiro2025].
+Human review points differ too, from a gate between phases in Kiro to none required in OpenSpec [@agarwalSpecDrivenDevelopmentPrescribed2026].
 Most studies propose an approach of their own: 58 of the 63 SDD studies, with 57 distinct names.
-Third-party tools are described more often than run; only two peer-reviewed studies run a full third-party workflow, both with Spec Kit [TODO: cite Tkachuk (2026); Takeda (2026)].
+Third-party tools are described more often than run; only two peer-reviewed studies run a full third-party workflow, both with Spec Kit [@tkachukSpecificationDrivenDevelopmentStructured2026; @takedaExecutionControlHarness2026].
 The preliminary comparative framework places the approaches on the six dimensions of @macedoPromptProcessProcess2026; outside the specification itself, the evidence is thin.
 
 ## 4.3 Research gap
 
 Thirty-three of the 63 SDD studies compare an approach with a vanilla agent, another approach or human work.
 Quality is better in 18, mixed or unchanged in 10 and never worse, but in 26 of the 33 the intervention is the authors' own approach.
-Independent evaluations of public tools find small, null or mixed quality effects [TODO: cite Taghavi (2026); Smékal (2026); Hill (2026)].
+Independent evaluations of public tools find small, null or mixed quality effects [@taghaviSpecKitAgents2026; @smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026].
 Cost results diverge: 11 report lower cost, 7 higher, 5 mixed or unchanged, and 10 do not measure it.
 Context mechanisms improve adherence more often than task success, often at a higher cost [@gloaguenEvaluatingAGENTSmdAre2026].
 Most evaluations use one model, one project and a single run; 21 of the 33 comparative SDD studies are preprints, and only 7 test significance.
 No included study compares two or more independent SDD approaches on the same project, with the same agent and model, repeated runs, and both cost and quality measured.
-The closest compares Kiro, Spec Kit and Antigravity on one migration, without tests or cost [TODO: cite Grynets et al. (2026)].
-Another runs the authors' own harness against Spec Kit once [TODO: cite Takeda (2026)], and two compare several frameworks from documentation only [@macedoPromptProcessProcess2026; TODO: cite Hartman (2026)].
+The closest compares Kiro, Spec Kit and Antigravity on one migration, without tests or cost [@grynetsSpecificationPortabilityLLM2026].
+Another runs the authors' own harness against Spec Kit once [@takedaExecutionControlHarness2026], and two compare several frameworks from documentation only [@macedoPromptProcessProcess2026; @hartmanIntroducingConsortSpecFirst2026].
 The dissertation addresses this gap: several approaches and a no-specification baseline on one reference project, with metrics fixed in advance and repeated runs.
 
 # 5 Proposed method
 
-The research follows @oatesResearchingInformationSystems2006 and combines two strategies.
+The research follows @oatesResearchingInformationSystems2005 and combines two strategies.
 Design and creation produces the evaluation protocol, the reference project, the metrics and the decision guide.
 An experiment applies each selected approach, and a no-specification baseline adapted from @gloaguenEvaluatingAGENTSmdAre2026, to the same reference project.
 The project is new and synthetic, with 8 to 10 features and external acceptance tests; metrics, tests and prompts are fixed before any run, and each condition is repeated.
@@ -139,7 +139,7 @@ Professional competence is ensured by a development plan: a self-assessment, che
 
 # 8 References
 
-[TODO: 10–20 essential references, chosen with the synthesis (P6). Add to Zotero and re-export: Kitchenham and Charters (2007), Page et al. (2021), Shaw (2002).]
+[TODO: 22 references cited; the structure allows 10–20, so two must go (author's choice).]
 
 ::: {#refs}
 :::

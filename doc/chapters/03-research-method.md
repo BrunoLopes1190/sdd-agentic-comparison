@@ -30,10 +30,10 @@ SRQ4 and SRQ5 are answered in the dissertation, when the experiment is run.
 
 ## Research process
 
-The research process follows the model of @oatesResearchingInformationSystems2006.
+The research process follows the model of @oatesResearchingInformationSystems2005.
 The figure below shows the model, with the elements used in this work highlighted.
 
-![Research process, adapted from @oatesResearchingInformationSystems2006. Highlighted boxes are the elements used in this work.](figures/research-process.png){#fig:research-process width=100%}
+![Research process, adapted from @oatesResearchingInformationSystems2005. Highlighted boxes are the elements used in this work.](figures/research-process.png){#fig:research-process width=100%}
 
 The starting point is the problem stated in the introduction.
 Several SDD approaches for agents appeared in little more than a year, and there is no comparable evidence to choose between them.

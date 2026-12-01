@@ -1,3 +1,16 @@
+@online{agarwalSpecDrivenDevelopmentPrescribed2026,
+  title = {Spec-{{Driven Development}} as {{Prescribed}} and as {{Practiced}}},
+  author = {Agarwal, Shyam and Singhal, Anmol and Macvean, Andrew and Vasilescu, Bogdan and Breaux, Travis},
+  date = {2026-08-25},
+  eprint = {arXiv:2608.25202},
+  eprinttype = {arXiv},
+  doi = {10.48550/arXiv.2608.25202},
+  url = {https://arxiv.org/abs/2608.25202},
+  abstract = {AI coding agents implement software from naturallanguage instructions, but the intent behind that work is lost when stated only in chat sessions. Spec-driven development (SDD) addresses this by having developers and agents write specifications that guide implementation, yet evidence on its use comes largely from tool vendors. We study SDD in practice through a thematic analysis of Reddit discussions, interviews with 21 practitioners, including eight tool makers, and 266 active and popular repositories in SpecMine, a corpus of 470,795 spec files from 73,030 public GitHub repositories that we release. Practitioners agreed that specs should capture intent, but many also included implementation details, used SDD selectively and mainly for new features, and reported more reliable agent behavior alongside greater planning and review costs. Our findings show that implementation detail may help agents while making specs prone to decay, that tool-specific record structures shape what people and agents see, and that participants described spec-code checks mainly when changes are completed rather than over time. We also find that individual benefits may come from clarifying intent before delegation, while team benefits may depend on SDD becoming a shared process. We derive implications for tool builders, practitioners, and researchers.},
+  pubstate = {prepublished},
+  keywords = {cs.AI,cs.SE}
+}
+
 @book{allea-alleuropeanacademiesEuropeanCodeConduct2023,
   title = {The {{European Code}} of {{Conduct}} for {{Research Integrity}}},
   author = {{ALLEA - All European Academies}},
@@ -17,6 +30,17 @@
   date = {2018},
   url = {https://www.acm.org/code-of-ethics},
   urldate = {2026-11-13}
+}
+
+@online{bockelerUnderstandingSpecDrivenDevelopmentKiro2025,
+  title = {Understanding {{Spec-Driven-Development}}: {{Kiro}}, Spec-Kit, and {{Tessl}}},
+  shorttitle = {Understanding {{Spec-Driven-Development}}},
+  author = {Böckeler, Birgitta},
+  date = {2025},
+  url = {https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html},
+  urldate = {2026-12-01},
+  abstract = {Notes from my colleagues on AI-assisted software delivery},
+  organization = {martinfowler.com}
 }
 
 @software{githubSpecKit2025,
@@ -44,6 +68,57 @@
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Software Engineering}
 }
 
+@online{grynetsSpecificationPortabilityLLM2026,
+  title = {Specification {{Portability Across LLM Development Agents}}: {{Cross-Agent Compatibility}} in {{Specification-Driven Software Migration}}},
+  author = {Grynets, Oleg and Ilchuk, Oleksii and Zatulna, Dariia and Lyashkevych, Vasyl},
+  date = {2026-08-21},
+  eprint = {arXiv:2608.21208},
+  eprinttype = {arXiv},
+  doi = {10.48550/arXiv.2608.21208},
+  url = {https://arxiv.org/abs/2608.21208},
+  abstract = {This paper investigates cross-agent specification portability using Oracle-to-PostgreSQL migration as a controlled software transformation task. The study combines two experimental stages. First, a specification-first migration pipeline was evaluated on 1,006 PL/SQL files, of which 623 were successfully regenerated and 380 generated scripts executed successfully in PostgreSQL 16. Second, cross-agent experiments were conducted on a dataset of 1,802 Oracle scripts with corresponding PostgreSQL implementations using Amazon Kiro, Google Gemini, and GitHub Copilot, with Claude Code and Cursor included in the initial single-agent evaluation. Native and foreign specifications were assessed using Token F1, exact match, SQL syntax validity, AST exact match, AST mean similarity, and immediate runnability. The results show that specification size alone does not predict implementation quality and that cross-agent transfer can produce substantial agent-dependent degradation. The strongest replicated case occurred when Gemini directly consumed a Kiro-origin specification, producing a Token F1 of 0.035, SQL syntax validity of 2.33\%, and AST mean similarity of 0.015. Rewriting substantially improved Gemini in the tested configuration, compression did not provide a universal benefit, and retrieval-augmented ingestion was the only common strategy represented on the per-agent Pareto frontiers of both Gemini and Copilot. The findings suggest that specifications in heterogeneous SDD workflows should not automatically be treated as agent-neutral artifacts and motivate explicit consideration of specification portability, agent-specific interpretation, and retrieval-based access in multi-agent software engineering.},
+  pubstate = {prepublished},
+  keywords = {cs.AI,cs.LO,cs.SE}
+}
+
+@online{hartmanIntroducingConsortSpecFirst2026,
+  title = {Introducing {{Consort}}: {{A Spec-First Agent Framework}} for {{Enforced}}, {{Test-Driven Development}} on {{Live Database Branches}}},
+  shorttitle = {Introducing {{Consort}}},
+  author = {Hartman, Kevin},
+  date = {2026-09-09},
+  eprint = {2609.09671},
+  eprinttype = {arXiv},
+  eprintclass = {cs.SE},
+  doi = {10.48550/arXiv.2609.09671},
+  url = {http://arxiv.org/abs/2609.09671},
+  urldate = {2026-12-01},
+  abstract = {When an agent writes code, the development framework becomes the control system for a non-deterministic worker. Spec-first, agent-driven frameworks have gained rapid traction since 2025; the installable ones, GitHub Spec Kit, obra/superpowers, BMAD, and GSD, and our own, all capture intent through a specification or durable planning artifacts. Since they agree on capturing intent up front, what separates them is how each enforces the engineering discipline that keeps agent-written code clean, correct, and maintainable. Every framework enforces that discipline somehow; they differ in how. We characterize three modes: enforcement by persuasion (prompt discipline the model may ignore), by front-loaded structure (strong specs, then a trusted build), and through controls the agent cannot edit (a deterministic orchestrator, human-approved gates, immutable tests, and a green result that must pass against a live, branched database). We introduce Consort, a spec-first, test-driven agent framework built on the third, enforcing that discipline through controls the agent runs inside but cannot bypass, in which a deterministic orchestrator drives separate role agents through a spec-first design lane and a test-driven build lane on a live database branch. We argue that enforcing the tests and gates in code keeps agent-written code honest and verifiable, while its specialized roles, like the human roles before them, are what make it maintainable, claims we frame as a pre-registered, testable hypothesis.},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Databases,Computer Science - Software Engineering}
+}
+
+@inproceedings{hillSpecificationArtifactsOpenSource2026,
+  title = {Specification {{Artifacts}} in {{Open-Source Pull Request Workflows Do Not Reduce Defects}}: {{An Empirical Test}} of {{Spec-Driven Development Claims}}},
+  shorttitle = {Specification {{Artifacts}} in {{Open-Source Pull Request Workflows Do Not Reduce Defects}}},
+  booktitle = {20th {{International Symposium}} on {{Empirical Software Engineering}} and {{Measurement}} ({{ESEM}} 2026)},
+  author = {Hill, Brenn},
+  editor = {Feldt, Robert and Paasivaara, Maria and Mendez, Daniel and Wagner, Stefan and Barón, Marvin Muñoz},
+  date = {2026},
+  series = {{{LIPIcs}}},
+  volume = {394},
+  pages = {84:1-84:20},
+  publisher = {Schloss Dagstuhl – Leibniz-Zentrum für Informatik},
+  issn = {1868-8969},
+  doi = {10.4230/LIPICS.ESEM.2026.84},
+  url = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84},
+  urldate = {2026-12-01},
+  abstract = {Context. Spec-driven development (SDD) tools claim that writing specifications before implementation reduces defects, prevents rework, and improves code quality. No vendor has published empirical evidence for these claims.     Method. We test five hypotheses derived from SDD vendor claims against 88,052 pull requests across 119 open-source repositories. What we measure is specification artifacts - overwhelmingly references to tracking issues and tickets - rather than SDD tool output, which no repository in the sample commits. We score 25,209 artifacts on the same quality dimensions SDD tools prescribe, measure rework from subsequent pull request activity, trace defects via the SZZ algorithm, and compare each developer’s spec'd PRs to their own unspec'd PRs. Twelve robustness checks include propensity score matching, complexity stratification, and AI/human subgroup analysis.     Results. None of the five hypotheses are supported. After propensity score matching on just-in-time risk profiles, spec'd and unspec'd PRs are indistinguishable in defect introduction (-0.6 percentage points (pp), p = 0.133). Rework shows no protective effect either (+1.2pp, p = 0.001 within-author; +0.5pp, p = 0.146 matched). Specification quality predicts neither defects (p = 0.164) nor rework (p = 0.860), and specifications do not constrain the scope of AI-tagged changes (p = 0.997). The positive raw association between specification artifacts and defects is explained by task complexity: developers spec their hardest work. One subgroup runs the other way - in repositories with no detected AI use, specifications are associated with less rework (-3.3pp, p = 0.014) - but it is one of six subgroup tests and does not survive correction for multiple comparisons.     Conclusion. Specification artifacts proxy for task complexity, not quality improvement. SDD tool adoption itself remains untested: no repository in the sample commits such output.},
+  eventtitle = {20th {{International Symposium}} on {{Empirical Software Engineering}} and {{Measurement}} ({{ESEM}} 2026)},
+  isbn = {9783959774505},
+  langid = {english},
+  keywords = {AI-assisted development,defect prediction,null result,propensity score matching,Software and its engineering → Software creation and management,Spec-driven development,specification artifacts,SZZ,within-author fixed effects}
+}
+
 @report{institutopolitecnicodoportoRegulamentoCodigoBoas2020,
   type = {Despacho},
   title = {Regulamento do Código de Boas Práticas e de Conduta do Instituto Politécnico do Porto},
@@ -53,6 +128,15 @@
   url = {https://diariodarepublica.pt/dr/detalhe/despacho/11171-2020-148327696},
   eid = {11171/2020},
   langid = {portuguese}
+}
+
+@report{kitchenhamGuidelinesPerformingSystematic2007,
+  type = {Technical Report},
+  title = {Guidelines for {{Performing Systematic Literature Reviews}} in {{Software Engineering}}},
+  author = {Kitchenham, Barbara and Charters, Stuart},
+  date = {2007},
+  institution = {{Keele University and Durham University}},
+  eid = {EBSE-2007-01}
 }
 
 @online{macedoPromptProcessProcess2026,
@@ -71,7 +155,7 @@
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Software Engineering}
 }
 
-@book{oatesResearchingInformationSystems2006,
+@book{oatesResearchingInformationSystems2005,
   title = {Researching Information Systems and Computing},
   author = {Oates, Briony J.},
   date = {2005},
@@ -80,6 +164,21 @@
   isbn = {978-1-4129-0223-6 978-1-4129-0224-3},
   pagetotal = {341},
   keywords = {Computer science,Information technology,Management information systems,Methodology,Research,Research Methodology}
+}
+
+@article{pagePRISMA2020Statement2021,
+  title = {The {{PRISMA}} 2020 Statement: An Updated Guideline for Reporting Systematic Reviews},
+  shorttitle = {The {{PRISMA}} 2020 Statement},
+  author = {Page, Matthew J and McKenzie, Joanne E and Bossuyt, Patrick M and Boutron, Isabelle and Hoffmann, Tammy C and Mulrow, Cynthia D and Shamseer, Larissa and Tetzlaff, Jennifer M and Akl, Elie A and Brennan, Sue E and Chou, Roger and Glanville, Julie and Grimshaw, Jeremy M and Hróbjartsson, Asbjørn and Lalu, Manoj M and Li, Tianjing and Loder, Elizabeth W and Mayo-Wilson, Evan and McDonald, Steve and McGuinness, Luke A and Stewart, Lesley A and Thomas, James and Tricco, Andrea C and Welch, Vivian A and Whiting, Penny and Moher, David},
+  date = {2021-03-29},
+  journaltitle = {BMJ},
+  shortjournal = {BMJ},
+  pages = {n71},
+  issn = {1756-1833},
+  doi = {10.1136/bmj.n71},
+  url = {https://www.bmj.com/lookup/doi/10.1136/bmj.n71},
+  urldate = {2026-12-01},
+  langid = {english}
 }
 
 @online{pandaCitationDisciplineSpecDriven2026,
@@ -96,6 +195,73 @@
   abstract = {Spec-Driven Development (SDD) frameworks guide Large Language Model (LLM)-powered code generation through formal specifications, yet they differ fundamentally in how they enforce traceability between requirements and generated code. This paper presents two controlled empirical studies comparing three SDD frameworks: \$traceSDD\$, which enforces mandatory per-line requirement citations using hierarchical REQ-XXX.Y.Z identifiers; \$Spec Kit\$, which uses artifact-level traceability through user stories and acceptance criteria; and \$OpenSpec\$, which relies on post-hoc external trace maps. We measure two primary outcomes across two frontier LLMs -- Claude Sonnet 4.6 (N=20, 4 conditions, 240 implementations) and GLM-5-turbo (N=50, 4 conditions, 600 implementations): \$output\$ \$determinism\$ (lexical similarity across independent LLM sessions) and \$automated\$ \$hallucination\$ \$detection\$ \$rate\$ (TDR). Our pre-registered analysis reveals a consistent, cross-model replicated trade-off: the uncited condition produces significantly higher determinism than the cited condition (Claude: \$d=-0.76\$, \$p=0.003\$; GLM: \$d=-0.72\$, \$p{$<$}0.001\$), while only the cited condition enables automated hallucination detection (TDR: Claude 86.4\%, GLM 88.0\%, vs 0\% for all alternatives, FPR=0\% across both studies). traceSDD (cited) significantly outperforms \$Spec Kit\$ on determinism (Claude: \$d=0.47\$, \$p=0.049\$; GLM: \$d=0.42\$, \$p=0.003\$) but not OpenSpec (Claude: \$d=0.18\$, \$p=0.44\$; GLM: \$d=0.14\$, \$p=0.32\$). These findings establish that citation annotations trade determinism for verifiability, and that this trade-off generalizes across model architectures.},
   pubstate = {prepublished},
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Software Engineering}
+}
+
+@article{shawWhatMakesGood2002,
+  title = {What Makes Good Research in Software Engineering?},
+  author = {Shaw, Mary},
+  date = {2002-10},
+  journaltitle = {International Journal on Software Tools for Technology Transfer},
+  shortjournal = {STTT},
+  volume = {4},
+  number = {1},
+  pages = {1--7},
+  issn = {14332779},
+  doi = {10.1007/s10009-002-0083-4},
+  url = {http://link.springer.com/10.1007/s10009-002-0083-4},
+  urldate = {2026-12-01}
+}
+
+@online{smekalCanYourAI2026,
+  title = {Can Your {{AI}} Agent Be Cheaper? {{Investigating}} the Effects of Task Specifications on Token Spend in Agentic Coding Tasks},
+  author = {Smékal, Jakub},
+  date = {2026-08-26},
+  eprint = {arXiv:2608.25399},
+  eprinttype = {arXiv},
+  doi = {10.48550/arXiv.2608.25399},
+  url = {https://arxiv.org/abs/2608.25399},
+  abstract = {Agentic coding workflows are now widely deployed in real-world systems. With long-horizon reasoning and tool use, token usage has become an important consideration for both cost and efficiency. Two engineers using AI will solve the same problem differently. How the specification of a task shapes an agent's token spend, and whether that spend can be predicted in advance, are open questions. Here, we study the effects of different task specifications on agentic token spend with the Kimi K3 model at three thinking efforts. Across \$2,700\$ runs, we show that reducing a full task specification to a bare user story raises token spend by \$29.7\textbackslash\%\$, while run-to-run variance remains unaffected by any prompt changes. We show that prompt-sensitivity is task-dependent, running from \$13\textbackslash\%\$ to \$115\textbackslash\%\$. We fit a simple predictor that can price a full distribution of task specifications and thinking effort configurations from a single cheap probe on an unseen task within \$36\textbackslash\%\$, improving over prior work in predicting token spend. Our work provides initial results quantifying the effects of task specification on agentic token spend and introduces a method that can be used to systematically evaluate the cost of AI coding workflows.},
+  pubstate = {prepublished},
+  keywords = {cs.AI}
+}
+
+@online{taghaviSpecKitAgents2026,
+  title = {Spec {{Kit Agents}}: {{Context-Grounded Agentic Workflows}}},
+  author = {Taghavi, Pardis and Bhavani, Santosh},
+  date = {2026-04-07},
+  eprint = {arXiv:2604.05278},
+  eprinttype = {arXiv},
+  doi = {10.48550/arXiv.2604.05278},
+  url = {https://arxiv.org/abs/2604.05278},
+  abstract = {Spec-driven development (SDD) with AI coding agents provides a structured workflow, but agents often remain "context blind" in large, evolving repositories, leading to hallucinated APIs and architectural violations. We present Spec Kit Agents, a multi-agent SDD pipeline (with PM and developer roles) that adds phase-level, context-grounding hooks. Read-only probing hooks ground each stage (Specify, Plan, Tasks, Implement) in repository evidence, while validation hooks check intermediate artifacts against the environment. We evaluate 128 runs covering 32 features across five repositories. Context-grounding hooks improve judged quality by +0.15 on a 1-5 composite LLM-as-judge score (+3.0 percent of the full score; Wilcoxon signed-rank, p {$<$} 0.05) while maintaining 99.7-100 percent repository-level test compatibility. We further evaluate the framework on SWE-bench Lite, where augmentation hooks improve baseline by 1.7 percent, achieving 58.2 percent Pass@1.},
+  pubstate = {prepublished},
+  keywords = {cs.AI,cs.MA,cs.SE}
+}
+
+@inproceedings{takedaExecutionControlHarness2026,
+  title = {Execution {{Control Harness}} for {{Governed LLM-Based Code Generation}}},
+  booktitle = {2026 17th {{International Conference}} on {{Information}}, {{Intelligence}}, {{Systems}} \& {{Applications}} ({{IISA}})},
+  author = {Takeda, M. and Funaya, Y. and Harriet, O. and Mibe, R. and Kanuka, H.},
+  date = {2026-07-06/2026-07-09},
+  pages = {1--4},
+  doi = {10.1109/IISA71656.2026.11705535},
+  abstract = {LLM-based coding agents have strong potential for automating software development, but their direct application remains fragile under long and complex requirements. Specification omissions are common, and autonomous local fixes can trigger cascading regressions. In a preliminary experiment, implementing a single business function using a standard specification-driven approach required 65 interaction rounds and approximately 9 hours of manual correction.In this paper, we propose an execution control harness that tightly couples LLM-based code generation with governed execution. Implemented as a YAML-based workflow DSL, the harness integrates mechanically scoped reasoning, deterministic validation gates, automated Git-based rollback, and hybrid human-agent control.A case study on a real-world insurance application of approximately 30 KLOC suggests that the proposed approach helps suppress specification omissions and regression chains. Under comparable conditions, the number of correction iterations was reduced from 65 to 3, and total development time decreased from 9.0 to 0.5 hours. These results indicate that reliable AI-driven software development requires not only capable agents but also execution control architectures that govern the generation process.},
+  eventtitle = {2026 17th {{International Conference}} on {{Information}}, {{Intelligence}}, {{Systems}} \& {{Applications}} ({{IISA}})},
+  keywords = {AI-assisted development,Codes,Cognition,Cognitive systems,Design methodology,domain-specific languages,DSL,Large language models,LLM-based code generation,Manuals,Modeling,Printing,Software,software engineering,software quality,workflow systems}
+}
+
+@article{tkachukSpecificationDrivenDevelopmentStructured2026,
+  title = {Specification-{{Driven Development}} as {{Structured Approach}} for {{Source Code Generation}}},
+  author = {Tkachuk, Andrii},
+  date = {2026-05-27},
+  journaltitle = {Наука і техніка сьогодні},
+  shortjournal = {НТС},
+  pages = {2631--2644},
+  issn = {2786-6025, 2786-6025},
+  doi = {10.52058/2786-6025-2026-4(58)-2631-2644},
+  url = {https://perspectives.pp.ua/index.php/nts/article/view/42609},
+  urldate = {2026-12-01},
+  issue = {4(58)}
 }
 
 @article{wilkinsonFAIRGuidingPrinciples2016,
