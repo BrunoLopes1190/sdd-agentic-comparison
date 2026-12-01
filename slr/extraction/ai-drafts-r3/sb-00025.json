@@ -1,0 +1,359 @@
+{
+ "key": "sb-00025",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Zhao, S., Zhang, Y., Tao, M., Zhang, B., Li, K., Xu, Q., Zhu, B., Yan, H., Li, M. (2026). Spec-Driven Hardware Evolution via Executable Contract Refinement and Proof-Guided RTL Update. arXiv:2608.12684v1 [cs.AR], 13 Aug 2026. https://doi.org/10.48550/arXiv.2608.12684",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026 (arXiv v1, 13 Aug 2026)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2608.12684v1 [cs.AR]; ACM-style template, anonymous artifact link (suggests submission under double-blind review); no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Southeast University, Nanjing, China (Zhao, Zhang Y., Zhu, Yan, Li M.); National Center of Technology Innovation for EDA, Nanjing, China (Tao, Zhang B.); The Chinese University of Hong Kong (Li K., Xu Q.)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — proposes 'spec-driven hardware evolution', a contract-centered four-stage workflow (Specify, Plan, Implement, Validate) for evolving validated legacy RTL under a reviewed executable contract; evaluates the automated Plan-Implement-Validate back end on one controlled version-evolution case study (TPU dot_core block, INT8/FP4/FP8 -> TF32) across 7 LLMs, compares fixed LangGraph vs skill-driven orchestration, and runs 4 ablations",
+   "p": "1-2, 6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Spec-driven hardware evolution (authors' framework, 'Engineer-skill workflow'; no version), run on an OpenCode-based execution interface with skills; alternative orchestration: LangGraph-based fixed multi-agent pipeline implementing the same stages. Inspired by spec-driven development (cites Piskala 2026)",
+   "p": "1-2, 7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Executable contract C(N+1) = (M(N+1), Phi(N+1)): M = behaviour-level executable reference model in C/C++; Phi = contract semantics as hw-cbmc harness functions (assume clauses for admissible inputs, next_timeframe() for temporal alignment, assert clauses relating reference and RTL outputs). Inputs: legacy contract C(N), legacy verified RTL R(N), feature request (e.g. Evo_Request.md). Intermediate: structured contract update plan; regression and new-feature contract test cases; contract diff Delta(N->N+1); contract_rtl_map (verified contract-to-RTL correspondences, covered_ports, blind_spots, critical paths); structured modification plan / localization guidance; counterexamples and structured logs. Outputs: final contract C(N+1) and evolved RTL R(N+1)",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Four stages: (1) Specify (front end, human-reviewed) with four subprocesses: Contract Planning, Contract Update, Contract Testing, Human Review; (2) Plan: derive semantic delta Diff(C(N), C(N+1)) and localize affected RTL via static analysis plus mutation-based semantic probing (contract_rtl_map); (3) Implement: localized legacy-aware incremental RTL patching; (4) Validate: hw-cbmc proof-oriented checking and/or co-simulation against C(N+1), counterexample-guided repair loop until verification succeeds, the contract needs revision, or the iteration/cost budget is exhausted. Supporting mechanisms: task-isolated fresh subagents with a main orchestrating agent, hierarchy-aware bottom-up repair, scripted verification orchestration (Python)",
+   "p": "1-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Human review and approval of the candidate next-version contract C(N+1) before the automated back end ('Human review is required only for contract construction and revision'), checking functional completeness, contract verifiability and backward compatibility; escalation to the engineer when contract-test ambiguity is unresolved within the iteration budget; return to human only when validation failures show the contract itself must be revised",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Partial workflow: automated Plan-Implement-Validate back end only; Specify stage excluded from the quantitative evaluation (contract fixed and human-reviewed beforehand; contract preparation and review effort reported only as about one person-day)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-anchored (contract kept and evolved across versions, C(N) -> C(N+1), and used as the verification target of RTL changes; RTL is patched, not regenerated from the spec). Authors' wording: 'contract-centered formulation', 'reviewed executable contract', 'semantic target for evolution rather than an implementation recipe', 'hardware analogue of spec-driven development'",
+   "p": "1-3, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base (evolution of a validated legacy RTL design to a next version under a feature request)",
+   "p": "1, 6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "One task: dot_core, a TPU datapath block (32-way dot-product accumulation pipeline, multi-level hierarchy); top module RTL 678 LoC (+65/-65 in N+1), contract 232 -> 233 LoC (+34/-33); submodules u0_mul 331 -> 336 RTL LoC, u1_exp_align 215 -> 219, u2_add_vector 333 -> 366, plus u3_add, u4_add_mix, u5_norm, u6_ffp2fp (Table 1). Benchmark construction about two person-weeks",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Digital hardware design (RTL/Verilog evolution; TPU datapath, data-format change to TF32)",
+   "p": "1, 6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Not stated (back end runs automatically; human designer reviews the contract)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Token usage, monetary cost (USD), wall-clock time (min), repair iterations",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Convergence: pass/fail of top-level dot_core verification (hw-cbmc bit-exact equivalence between R(N+1) and C(N+1)) within the maximum of 20 repair iterations",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured; authors report contract preparation and review at about one person-day and benchmark construction at about two person-weeks (estimates)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Post-synthesis QoR/PPA as secondary metrics: cell area (um^2) and critical-path delay (ps), relative to the legacy RTL baseline",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: hw-cbmc verification; Synopsys Design Compiler with ASAP7 7.5-track library for area and delay; tokens, cost and time from runs (collection tooling not stated). Workstation AMD Ryzen Threadripper PRO 9985WX 64-core",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion stated by the authors: top-level dot_core verification passes (hw-cbmc) within 20 repair iterations; no cost criterion stated. Study 1, models (spec-driven workflow + OpenCode + model): (1) GPT-5.4: converged, 2 iterations, 7.6M tokens (7,619,937), $15.65, 91 min, area 7724 um^2, delay 2069 ps — quality works; cost no criterion stated by the authors. (2) Claude Opus 4.6: converged, 4 iterations, 93 min, about 26.3M tokens (GPT-5.4 = 29% of it) — quality works; cost no criterion stated. (3) Claude Sonnet 4.6: converged, 3 iterations, 121 min, about 47.4M tokens (GPT-5.4 = 16%) — quality works; cost no criterion stated. Opus/Sonnet cost ($31.48, $55.75) and PPA (7666/2084, 7690/1646) appear in Fig. 4 but the bar assignment is not recoverable from the extracted text. (4) GLM-5, (5) Qwen3.6 Plus, (6) MiniMax M2.7, (7) Kimi K2.5: failed (reached max 20 iterations) — quality does not work; tokens 51.0-64.6M (values 64.6, 53.0, 54.1, 51.0M), cost $6.09-$19.48, time 352-474 min (per-model assignment unclear). Study 2, orchestration (GPT-5.4): (8) LangGraph-based fixed pipeline: pass, 5 iterations, 914,400 tokens, $3.47, 65 min, area 7650.96, delay 2155.43 — quality works; cost no criterion stated. (9) Engineer-skill workflow (ours) = (1) (Table 2: area 7723.55, delay 2068.80). Study 3, ablations (GPT-5.4): (10) ablation w/o task-isolated subagents: failed after 2 iterations (agent deviates from the workflow) — does not work; Fig. 5 values most likely for this bar: 6,389,178 tokens, $2.52, 22 min (assignment inferred). (11) ablation w/o mutation-based probing: converged, 10 iterations — works; (12) ablation w/o hierarchy-aware repair: converged, 3 iterations, higher tokens and runtime than full — works; (13) ablation direct diff w/o structured plan: converged, worst iterations and tokens among successful variants (about 22.2M tokens, $22.29 per Fig. 5) — works. Fig. 5 values for (11)/(12): 14,957,524 / 12,205,800 tokens, $11.19 / $10.44, times among 149/138/115 min (assignment not recoverable). Cost verdict for all: no criterion stated by the authors",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "One task (dot_core version N -> N+1, TF32 support); fixed human-reviewed next-version contract; same workflow configuration, skill implementation, verification backend (hw-cbmc) and budget (max 20 repair iterations) across runs; varied one at a time: model (7 LLMs, same OpenCode interface), orchestration (LangGraph fixed graph vs skill-driven), components (4 ablations with GPT-5.4). Acceptance: formal bit-exact equivalence against the contract. No baseline without the approach (e.g. direct prompt-to-RTL editing); legacy RTL used only as PPA baseline. Repetitions: not stated; every configuration is reported as a single value ('in the reported run'), although p. 7-8 says the ablation studies 'require extensive repetitive experiments'; no repeated runs or variance reported. Human intervention: none in the automated back end; Specify excluded",
+   "p": "7-8",
+   "verdict": "uncertain",
+   "why": "The paper never states the number of runs. Results are single values and Table 2 refers to 'the reported run', but the GPT-5.4 rationale says ablations 'require extensive repetitive experiments', which hints at repeated runs that are not reported. 'One run per configuration' is therefore an inference.",
+   "doubt": "O artigo não diz quantas execuções houve por configuração; reporta valores únicos, mas refere 'extensive repetitive experiments' nas ablações (p. 7-8). Confirma se aceitas 'uma execução' ou 'não indicado'."
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Models: only GPT-5.4, Claude Opus 4.6 and Claude Sonnet 4.6 converged; GPT-5.4 best (2 iterations, 91 min, 7.6M tokens, $15.65, lowest cost among successful models) and chosen as default. Orchestration: LangGraph cheaper and faster (914,400 tokens, $3.47, 65 min) but more iterations (5 vs 2); authors see a trade-off, neither dominates. Ablations: full workflow best overall (2 iterations, lower runtime than all successful variants); removing subagents causes failure; removing probing raises iterations to 10; flat repair 3 iterations with higher cost; direct diff worst among successful. No significance testing (single runs)",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished models (converged vs failed) and ablation variants; repeatability not assessed (single run per configuration). Authors acknowledge the LangGraph result holds 'in the reported run' and that the ranking reflects a trade-off; no other limitations of the comparison method stated",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No threats-to-validity section. Stated scope limits: functional evolution only, not PPA optimization; existing benchmarks (VerilogEval, RTLLM, CktEvo) do not fit the setting, so a single controlled case is used; Specify stage not evaluated quantitatively. Future work: a broader automated front-end hardware flow integrating executable intent capture, functional convergence and PPA optimization in one agentic pipeline",
+   "p": "1-2, 6-7, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Values from Table 1, Table 2, Fig. 4 and Fig. 5 and text. Fig. 4 and Fig. 5 labels are jumbled by text extraction; per-bar values only reliable where text confirms them (GPT-5.4: 2 iterations, 7.6M tokens, $15.65, 91 min; Opus 4.6: 4 iterations, 93 min; Sonnet 4.6: 3 iterations, 121 min; tokens of Opus/Sonnet derived from '29%' and '16%'). Possible inconsistency: text says variant (4) direct diff is worst among successful variants in iteration count (p. 8) while variant (2) needs 10 iterations and Fig. 5a shows values 10 and 9 for the two. Replication: anonymous artifact https://anonymous.4open.science/r/SDHE-3A6C. No pre-registration. Languages: Verilog (RTL), C/C++ (executable reference and harness), Python (verification scripts). Group (a): SDD with coding agents (hardware domain)",
+   "p": "1, 6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal and contributions clearly stated (contract-centered RTL evolution, three mechanisms)",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): workflow, tools, budget and task described and an artifact released, but OpenCode version, prompts and skill contents are not in the paper and the LangGraph variant is only briefly described",
+   "p": "4-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model versions named (GPT-5.4, Claude Opus 4.6, Claude Sonnet 4.6, GLM-5, Qwen3.6 Plus, MiniMax M2.7, Kimi K2.5); OpenCode, hw-cbmc and LangGraph versions not given",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): dot_core task described (Table 1) and artifact available (anonymous link)",
+   "p": "1, 6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): convergence judged by formal bit-exact equivalence checking (hw-cbmc) against the reviewed contract",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): cost (tokens, USD, time, iterations) and quality (convergence, PPA) reported; definitions brief",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): alternatives run under the same conditions (same contract, skill implementation, verification backend and 20-iteration budget): 7 LLMs, a LangGraph fixed-pipeline orchestration and 4 ablation variants; no baseline without the spec-driven approach",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per configuration, no repetitions or statistical analysis",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): feasibility claim follows from the single case; mixed LangGraph result reported fairly, but 'ablation results confirm' complementary components rests on single runs and one task, and the iteration claim for the direct-diff variant conflicts with variant (2)'s 10 iterations",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats-to-validity or limitations section; only scope remarks",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the authors created the evaluated framework (vendor)",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): requirements stated (OpenCode with frontier LLM API, open-source hw-cbmc, about $15.65 and 91 min per run with GPT-5.4, about one person-day to prepare and review the contract); within reach of a hardware team, though only top-tier models converged and evaluation used a 64-core workstation and commercial Design Compiler for PPA",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

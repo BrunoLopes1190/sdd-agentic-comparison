@@ -1,0 +1,359 @@
+{
+ "key": "sb-01380",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Hong, D. B., Imani, A., Ahmed, I. (2026). From Anatomy to Smells: An Empirical Study of SKILL.md in Agent Skills. arXiv:2607.01456v2 [cs.SE], 3 Jul 2026. https://doi.org/10.48550/arXiv.2607.01456",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026 (arXiv v2, 3 Jul 2026)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2607.01456v2 [cs.SE]; IEEE conference template, anonymous supplementary material (suggests submission under review); no published venue stated",
+   "p": "1, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of California, Irvine, USA (all three authors)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining; secondary: Review — empirical study of 238 real-world SKILL.md files from the skills.sh marketplace: RQ1 qualitative taxonomy of semantic components, RQ2 multivocal literature review (29 grey sources) of authoring best practices inverted into 26 'skill smells', RQ3 prevalence via an automated Skill Smell Detector (SSD: static scripts plus Qwen3.6-27B LLM classifier), RQ4 evolution of smell prevalence over commit history. Effect of skills or smells on agent performance not measured",
+   "p": "1-5",
+   "verdict": "uncertain",
+   "why": "Main nature 'Evaluates — repository mining' fits the author's rule. The secondary nature is a judgement: the MLR (29 sources, search and selection described) supports Review, but the paper also presents the skill-smell catalogue and the SSD detector as a contribution, which could be read as 'Proposes an evaluation method'.",
+   "doubt": "O estudo principal é mineração de SKILL.md; a natureza secundária pode ser Review (MLR de 29 fontes) ou Proposes an evaluation method (catálogo de smells e detetor SSD). Escolhe qual registar."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Agent Skills (Agent Skill Specification, originally introduced by Anthropic; no version) — SKILL.md files",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "A skill is a directory with a required SKILL.md file and optional scripts, references and assets; SKILL.md = YAML frontmatter with predefined fields (e.g. name, description) that helps agents identify and load the skill, plus a free-form Markdown body with skill instructions. Observed body components (Table I, 13 higher-level / 44 lower-level): Task 74.4%, Introduction 63.5%, References 57.1%, Principles 42.0%, Usecase 32.8%, Context 28.2%, Output Format 23.5%, Practice 23.1%, Evaluation 21.4%, Other 5.9%, Tools 4.6%, MCP Integration 3.8%, Agent Architecture 2.1%. Best practices (26, from MLR): e.g. name <= 64 characters, description <= 1,024 characters structured as [what it does] + [when to use it] + [keywords] in third person, body <= 5,000 words, delegate low-level detail to reference documents or scripts, forward-slash paths, no XML tags in description",
+   "p": "1, 5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated (skills retrieved and loaded on demand by agents; no development flow prescribed). Best practices recommend that skills include planning or validation stages, validation loops and progress tracking for multi-step workflows",
+   "p": "1, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Not stated as part of the artefact. One best practice (inverted as smell 'Never Asks Human', 77% prevalence) is that SKILL.md provides a mechanism for the agent to request human feedback",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (SKILL.md files), observed in repositories, not run by the authors",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context mechanism, no specification); authors do not use SDD terms",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "N/A (artefact mining; skills from public repositories listed on skills.sh)",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Public dump of 133,149 skills (8,808 publishers, 13,460 repositories) filtered to English (123,319), >= 10 weekly downloads (58,311), top 10th percentile by stars (>= 8,000 stars; 5,410), deduplicated (4,061), one per repository (241), 238 retrieved. RQ1: 224 files with 1,615 H2 sections (codebook on 128, applied to 110). RQ2: top 50 Google results -> 29 sources. RQ3: 53-file validation set; detector applied to 238. RQ4: 1,295 commits; 142 files with >= 2 commits (1,199 commits), 35 weeks (Oct 2025 - Jun 2026)",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Not stated (marketplace skills of any domain; examples include spreadsheet editing, library documentation lookup, PDF benchmarking)",
+   "p": "3, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None for code; quality of the SKILL.md artefact measured as skill smells (see Other outcome metrics)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Share of files per semantic component; number of best practices and sources per component; prevalence of each of 26 skill smells; number of smells per file (mean 10.5); weekly smell prevalence over time; SSD detector weighted precision 0.79, recall 0.78, F1 0.78",
+   "p": "5, 7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Manual: two authors coded H2 sections with negotiated agreement (codebook on 128 files, applied independently to 110); two authors screened MLR sources and card-sorted best practices (strict-majority rule for conflicts); two authors labelled 53 files for 26 smells (negotiated agreement) as ground truth. Automatic: fast-langdetect filtering; Python scripts for 5 statically detectable smells; 4-bit AWQ Qwen3.6-27B in thinking mode (NVIDIA A6000) with per-smell definitions and positive/negative examples for 21 semantically detectable smells; detector applied to every commit version for RQ4 with last-observation-carried-forward weekly projection",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (observational mining study; no agent configuration run). Detector evaluation (SSD, Qwen3.6-27B 4-bit AWQ, semantic smells): weighted F1 0.78, precision 0.79, recall 0.78 on 53 manually labelled files; authors judge this 'sufficient accuracy for large-scale prevalence analysis' (no threshold stated)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive results: 11 of 26 smells in more than 50% of files; most prevalent Rationalization Loophole 94%, then Buried Gotchas 81%, Execute Without a Plan 78%, Never Asks Human 77%; Lengthy Skill Name 0%; only one file smell-free; only 7 of 13 higher-level components covered by best practices; smell prevalence does not decrease over time",
+   "p": "5, 7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Construct: subjectivity of manual coding (mitigated by two coders and negotiated agreement); best practices from grey literature, not peer-reviewed guidance; reliability of the LLM detector. External: sample only from skills.sh, popular English skills only (may underestimate prevalence); single detector LLM and quantization. Impact of smells on agent performance is an open question (argued from literature only). Gaps/future work: quantify causal impact of individual smells on agent performance, interactions among smells, effects across models and agent architectures and multi-agent workflows; automated refactoring/repair tools integrated in IDEs, CI and marketplaces",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Values from text and Tables I-IV. Reporting inconsistencies: final sample is 238 files (p. 3) but RQ1 taxonomy is built from 224 files (p. 5) and Table IV header says 'Entire Sample (228 Skills)' while text says the detector was applied to all 238 (p. 7); RQ4 text says prevalence 'tends to worsen' and contributions/conclusion say smells become more common over time (pp. 2, 10), while within the window where all 142 files are present prevalence 'remains stable' (p. 9), so the increase may reflect files entering the corpus; observation window Oct 16, 2025 per text vs Oct 13, 2025 on the Fig. 4 axis (as extracted). Statically detectable smells not in the validation set, so not validated (Table IV caption). Replication: code, data, prompt and per-skill figures in anonymous supplementary material https://anonymous.4open.science/r/skill-smells/. No pre-registration. Programming language: Not stated (Markdown/YAML artefacts; detector in Python). Group (b): context mechanisms (skills)",
+   "p": "3, 5, 7-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): RQ1-RQ4 stated with motivation",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): sampling steps, coding procedure, MLR search and selection, detector design and RQ4 projection described; prompt and data in supplementary material",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): detector model identified (Qwen3.6-27B, 4-bit AWQ variant cyankiwi/Qwen3.6-27B-AWQ-INT4, thinking mode, model-card sampling parameters); no coding agent run",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): dataset source (open-index/open-skills dump of skills.sh) and filtering described; data in supplementary material",
+   "p": "3, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): semantic detector validated against two-author consensus labels (F1 0.78); statically detectable smells not validated; no measure of the smells' effect on agents",
+   "p": "4, 7, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): prevalence and detector metrics defined; no cost or code-quality outcomes (out of scope)",
+   "p": "4-5, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): observational; no baseline or alternative under the same conditions",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): descriptive statistics only; no statistical tests and no repeated detector runs reported",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): prevalence conclusions follow from the data, but 'skill smells become more common as skills evolve' (p. 10) goes beyond the stable prevalence seen once all files are present (p. 9), and possible effects on agents rest on other literature (acknowledged as open)",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Section VI threats to validity (construct, external)",
+   "p": "10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors independent of Anthropic/Agent Skills; their SSD detector is a measurement instrument, not the evaluated approach",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed; SSD is a detection tool used to measure prevalence)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A (primary mining study; the MLR is one component, assessed under Q2)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
