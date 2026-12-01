@@ -1,0 +1,359 @@
+{
+ "key": "sb-01538",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Duan, C., Shi, G., Mao, Z., Zhang, G., Liang, H., Piao, Y., Wu, Y., Yao, Z., Huang, K., Huang, W., Sun, L., Yan, S., Zhang, W. (2026). Repo2Skill-Evo: Repository Skills Go Stale in Silence. arXiv preprint arXiv:2608.21964v1 [cs.AI], 22 Aug 2026. https://doi.org/10.48550/arxiv.2608.21964 (authors taken from the Contributions section; byline order not given)",
+   "p": "1, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.21964v1 [cs.AI]; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "ByteDance (industry), Peking University, Beijing Jiaotong University; per-author mapping not given (corresponding e-mails at bytedance.com and pku.edu.cn)",
+   "p": "1, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (b): benchmark Repo2Skill-Evo for maintaining repository agent skills across releases (57 repositories, 105 release transitions, 1,158 skills, 12,217 patch-verified stale lines), evaluating six frontier models in one minimal scaffold; plus a motivating skill-utility ablation (GPT-5.4, 10 repositories) and an oracle-localization ablation",
+   "p": "1-3, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Repository agent skills (SKILL.md packages with optional scripts and references; agentskills.io format, PyTorch .claude/skills cited) distilled by Repo2Skill, the authors' own staged distillation pipeline (no version), and maintained by agents in the Repo2Skill-Evo task",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Skill set S = {s1, ..., sm}; each skill a self-contained package with SKILL.md documenting a reusable procedure, optional runnable scripts and references; provenance metadata (source paths and symbols behind each claim) kept externally; symbol/path index of the repository. Maintenance inputs: fixed V1 skill set, official V1 → V2 release patch, standard operating procedure (SOP) prompt; output: updated V2 skill set",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Repo2Skill distillation: analyze (static analysis, symbol index) → logic (routing read-map) → materials (repository evidence) → draft (skill package) → validate (grounding gate: fails when the fraction of unverifiable references exceeds a threshold) → finish; then expert selection and refinement. Skill lifecycle (Fig. 1): distill → use → release → go stale → maintain. Maintenance task: patch-to-skill localization, obsolete-knowledge removal, information retention",
+   "p": "2, 5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "An expert selects the stronger of two candidate V1 skill sets (Claude-opus-4.6, GPT-5.4), revises and verifies it against the V1 repository (semantic correctness, procedural coverage, factual consistency) before freezing; gold obsolete lines manually verified against patch evidence. No human intervention during maintenance runs",
+   "p": "5, 18-19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (agent skill sets): agents maintain skill content after a release; skills used on downstream tasks only in the 10-repository motivating study",
+   "p": "6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (agent skills, no specification); the authors do not use SDD terms",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (public GitHub repositories and their official release transitions)",
+   "p": "7, 18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "57 repositories, 105 transitions, 1,158 skills; gold obsolete sets of 5–375 lines per transition (median 92, mean 116.4, total 12,217); repository sizes Not stated",
+   "p": "7, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "AI/ML and LLM-agent ecosystem: agent and RAG frameworks (33 transitions), training and inference infrastructure (32), data and classic ML (17), compiler, kernel and systems (16), general-purpose libraries and applications (7)",
+   "p": "7, 23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants); one expert (profile not stated) refines skills; annotators of the gold set not described",
+   "p": "5, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Maintenance: turns per run and budget exhaustion (50-turn cap). Utility study: mean tokens and iterations per condition",
+   "p": "10, 17-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Patch-grounded removal recall, precision and F1 against the gold obsolete set (avg@3 and best@3, transition-macro); NL Judge five 0–2 dimensions (API, Files, Info, Prompt, NL), Sum 0–10, invalid outputs form-gated to zero; utility study: artifact utility 0–10 under hidden repository-specific rubrics",
+   "p": "6-8, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Post hoc diagnostics: affected-file coverage (mean and full), removal load |R|/|G∆|, off-target editing, no-removal runs; run-to-run SD of F1; correlations of coverage with F1 and recall",
+   "p": "10, 19-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: diff of the V1 → V2 skill set against the gold obsolete set (gold built by scripted candidate discovery plus line-level manual verification); diagnostics from execution traces and diffs; NL Judge by GPT-5.4 and Claude-opus-4.6 (LLM-as-judge); tokens and iterations from runs. Manual: utility scores 'manually scored under repository-specific rubrics' (scorer not stated)",
+   "p": "6-8, 19-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Maintenance, 105 transitions × 3 runs, minimal single-agent scaffold (six generic tools), 50-turn budget, same SOP prompt: (1) Claude-opus-4.6: avg@3 macro R 70.4, P 75.7, F1 69.7 (cluster CI [65.7, 73.8]); best@3 F1 76.1; NL Sum 7.54 (GPT judge) / 7.86 (Claude judge), 9 invalid; budget exhausted 1.9%, 25.3 turns. (2) GLM-5.1: R 64.1, P 72.4, F1 64.3 [60.5, 68.2]; best@3 73.9; NL 7.09 / 6.98, 7 invalid; 41.3%, 42.4 turns. (3) GPT-5.4: R 74.6, P 55.7, F1 58.8 [55.1, 62.8]; best@3 70.4; NL 7.18 / 7.31, 26 invalid; removal load 2.84, off-target 44.3%; 0.0%, 17.8 turns. (4) Kimi-K2.5: R 40.4, P 71.6, F1 47.0 [42.8, 51.3]; best@3 60.7; NL 6.49 / 6.24, 14 invalid; 47.3%, 43.5 turns. (5) Doubao-Seed2-pro: R 31.9, P 73.3, F1 39.8 [35.3, 44.8]; best@3 53.4; NL 6.54 / 6.22, 15 invalid; 14.6%, 33.1 turns. (6) MiniMax-M2.5: R 22.6, P 74.9, F1 29.9 [26.0, 34.0]; best@3 46.0; NL 6.01 / 5.27, 8 invalid; no-removal 20.0%; 68.6%, 47.0 turns. Ablation (oracle skill-file paths, hardest-20 subset, avg@3 F1 baseline → oracle): Claude-opus-4.6 53.6 → 62.3; GLM-5.1 48.7 → 55.9; GPT-5.4 48.2 → 54.6; Kimi-K2.5 19.0 → 36.6; Doubao-Seed2-pro 16.9 → 37.6; MiniMax-M2.5 10.1 → 23.0; mean 32.8 → 45.0 (+12.2 [+6.8, +17.8]). Ablation (utility study, same scaffold + GPT-5.4, 10 repositories × 3 runs): baseline utility 5.88, 21,057 tokens, 4.4 iterations; skill-only 8.68, 51,821, 3.9; source-only 8.64, 272,620, 10.8; source+skill 9.01, 237,020, 9.3. For every entry: quality verdict: no criterion stated by the authors (Easy/Medium/Hard thresholds are descriptive only); cost verdict: no criterion stated by the authors",
+   "p": "7-11, 17-18, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Maintenance: six models in the same minimal scaffold (shell execution, bounded file discovery and inspection, string-based editing, termination), same fixed V1 skill set, release patch and SOP prompt, 50-turn budget stated and tracked; three runs per model per transition; gold set fixed before evaluation and hidden from agents; acceptance via the patch-grounded gold set, NL Judge complementary; no human intervention. Oracle ablation: gold-affected file paths appended to the prompt is the only change. Utility study: 2 × 2 ablation of source and skill access with GPT-5.4, same task, rubric, scaffold and budget, three runs",
+   "p": "6-7, 17, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Claude-opus-4.6 best on F1 (69.7), then GLM-5.1 (64.3), GPT-5.4 (58.8, highest recall 74.6 but precision 55.7), Kimi-K2.5 (47.0), Doubao-Seed2-pro (39.8), MiniMax-M2.5 (29.9); adjacent differences among the top four significant by paired repository-clustered bootstrap (Claude − GLM +5.4 [2.8, 8.0]; GLM − GPT +5.4 [2.0, 8.7]; GPT − Kimi +11.9 [8.1, 15.8]); both NL judges rank Claude, GPT, GLM as the top three; oracle localization +12.2 F1 on average. Utility: skills raise utility by 2.80 (5.88 → 8.68), about equal to source access (8.64) at about 19% of its tokens; skills add +0.37 when source is available",
+   "p": "8-11, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes: it separated the models with significant adjacent differences for the top four, repeated runs (3) and reported run-to-run SD (6.1–14.7). Limits stated: curated staleness-positive set; metric scores only V1-side removals, replacement content judged by LLMs; maintained skills not re-run on downstream tasks",
+   "p": "9, 12, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: curated staleness-positive challenge set (prevalence of staleness across releases not measured); evaluation measures patch-grounded maintenance fidelity, not downstream utility of maintained skills; maintained skill sets not re-run on repository tasks. Gaps: downstream utility of maintained skills; prevalence of staleness",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Abstract and contributions speak of 'six frontier agents', but they are six models in one minimal scaffold. Each NL judge (GPT-5.4, Claude-opus-4.6) also grades its own model's outputs. ByteDance authors evaluate ByteDance's Doubao-Seed2-pro. Utility rubric and scorer not described beyond 'manually scored'. Instructions, rubric, repository and release list, and per-transition scores said to be in 'released materials', but no link given in the text. No pre-registration. Programming language of repositories: Not stated. Values of Tables 3, 4 and 10 rebuilt from column-wise extracted text (model order as listed); they agree with the prose of Sections 4.3-4.4 (e.g. budget exhaustion 41.3% GLM-5.1, 68.6% MiniMax-M2.5; removal load 2.84 and off-target 44.3% GPT-5.4)",
+   "p": "1, 3, 8, 10-11, 18, 20-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): question (can agents keep repository skills current across releases) and contributions stated",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): pipeline, metric and protocol described, but instructions and rubric are only 'released' without a link, and the expert refinement and gold verification (who, how many) are not fully specified",
+   "p": "5-7, 18-20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model names given without versions, dates or decoding settings; the scaffold is custom and not named or versioned",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): corpus described (57 repositories, 105 transitions, examples) and said to be released, but no link given",
+   "p": "7, 18, 22-23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): headline metric against a gold obsolete set manually verified line by line against the official release patch",
+   "p": "6, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics well defined; cost only as turns in the maintenance runs and as tokens and iterations in the utility study",
+   "p": "6-8, 10, 17-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): six models under the same scaffold, prompt and budget; baseline conditions in the utility study; oracle ablation",
+   "p": "6-7, 17, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): three runs per model and transition, repository-clustered bootstrap CIs and paired tests, run-to-run SD",
+   "p": "7, 9, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions (low maintenance F1, localization and edit-selection bottlenecks) follow from the results; utility grouping interpreted descriptively",
+   "p": "9-12, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short limitations section (curated set, no downstream re-run); threats such as self-judging, a single expert and vendor overlap not discussed",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): preprint",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): ByteDance authors evaluate ByteDance's Doubao-Seed2-pro among six models; the skills come from the authors' own Repo2Skill pipeline",
+   "p": "1, 5, 7",
+   "verdict": "uncertain",
+   "why": "Judgement call. The tools evaluated are six models; ByteDance authors (affiliation 1, corresponding e-mail at bytedance.com) evaluate ByteDance Seed's Doubao-Seed2-pro [29], which fits Partly ('only some of the approaches'). The skill sets come from the authors' own Repo2Skill pipeline, but they are fixed benchmark input, not the tool evaluated",
+   "doubt": "Autores da ByteDance avaliam o Doubao-Seed2-pro (ByteDance Seed) entre seis modelos; as skills vêm do pipeline dos autores, mas são dados do benchmark. Confirma Partly ou escolhe Yes/No."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes a benchmark, not an approach; Repo2Skill is the benchmark's construction procedure)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

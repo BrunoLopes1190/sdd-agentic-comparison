@@ -1,0 +1,359 @@
+{
+ "key": "sb-00005",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Monperrus, M. (2026). Bootstrapping Coding Agents: The Specification Is the Program. IEEE Software. https://doi.org/10.1109/ms.2026.3687051 (venue and DOI from the snowball record). Read from arXiv:2603.17399v1 [cs.SE], 18 Mar 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Journal — IEEE Software (magazine), DOI 10.1109/MS.2026.3687051 per the snowball record (source type: article); the full text read is the arXiv version 2603.17399v1, marked 'Preprint'; article type (refereed feature or department) not stated",
+   "p": "1, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "KTH Royal Institute of Technology, Stockholm, Sweden (single author, academic)",
+   "p": "1, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Conceptual; secondary: Evaluates — group (a): a single demonstration experiment (a coding agent implemented by Claude Code from a 926-word natural-language specification re-implements itself from the same specification) used to argue that the specification, not the implementation, is the artefact of record; derives implications for code review, version control and properties of good specifications",
+   "p": "1-4",
+   "verdict": "uncertain",
+   "why": "Judgement call. The article demonstrates a property with one small experiment and argues implications (Conceptual), but it also prescribes a practice: specification as artefact of record, specification review replacing code review, four properties of good specifications, pinned models and logged CI generation (§4). 'Proposes an approach; secondary: Evaluates' is a defensible alternative; it would not change Q13 applicability",
+   "doubt": "O artigo demonstra uma propriedade e argumenta implicações, mas também prescreve uma prática (secção 4: revisão da especificação, propriedades de boas especificações). Decide entre Conceptual e Proposes an approach."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Specification-as-program bootstrapping of a coding agent ('meta-circular coding agent', author's own experiment, artefacts at github.com/ASSERT-KTH/meta-circular; no version); related by the author to Spec-Driven Development (Piskala, 2026) and to StrongDM Attractor (34,900-word specification)",
+   "p": "1, 3-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "A single natural-language specification (926 words) for a coding agent covering the agent's interface (command-line arguments, environment variables, API interaction), behavioural constraints (multi-turn conversations, tool use, error conditions) and the tool loop; a minimal prompt 'implement the spec in a single python file'. Recommended properties of a specification: size and auditability (under 1,500 words or 15 minutes of reading), behavioural completeness, convergence across independent implementations (N-version check), abstraction level (what, not how). The specification belongs on the main branch under full review; generated implementation files may be treated as build artefacts",
+   "p": "1-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Experiment: (1) an LLM is prompted to write the specification; (2) Claude Code implements it (agent0); (3) agent0 is given the same specification and prompt and implements itself (agent1); both generations verified manually against the specification. Recommended practice: pin the model version, run generation in a logged CI environment, record full trajectories",
+   "p": "1-2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Manual verification of both generated implementations against the specification by the author; proposed: specification review replaces code review as the primary quality gate. Whether a human reviewed the LLM-written specification: Not stated",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow in a single small demonstration (specification → implementation → self-implementation); no controlled study",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-as-source (not classified with Böckeler's terms by the author). Author's wording: 'the specification, not the implementation, is the stable artifact of record'; 'The implementation is, in principle, disposable and regenerable at any time'; 'generated implementation files may be treated as build artifacts, reconstructed on demand'; cites SDD as treating 'the specification as the primary engineering artifact and generated code as a build product'",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (a coding agent written from scratch as a single Python file)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "926-word specification; one Python file (agent.py); lines of code Not stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Developer tools (an LLM-based coding agent)",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants; single author, professor of software technology)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Whether each generated implementation satisfies the specification (binary, manual check); 'No manual edits were required'",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None (only the remark that no manual edits were required)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Self-hosting / fixed-point property: agent1 satisfies the same specification as agent0 (agent1 ≡ agent0 under the specification)",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Manual: both generations 'verified manually against the specification'; no test suite or procedure described",
+   "p": "2, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) 926-word specification + Claude Code + Sonnet 4.6, prompt 'implement the spec in a single python file', one run: working agent.py satisfying the specification, no manual edits; quality verdict: works by the author's criterion (implementation satisfies the specification, checked manually); cost verdict: no criterion stated by the authors (cost not measured). (2) Same specification + generated agent0 + model not stated, same prompt, one run: new agent.py (agent1) satisfying the same specification; quality verdict: works by the author's criterion (manual check); cost verdict: no criterion stated by the authors (cost not measured)",
+   "p": "2-3, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared; one run per step, no repetitions, no baseline; earlier or smaller models reported to fail but without data)",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. The author states that 'the bootstrap succeeds only with recent state-of-the-art models' and that earlier or smaller models produce invalid or incorrect implementations; no data reported",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: complexity scaling (926-word specification is simple; whether it scales to 10,000 or 100,000 words is open; Attractor at 34,900 words suggests tractability but verification difficulty grows and the specification may hold internal inconsistencies); model dependency (only recent state-of-the-art models succeed; capability not stable across model families). Risk: a compromise in model weights, API endpoint or execution environment can propagate through every generated implementation ('trusting trust'). Gaps: scaling of the technique and of its verification",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Short article (about 4 pages of text). Single run per step, verification only manual by the author; the limitations mention a test suite but none is reported for this experiment. The LLM that wrote the specification and the model used by agent0 in step 3 are not stated; Claude Code version not stated. Artefacts (specification and generated code) public at github.com/ASSERT-KTH/meta-circular. No pre-registration. Programming language: Python. Generative AI used to edit the article. Venue (IEEE Software) only from the snowball record; the arXiv text says 'Preprint'",
+   "p": "1-2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim clear — show that a coding agent can bootstrap itself from a specification and draw the implications",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): steps and prompt given and artefacts public, but the specification-writing model, the model used by agent0 and the verification procedure are not described",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): Claude Code with Sonnet 4.6 named (no Claude Code version); the model used to write the specification and the model behind agent0 not stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): the task (specification) is described and available in the public repository",
+   "p": "1, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0): success judged only by the author's manual inspection against the specification; no tests or independent reviewer",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): success is an undefined binary manual judgment; no cost metric",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per step, no repetitions or statistics",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): the run supports the feasibility of the bootstrap, but broader claims (specification review replaces code review; implementation disposable) go beyond one manually checked toy run; the author does state limits on scale and models",
+   "p": "3-5",
+   "verdict": "uncertain",
+   "why": "Judgement call. The single manually checked run supports the feasibility claim, and limits on scale and models are stated (§5), but practice claims (specification review replaces code review; implementations as build artefacts) rest on one 926-word toy run plus an industrial blog post. Partly is defensible; Yes could be argued for a short position article",
+   "doubt": "Uma única execução verificada à mão sustenta a viabilidade, mas as recomendações de prática vão além disso. Decide entre Partly e Yes."
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short limitations section (complexity scaling, model dependency); threats to the experiment itself (manual verification, single run, unstated models) not discussed",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published in IEEE Software (DOI from the snowball record); read from the arXiv version. Article type (refereed feature or department column) not stated — author to confirm",
+   "p": "1",
+   "verdict": "uncertain",
+   "why": "The text read is the arXiv version marked 'Preprint'; the IEEE Software venue comes only from the snowball record (DOI 10.1109/MS.2026.3687051). The short format with an author biography fits IEEE Software columns/departments, which are not always peer-reviewed, so Yes is not settled by the text",
+   "doubt": "A versão lida é o preprint do arXiv; o local IEEE Software vem só do registo do snowballing. Confirma no IEEE Xplore se é artigo revisto por pares ou coluna."
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the only approach evaluated (specification-as-program bootstrapping, the meta-circular agent) was created and run by the author; Claude Code (Anthropic) is the agent used, not a compared approach, so the 'Partly when only some approaches' case does not apply",
+   "p": "1, 5",
+   "verdict": "uncertain",
+   "why": "Partly rests on the author being independent of Anthropic, but under §5 an author who created the approach the study evaluates counts as its vendor, and Partly is for studies where this applies to only some of several approaches; here there is one approach and no comparison, which points to No. Whether Claude Code counts as an 'evaluated tool' is a judgement",
+   "doubt": "O autor criou a única abordagem avaliada (bootstrapping); o Claude Code é só o agente usado. Pela regra do §5 isso aponta para No em vez de Partly. Decide."
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): requirements are light and stated in part (a state-of-the-art coding agent, a short specification), but cost and compute are not reported and the author says only recent state-of-the-art models succeed and scaling is unknown",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

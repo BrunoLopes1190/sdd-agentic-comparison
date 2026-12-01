@@ -1,0 +1,359 @@
+{
+ "key": "sb-02116",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Alves, I. da S. R., Politowski, C., Montandon, J. E. (2026). Legacy System Modernization with Coding Agents: A Case Study. arXiv preprint arXiv:2608.28972v1 [cs.SE], 29 Aug 2026. https://doi.org/10.48550/arxiv.2608.28972",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.28972v1 [cs.SE]; page footer 'Preprint submitted to Elsevier' (journal not named)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Group Software, Belo Horizonte, Brazil (industry, owner of the legacy ERP; Alves, also UFMG); Universidade Federal de Minas Gerais (UFMG), Brazil (Alves, Montandon); Ontario Tech University, Canada (Politowski)",
+   "p": "1, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Proposes an evaluation method — group (c): industrial case study of Claude Code migrating 12 features of a VB6 ERP to C# .NET 10 under a single-generation strategy, measuring equivalence (persistence and functional parity) and efficiency (time, tokens, cost); the authors list an evaluation methodology as their second contribution",
+   "p": "1-2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Single-generation (single-pass) migration with Claude Code 2.1.96 on Claude Opus 4.6 (1M context), guided by three CLAUDE.md files per feature and one standardized prompt; no named SDD approach",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per feature: root CLAUDE.md (migration goal, functional scope, migration methodology, metrics, coding conventions); CLAUDE.md in <MODULE>-legacy-version/ (organisation of the legacy source, artefacts to migrate, legacy coding patterns; VB6 code flagged read-only); CLAUDE.md in <MODULE>-migration-version/ (conventions of the target C# .NET 10 template: layered architecture Data, Endpoints, Models, Services; Controllers, Services, Repositories, Dapper, SQL Server); standardized prompt (Figure 3) telling the agent to read the CLAUDE.md files and migrate the feature. One feature's CLAUDE.md set published on Zenodo",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "(1) Environment setup: isolated working directory per feature with the three CLAUDE.md files, read-only legacy code and target project template; (2) Migration session: one standardized prompt, the agent migrates the feature in one pass (internal refinements allowed, no human feedback); (3) Output verification: manual inspection of generated code, matching of cataloged rules, execution of both versions and comparison of database state, collection of efficiency telemetry",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None during the session (no human feedback; the first author 'played a supervisor role'); after the session, manual verification of the migrated feature by the first author; sanity check of the 160 business rules by a second reviewer",
+   "p": "4, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (context files + single-pass migration) in a real industrial setting; the CLAUDE.md files are part of the setup, not a studied variable",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no specification; CLAUDE.md context files plus legacy code as reference); the authors do not use SDD terms",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: migration of legacy VB6 features into a new C# .NET 10 project built from a template, keeping the same SQL Server database",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "ERP core 819K LOC; MEASUREMENTS module about 299K LOC, PURCHASES about 224K LOC; 12 selected features totalling 35,970 LOC, 535 methods, 56 class dependencies; 331 instructions (160 rules, 171 database operations); 6 low, 4 medium, 2 high complexity features (thresholds in Table 2)",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Enterprise ERP for shopping-mall management: resource consumption measurement and billing (MEASUREMENTS, 219 clients) and purchasing with hierarchical approval (PURCHASES, 61 clients)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "First author is the software engineer responsible for maintaining the legacy system (industry); second reviewer a mid-level software engineer who did not take part in the migration; the agent worked autonomously",
+   "p": "3, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Iteration time per session (from the Claude Code interface); tokens (input = new input + cache write + cache read, and output) from each session's JSONL file; cost in USD from Anthropic's April 2026 pricing for Opus 4.6 ($5/1M input, $6.25/1M cache write, $0.50/1M cache read, $25/1M output)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Persistence parity (% of database operations whose persisted records equal the original's under the same usage scenario); functional parity (% of business rules whose execution flow behaves as the original); equivalence % = equivalent instructions / total instructions × 100, per dimension and overall",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Failure classification of the 100 divergent instructions (missing adjacent modules 42, missing DB operation 22, missing rule 20, missing module integration 10, bad implementation 6); inter-rater agreement on functional parity (93%, Cohen's kappa 0.84)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Manual: rules and database operations cataloged by the first author in the legacy code before migration; functional equivalence judged manually by the first author, with an independent second reviewer on all 160 rules; persistence equivalence by executing both versions and comparing database records; failure categories assigned by the first author. Automatic: time and tokens from Claude Code telemetry and session JSONL; cost computed from the pricing table",
+   "p": "3-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Single-pass migration with three CLAUDE.md files + Claude Code 2.1.96 + Claude Opus 4.6 (1M), one session per feature, 12 features: overall equivalence 70% of 331 instructions (persistence 71%, functional 69%); by complexity low 92% (persistence 100%, functional 83%), medium 81% (77%, 85%), high 47% (51%, 42%); per-feature totals from 44% (Purchase Request) to 100% (Contracted Demands); time 59 min in total, mean 4 min 54 s (low 2:48, medium 6:42, high 7:38); tokens 45.8M in total, mean 3.81M (low 1.47M, medium 4.70M, high 9.09M; 99.6% input); cost $50.29 in total, mean $4.19 (low $1.66, medium $4.97, high $10.23), $0.15 per instruction; quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors (they call the cost-benefit 'favorable' without a threshold)",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A for configurations (one configuration, no baseline such as manual migration or another agent). Within the study: 12 features stratified by complexity (LOC, methods, class dependencies; at least two of three criteria), same agent, model, prompt and CLAUDE.md structure for every feature, isolated environment per feature, instructions cataloged before migration as acceptance reference, one session per feature (no repetitions), no human intervention during sessions",
+   "p": "2-5, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no configurations compared). Within the study: equivalence falls and cost rises with complexity (low 92% at $1.66 vs high 47% at $10.23 per feature); medium features had higher functional parity than low ones (85% vs 83%), attributed to rules fragmented in form events and implicit rules; no significance testing",
+   "p": "7-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A (no comparison). Authors note: manual equivalence judgement is subjective (mitigated by the upfront catalog and a second reviewer, kappa 0.84); features near complexity boundaries; only two high-complexity features",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: construct validity (manual equivalence metrics); internal validity (complexity thresholds; single-generation strategy, results not valid for iterative approaches); external validity (one VB6 ERP, one language pair, one agent and one model); conclusion validity (12 features, only two of high complexity). Future work: iterative human-in-the-loop generation; multi-agent approach covering documentation, build and testing; upfront decomposition of high-complexity features; other agents and source-target language pairs",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: abstract gives high-complexity cost $10.28 per feature, Table 7 and §4.4 give $10.23; the conclusion speaks of '70% functional equivalence' while 70% is overall equivalence (functional parity 69%, Table 5); §4.1 attributes 94%, 92% and 95% functional parity to features 4, 6 and 7, whereas Table 4 and §5.1 give them to features 4, 10 and 11 (feature IDs garbled in the extracted text); §4.2 says Mobile Devices missed '26 out of 65 instructions' and Purchase Request '34 out of 71', but 65 and 71 are the medium and high totals of DB operations in Table 5, per-feature totals are 27-39 (medium) and 58-72 (high) instructions, and the stated ratios do not give the reported 69% and 44%; Table 4 'Total Average' (84%, 76%, 80%) are per-feature means, not the pooled 71%, 69%, 70% of Table 5. Replication package on Zenodo (records/21983175) with one feature's CLAUDE.md set; legacy code proprietary. No pre-registration. Languages: VB6 (source), C# .NET 10 (target)",
+   "p": "1, 3, 6-9, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal and RQ1 (equivalence), RQ2 (cost) with sub-questions stated (GQM)",
+   "p": "1, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): procedure, prompt and metrics described in detail, but the legacy code is proprietary, only one feature's CLAUDE.md set is shared and the usage scenarios for the database comparison are not described",
+   "p": "3-5, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): Claude Code 2.1.96 and Claude Opus 4.6 (1M context) stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): features described in Table 1 with size and complexity, but the system is proprietary and not available",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): equivalence measured against instructions cataloged from the legacy code before migration and by comparing database state with the original; functional parity checked by an independent second reviewer (kappa 0.84)",
+   "p": "3-5, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): equivalence metrics and time, token and cost metrics defined (Table 3, Equation 1)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline (no manual migration, other agent or iterative strategy) under the same conditions",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one session per feature, no repetitions; no statistical analysis of differences (kappa only for rater agreement)",
+   "p": "4, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): conclusions on the complexity asymmetry follow from the data, but the 'favorable' cost-benefit claim has no baseline and the conclusion calls the 70% overall figure 'functional equivalence'",
+   "p": "8, 11",
+   "verdict": "uncertain",
+   "why": "Judgement call. The complexity asymmetry and the failure analysis follow from the data and section 7 limits generalisation, but section 4.3 calls the cost-benefit 'favorable' without a baseline, and the conclusion calls the 70% overall figure 'functional equivalence' (functional parity is 69%)",
+   "doubt": "As conclusões seguem os dados, mas o custo-benefício 'favorável' não tem baseline e o 70% é chamado 'functional equivalence'. Decide entre Partly e Yes."
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (construct, internal, external, conclusion)",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): preprint (submitted to Elsevier), not yet peer-reviewed",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): no author is affiliated with Anthropic; the first author's employer owns the legacy system, not the evaluated tool",
+   "p": "1, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

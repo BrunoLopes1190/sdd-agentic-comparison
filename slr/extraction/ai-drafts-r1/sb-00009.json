@@ -1,0 +1,359 @@
+{
+ "key": "sb-00009",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Alenezi, M. (2026). Specification-Driven Development as the Foundation of AI-Native Enterprise Software Engineering. arXiv preprint arXiv:2607.16680v1 [cs.SE], 18 Jul 2026 (document dated July 21, 2026). https://doi.org/10.48550/arxiv.2607.16680",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2607.16680v1 [cs.SE]; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Saudi Data and Artificial Intelligence Authority (SDAIA), Riyadh, Saudi Arabia (single author, government agency)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Conceptual — group (a): design-science article that proposes the Specification Governance Reference Model (SGRM), built from a 'systematically verified' corpus of 44 sources and evaluated analytically ('informed argument') against ISO/IEC 25010; no new empirical data. The corpus assembly names sources (SLRs, citation graphs, targeted searches) but gives no search strings or selection criteria, so it is assessed as conceptual (rule of 2026-11-23)",
+   "p": "1-2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Specification Governance Reference Model (SGRM), author's own, tool-independent, no version; formalises Piskala's (2026) SDD rigor tiers and four-phase workflow (Specify, Plan, Implement, Validate) and builds on Constitutional SDD (Marri, 2026); tooling mentioned: GitHub Spec Kit, BDD frameworks, API-contract ecosystems, constitutional constraint engines, multi-agent delivery pipelines",
+   "p": "3, 7, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Machine-readable, version-controlled specification S = (F, Q, K, Σ): F functional obligations (interface signatures with pre/postconditions and invariants, acceptance scenarios, behavioural examples); Q quality constraints (measurable thresholds over ISO/IEC 25010 characteristics, e.g. latency budgets, availability targets, complexity bounds); K constitutional constraints (non-negotiable security, privacy and regulatory rules, e.g. from CWE classes); Σ architectural structure (module boundaries, bounded contexts, interface contracts, dependency rules). Deterministic validator V = Vstat ∧ Vtest ∧ Vcontract ∧ Varch (static and constitutional analysis, specification-derived tests, contract/proof obligations, architectural conformance), N-version differential assessment; traceability spine T linking specification elements to artefacts; audit trails",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Four layers: L1 Specification, L2 Generation (LLMs and specialised agents for implementation, tests, review, compliance), L3 Verification (deterministic validator), L4 Governance. Closed loop (Algorithm 1): build initial context and plan from S; sample a candidate; validate; if valid, record traceability links and integrate; otherwise add diagnostics to the context and retry; on budget exhaustion escalate to humans. Incremental adoption: specification templates and specification-derived tests (spec-first), then continuous validation in integration pipelines (spec-anchored), then spec-as-source for selected components",
+   "p": "8-10, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Humans author the specification with AI assistance (L1); L4 governance: specification review boards, integration gates, audit trails, compliance reporting; escalation when the regeneration budget is exhausted (human revises S, decomposes the task or implements manually)",
+   "p": "8-10, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based (analytical evaluation against ISO/IEC 25010 using published evidence)",
+   "p": "5, 10-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spans all three tiers, formalised as process invariants after Piskala, not Böckeler: spec-first (S authored before I, validated at integration only), spec-anchored (V(S,I) maintained continuously), spec-as-source (humans edit only S, I regenerated). Recommends spec-first for standalone utilities, spec-anchored for multi-developer products, spec-anchored to spec-as-source with constitutional constraints for enterprise, regulated or safety-critical systems (Table 5). Author's wording: 'structured, machine-readable specifications as the authoritative source of truth'; Definition 4: 'every intended change to system behavior is initiated by a change to S, never by direct mutation of I alone'",
+   "p": "1, 8, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "N/A (no study run); target is enterprise software development in general",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Enterprise software in general (regulated and safety-critical systems named)",
+   "p": "1, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None of its own; cites external figures (50% time-to-market reduction and over 85% staffing-cost reduction, Vilas Boas et al.)",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None of its own; cites external figures (73% security-defect reduction, Marri; 90% first-review acceptance and full integration-test pass, Vilas Boas et al.)",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "None. Analytical outputs: mapping of ISO/IEC 25010 characteristics to risks, SGRM mechanisms and evidence (Table 4); six falsifiable design propositions DP1–DP6 (untested)",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "N/A (no data collected; evidence taken from 44 published sources)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (document-based; no configuration run)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared; analytical evaluation against ISO/IEC 25010)",
+   "p": "5, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Analytical result: every ISO/IEC 25010 characteristic maps to a documented risk of ungoverned generation, an SGRM mechanism and at least one verified line of evidence; the strongest pro-SDD quantifications (73% security-defect reduction; halved time-to-market, 90% first-review acceptance, over 85% staffing-cost reduction) rest on unreplicated single case studies",
+   "p": "11-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: construct validity (young, contested constructs); internal validity (analytical only, no causal claim tested; governance as moderating variable is a hypothesis); external validity (corpus over-represents bounded-task experiments, security benchmarks, one regulated financial enterprise, one banking case); reliability of corpus (several load-bearing preprints). Gaps: isolate governance as moderating variable with longitudinal or controlled studies; replicate SDD case results; specification languages that are human-authorable, machine-verifiable and LLM-legible, and their authoring cost; verification-native generators; skill formation and cognitive debt; accountability; instruments to measure specification effort for a cost-benefit analysis of the tiers",
+   "p": "13-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Abstract states 'three contributions' while the Introduction lists four. The abstract's 73% and 50% figures are second-hand from single unreplicated preprint case studies (Marri; Vilas Boas et al.), not results of this article. Rigor tiers attributed to Piskala (2026). Two self-citations (refs 1, 4). Corpus search not specified (no strings, dates or criteria). No data or replication package; no pre-registration; programming language N/A",
+   "p": "1-2, 4-5, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three research questions stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): four-stage method described, but the corpus search cannot be reproduced (no strings, dates, inclusion criteria) and the informed-argument evaluation is not a replicable procedure",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "N/A (no empirical study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): the thesis is stated as conditional and unreplicated evidence is flagged, but the abstract headlines second-hand single-case figures and the 'evaluation' maps mechanisms to evidence by argument only, with the design propositions untested",
+   "p": "1, 12-13, 15",
+   "verdict": "uncertain",
+   "why": "Judgement call. The author flags unreplicated case evidence and states a conditional thesis (sections 6.4, 8), but the abstract headlines the second-hand 73% and 50% figures and the conclusion that every ISO/IEC 25010 characteristic is covered rests on argument only. Partly is defensible; Yes is also arguable given the explicit evidence weighting",
+   "doubt": "O artigo assinala as limitações das provas (secções 6.4 e 8), mas o resumo destaca números de terceiros (73%, 50%). Decide entre Partly e Yes."
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (construct, internal, external, reliability of corpus)",
+   "p": "14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): preprint, no venue",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "N/A (proposes SGRM and evaluates no tool)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): tool-independent and adoptable incrementally with existing tooling (Spec Kit, BDD, CI), but requirements and costs (specification authoring, formal contract checks, N-version generation) are not quantified; the author notes that specification effort has no measurement instruments yet",
+   "p": "13-14",
+   "verdict": "uncertain",
+   "why": "Judgement call. Section 7.1 states incremental adoption with existing tooling (BDD, API contracts, Spec Kit, CI), which supports feasibility, but no tool, compute or cost requirements are stated and the author says specification effort cannot yet be measured",
+   "doubt": "O SGRM é adotável com ferramentas existentes (secção 7.1), mas não indica requisitos nem custos. Decide entre Partly e No."
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A (assessed as conceptual: no selection criteria described)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
