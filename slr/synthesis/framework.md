@@ -1,6 +1,6 @@
 # Preliminary comparative framework of SDD approaches (P7, O1, RQ1)
 
-Draft from the SLR only (341 included studies: 246 from databases, keys `rayyan-*`; 95 from snowballing, keys `sb-*`). Sources: `coding-rq1.csv`, `studies.csv`, `groups.csv`, `rq1.md` and the RQ1 extraction fields. All counts were computed with Python from the CSVs. "Score >= 0.5" is the sensitivity set of protocol §7 (a convention). "PR" means peer-reviewed. To be checked by the author.
+Draft from the SLR only (339 included studies: 246 from databases, keys `rayyan-*`; 93 from snowballing, keys `sb-*`; updated on the evening of 1 Dec to the author's decisions in `slr/search-log.md`). Sources: `coding-rq1.csv`, `studies.csv`, `groups.csv`, `rq1.md` and the RQ1 extraction fields. All counts were computed with Python from the CSVs. "Score >= 0.5" is the sensitivity set of protocol §7 (a convention). "PR" means peer-reviewed. To be checked by the author.
 
 ## 1. Purpose and scope
 
@@ -8,7 +8,7 @@ The framework characterises SDD approaches for coding agents on a common set of 
 
 It is preliminary. It rests on the SLR alone. Protocol §7 asks for a table that merges the SLR with a documentary analysis of tool documentation (5W). That analysis is deferred to M6. Cells marked "no evidence (to fill from documentation, M6)" are its work list. Supported tools and agents are not extracted from studies (protocol §6), so portability is the dimension most likely to change.
 
-The rows cover the named third-party approaches with evidence in 2 or more studies. The most-studied context mechanisms form a separate block. Study-proposed approaches (63 studies in group a) are not rows. They inform the dimensions and the axes in section 4.
+The rows cover the named third-party approaches with evidence in 2 or more studies. The most-studied context mechanisms form a separate block. Study-proposed approaches (58 studies in group a) are not rows. They inform the dimensions and the axes in section 4.
 
 ## 2. Dimensions
 
@@ -82,20 +82,20 @@ Counts from `coding-rq1.csv` joined with `studies.csv`. Roles are per approach w
 | Superpowers | 4 | 2 | 0 | 2 | 3 | 1 | 1 | 2 |
 | BMAD Method | 3 | 1 | 0 | 2 | 3 | 1 | 1 | 3 |
 | GSD | 2 | 0 | 0 | 2 | 2 | 0 | 0 | 2 |
-| Study-proposed (group a) | 63 | 13* | 25* | 26* | 44 | 16 | 14 | |
+| Study-proposed (group a) | 58 | 13* | 22* | 24* | 39 | 16 | 14 | |
 | AGENTS.md | 43 | 4 | 22 | 17 | 39 | 16 | 16 | 9 |
 | CLAUDE.md | 43 | 4 | 25 | 14 | 37 | 17 | 15 | 10 |
 | SKILL.md | 34 | 1 | 14 | 19 | 32 | 8 | 8 | 11 |
 | copilot-instructions.md | 11 | 1 | 10 | 0 | 11 | 5 | 5 | 3 |
 | Cursor rules | 11 | 0 | 9 | 2 | 11 | 5 | 5 | 4 |
 
-\* Approach-study pairs (64 pairs in 63 studies), not studies.
+\* Approach-study pairs (59 pairs in 58 studies), not studies.
 
 "Compare" for BMAD and GSD means document-based comparison only [sb-00012; sb-00013]. Neither study is peer-reviewed. Each includes the author's own framework. So every BMAD and GSD cell rests on documentation-style descriptions. No study ran either tool.
 
 "Evaluate" for Spec Kit is mixed. It includes observed practice [rayyan-800485926], a pull-request proxy [sb-00029], a pilot of the spec steps [sb-00387] and a template study [rayyan-800486416]. Five studies ran the Spec Kit workflow (section 3, D12). Two of the six studies that ran any third-party workflow are peer-reviewed [rayyan-800486641; sb-00016].
 
-OpenSpec has never been run as a workflow. Its cells rest on documentation reading [rayyan-800485926; sb-00012] and on its spec format used inside other pipelines [rayyan-800486380; rayyan-800485940]. Kiro and Superpowers were each run once, in preprints [rayyan-800485925; rayyan-800486313].
+OpenSpec has never been run as a workflow. Its cells rest on documentation reading [rayyan-800485926; sb-00012] and on its spec format used inside other pipelines [rayyan-800486380; rayyan-800485940]. Kiro and Superpowers were each run once, in preprints [rayyan-800485925; rayyan-800486313]. The Superpowers run is a group c study since the author's regrouping of 1 Dec; it still counts here, as rows cover every group.
 
 The context mechanisms have the strongest evidence by count and quality. AGENTS.md and CLAUDE.md each have 43 studies, most with score >= 0.5. But they answer a different question: what a single artefact does, not what a workflow prescribes.
 
