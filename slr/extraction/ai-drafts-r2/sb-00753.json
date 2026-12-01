@@ -1,0 +1,359 @@
+{
+ "key": "sb-00753",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Souza, D., Lima, P. (2026). System Prompts as Specifications: Assessing the Verifiability of Claude Code Sub-Agent Behavioral Claims. In SE4AS 2026, 8 September 2026, São Paulo, SP, Brazil. DOI 10.5753/se4as.2026.32976",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Workshop — SE4AS 2026 (Software Engineering for Agentic Systems), São Paulo, Brazil, 8 September 2026; short paper (SBC, DOI 10.5753/se4as.2026.32976); the text names the venue only by its acronym",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Federal University of Campina Grande, Brazil (Souza, Lima); funded by Kunumi Institute",
+   "p": "1, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Proposes an evaluation method — group (b), sub-agent definitions as a context mechanism: repository mining of 153 Claude Code sub-agent specifications from the awesome-claude-code-subagents repository (structure), LLM-assisted extraction of behavioral claims from three randomly selected sub-agents with operational verifiability criteria (Trigger, Observable Evidence, Resolvable Target, Falsifiability), and one execution per sub-agent to assess conformance",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Claude Code sub-agents (Markdown specifications with YAML metadata and natural-language behavioral instructions) from the community repository VoltAgent/awesome-claude-code-subagents; three studied in depth: prompt-engineer, rails-expert, test-automator; executed with Claude Code v2.1.129",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "One Markdown file per sub-agent: YAML metadata (name, description, tools, model) followed by nine recurring natural-language sections: Agent Role Description, When Invoked, Agent Checklist, Communication Protocol, Query Context, Development Workflow, Progress Tracking, Excellence Checklist, Agents Integration (an implicit template; 95 of 153 specifications contain all nine)",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Prescribed inside each specification, not by a general approach: 'When Invoked' steps (e.g. query context manager, review existing prompts and constraints, analyze improvement opportunities, implement) and a 'Development Workflow' of sequential phases, with progress tracking and delivery notification; the parent agent delegates to the sub-agent",
+   "p": "2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None prescribed in the specifications as reported; the authors manually inspected execution logs and project files after each run",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (sub-agent specification file): structure analysed for 153 specifications; three specifications executed once each on one task",
+   "p": "2-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (agent behavioral specifications as a context mechanism, not a software specification for the product). Authors' wording: 'System Prompts as Specifications', 'natural-language behavioral specifications', 'semi-structured behavioral specifications rather than conventional freeform prompts', files understood as 'natural-language requirements artifacts'",
+   "p": "1-2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base for rails-expert (add a magazine sales CRUD feature with tests to a simple library management Rails application) and test-automator (pytest tests for a 17-line BankAccount transfer class); new artefact for prompt-engineer (write a prompt to prompt.md)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Mining: 153 sub-agent specifications. Execution: three sub-agents, one task each; toy projects (17-line bank transfer implementation; 'simple' Rails application, size not given); 60 behavioral claims extracted",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Prompt engineering (summarizing scientific papers), Ruby on Rails web application (library management), Python unit testing (banking)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (agents run non-interactively by the two authors)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Conformance rate: share of applicable verifiable behavioral claims satisfied during execution; for test-automator, number of generated tests and pass rate (47 tests, all passing)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Prevalence of each structural section across 153 specifications and share with the complete template (62.1%); number of behavioral claims and share verifiable (18.3%); inter-reviewer disagreements on claim classification (six)",
+   "p": "2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Structure: manual analysis of three specifications, then an automated regular-expression script over all 153. Claims: extracted by Claude Sonnet 5 with a fixed prompt, classified by two authors independently, disagreements resolved by discussion. Conformance: Claude Code run non-interactively with output captured by tee; claims judged manually from the execution log and post-execution inspection of project files",
+   "p": "2-3, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion: a verifiable claim is satisfied when its observable evidence is present (no threshold for the sub-agent as a whole). (1) prompt-engineer sub-agent + Claude Code v2.1.129 + model not stated (the original YAML says 'model: sonnet', but only name, description and system prompt were copied into the recreated agent): 15 claims, 1 verifiable (6.7%), the verifiable claim conformed. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (2) rails-expert + Claude Code v2.1.129 + model not stated: 30 claims, 9 verifiable (30.0%), 3 not applicable, 1 not satisfied ('Document conventions and patterns'), 5 of 6 applicable satisfied; feature implemented. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (3) test-automator + Claude Code v2.1.129 + model not stated: 15 claims, 1 verifiable (6.7%); 47 unit tests generated, all passing; the claim's attribute 'robust' cannot be assessed. Quality verdict: no criterion stated by the authors; cost verdict: not measured. Overall: 87% of applicable verifiable claims satisfied (7 of 8)",
+   "p": "2, 4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no comparison of configurations; three sub-agents, one domain-specific task each, one execution, no baseline)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive differences only: rails-expert had more claims (30) and verifiable claims (30.0%) than prompt-engineer and test-automator (6.7% each), which the authors attribute partly to the extraction model's behaviour",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Most behavioral claims in sub-agent specifications cannot be verified from execution artifacts; verifiable claims show high conformance, so the main limitation is specification verifiability, not agent compliance. Threats: human judgment in claim extraction and classification; regular expressions may miss variants; verifiability is relative to the instrumentation used (richer logging of file accesses or tool calls could make more claims verifiable); three sub-agents, one task each, one execution configuration, non-determinism not addressed. Future work: multiple tasks and repeated runs, richer instrumentation, validation of extraction by other methods, more sub-agents and agentic platforms",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: the three sub-agents are 'randomly selected' (p. 2) but called 'representative' in the abstract (p. 1); the repository is said to hold 'more than 150' specifications and 153 were analysed (p. 1-3); the outcome of the single verifiable claim of prompt-engineer is not reported explicitly, only implied by the 87% total (7 of 8 applicable claims; p. 5); sub-agents are said to be 'executed manually' (RQ3, p. 3) and 'executed noninteractively' (p. 5). The sub-agents were recreated via the /agents interface copying only name, description and system prompt (p. 5), so the YAML model ('model: sonnet' in the excerpt) and tool list were not necessarily applied; the model used in execution is not stated. Data available on GitHub (Agents4Good/claude-subagents-analysis); experiments run on 1 July 2026. No pre-registration. Languages: Markdown/YAML specifications; Ruby on Rails and Python (pytest) in the execution tasks",
+   "p": "1-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three research questions stated following GQM (structure, verifiability, conformance)",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): workflow, verifiability criteria, extraction prompt and tasks given, data published; the Rails application, the regular expressions and the per-claim conformance judgments are not detailed in the paper, and the executing model is not stated",
+   "p": "2-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): Claude Code v2.1.129 and Claude Sonnet 5 (extraction) named; the model and settings used by the executed sub-agents are not identified",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): source repository, the three sub-agents and the three task prompts given; data available online",
+   "p": "2, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): conformance judged by the authors against their own criteria from logs and files; only the test-automator outcome has an objective check (tests passing)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): verifiability and conformance measures defined; no cost metrics",
+   "p": "2-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative evaluated under the same conditions",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one execution per sub-agent, no repetitions or statistics; non-determinism acknowledged only as a threat",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow the counts and are explicitly bounded ('should not be generalized beyond the evaluated scenarios'); the unsatisfied claim and unverifiable 'robust' attribute are reported",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (internal, construct, external)",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published at SE4AS 2026 with an SBC DOI (peer-reviewed workshop)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors from a university, independent of Anthropic (Claude Code) and of the community sub-agent repository",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes evaluation criteria, not a development approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

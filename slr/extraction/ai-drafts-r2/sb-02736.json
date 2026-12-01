@@ -1,0 +1,359 @@
+{
+ "key": "sb-02736",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Gui, J., Wen, B., Zhang, H., Huang, M., Tang, J., Wang, C. (2026). MACBench: Benchmarking Multi-turn Agentic Coding with Evolving Requirements in Frontend Web Development. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026), pp. 49386-49401. Association for Computational Linguistics. DOI 10.18653/2026.emnlp-main.2172",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — EMNLP 2026 main conference proceedings (ACL), long paper",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Zhipu AI (Gui, Zhang, Wang); Tsinghua University (Wen, Huang, Tang); industry and academia",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): introduces MACBench, a benchmark of 28 long-horizon, multi-turn frontend web development sessions with evolving natural-language requirements in a persistent workspace, with a dual-branch evaluation framework (intermediate viability checks with bounded runtime-feedback repair; final browser-agent judge plus test-code judge), and benchmarks 4 models in Claude Code, with an ablation on runtime-feedback repair",
+   "p": "1-2, 5-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Agents compared: Claude Code (v2.1.14) used as the standardized agent harness with four models in thinking mode: Claude-Opus-4.6, GLM-5.1, Kimi-k2.6, DeepSeek-V4-Pro. Evaluation setting with bounded runtime-feedback repair (at most two repair attempts per turn) vs without repair (ablation)",
+   "p": "6, 7, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no development approach prescribed). Benchmark artefacts: seed project description with stack profile; sequence of natural-language user turns (scaffolding first, then 1-2 sub-features per turn, with Revision, Delay, Drift and Explanation patterns); weighted final checklist (weights 3/2/1); intermediate viability checks for dependency-critical turns; executable verifier tests (Vitest/Pytest)",
+   "p": "3-4, 12-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (no development approach). Benchmark session: user turns revealed one by one in a single continuous session; after dependency-critical turns, an intermediate viability check; on failure, the observed symptom is fed back with up to two repair attempts; after all turns, final judging of the workspace artifact by two branches",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A (no human during agent runs; user turns are pre-scripted). Humans curate the benchmark (at least two annotators per instance) and validate the automated judges on a sample",
+   "p": "4, 11-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); full agent runs in Claude Code on all 28 instances; ablation on a 10-instance subset",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of coding agents; requirements are conversational user turns, no specification-driven approach; the authors do not use SDD terms)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project: each session starts with scaffolding a project skeleton and grows it over 16-36 turns of new requirements, modifications, optimizations and refactorings in a persistent workspace",
+   "p": "2-4, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "28 repository instances; 699 turns (average 25, min 16, max 36); 2,410 cross-turn dependency edges; 956 weighted checklist items (34.1 per repository); resulting codebases average 4,421 LOC (max 14,335) and 17.1 files (max 47)",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Frontend web application development across 8 application domains (Figure 2; examples include a Pac-Man game, an HTML comment converter, an ecological simulation); static HTML/CSS/JS 21.4%, React 39.3%, Vue 39.3%",
+   "p": "4, 7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents with simulated user turns); benchmark curated by computer science graduate students with at least one year of web development experience",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Adjusted Average score that discounts the weighted score by the number of repair attempts (gamma = 0.9); mean repair attempts per repository; aggregate benchmark token use (about 500M-800M inference tokens per full run, about 80M judge tokens) and context compactions (about 2.0 with repair, 1.2 without); no per-model time, tokens or money. Evaluation cost: 5-8 hours per task, 300-500 containers and hundreds of dollars of API calls per model",
+   "p": "6-7, 9, 14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Checklist Success Rate (CSR, primary; unweighted, partial credit counted as 0); Average weighted score (Avg.); Build Success Rate (BSR); Main-Turn Completion Rate (MCR); Instance Success Rate (ISR: all main turns completed and all checklist items pass); First-Pass Success Rate (FPSR: ISR without any repair); intermediate viability check outcomes",
+   "p": "5-6, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (the authors state that maintainability and performance degradation are not penalized)",
+   "p": "9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Number of repair attempts (r-bar); categories of failed checklist items (application logic, UI and styling, specification compliance, environment and runtime, numerical precision); judge-human concordance (85.7%) and inter-annotator agreement (97%); sensitivity of Adj. Avg. to gamma",
+   "p": "7-8, 13, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: browser-based agent judge (Claude Code with Claude-Sonnet-4.6 and Playwright MCP) for user-facing items (79.2%), with scores 1.0 / 0.5 / 0.0; test-code judge (Vitest, Pytest) for items with executable oracles (20.8%); build and turn completion from the harness; all in isolated containers. Judges validated against two human experts on 100 sampled items. Failed items categorised manually (10-instance subset)",
+   "p": "4-5, 7, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion stated by the authors: ISR (instance success requires all main turns completed and every checklist item passing), FPSR stricter; CSR is the primary functional metric. (1) Claude Code v2.1.14 + Claude-Opus-4.6: CSR 64.6, Avg. 77.0, Adj. Avg. 40.9, BSR 96.4, MCR 82.1, ISR 10.7, FPSR 0.0; r-bar 18.5. Quality verdict: does not work (ISR 10.7%, FPSR 0). Cost verdict: no criterion stated by the authors. (2) Claude Code + GLM-5.1: CSR 58.6, Avg. 70.3, Adj. Avg. 37.7, BSR 96.4, MCR 57.1, ISR 3.6, FPSR 0.0; r-bar 15.1. Quality: does not work; cost: no criterion stated by the authors. (3) Claude Code + Kimi-k2.6: CSR 52.4, Avg. 66.3, Adj. Avg. 32.5, BSR 100, MCR 71.4, ISR 0.0, FPSR 0.0; r-bar 21.8. Quality: does not work; cost: no criterion stated by the authors. (4) Claude Code + DeepSeek-V4-Pro: CSR 70.6, Avg. 80.7, Adj. Avg. 38.2, BSR 100, MCR 75.0, ISR 3.6, FPSR 0.0; r-bar 16.0. Quality: does not work; cost: no criterion stated by the authors. Ablation (10-instance subset, two runs each): (5) Claude-Opus-4.6 w/ repair CSR 88.0, Avg. 90.1, BSR 100, MCR 90, ISR 10; (6) w/o repair 80.7, 82.3, 100, 70, 10; (7) GLM-5.1 w/ repair 79.7, 83.1, 100, 90, 15; (8) w/o repair 70.7, 72.8, 100, 80, 10; (9) Kimi-k2.6 w/ repair 77.7, 83.6, 100, 90, 10; (10) w/o repair 62.7, 65.0, 80, 80, 10. Ablation verdicts: quality does not work by ISR; cost: no criterion stated by the authors",
+   "p": "6-8, 15",
+   "verdict": "uncertain",
+   "why": "Metric values match Tables 3 and 4. The authors define ISR as 'a strict success criterion' per instance (all main turns completed and every checklist item passing), but they state no ISR or CSR level at which a configuration counts as working; 'does not work' for ISR 3.6-10.7% rests on an implied threshold. Clear for Kimi-k2.6 (ISR 0), arguable for Claude-Opus-4.6 (ISR 10.7, CSR 64.6) and the ablation rows (ISR 10-15).",
+   "doubt": "O ISR é critério de sucesso por instância, mas os autores não dizem que taxa de ISR torna uma configuração aceitável; decide se mantens 'does not work' ou passas a 'no criterion stated by the authors'."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "28 instances, same pre-scripted turns for all models; configurations: four models in the same harness (Claude Code v2.1.14, thinking mode on); held constant: harness, turns, repair budget (two per turn), symptom-only feedback, isolated containers, timeouts (36,000 s per instance for inference, 7,200 s per checklist item for evaluation), judge (Claude-Sonnet-4.6); context compression done by the model under test. No baseline in the main comparison; ablation baseline: without repair, on 10 randomly sampled instances, three models, two runs per configuration. Acceptance: weighted checklists judged by a browser agent and executable tests. Number of repetitions for the main results not stated. No human intervention during runs",
+   "p": "4-7, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "DeepSeek-V4-Pro best on CSR (70.6) and Avg. (80.7); Claude-Opus-4.6 best on Adj. Avg. (40.9), MCR (82.1) and ISR (10.7); Kimi-k2.6 lowest CSR (52.4) and ISR 0; FPSR 0 for all. Adj. Avg. ranking stable over gamma 0.8-0.95 (Claude first, Kimi last; GLM and DeepSeek swap). Repair raises CSR by 10.4 points on average (7.3 to 15.0) and MCR by 10-20 points, while ISR barely changes; in 20-30% of instances the run without repair scores higher. No significance tests",
+   "p": "6-7, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the models on CSR, Avg. and Adj. Avg. (spread of 14.4 points on Avg.), but ISR and FPSR are near floor (0-10.7%, FPSR 0 for all), so they discriminate little. Judges agree with the human consensus on 85.7% of 100 sampled items. Repeatability: main results apparently from one run (not stated); ablation used two runs per configuration to reduce run-to-run variance. Limitations stated: web development only, natural-language requirements only, no maintainability or performance penalty, high evaluation cost limiting the number of models",
+   "p": "6-7, 9, 13, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Severe reliability gap in long-horizon development: agents complete sessions and keep builds working but accumulate silent regressions, missed constraints and logic errors; diminishing and sometimes negative returns from runtime-feedback repair; complex cross-turn application logic is the dominant bottleneck (33-50% of unresolved failures); numerical precision errors affect all models. Limitations: restricted to frontend web; requirements only in natural language (no screenshots or visual revisions); no penalty for degraded maintainability or performance; resource-intensive evaluation limits the models studied. Gaps: multimodal requirements, backend-heavy and other domains, static analysis of architectural health, cross-turn regression measures, lighter proxy metrics",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: abstract attributes 70.6% CSR and 10.7% ISR to 'the best-performing agent', but 70.6% CSR is DeepSeek-V4-Pro (ISR 3.6%) and 10.7% ISR is Claude-Opus-4.6 (Table 3, p. 6; text p. 6 gives DeepSeek 70.6% CSR and 3.6% ISR); text says DeepSeek-V4-Pro outperforms Claude-Opus-4.6 'across most metrics', but Table 3 shows DeepSeek ahead on CSR, Avg. and BSR and Claude ahead on Adj. Avg., MCR and ISR (p. 7); ablation text says 'both settings completed the full sequence of main turns on 100% of instances', while Table 4 reports MCR 70-90% (p. 7-8); failure analysis says 150 failed items were categorised, but Table 5 totals 98 (18+26+28+26) (p. 7-8); the ablation used three models, yet the failure analysis covers four models on the 10-instance subset (p. 7); limitations say a task spans 5 to 8 hours (p. 9). Benchmark built with Claude-Opus-4.6 (seeds, cross-model validation) and GPT-5.4; judge is Claude-Sonnet-4.6 in Claude Code, the same vendor as one evaluated model and the harness. Benchmark and code at https://github.com/Hypatiaalegra/MACBench. No pre-registration. Languages: HTML/CSS/JavaScript, React, Vue; tests in Vitest and Pytest. Human annotation cost about $3,000",
+   "p": "1, 3-9, 12-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim and three contributions stated (benchmark, dual-branch evaluation framework, benchmarking of 4 models)",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): construction pipeline, quality control, prompts (condensed), harness version, timeouts, repair budget and formal metric definitions given; benchmark released",
+   "p": "2-6, 12-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): harness Claude Code v2.1.14 and models (Claude-Opus-4.6, GLM-5.1, Kimi-k2.6, DeepSeek-V4-Pro, thinking mode on) identified; judge Claude-Sonnet-4.6",
+   "p": "6, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): benchmark described with statistics, taxonomy and prompts, and publicly available on GitHub",
+   "p": "1, 4, 11-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): weighted checklists and executable tests, with automated judges validated against human experts (85.7% concordance, 97% inter-annotator agreement)",
+   "p": "5, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): functional quality metrics formally defined; cost covered only by a repair-discounted score and aggregate token figures, with no per-model time, tokens or money",
+   "p": "5-6, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): four models under the same harness and conditions; ablation compares with and without repair on the same instances",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): ablation run twice per configuration and gamma sensitivity analysed; main results apparently from one run, no statistical tests",
+   "p": "7, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): negative results reported (reliability gap, FPSR 0), but the abstract merges two models' results as 'the best-performing agent', 'across most metrics' overstates a 3-3 split, and the claim that excessive repair 'frequently degrade[s] final functional outcomes' sits beside an ablation where repair improves CSR for all three models",
+   "p": "1, 6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section (domain scope, natural-language-only requirements, no maintainability metrics, evaluation cost); judge-vendor bias and single-run main results not discussed",
+   "p": "9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published in the EMNLP 2026 main conference proceedings (peer-reviewed)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): three authors are from Zhipu AI, the vendor of GLM-5.1, one of the four evaluated models; the other models and the harness are third-party",
+   "p": "1, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

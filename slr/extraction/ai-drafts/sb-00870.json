@@ -1,0 +1,338 @@
+{
+ "key": "sb-00870",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Bhave, C., Simon, P.-C. A., Icenhour, C., Yang, L., Permann, C. J., Schwen, D., Ritter, C. S. (2026). Bridging the Gap on AI-Assisted Scientific Software Development Through Transparency and Traceability. arXiv:2605.17675v2 [cs.SE], 27 Jul 2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2605.17675v2 [cs.SE]; no venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Idaho National Laboratory, Idaho Falls, USA (all authors; developers of TMAP8/MOOSE)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — group (b), AGENTS.md as the central context mechanism: proposes a governance framework for AI-assisted development in NQA-1-governed open-source scientific software (AI disclosure in commit metadata, issue-linked commits, committed session logs, independent human review, pre-commit hooks, full V&V suite in CI), encoded in a repository-level AGENTS.md, and demonstrates it as an experience report on two new TMAP8 validation cases built with coding agents",
+   "p": "1, 4-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Governance framework for AI-assisted code development in NQA-1-governed (or any high SQA-conscious) open-source scientific software (authors' own, unnamed), encoded in the TMAP8 repository-level AGENTS.md (added in TMAP8 pull request #397) and refined iteratively (issue #408). Agents: Claude Code with Opus 4.6 (validation case 1); Codex with ChatGPT 5.4 (validation case 2)",
+   "p": "4-8, 10, 15",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "AGENTS.md governance specification, version-controlled with the code base, defining requirements for task execution, testing, documentation and provenance ('a living artifact'); GitHub issue per change (intent, design rationale, expected/CI impact), which the agent must request before proceeding; commit-level metadata on the degree and nature of AI involvement; human-readable log of AI interactions and machine-readable .jsonl session logs committed and linked to the pull request; pre-commit hooks enforcing formatting, metadata completeness and contribution guidelines; agent plan (/plan); V&V case artefacts (input files, tests and gold files, scripts, MooseDocs documentation); Table 1 mapping each practice to NQA-1 sub-clauses and PLN-4005 sections",
+   "p": "5-9, 11, 15",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "(1) Session starts with AGENTS.md loaded; (2) developer prompts the agent to read the source paper and answer structured questions (observations, governing mechanisms, representation in TMAP8) and to propose a plan (/plan); (3) agent requests an issue number; (4) implementation: extract equations and parameters (case 1) or propose candidate models from analogous cases (case 2), generate input files, scripts, tests and documentation; (5) iterative comparison with experimental data and calibration (Bayesian optimisation in case 1, model refinement in case 2); (6) pre-commit checks, full V&V suite in CI; contributions failing V&V or provenance rejected; (7) independent human review and merge. Recommended later: condense context and prompt the agent to critically review the model at stable intermediate stages",
+   "p": "6, 8-11, 15",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Developer answers and steers the structured questions and plan, keeps ownership of the scientific direction and intervenes when outputs fall outside predefined criteria or verification is inconclusive; mandatory independent human reviewer for verification (PLN-4005 §6.2.1, §9.4.1; NQA-1 SP 2.7-402.1) — 'No agentic system, including adversarial review agents, is considered sufficient'; the human directing the work is the author and bears full accountability; reviewer controls the disposition of the change",
+   "p": "5-6, 13-14, 16",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow on two validation cases merged into TMAP8 (pull requests #402 and #409); adversarial review agents described as optional and not used",
+   "p": "6, 8-11",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (AGENTS.md is a governance and process specification, not a specification of the software's behaviour; a plan is produced per task but is not kept as a maintained artefact). Authors' wording: 'a lightweight, repository-level AGENTS.md specification', 'governance specification file', 'AGENTS.md is a living specification, updated as new failure modes are identified'",
+   "p": "5-6, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: adding two new validation cases to TMAP8, a MOOSE-based open-source simulation code (case 1 implements a published model; case 2 requires hypothesis-driven model construction without a published model)",
+   "p": "4, 7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "Two validation cases; about 70 commits for case 2; TMAP8 has more than 38 V&V cases (code base size not given)",
+   "p": "4, 11",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Safety-relevant scientific software: tritium and deuterium transport modelling for fusion energy (TMAP8 on MOOSE), under NQA-1-derived software quality assurance (PLN-4005)",
+   "p": "1, 3-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Idaho National Laboratory researchers and TMAP8 developers; one developer per case directing the agent (case 1 pull request by L. Yang, merged by P.-C. Simon; case 2 pull request by P.-C. Simon, merger not stated); independent human review required by the framework; the 6-hour task was done by 'a developer with limited prior familiarity with the specific physical model'",
+   "p": "8, 13, 24",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "r0 stated that both cases had independent review and merge by another developer; the references show this only for case 1 (PR #402 by Yang, merged by Simon); for case 2 (PR #409) the author is Simon and the merger is not given."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Development time only, anecdotal: about 6 hours with the agent-assisted workflow vs about 4-5 days previously for a comparable validation case by an experienced contributor (explicitly uncontrolled). Tokens and money not reported; storage overhead of logs noted qualitatively",
+   "p": "13, 16",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Agreement of the simulation with experimental data: root mean square percent error (RMSPE) for case 1 (preliminary 23.1%, 9.2% after Bayesian optimisation); qualitative agreement across four oxide thicknesses for case 2; full V&V suite run in CI",
+   "p": "6, 10, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None measured; qualitative observations of overcomplicated solutions and duplication",
+   "p": "13-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Development time (about 6 hours vs 4-5 days, uncontrolled); qualitative account of review burden and cognitive cost of oversight",
+   "p": "13-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Qualitative: hallucination incidents (omitted defect-annihilation term; hallucinated figure digitisation), instructions from AGENTS.md neglected under context pressure, traceability and provenance of contributions (commit metadata, session logs)",
+   "p": "14-16",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Self-reported experience of the developers; RMSPE computed automatically in the MOOSE calibration workflow against digitised experimental data; how development time was measured is not described (the 4-5 days figure refers to a past case); no systematic measurement protocol",
+   "p": "10, 13, 29",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "r0 said development time came 'from recollection', which the paper does not state; it gives only 'approximately 6 hours' and 'approximately 4-5 days' without saying how either was obtained."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Governance framework (AGENTS.md) + Claude Code + Opus 4.6, validation case 1 (tritium release from neutron-irradiated Li2TiO3; implement a published model plus Bayesian calibration): reproduces the measured release; RMSPE 23.1% preliminary, 9.2% after optimisation; agent omitted the defect-annihilation term (caught only by human review and testing) and proposed an unnecessary C++ post-processor; merged as val-2j. Quality verdict and cost verdict: no criterion stated by the authors. (2) Governance framework (AGENTS.md) + Codex + ChatGPT 5.4, validation case 2 (deuterium release from self-irradiated tungsten with oxide films; no published model): reproduces primary trends qualitatively, discrepancies in peak shapes and magnitudes ('sufficient to validate the proposed development workflow'); about 70 commits; agent hallucinated part of the digitised data (redone by hand) and had more difficulty running tests as the context grew; merged as val-2k. Quality verdict and cost verdict: no criterion stated by the authors",
+   "p": "8-15",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no controlled comparison; the two cases differ in agent, model and task type; the 6 hours vs 4-5 days comparison with a past case is explicitly uncontrolled)",
+   "p": "8, 10, 13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Uncontrolled: about 6 hours vs 4-5 days for a comparable validation case",
+   "p": "13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Agents accelerate mechanical tasks but are not autonomous developers; hallucination appears as plausible but semantically wrong implementations and agents reproduce omissions in source papers, so independent human review is an 'epistemic necessity'; agents drift to overcomplicated solutions and reasoning drift, raising review burden; AGENTS.md instructions are neglected as context grows, so non-optional requirements should be enforced by pre-commit hooks, branch protection and access controls, and AGENTS.md should rank instructions by criticality; AI-generated log summaries obscure decisions; logs impose storage overhead. Open questions: whether AI agents should be NQA-1 configuration items; human-factors research on development impact; the time comparison is not a rigorous benchmark",
+   "p": "13-17",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: the claim that AGENTS.md 'reduced hallucination frequency' in both cases (p. 14, 18) is not supported by any measurement or comparison without AGENTS.md; the 6-hour figure is not tied to a specific validation case (p. 13); Table 1 describes issue-linked commits as giving 'CI impact', the text 'expected impact' (p. 6-7). Data: TMAP8 is open source on GitHub with the AGENTS.md, input files, Python scripts and .jsonl session logs (pull requests #397, #402, #409; issue #408). Cites Gloaguen et al. on AGENTS.md [43]. No pre-registration. Languages: MOOSE input files (HIT format), C++ (MOOSE objects), Python scripts; MooseDocs documentation. Supplementary material gives the physical models and calibration (Gaussian-process active learning, 40 iterations)",
+   "p": "6-7, 13-14, 18-19, 23-24, 29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim stated: propose guidance for AI-assisted code development under strict SQA and demonstrate it on V&V case development",
+   "p": "1, 4-5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): practices, NQA-1 mapping, structured prompts and workflow steps described and artefacts public, but the demonstration is a narrative experience report with no observation protocol",
+   "p": "5-11, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): Claude Code with Opus 4.6 and Codex with ChatGPT 5.4 named; tool versions and settings not given",
+   "p": "8, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): the two validation cases and their source papers are described, with model details in the supplementary material and code and pull requests public",
+   "p": "7-12, 19, 26-42",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): experimental data and the CI V&V suite provide external references for the models, but the success of the workflow is judged by the authors",
+   "p": "6, 10, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): no defined metrics for the workflow; development time is anecdotal and RMSPE measures model fit, not the approach",
+   "p": "10, 13",
+   "rev": [
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "No metrics are defined for evaluating the workflow, which supports No; but the paper does report a defined quality measure of the produced artefact (RMSPE, case 1 only) and a cost measure (development time, about 6 h vs 4-5 days, anecdotal and with no stated measurement), so another reader could score Partly."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "No metric is defined for evaluating the workflow itself, which supports No; but a defined quality measure of the produced model (RMSPE, case 1 only) and an anecdotal cost measure (about 6 h vs 4-5 days, no stated measurement procedure) are reported, so Partly is also defensible."
+    }
+   ],
+   "warn": "O artigo dá o RMSPE (qualidade do modelo, só no caso 1) e um tempo de desenvolvimento anedótico; decide se isso conta como métricas de custo e qualidade (Partly) ou não (No)."
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative under the same conditions; the past-case time comparison is uncontrolled",
+   "p": "13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per case, no repetitions or statistics",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): failure modes are reported openly, but claims that AGENTS.md reduced hallucination frequency and that the framework 'was validated in practice' rest on two uncontrolled cases",
+   "p": "14, 17-18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): limitations discussed in the lessons learned (uncontrolled time comparison, context limits, hallucination), but no threats-to-validity section",
+   "p": "13-16",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the authors created the governance framework they demonstrate and develop TMAP8; the agents are third-party",
+   "p": "1, 4-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): needs only an AGENTS.md file, pre-commit hooks, version control, CI and commercial coding agents, with an independent human reviewer; described as lightweight and adaptable to any high-SQA project",
+   "p": "5-6, 17-18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
