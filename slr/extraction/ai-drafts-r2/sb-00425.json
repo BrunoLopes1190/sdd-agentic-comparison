@@ -1,0 +1,315 @@
+{
+ "key": "sb-00425",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Orlanski, G., Roy, D., Yun, A., Shin, C., Gu, A., Ge, A., Adila, D., Roberts, N., Sala, F., Albarghouthi, A. (2026). SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks. arXiv:2603.24755v2 [cs.SE], 7 May 2026. Queue record: 'SlopCodeBench: Measuring Code Erosion Under Iterative Specification Refinement', Zenodo, 2025-12-18, https://doi.org/10.5281/zenodo.18357192",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026 (arXiv v2 read); the queue record (Zenodo deposit) is dated 2025-12-18",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2603.24755v2 [cs.SE], 7 May 2026 (marked 'Preprint'); earlier Zenodo deposit (DOI 10.5281/zenodo.18357192); no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of Wisconsin–Madison (Orlanski, Yun, Shin, Ge, Adila, Roberts, Sala, Albarghouthi); Washington State University (Roy); MIT (Gu). Funded by Snorkel AI (Open Benchmarks Grants), DARPA and NSF",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — introduces SlopCodeBench (36 problems, 196 checkpoints) where agents extend their own code under evolving specifications, with two quality metrics (structural erosion, verbosity); evaluates 15 models in native harnesses, compares agent code with 473 human Python repositories, and tests two prompt strategies (anti-slop, plan-first) against a just-solve baseline",
+   "p": "1-3, 6, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Coding agents in native harnesses: Claude Code 2.0.51 (Opus 4.5), 2.1.32 (Opus 4.6), 2.1.111 (Opus 4.7), 2.1.44 (Sonnet 4.6, GLM 5.1, Kimi K2.5, MiniMax M2.7); Codex CLI 0.93.0 (GPT 5.2 Codex), 0.98.0 (GPT 5.3 Codex), 0.100.0 (GPT 5.3 Spark), 0.110.0 (GPT 5.4, GPT 5.4 Mini), 0.124.0 (GPT 5.5); Cursor CLI 2026.04.13-a9d7fb5 (Composer 2); Kimi CLI 1.37.0 (Kimi K2.5, K2.6); OpenCode 1.4.3 (GLM 5.1, Kimi K2.5, MiniMax M2.7). Prompt strategies (system prompt templates): just-solve (baseline), anti-slop, plan-first",
+   "p": "6, 8, 22-25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "None prescribed as an approach. Benchmark inputs: per-checkpoint specification (prose describing only external CLI/API behaviour, with embedded examples; no internal interfaces; tests hidden), prior workspace only (no prior conversation). Prompts ask for requirements.txt and a virtual environment; plan-first asks the agent to plan before coding (no plan file prescribed)",
+   "p": "3-4, 15-18, 22-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Per problem: ordered checkpoints C1..Cn (3-8); at each the agent receives only spec x_i and its previous workspace y_{i-1} and produces y_i (C1 from an empty workspace). Plan-first prompt: plan, write the simple solution, ensure correctness and edge cases, refactor. No other phases",
+   "p": "4, 24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None stated (automated runs in Docker under a 2-hour wall-clock limit; agents never see tests or scores; no human intervention described)",
+   "p": "3, 6, 21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); prompt strategies exercised as system prompts",
+   "p": "8, 22-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (agent benchmark); the authors speak of 'evolving specifications' and 'iterative specification refinement', and agents work from specifications only",
+   "p": "1, 3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project then iterative extension of the agent's own code (greenfield at C1, then the agent's own codebase carried forward)",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "36 problems, 196 checkpoints (3-8 per problem); example function growth 38 to 240 lines; total 13.18B tokens recorded. Human panel: 473 Python repositories, 13,667 sampled commits",
+   "p": "1, 6-7, 19, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Varied CLI/API tools (e.g. code search, circuit evaluation, DAG execution, database migration, ETL, config services, EVE Online planners, backup, query tools); Python track only",
+   "p": "3, 19-20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants; problems authored and reviewed by the authors)",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost per checkpoint ($/CKPT, mean ± sd), net $ per run, minutes per checkpoint, tokens (total 13.18B; per model normalised to 196 checkpoints)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Hidden test suites per checkpoint (core, error, functionality, regression tests). Strict solve rate (all tests incl. regression), isolated solve rate (all non-regression tests), core solve rate, partial (problems with at least one strictly solved checkpoint)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Structural erosion = share of complexity mass (CC x sqrt SLOC) in callables with CC > 10 (Radon cutoff); verbosity = (AST-grep flagged lines (137 rules) union clone lines) / LOC; also counts of functions with CC >= 10, mean max CC, relative lines changed",
+   "p": "4-5, 7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Share of trajectories in which erosion/verbosity rise; per-checkpoint slopes (quality velocity); comparison with human repository histories by star tier and pre/post-2024",
+   "p": "7-8, 25-26",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: each checkpoint in a fresh Docker container (non-root, only the working directory persists; installed packages, shell history and agent session data reset between checkpoints), native CLI harnesses (Claude Code and Codex installed directly and invoked in headless mode, following Terminal Bench; earliest compatible version per model), 2-hour wall-clock limit, no turn or cost cap; tests run through subprocess/API with output normalisation; erosion and verbosity by static analysis (Radon-style CC, AST-grep, clone detection); cost from harness accounting. Failed/crashed checkpoints score zero correctness; quality computed only for produced workspaces",
+   "p": "5-6, 21-22",
+   "verdict": "corrected",
+   "why": "Round 1 removed 'headless' as not in the text, but Appendix C.1 (p. 21) says Claude Code and Codex are 'invoke[d] ... in headless mode'; restored for those two harnesses (the paper does not say it for Cursor, Kimi CLI or OpenCode)."
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion: a checkpoint is correct if all its tests pass; no criterion stated by the authors for a configuration to work; quality and cost verdicts: no criterion stated by the authors for all entries. Best just-solve run per model (strict / iso / core / partial %, $/CKPT, erosion, verbosity): (1) Claude Code 2.0.51 + Opus 4.5: 9.2/17.3/57.7/25.0, $2.53, 0.70, 0.43. (2) Claude Code 2.1.32 + Opus 4.6: 9.7/20.9/67.3/27.8, $3.17, 0.75, 0.44. (3) Claude Code 2.1.111 + Opus 4.7: 8.2/20.9/65.8/36.1, $2.17, 0.76, 0.48. (4) Claude Code 2.1.44 + Sonnet 4.6: 7.1/16.8/57.7/27.8, $1.96, 0.75, 0.44. (5) Codex CLI 0.93.0 + GPT 5.2 Codex: 9.7/21.9/56.1/36.1, $0.85, 0.73, 0.50. (6) Codex CLI 0.98.0 + GPT 5.3 Codex: 11.2/26.0/60.7/41.7, $0.66, 0.64, 0.46. (7) Codex CLI 0.100.0 + GPT 5.3 Spark: 3.1/8.2/29.1/11.1, $0.20, 0.68, 0.48. (8) Codex CLI 0.110.0 + GPT 5.4: 10.7/23.5/62.8/36.1, $0.72, 0.51, 0.33. (9) Codex CLI 0.110.0 + GPT 5.4 Mini: 5.1/13.8/53.1/22.2, $0.45, 0.66, 0.42. (10) Codex CLI 0.124.0 + GPT 5.5: 14.8/28.1/66.8/50.0, $1.51, 0.49, 0.32. (11) Cursor CLI + Composer 2: 6.1/16.3/52.6/13.9, $0.44, 0.72, 0.45. (12) Claude Code 2.1.44 + GLM 5.1: 9.7/13.8/40.3/30.6, $1.47, 0.71, 0.41. (13) Kimi CLI 1.37.0 + Kimi K2.5: 4.6/9.7/39.8/19.4, $0.33, 0.72, 0.44. (14) Kimi CLI 1.37.0 + Kimi K2.6: 10.7/18.9/51.0/33.3, $0.74, 0.76, 0.51. (15) Claude Code 2.1.44 + MiniMax M2.7: 2.0/4.1/28.1/8.3, $0.34, 0.73, 0.47. Prompt variants: (16) GPT 5.3 Codex anti-slop: 11.2/23.5/57.1, $0.73, 0.42, 0.31; (17) plan-first: 8.2/21.4/62.2, $0.68, 0.55, 0.40; (18) GPT 5.4 anti-slop: 9.2/25.5/61.2, $0.90, 0.28, 0.24; (19) plan-first: 9.7/25.0/63.3, $0.83, 0.39, 0.30; (20) GPT 5.5 anti-slop: 9.2/24.0/63.3, $1.68, 0.21, 0.21; (21) plan-first: 8.2/24.0/67.3, $1.61, 0.29, 0.25. Other harness runs in Table 8 (OpenCode 1.4.3 + GLM 5.1, Kimi K2.5, MiniMax M2.7; Claude Code + Kimi K2.5; MiniMax anti-slop) all lower or similar (strict 1.5-5.6%)",
+   "p": "6, 9, 22, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "36 hand-written problems (196 checkpoints), Python track; 15 models in their native harnesses (agent and model vary together), reasoning effort high (none for Composer 2 and some OpenCode runs); same just-solve system prompt, same Docker environment and tooling baseline, 2-hour limit; hidden tests as acceptance; baseline: just-solve prompt for the prompt study (3 GPT models), human repository panel (473 repos) for quality calibration; one run per configuration (no repetitions stated); no human intervention",
+   "p": "5-6, 8, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "No agent fully solves any problem; best strict solve rate GPT 5.5 14.8%, best isolated 28.1% (GPT 5.5), best core 67.3% (Opus 4.6 per Table 1). Core-isolated gap widens 2.5x to 5.4x over progress; cost per checkpoint grows 2.2x. Erosion rises in 77% and verbosity in 75.5% of trajectories. Agent code 2.3x more verbose (0.44 vs 0.19) and 2.0x more eroded (0.68 vs 0.34) than human repos; slopes 0.0144/0.0264 vs 0.0022/0.0053; erosion rises in 77% of agent trajectories vs 53% of repos. Anti-slop lowers verbosity by 27.5-35.6% and erosion by 34.3-57.6% vs just-solve, but degradation continues; prompts lower strict solve by 2.4 pp (anti-slop) and 3.6 pp (plan-first) on average and raise cost per checkpoint by 12.1%. Significance: 95% CIs for the human comparison; 'significantly' used without a named test",
+   "p": "6-9, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished models on correctness, cost and quality, and exposed degradation invisible to single-shot benchmarks; repeatability not assessed (single run per configuration). Erosion metric robust to threshold/size-term variants (sensitivity sweep, Table 6). Limitations of the method stated only briefly: Python track only due to cost; harness versions differ by model (earliest compatible version)",
+   "p": "5, 7, 19-22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Stated scope limits: only the Python track evaluated (cost); prompt interventions improve initial quality but cannot stop degradation; human panel comparison is correlational (post-2024 uptick small). Gap implied: methods that stop iterative degradation",
+   "p": "5, 8-10, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Title and version differ from the queue record (Zenodo 2025 'Measuring Code Erosion Under Iterative Specification Refinement'; read arXiv v2 2026). Inconsistencies: abstract says quality guidance reduces initial verbosity and erosion 'by up to a third', RQ4 says up to 62.3% (erosion) and 34.8% (verbosity), Section 3.4 gives erosion reductions up to 57.6%; contribution list says correctness drop 2.3 pp, Section 3.4 says 2.4 pp (anti-slop) and 3.6 pp (plan-first); contribution 3 says verbosity grows 6.6x faster, Section 3.3 'roughly 7x'. Table 7 omits Opus 4.7 (Table 8 gives Claude Code 2.1.111) and lists Kimi K2.5 under Claude Code 2.1.44 while Table 1's Kimi K2.5 values match the Kimi CLI run in Table 8. Section 3.1 says Opus 4.5 has the highest core solve rate (67.3%), but Table 1 gives 67.3% to Opus 4.6 (Opus 4.5: 57.7%). Values above from Tables 1, 3 and 8. Problems and code available at scbench.ai. No pre-registration. Programming language: Python (benchmark language-agnostic by design)",
+   "p": "1-3, 6, 8-9, 22, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four RQs stated (iterative extension, degradation, comparison with human repos, prompting)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): task formulation, metrics with formulas, environment, harness versions, prompts verbatim and problems/code released",
+   "p": "3-5, 15-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): harness versions, models and reasoning settings given per run (Table 7/8), with a minor omission of Opus 4.7 in Table 7",
+   "p": "22, 25",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 36 problems described (Tables 4-5, full code_search specs) and available at scbench.ai",
+   "p": "2, 15-20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden test suites per checkpoint and automatic static metrics, independent of the agent's own report",
+   "p": "3, 5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): metrics defined with formulas; cover cost ($, time, tokens) and quality (pass rates, erosion, verbosity)",
+   "p": "4-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): just-solve baseline for the prompt strategies under the same conditions; human repository panel as reference; all models on the same problems and environment",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): standard deviations across checkpoints and 95% CIs for the human comparison, but one run per configuration and no named statistical test for differences",
+   "p": "6, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow the results and report negative ones (no problem solved, prompts do not stop degradation, prompts cost correctness)",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): no threats or limitations section; only scattered caveats (Python only, correlational human comparison) and a metric sensitivity analysis",
+   "p": "5, 8, 19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint and Zenodo deposit",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; no evaluated agent or model by the authors (the benchmark is theirs, not a tool evaluated); funding from Snorkel AI benchmark grant disclosed",
+   "p": "1, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

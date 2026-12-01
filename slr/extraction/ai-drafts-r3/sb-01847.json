@@ -1,0 +1,316 @@
+{
+ "key": "sb-01847",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Aditia, E., Elviani, U. (2026). Comparative Evaluation of Agentic Workflow Capabilities in AI IDE Agents for Web-Based Learning Media Development. Journal of Applied Informatics and Computing (JAIC), 10(3), 2556-2567. https://doi.org/10.30871/jaic.v10i3.12841",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Journal — Journal of Applied Informatics and Computing (JAIC), Vol. 10, No. 3, June 2026, pp. 2556-2567 (received 2026-04-23, revised 2026-05-18, accepted 2026-05-25); open access CC-BY-SA",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Information Systems and Technology Education, Universitas Pendidikan Indonesia (both authors)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares; secondary: Proposes an evaluation method — descriptive comparative evaluation of four AI IDE agents (Cursor, Windsurf, Trae, Antigravity) on a five-stage web-app benchmark (Next-Gen SPLDV) with five process metrics (DC, TSR, ARC, HIC, TCT) plus log coding; the authors frame the process-oriented metric set as a replicable evaluation model",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Four AI IDE agents, each evaluated as a complete usage package (interface, agent mode, default backend model): Cursor 2.6 (model Auto), Windsurf 1.9566.11 (Cascade Write Mode; Claude Opus 4.6), Trae 3.5.13 (SOLO Builder; model Auto), Antigravity 1.20.5 (planning mode; Claude Opus 4.6)",
+   "p": "2, 3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "None prescribed by the study. Inputs common to all agents: standardized stage prompts (objective, context, technical specifications, required artefacts, definition of done, execution instructions), SPLDV source material (RPP/PDF), project specification files and stage-specific requirements. Artefacts produced by the agents (observed, not prescribed): implementation_plan.md, task.md and walkthrough.md (Antigravity); .plan.md (Cursor); turn-level git snapshots and patch files (Trae); plan.md and .snapshot files (Windsurf)",
+   "p": "4, 6-7, 10",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Benchmark: five sequential stages (1 project initialization and UI scaffolding; 2 landing page content; 3 learning content page with KaTeX; 4 quiz with Prisma/SQLite; 5 interactive SVG game). Per run: preparation, execution, recording, verification. Agent workflows coded with four markers: planning, execution, verification, recovery/intervention (plan-execute-verify)",
+   "p": "3-4, 6-7, 9",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Operator intervention only when the agent repeatedly stopped producing actions or hit a critical error blocking build or stage continuation, under the same predefined rules for all agents; verification of the final output of each stage against stage-specific functional specifications and completion criteria by the single operator (the researcher)",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); the four agents were run end-to-end on all five stages",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (agent comparison, no SDD approach); the authors use 'standardized prompts' with 'technical specifications' and 'definition of done', and describe Antigravity as 'plan-first'",
+   "p": "5-6, 11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (greenfield Next.js 15 full-stack app built in five progressive stages, each agent in a fresh project directory)",
+   "p": "3-4, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "One application, five stages; size of the resulting code base Not stated. Total per agent: 101-204 tool attempts and 98-137 minutes",
+   "p": "3-4, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Educational web application: interactive learning platform on systems of two-variable linear equations (SPLDV) for ninth-grade students (Next.js 15, TypeScript, Tailwind CSS, KaTeX, Prisma, SQLite, SVG)",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single operator (the researcher) ran all sessions; experience Not stated",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Task Completion Time (TCT, minutes, prompt delivery to verified stage completion, intervention time included). No tokens or money",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Stage completion checked against stage-specific functional specifications and completion criteria (pass/fail, not reported as a metric). No tests or resolve rate",
+   "p": "6, 11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (maintainability, code quality and security explicitly not measured)",
+   "p": "11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Human Intervention Count (HIC): qualifying operator inputs after the standardized prompt (clarifications, corrections, reissued instructions, debugging guidance, environment fixes); routine observation, acceptance checking and external issues excluded",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Decomposition Count (DC, explicit planned steps); Tool Attempt, Tool Success and Tool Success Rate (TSR = success/attempt x 100); Autonomous Recovery Count (ARC, error-response cycles without operator input); qualitative workflow markers (planning, execution, verification, recovery/intervention evidence) and recurring error patterns (Prisma v7 breaking change, PowerShell && syntax)",
+   "p": "5, 9-11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Semi-manual log coding by the researcher from interaction logs (Markdown export for Cursor, Windsurf, Antigravity; manual copy-paste for Trae) and internal artefacts (plan files, snapshots, git snapshots, walkthroughs), organised in a structured archive per agent and stage; events recorded in real time during runs (HIC with justification, ARC, tool status, timestamps); stage values summed or averaged across stages; process tracing and triangulation for qualitative analysis. Single coder, no inter-rater check reported",
+   "p": "5-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion: stage output meets stage-specific completion criteria (all agents completed all stages, implied); no criterion stated by the authors for the process metrics. (1) Antigravity 1.20.5 + Claude Opus 4.6: mean DC 7.4, 151 attempts / 145 successes, TSR 96.0%, ARC 8, HIC 3, TCT 98 min; quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors. (2) Cursor 2.6 + Auto: DC 6.0, 101/92, TSR 91.1%, ARC 13, HIC 3, TCT 125 min; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (3) Trae 3.5.13 (SOLO Builder) + Auto: DC 7.2, 134/118, TSR 88.1%, ARC 16, HIC 4, TCT 103 min; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (4) Windsurf 1.9566.11 (Cascade) + Claude Opus 4.6: DC 6.6, 204/184, TSR 90.2%, ARC 15, HIC 6, TCT 137 min; quality: no criterion stated by the authors; cost: no criterion stated by the authors",
+   "p": "3, 8",
+   "verdict": "uncertain",
+   "why": "All metric values match Table 2 (p. 8). The authors state a functional success criterion (each stage output checked against stage-specific completion criteria; TCT is measured to 'verified stage completion', p. 6), and totals exist for all five stages, so completion is implied, but pass/fail per agent and stage is never reported and the criteria are not listed. Whether the quality verdict is 'works' or 'no criterion stated' is the author's call; no cost criterion is stated.",
+   "doubt": "Os autores verificam cada etapa contra critérios de conclusão (p. 6) e o TCT vai até à conclusão verificada, mas não reportam passou/falhou por agente. Decide se o veredicto de qualidade é 'works' ou 'no criterion stated'."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "One project scenario (Next-Gen SPLDV), five stages in fixed sequence; four agents compared, no baseline; held constant: scenario, stage order, source materials, standardized stage prompts (same for all agents), completion criteria, intervention rules, single operator, fresh project directory per agent; not held constant: backend model (Auto vs Claude Opus 4.6), logging granularity, execution order (no counterbalancing); acceptance: operator check against stage completion criteria (no automated tests); repetitions: one run per stage per agent, no pilot; intervention only when stuck or on critical errors",
+   "p": "3, 6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "No single winner; descriptive trade-off profiles. Antigravity: highest TSR (96.0%), lowest ARC (8), lowest HIC (3, tied with Cursor), shortest TCT (98 min). Cursor: fewest tool attempts (101), TSR 91.1%, HIC 3, TCT 125 min. Trae: TCT 103 min, lowest TSR (88.1%), highest ARC (16). Windsurf: most tool attempts (204), highest HIC (6), longest TCT (137 min). Stage 4 (database, Prisma v7 breaking change) hardest for all (TSR 79.7-91.5%, highest ARC); Stage 5 TSR 100% for all. No significance testing (descriptive only, by design)",
+   "p": "8-11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "It produced distinct profiles but no ranking; not repeatable as run (single run per stage). Limitations stated by the authors: different backend models across agents, possible backend/feature updates, operator learning effects, different logging granularity, no pilot runs, no counterbalancing of execution order, single run per stage, HIC partly sensitive to evaluator judgement, single scenario limits generalization, temporal snapshot of fast-changing commercial tools",
+   "p": "5, 7, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: one benchmark scenario, one run per stage without replication, differing configurations and backend models, no output-quality audit (maintainability, code quality, security); results are a temporal snapshot; generalization analytical only (educational web apps). Gaps/future work: more scenarios with different architectures and domains, more replications, re-evaluation after model/product updates, add static analysis, maintainability, test coverage and security scanning alongside process metrics",
+   "p": "7, 11-12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Reporting inconsistency: the per-agent paragraphs 3) and 4) appear to swap Windsurf and Trae relative to Table 3, the Methods and Section H (Table 3 and Section H: Trae tried several constructor variants ending in a type assertion, Windsurf downgraded to Prisma v6; paragraph 3 gives the type-assertion path and turn-level git snapshots to Windsurf, paragraph 4 gives the downgrade and the 'highest tool-use volume' to Trae, while Table 2 gives the highest volume, 204, to Windsurf). Section H also says Windsurf did not prominently show the PowerShell && error. Table 1 column alignment garbled in the text extraction (model per agent read as Cursor Auto, Windsurf Opus 4.6, Trae Auto, Antigravity Opus 4.6). Stage-level values are in Figures 3-7 and only partly in the text. The snowball-queue abstract differs from the published abstract. No data or replication package mentioned; no pre-registration. Programming language: TypeScript (Next.js 15)",
+   "p": "1, 3, 8-11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): RQ1 (agentic maturity across DC, TSR, ARC, HIC, TCT) and RQ2 (behaviour patterns behind differences) stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): stages, metric definitions with coding rules and procedure described in detail, but the standardized prompts, specification files and logs are not provided",
+   "p": "3-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): IDE versions given for all four; backend model given for Windsurf and Antigravity (Claude Opus 4.6) but 'Auto' for Cursor and Trae, so the model is unknown for two configurations",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): the five stages are described in detail, but prompts, source material and the benchmark are not made available",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): stage outputs checked against predefined stage completion criteria, but by the researcher who ran the agents, with no automated tests or second reviewer",
+   "p": "6, 11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): metrics carefully defined (unit, source, rule, direction); cost covered by time only, functional quality only as pass/fail completion, internal quality not measured",
+   "p": "5-6, 11",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Partly (0.5): four agents run under the same scenario, prompts and rules, but no baseline and backend models differ across agents",
+   "p": "3, 6-7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one run per stage per agent, no repetitions, no statistical analysis (descriptive only)",
+   "p": "3, 7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions framed as contextual trade-off profiles, not as superiority, consistent with the descriptive design; but the per-agent narrative swaps Trae and Windsurf (see Notes)",
+   "p": "8-12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): dedicated Validity and Limitations section (internal, construct, temporal and external validity)",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): journal article with review history (received, revised, accepted)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors (Universitas Pendidikan Indonesia), no relation to the tool vendors stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

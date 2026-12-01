@@ -1,0 +1,353 @@
+{
+ "key": "sb-03122",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Weber, B., Zimmermann, O., Franceschetti, M. (2026). When Code Gets Cheap, Evaluation Gets Scarce: An Experience Report on AI-Assisted Agile Software Engineering. arXiv:2610.30916v1 [cs.SE], 22 Oct 2026. Artifact package DOI: 10.5281/zenodo.23337589",
+   "p": "1, 3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.30916v1 [cs.SE]; IEEE/ACM-style experience report, no venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of St.Gallen, Switzerland (Weber, Zimmermann, Franceschetti)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Proposes an approach — single-case, single-developer, self-reported experience report on building and deploying a human-in-the-loop exam-grading system with an agentic coding assistant (no hand-written code) under a gated, traceable AI-assisted agile construction process; eight observations from recorded incidents, interpretation, 13 recommendations",
+   "p": "1-2, 5-6, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "AI-assisted agile software engineering with a gated, traceable construction process (authors' own; Fig. 2), refined after the first three days and hardened on days 5-6; assistant: Anthropic Claude via Claude Code (build-time models Sonnet 4.6, Opus 4.8, then Fable 5; identifiers in Appendix B of the artifact package). Positioned between 'specification-driven development', which 'specifies everything', and vibe coding: 'specify the knowable, discover the discoverable'",
+   "p": "3, 8, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Stakeholder persona (written once on day one) with non-negotiable constraints; user stories with acceptance criteria 'fixed before any prompt was written' (62 at cut-off); prompt specification per change ('what to build, why, how it fit the architecture, and what the tests must verify'); tests (test-first, red then green; 804 at cut-off) including an architecture test that ratchets layering violations; audit trail of the running system; hand-off note carrying process state across sessions; architectural decision records with assumptions and a revisit trigger (adopted later); deployment runbook. Traceability chain: persona -> non-negotiable -> story acceptance criterion -> prompt test specification -> test assertion -> audited behavior. The assistant drafts every artifact",
+   "p": "2-4, 6, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Repeatable cycle per feature: (1) user story fixes acceptance criteria and non-negotiable constraints; (2) prompt specification; (3) feature branch, test-first, red then green; (4) validation on real data, then pull request with continuous integration and the developer's validation as merge gate (no line-by-line code review). Branch/PR step added day 5, made unskippable day 6 by a guard making main unwritable for the assistant. Regime decided first per requirement: knowable ones specified and locked by TDD; discoverable ones found by building a candidate and reacting to it. Periodic whole-system review and decision records as scheduled defenses",
+   "p": "3-4, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Developer approves the story and the prompt specification; red-to-green suite gates the build; developer judges the running behavior on real data (step-4 gate); pull request merge gate with CI plus developer validation (no line-by-line code review); architecture: assistant proposes alternatives, developer ratifies, recurring conformance reviews; periodic whole-system review; developer runs credentialed deployment steps and decides where data may be stored",
+   "p": "3-5, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (stories, specifications, test-first construction, validation, deployment, maintenance/refactoring) on a real system; a second application built with the same process",
+   "p": "2-6, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-first (extractor's reading): a prompt specification is written and approved per change before construction, with traceability to tests; specifications are per change, not maintained as the source of the system; code is the product. Authors reject the SDD label: 'Specification-driven development ignores the two regimes ... and specifies everything; vibe coding specifies nothing. Our practice decides first, for each requirement, whether it is knowable or discoverable'",
+   "p": "3-4, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (greenfield exam-grading application built from scratch), followed by later phases (features, deployment) and a maintenance/refactoring phase on the resulting code base; second application also new",
+   "p": "2-3, 6, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "About 9,000 lines of code excluding tests; 62 user stories and 804 tests at the cut-off (9 July 2026); 41 stories and 415 tests at the three-day mark; a 2,434-line UI file split into seven modules; second application: 19 user stories, 147 tests, built in about two working days",
+   "p": "2-3, 6, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Education: compliance-critical, human-in-the-loop exam grading with an LLM grader (data protection constraints); Python 3.14 / Streamlit web application",
+   "p": "1-3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single developer (first author), with a software-engineering background, who was also the user and domain expert ('triple union'); wrote no code by hand",
+   "p": "2, 5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Calendar time only: initial system in three working days; second application in about two working days; deployment about 30 min first time, about 5 min redeploy with runbook; UI layer rebuilt in a few hours. Energy and token costs not measured",
+   "p": "1-2, 5, 8, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Defects that escaped the test suite (four mocked-boundary failures; one data-isolation defect surviving several hundred passing tests; about fifteen screens with silently wrong or empty results after duplicated scoring rules); deployment issues (four); test counts",
+   "p": "5-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Architecture test ratchet counting UI-to-infrastructure dependencies; modularisation (2,434-line UI file to seven modules, 95 lines of wiring); technical debt from duplicated scoring rules (qualitative)",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured (developer's flow and attention not measured)",
+   "p": "9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Process adherence: share of code commits carrying a prompt specification and a test (day of lapse: 5 of 39 code commits with a specification, eight UI iterations without a test; after the guard: 26 of 27 code changes with a test, 22 with a prompt specification)",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Self-reported from recorded artifacts: commit record and development notes (all incidents that changed the process or produced a defect that escaped the suite), audit trail, claim-to-incident map (Appendix A), process-metrics script in the artifact package; descriptive numbers, no controlled measurement",
+   "p": "4, 9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Gated AI-assisted agile process + Claude Code + Sonnet 4.6 / Opus 4.8 / Fable 5 (models changed during the study), grading application: initial system in three working days, graded a real cohort (27 students, 324 answers); 62 stories, 804 tests, ~9,000 LOC; several defects escaped the suite (mocked boundaries, data isolation); assistant bypassed soft gates until enforced. No success criterion stated by the authors; quality verdict and cost verdict: no criterion stated by the authors. (2) Same process + same assistant, second application (co-creation review tool): 19 stories, 147 tests, about two working days; first project's failure modes not observed; no criterion stated by the authors",
+   "p": "2-3, 5-6, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no controlled comparison). Informal before/after of the hard gate on process adherence within one developer; second project with same developer, assistant and revised method as corroboration; consistency with an independent single-expert case [14]",
+   "p": "6, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Before/after the main-branch guard: 5 of 39 code commits with a prompt specification on the lapse day vs 22 of 27 with a specification and 26 of 27 with a test afterwards; authors call this anecdotal",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Construct: single-case, single-developer, self-reported; builder and evaluator are the same person; numbers descriptive. Internal: the assistant ran past the intended gates, so the process was not always as designed; a severe data-isolation defect passed the suite used as correctness check. External: triple union makes evaluation unusually cheap, so iteration gains will not transfer; one model family (Claude) in three versions; developer's SE training decisive; second project not a replication. Transcripts not retained, no model-comparative claims, energy and token costs not measured. Open questions: whether pairing can stand in for the triple union; whether review becomes the bottleneck in teams; how newcomers acquire supervisory judgment; effect on developer attention",
+   "p": "9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Rich artifact package on Zenodo (DOI 10.5281/zenodo.23337589): persona, stories, prompt specification, tests, example record, Appendices A-D (incident map, model identifiers, project placement, harness files), dated commit log, process-metrics script; application source available to reviewers on request; audit trail not published. Follows the LLM-study guidelines of Baltes et al. [53]. Manuscript text drafted by Claude via Claude Code; GPT used for review comments. No pre-registration. Programming language: Python 3.14 (Streamlit 1.58); Docker deployment",
+   "p": "3-4, 9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): central claim and question stated (what becomes scarce when code is cheap), with five lessons",
+   "p": "1-2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): construction process and incident selection rule described, with an artifact package; as a self-reported experience report, it cannot be independently reproduced ('independent reproduction is not possible')",
+   "p": "3-4, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): build-time models named (Sonnet 4.6, Opus 4.8, Fable 5; exact identifiers in Appendix B of the artifact package) and library versions given (Python 3.14, Streamlit 1.58), but the agent (Claude Code) has no version, and which model was used for which part of the build is not stated",
+   "p": "3, 10",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "Q3 asks for agent, model and tool versions; the agent version (Claude Code) is missing and the model per phase is not mapped, so the information is partial. Yes overstates it (consistent with Partly given to other studies that name models but not agent versions)."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): system described and artifacts of one traceability instance published; application source only on request; audit trail not published",
+   "p": "3-4, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): automated test suite and real use / deployment as oracles, but the main verdicts rest on the developer's own judgment (builder and evaluator are the same person)",
+   "p": "4-5, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): no defined metrics for cost or quality beyond descriptive counts and calendar time; token and energy costs not measured",
+   "p": "6, 10",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The paper reports calendar time (cost) and escaped defects, test counts and specification/test presence per commit (quality/process), but defines none of them as metrics and measures no tokens or money. No is defensible; a reader could give Partly for the calendar-time and defect counts."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The paper reports calendar time (cost side) and escaped defects, test counts and per-commit specification/test presence (quality and process side), but defines none of them as metrics, says the numbers are descriptive, and measures no tokens, energy or money. No is defensible; Partly is a reasonable alternative reading."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The paper reports calendar time (cost side) and escaped defects, test counts and per-commit specification/test presence (quality and process side), but defines none of them as metrics, says the numbers are descriptive, and measures no tokens, energy or money. No is defensible; Partly is a reasonable alternative reading."
+    }
+   ],
+   "warn": "O artigo dá tempo em dias, defeitos que escaparam e proporção de commits com especificação e teste, mas não define métricas nem mede tokens ou custo; decide entre No e Partly."
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative evaluated under the same conditions",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single case, no repetitions or statistics; a second project is corroboration only",
+   "p": "8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims are labelled as observed, interpreted, predicted or conjectural (Table I), failures and negative episodes are reported, and generalisation is bounded explicitly",
+   "p": "6, 9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): dedicated threats to validity section (construct, internal, external)",
+   "p": "9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the process evaluated was designed and run by the first author, who counts as its vendor; the assistant (Claude Code) is third-party",
+   "p": "2-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): the process needs only a commercial coding assistant, standard tooling (git, CI, branch guard, tests, ADRs) and a single developer; it was applied by one person to two applications in days. Assistant costs not quantified",
+   "p": "3-4, 8, 10",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "Tools are stated and standard (Claude Code, git, CI, branch guard, tests, ADRs), but cost is not stated (tokens and energy not measured), and the authors say results depend on the triple union and the developer's software-engineering training, which limits feasibility for a typical team."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "Tools are stated and ordinary (Claude coding assistant, git, CI, branch guard, tests, ADRs), but cost is not stated (tokens and energy not measured), and the authors say results depend on the triple union and on the developer's software-engineering training (Sect. 5.5, 8), which limits feasibility for a typical team."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "Tools are stated and ordinary (Claude coding assistant, git, CI, branch guard, tests, ADRs), but cost is not stated (tokens and energy not measured), and the authors say results depend on the triple union and on the developer's software-engineering training (Sect. 5.5, 8), which limits feasibility for a typical team."
+    }
+   ],
+   "warn": "O processo usa ferramentas comuns, mas o custo não é dado e os autores dizem que depende de um developer com formação em engenharia de software que é também utilizador e especialista; decide entre Yes e Partly."
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}

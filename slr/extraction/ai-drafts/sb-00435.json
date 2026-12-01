@@ -1,0 +1,327 @@
+{
+ "key": "sb-00435",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Han, T., Zhang, Y., Song, W., Shang, Y., Fang, C., Chen, Z., Sun, Y., Hu, L. (2026). SWE-Skills-Bench: Do Agent Skills Actually Help in Real-World Software Engineering? arXiv:2603.15401v2 [cs.SE], 27 Oct 2026. https://doi.org/10.48550/arxiv.2603.15401",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2603.15401v2 [cs.SE], 27 Oct 2026 (v1 March 2026); no published venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Nanjing University (Han, Shang, Fang, Chen); Mohamed bin Zayed University of Artificial Intelligence (Han, Sun, Hu); South China University of Technology (Zhang); Griffith University (Song)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — introduces SWE-Skills-Bench, a skill-centric, requirement-driven benchmark (98 public SWE skills, each paired with a GitHub repository at a fixed commit, 10 generated requirements and deterministic verifiers each), and evaluates the marginal utility of each skill with paired with/without runs under four agent-model configurations (3,920 pairs)",
+   "p": "1-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Agent skills (structured Markdown packages of procedural knowledge, e.g. SKILL.md, injected at inference time); 98 public skills from the mcpmarket leaderboard (e.g. viper-configuration, go-testify-patterns, junit5-testing, fastapi-patterns, asyncio-patterns, grafana-dashboards, github-actions-templates, vitest-unit-testing); no versions. Agents: Codex and Claude Code (versions not stated)",
+   "p": "2, 4, 6-7, 12-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "A single skill document per run (Markdown package with procedural knowledge, code templates and domain conventions; e.g. viper-configuration 13.2K characters, 13 sections; vitest-unit-testing 831 tokens, 3 groups / 15 reference pages), loaded into context by the harness's native command (/skill in Claude Code, $skill in Codex). Benchmark inputs: requirement document with Background, Requirement, File Operations, Acceptance Criteria",
+   "p": "2, 5, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Not stated for skills (no flow; the skill is injected at the start of the prompt). Benchmark pipeline: (1) requirement reverse engineering from the skill (10 per skill), (2) executable evaluation construction (verifier synthesis, AutoDocker environment), (3) paired evaluation and statistical assessment",
+   "p": "4-5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None in the runs (automated). Human steps only in benchmark construction: manual curation of skills and repositories; verifiers not human-audited (planned as future work)",
+   "p": "4, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (one skill document per run, explicitly invoked)",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context mechanism, no specification); authors do not use SDD terms",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (real GitHub repositories pinned at a fixed commit; e.g. Hugo, actions/starter-workflows, Vite, PyTorch)",
+   "p": "3-4, 8-9, 14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "98 skills x 10 requirements = 980 requirements; 4 configurations; 3,920 paired evaluations (7,840 runs); repository sizes Not stated (prohibitively large repositories excluded)",
+   "p": "4, 6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Software engineering across six skill categories: API Development (26), Developer Tools (18), Data Science & ML (17), Deployment & DevOps (14), Analytics & Monitoring (12), Security & Testing (11); multiple languages (Go, Python, TypeScript, Java, YAML, C++)",
+   "p": "4, 8-9, 13-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Pass ratio: fraction of deterministic verifier checks (pytest) passed per requirement; requirement-level delta d = 100 (y_with - y_without); skill-level delta = mean over 10 requirements; classification Golden / Ineffective / Harmful by exact two-sided paired sign-flip test (p < 0.05)",
+   "p": "4-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Share of pairs with identical outcomes (69.2%); pairs differing by at least 0.5 (6.1%); misplaced/missing deliverables among large losses (39 of 118, 33%); correlation of skill-level deltas across configurations (-0.11 to 0.21); sign changes between harnesses (40 of 98); trajectory case analyses",
+   "p": "6-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: requirements generated by a fixed 'requirement-engineer' LLM prompt from the skill, repository metadata and structure; verifiers generated by a fixed 'professional test engineer' LLM prompt (deterministic pytest, at least 10 tests, no keyword-only checks); AutoDocker containers with fixed dependencies, CPU/memory limits and timeouts; pre-existing skill directories removed; two copies of the same container state per pair; infrastructure failures re-executed; timeouts scored zero. LLM used for generation Not stated. Manual trajectory inspection for case studies",
+   "p": "5-6, 12, 14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Metric: mean pass ratio over the 980 requirements (fraction of verifier checks passed); one run per requirement and condition. The authors' only success criterion is comparative (a skill is Golden if its skill-level delta vs. the same configuration without the skill is positive with p < 0.05, Harmful if negative with p < 0.05); they state no criterion for a configuration's own pass ratio, and cost is not measured, so no verdicts are given. Golden/Harmful counts are kept as values. (1) Codex + GPT-5.4-mini, no skill (baseline): 75.98%; quality: no criterion stated by the authors; cost: no criterion stated by the authors (not measured). (2) Codex + GPT-5.4-mini, with skill: 76.74% (delta +0.76); 1 Golden (vitest-unit-testing +41.34), 0 Harmful, 97 Ineffective; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (3) Codex + Kimi-K2.6, no skill (baseline): 77.60%; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (4) Codex + Kimi-K2.6, with skill: 77.32% (delta -0.29); 0 Golden, 0 Harmful, 98 Ineffective; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (5) Claude Code + Kimi-K2.6, no skill (baseline): 78.53%; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (6) Claude Code + Kimi-K2.6, with skill: 79.18% (delta +0.64); 1 Golden (viper-configuration +21.09), 0 Harmful, 97 Ineffective; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (7) Claude Code + Haiku 4.5, no skill (baseline): 74.24%; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (8) Claude Code + Haiku 4.5, with skill: 74.50% (delta +0.26); 3 Golden (viper-configuration +22.04, junit5-testing +10.53, drizzle-orm-patterns +10.17), 1 Harmful (statsmodels-regression -14.65), 94 Ineffective; quality: no criterion stated by the authors; cost: no criterion stated by the authors. Pooled: 76.59% -> 76.93% (+0.34); overall 4 Golden (viper-configuration +17.69, go-testify-patterns +4.88, junit5-testing +3.90, fastapi-patterns +3.23), 2 Harmful (asyncio-patterns -16.96, grafana-dashboards -2.96), 92 Ineffective. Agent versions not stated",
+   "p": "5-7, 12",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "The four no-skill baselines had no entries of their own (§6: every configuration, baseline included, gets its own verdicts). The 'does not work for 97 of 98' verdicts judged the with-skill configurations against the baseline, while the authors' Golden/Harmful criterion is comparative and they warn that Ineffective is not zero effect (p. 6); on their own, no configuration has an authors' criterion, so verdicts are 'no criterion stated'. Values unchanged (Tables 2-3)"
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "98 skill-repository pairs x 10 generated requirements; per pair two runs from the same container state, with and without the skill; held constant within a pair: repository, requirement, environment, verifier, agent and model; baseline: same configuration without the skill; four agent-model configurations (Codex + GPT-5.4-mini, Codex + Kimi-K2.6, Claude Code + Kimi-K2.6, Claude Code + Haiku 4.5), allowing harness comparison at fixed model (Kimi-K2.6); acceptance: LLM-generated deterministic pytest verifiers; one run per condition (infrastructure failures re-run); no human intervention",
+   "p": "3-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Skills give no general benefit: 92 of 98 Ineffective, mean pass ratio 76.6% -> 76.9% (+0.3 points), below 1 point in every configuration; 69.2% of pairs identical. Helpful skills supply omitted procedures (viper-configuration +17.7: all 40 assisted runs use spf13/viper vs 20 of 40 unassisted). Harmful skills anchor on templates (asyncio-patterns -17.0; github-actions-templates -22.78 under Claude Code + Haiku 4.5, files written to .github/workflows/ instead of ci/). Utility is configuration-dependent: cross-configuration correlations -0.11 to 0.21; 40 of 98 skills change sign between Codex and Claude Code with Kimi-K2.6. Significance via exact sign-flip test per skill; same 4 Golden / 2 Harmful / 92 Ineffective under the paired t and exact Wilcoxon sensitivity tests (Table 4) and when excluding the 9 timeout pairs (Table 5: +0.36 vs +0.34)",
+   "p": "6-8, 12-13",
+   "rev": [
+    {
+     "round": 2,
+     "verdict": "corrected",
+     "why": "Incomplete: Table 4 (p. 13) reports two sensitivity tests, paired t and exact Wilcoxon, not only Wilcoxon; added the paired t test and the timeout-exclusion figures."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes in distinguishing helpful, harmful and ineffective skills per configuration, robust to the choice of test and to timeout handling; but 'Ineffective' means no directional effect detected with ten requirements (low power), and each pair was run once. Limitations stated: requirements synthesised from the skill (not natural requests); verifiers may miss intended behaviours or favour particular implementations",
+   "p": "5-6, 10, 12-13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: requirements synthesised from each skill test its claimed capabilities rather than the natural distribution of engineering requests; requirement-driven verification may miss intended behaviours or favour particular implementations. Future work: human audit of verifiers, repeat each evaluation, more requirements per skill for statistical power, more models and harnesses, multi-skill settings. Practical: favour compact operational guidance over hard-coded templates; test skills with the model, agent and repositories of deployment",
+   "p": "9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Appendix A.1 refers to 'two sensitivity tests specified in Section 3.4', but Section 3.4 describes only the exact sign-flip test. LLM used to generate requirements and verifiers not named; harness versions of Codex and Claude Code not given. Finding 4 wording 'Only six skills are positive, and five have negative deltas in all four configurations' is ambiguous. Values from Tables 2-3 and text. Code available at https://github.com/ControllableModel/SWE-Skills-Bench. No pre-registration. Programming languages: multiple (Go, Python, TypeScript/JavaScript, Java, C++, YAML); verifiers in Python (pytest)",
+   "p": "1, 5-6, 8, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): research question stated (does a skill help the agent satisfy the requirements it is intended to support?) with contributions",
+   "p": "2-3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): pipeline, prompts (Figures 11-12), statistical procedure and environment described; code released",
+   "p": "4-6, 13-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models named (GPT-5.4-mini, Kimi-K2.6, Haiku 4.5) and agents named, but harness versions and the generator LLM not identified",
+   "p": "5-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 98 skills listed (Figures 9-10), repositories pinned at fixed commits, benchmark code on GitHub",
+   "p": "1, 4, 13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): deterministic execution-based verifiers rather than LLM judging, but the verifiers are LLM-generated from LLM-generated requirements and not human-audited",
+   "p": "5, 10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): pass ratio and deltas well defined; no cost metrics (tokens, time, money)",
+   "p": "4-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): every task run without the skill under the same configuration and container state (paired baseline)",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): exact sign-flip test per skill with sensitivity tests (Wilcoxon, timeout exclusion), but one run per condition and no repetitions for non-determinism",
+   "p": "5-6, 10, 12-13",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions match the mostly null results and state that Ineffective is not zero effect",
+   "p": "6, 9-10",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): a short limitations paragraph (synthetic requirements, verifier coverage) plus sensitivity analyses; no wider threats-to-validity discussion (e.g. single runs, generator LLM)",
+   "p": "10, 12",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; the evaluated skills, agents and models are by third parties",
+   "p": "1, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes an evaluation method, not an approach)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}

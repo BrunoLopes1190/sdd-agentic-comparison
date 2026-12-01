@@ -1,0 +1,316 @@
+{
+ "key": "sb-00879",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Giampieri, S. (2026). Cortex: Measurement-Gated Evolution and Pruning of Coding-Agent Skills and Rules. arXiv:2610.14216v1 [cs.SE], 9 Oct 2026. https://doi.org/10.48550/arxiv.2610.14216",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.14216v1 [cs.SE], 9 Oct 2026; no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Independent researcher (single author)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — introduces Cortex, a tool for Claude Code that harvests replayable tasks from the developer's sessions, proposes one skill or rule at a time and keeps or deletes harness items only after paired, exposure-aware repeated measurement; evaluated in a replicated study (4 runs + control run) on a purpose-built repository, with ablations, known-answer gate and prune tests, a model change (Claude Sonnet 5) and one real repository (structlog)",
+   "p": "1-4, 17-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Cortex v1.0-eval (git tag; v1.0.5 adds lab data and scripts); development run D0 used an earlier version. Operates on the Claude Code harness: CLAUDE.md (constant, not measured), skills (.claude/skills/<name>/SKILL.md) and rules (.claude/rules/, optional paths field). Optional judge Jev (TypeSafe's System One), off in all runs",
+   "p": "2-5, 17, 39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Harness items: path-scoped or path-less rules, path-gated or always-on skills (description listed, body loaded when invoked); root CLAUDE.md (559 characters minimal file written by cortex init). Evidence: task = broken commit (base_sha), developer's original request, check.sh (exits zero when solved, also tests each correction), fix.patch; lessons (one logged line per developer correction); graveyard (buried items with reason); journal (every cycle and verdict); prune plan (items, tasks, rollouts, time and cost estimate). Always-on context budget warning (3,000 characters by default)",
+   "p": "2, 4, 6, 9, 13, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Three Claude Code commands joined in a loop: (1) /harvest at the end of each working session: save a replayable task when something went from broken to working, log each correction as a lesson; preflight validates the check (broken fails, fix passes, fix without test edits passes) else quarantine. (2) /evolve, one cycle at a time: find a theme (recurs at least 3 times or explains 2+ failing tasks, else BARREN), propose one candidate and choose its loading tier from where the fixes landed, screen sweep (k = 2 on the theme's failing tasks), confirm sweep (k = 3 on every valid task) scored by score.sh gates, RECHECK when killed only by regression gates, KEEP (goes live) or KILL (graveyard); stop suggested after consecutive cycles without KEEP. (3) /prune (monthly and after model changes): plan, developer approval, removal sweeps per item on tasks where it can load, verdict ACCEPT (delete) / REJECT (keep) / UNMEASURED (keep); optional tier swaps",
+   "p": "2, 5, 9, 13-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Developer's corrections during sessions are the input; /prune runs only after the developer approves the plan (items, tasks, rollouts, time and cost); each tier swap is approved and measured on its own; developer may start further /evolve cycles after a stop signal. Keeping a candidate needs no human approval: the verdict is computed by a script (score.sh), not by a model or the developer. Changes routed to CLAUDE.md, settings, hooks or tools are written and journaled but not measured",
+   "p": "6, 10, 13-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (/harvest, /evolve, /prune) in 4 evaluation runs with a scripted developer; /evolve off in the control run C1; /prune in separate prune and model-change tests; optional judge only replayed afterwards",
+   "p": "17-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context-mechanism tool for skills and rules; no specification); the author calls the files the agent's 'harness' and does not use SDD terms",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: purpose-built repository shopkit (scenarios added as teammate commits with failing tests onto existing code); also one real open-source repository (hynek/structlog at commit 73393f34b4)",
+   "p": "18-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "shopkit: small Python toolkit with no dependencies (size in LOC Not stated); 26 training scenarios played as sessions in 10 rounds, 30 held-out scenarios (5 families); 4 evaluation runs, 1 control run, 1 development run; 39 /evolve cycles, 1,818 sweep rollouts; structlog: 8 harvested tasks, 4 held-out tasks",
+   "p": "3, 18-23, 30, 34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Orders and invoices toolkit (catalogue, carts, invoices, refunds, exports, reports, CLI) with four house rules (changelog, integer-cent money, exporter registry/docs/golden file, clock module) and a control family of plain bugs; structlog (Python logging library)",
+   "p": "18-19, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human participants; a script plays the developer and reviewer with fixed replies; single author built the lab)",
+   "p": "18, 37-38",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "US dollars per rollout as reported by Claude Code; turns per rollout; seconds per rollout; loop cost per run (sweep rollouts, /evolve agent turns, scripted sessions); rollouts per stage; always-on context in characters present on every turn",
+   "p": "6, 32-33",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Pass rate on held-out scenarios judged by the lab's own oracle (teammate's test unchanged, that test passes, rest of suite passes, linter clean for rules B, C, E, changelog line for A); gain = evolved minus none in percentage points, paired by scenario within run",
+   "p": "1-3, 20, 23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Convention (house-rule) compliance as part of the oracle (linter, changelog); no maintainability metrics",
+   "p": "18, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Corrections per session needed by the scripted developer (evaluation runs vs control run)",
+   "p": "28",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Exposure/firing of items (rule loaded, skill listed or opened), invocation rates of skills by tier; gate verdicts on known-answer candidates (placebo, harmful, known-good); prune verdicts on planted items; failure causes of rollouts; tier rubric (form, scope, own-family firing); judge relevance and invocation-rate predictions; git-history leakage counts",
+   "p": "3, 28-34, 38",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: headless Claude Code sessions in sandbox clones (acceptEdits mode, 10-minute limit), parallel workers; exposure read from the session event stream; verdicts by score.sh and a re-implementation that agrees on all 51 sweeps; held-out scored by the lab oracle (not Cortex's harvested checks); none and evolved interleaved, 5 attempts per held-out and 3 per training scenario, other arms 3 attempts in later batches; two-way bootstrap (10,000) over runs and scenarios, permutation test (10,000), Holm correction, Clopper-Pearson, Fisher's exact test, fixed seeds; cost from Claude Code's per-call reports",
+   "p": "17, 20, 23-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Metric: held-out pass rate by the lab oracle; R1-R4 values on the 23 rule-family scenarios valid in every run, single-run arms on all scenarios valid in that run. The author's success criteria are hypotheses with margins, all comparisons between arms (e.g. H1: lower end of the 95% CI of evolved minus none above zero); no criterion is stated for a configuration's own pass rate or cost, so verdicts are 'no criterion stated by the authors' and the hypothesis results are kept as values. All Claude Code 2.1.278 + Claude Haiku 4.5 unless stated. (1) none (baseline: 559-character CLAUDE.md, no skills or rules), R1-R4: rule families 21.5% (A 0%, B 26%, C 2%, E 55%), control D 100%; $0.121, 18.2 turns, 57 s per rollout; quality: no criterion stated by the authors; cost: no criterion stated by the authors. (2) Cortex evolved harness, R1-R4: rule families 76.5% (A 97%, B 79%, C 52%, E 82%), D 99%; no always-on text beyond the same 559-character CLAUDE.md; $0.149 per rollout (+23%), 22.1 turns, 68 s; loop cost per run $32.76-$128.78 in sweep rollouts plus $2.39-$4.09 for /evolve turns (scripted sessions $10.08-$11.78); H1 (+55.0 [+34.1, +74.1], p = 0.0001) and H2 (control -0.8 [-5.0, 0.0]) supported; per-run gains +32.5 to +66.7 (R3 lowest, 22.6% -> 52.2%); quality: no criterion stated by the authors (on its own; H1 met as a comparison with none); cost: no criterion stated by the authors. (3) none2 (A/A, R1, later batch): -3.3 [-7.3, 0.0] vs none on all five families, p = 0.13 (author's rule: an interval excluding zero would cast doubt on every result; met only just); quality and cost: no criterion stated by the authors. (4) evolved in R1 (reference for the single-run arms): 87.5% on the rule families; gain vs none +66.7 [+51.7, +80.8]; quality and cost: no criterion stated by the authors. (5) kitchen (contribution guide appended to CLAUDE.md, 2,519 always-on characters, R1): 76.4%, 11.1 below evolved [0.0, +22.5] (H8 supported); quality and cost: no criterion stated by the authors. (6) flat (evolved texts without paths, 1,688 characters, R1): 75.0% (A, B, E 100%, C 0%), 12.5 below evolved [-1.7, +28.3] (H7 supported); quality and cost: no criterion stated by the authors. (7) ideal (hand-written, 728 characters, R1): 48.6%, 38.9 below evolved [+20.0, +58.1]; its always-on skills listed in 90 of 90 held-out rollouts, opened in 0; quality and cost: no criterion stated by the authors. (8) desc-only (skill bodies replaced by filler, R1): recovered 79% [58%, 100%] of evolved's gain, 16% [0%, 56%] on C (C pass rate 11%); H11 inconclusive; quality and cost: no criterion stated by the authors. (9) accept-all (evolved plus the buried candidate, R2): -8.9 [-16.1, -1.7] vs evolved, p = 0.075; H6 inconclusive; quality and cost: no criterion stated by the authors. (10) Claude Code + Claude Sonnet 5, none (R1 scenarios): 88.9%, $0.228 per rollout; quality and cost: no criterion stated by the authors. (11) Claude Code + Claude Sonnet 5, R1 evolved harness: 94.4%, gain +5.6 [-2.8, +13.9], $0.205 per rollout; quality and cost: no criterion stated by the authors. (12) Control run C1 (/evolve off): 0.88 corrections per session (23 in 26) vs 0.58 (60 in 104) in R1-R4 (H4 supported, descriptive); no verdict. (13) Development run D0 (earlier Cortex version): gain +42.5 (H12 supported); no verdict. (14) structlog, none and evolved: byte-identical harnesses, nothing learned (H14 inconclusive); no verdict",
+   "p": "3, 19-20, 23-34",
+   "verdict": "uncertain",
+   "why": "The draft gave verdicts that rest on comparisons between arms ('works (H1, H2 supported)' vs none; cost 'works' by H8 vs kitchen and ideal), whereas §6 and the round rules judge each configuration on its own and the author states no own-result criterion. Also incomplete: the Sonnet 5 none baseline had no entry of its own, R1's evolved reference (87.5%, +66.7) for the single-run arms was missing, and several entries had no quality and cost verdicts. Values checked against Tables 4-5 and Sections 5.1-5.5; none changed. Left uncertain because counting the comparative H1 margin as the success criterion (quality 'works') is a reading another careful reader could take",
+   "doubt": "Os critérios do autor são hipóteses comparativas (H1: evolved vs none, margem do IC acima de zero). Decide se H1 conta como critério de sucesso (qualidade 'works' para evolved) ou se, avaliando cada configuração por si, fica 'no criterion stated' (pp. 23-27)."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Synthetic repository with 4 rule families + 1 control family; 26 training scenarios played as scripted sessions (same fixed reviewer replies in every run, at most 3 retries), 30 held-out scenarios never played; 4 independent evaluation runs from fresh copies, 1 control run without /evolve; arms differ only in installed harness (none, evolved, none2, kitchen, flat, desc-only, accept-all, ideal); held constant: model (Haiku 4.5 pinned for sessions, Cortex and rollouts), Claude Code version (no self-update), oracle, scenarios; acceptance: lab oracle independent of harvested checks; repetitions: 5 attempts per held-out scenario for primary arms, 3 for others; primary arms interleaved, other arms in later batches; scenario validity checked per run (HA6 excluded in R4); hypotheses H0-H16 with margins; known-answer gate test (20 placebo, 5 harmful, 4 known-good) and prune test (4 planted items); model change to Sonnet 5; second repository",
+   "p": "3, 18-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Evolved beats none by +55.0 points on held-out rule families (significant, p = 0.0001; each family p = 0.0004 after Holm), control unchanged; 16 of 18 kept items are rules; always-on skills opened in 0 of 198 rollouts, path-gated skills in 28 of 66; evolved beat kitchen (+11.1, CI reaches zero) and ideal (+38.9) with less always-on text; flat no better (-12.5). Gates kept 0 of 20 placebos (upper bound 17%) and 0 of 5 harmful, but only because placebos and harmful skills never fired and harmful rules got no verdict; 2 of 4 known-good kept (H5 not supported; Fisher p = 0.022). /prune got 6 of 8 expected verdicts (2 of 4 planted; H10 not supported). Under Sonnet 5 gain +5.6 (not significant). Judge did not separate verdicts (H15 not supported). Evolved rollouts cost 23% more under Haiku, cheaper under Sonnet 5",
+   "p": "3, 27-34",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the harnesses clearly on the primary comparison, with replication over 4 runs, an A/A noise check and repeated rollouts; but the A/A interval ends just at zero, ablation arms ran in later batches (batch shift), only 4 evaluation runs and 1 control run (bootstrap over few runs may understate variation; H4 only descriptive), confirm sweeps and ablations at 3 rollouts per task, the gate test could not test harm (screens on failing tasks), and git history let rollouts read items or fixes (leakage measured and reported)",
+   "p": "28, 31-32, 37-38",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "One synthetic repository built by the author and calibrated so the model breaks its rules; only machine-checkable conventions; 15 of 30 held-out scenarios written after the development run; gains are Claude Haiku 4.5's (little gain under Sonnet 5); no result on a real repository (structlog: nothing to learn, git leakage); scripted developer; few runs; measurement cost grows with repository, model and k; sandbox leaks git history. Future work: a real repository whose conventions the model breaks, a test of harm on tasks that pass without the item, single-commit sandboxes with untracked harness, conventions that need judgement without letting a model decide",
+   "p": "37-39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Code, lab and data at https://github.com/samugit83/cortex (tag v1.0-eval as evaluated; v1.0.5 with data and scripts regenerating every number offline); raw Claude Code session records not released. Hypotheses stated with margins, but no pre-registration claimed. Disclosure: 'AI participation was substantial and continuous across design, implementation, evidence review, statistical verification, critical review, and editing.' Cortex depends on Claude Code (verified from version 2.1.276; runs on 2.1.278). Two ways of counting held-out gain: +55.0 on the 23 scenarios valid in every run, +56.5 [+35.4, +75.0] on all valid scenarios; R1 rates in Section 5.4 use all scenarios valid in R1. No internal inconsistencies found. Programming language: Python (shopkit, structlog); Cortex is 6,906 lines of shell and Python plus 1,341 lines of prompts",
+   "p": "4, 17, 27, 32, 39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aims and 17 hypotheses (H0-H16) with margins stated",
+   "p": "3-4, 24-26",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): algorithms, gates with formulas, lab construction, run procedure, settings that differ from defaults and statistics described; tool and lab released with scripts",
+   "p": "5-24, 39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): Claude Haiku 4.5 (claude-haiku-4-5-20251001), Claude Sonnet 5 (claude-sonnet-5), Claude Code 2.1.278, Cortex tag v1.0-eval",
+   "p": "17, 19, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): lab repository, families and scenarios described and released (tag v1.0.5); structlog commit given",
+   "p": "18-23, 39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): held-out scenarios scored by a fixed lab oracle independent of Cortex's harvested checks (though written by the same author)",
+   "p": "20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): pass rate, gain, dollars, turns, time and always-on characters defined; covers cost and quality",
+   "p": "6, 20, 23, 32",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): none arm (no skills or rules), control run, A/A arm and ablations under the same model, oracle and scenarios",
+   "p": "19-20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): repeated rollouts per scenario, 4 independent runs, two-way bootstrap CIs, permutation tests, Holm correction, A/A noise check",
+   "p": "20, 23-24, 27-28",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow the results and report unsupported and inconclusive hypotheses (H5, H10, H14, H15) and the limited reach of the gate test",
+   "p": "3, 31-34, 38-39",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): dedicated Limitations section (synthetic repository, small model, no real-repository result, scripted corrections, few runs, cost, git leakage)",
+   "p": "37-38",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the author created Cortex, the only approach evaluated",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): requirements stated (Claude Code from 2.1.276, open-source tool, sandbox clones on the developer's machine) with measured costs ($32.76-$128.78 in sweep rollouts per run on Haiku 4.5, plus $2.39-$4.09 agent turns), within reach of a typical team; the author notes costs rise with repository size, model and k",
+   "p": "4, 17, 32, 38",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

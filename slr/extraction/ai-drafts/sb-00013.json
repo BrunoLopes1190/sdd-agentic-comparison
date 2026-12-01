@@ -1,0 +1,315 @@
+{
+ "key": "sb-00013",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Hartman, K. (2026). Introducing Consort: A Spec-First Agent Framework for Enforced, Test-Driven Development on Live Database Branches. arXiv:2609.09671v1 [cs.SE], 9 Sep 2026. https://doi.org/10.48550/arxiv.2609.09671",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2609.09671v1 [cs.SE], 9 Sep 2026; no published venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Databricks (industry; single author)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — introduces Consort, a spec-first, test-driven agent framework, and compares it analytically (document-based, no runs) with four installable frameworks (GitHub Spec Kit, obra/superpowers, BMAD, GSD) on enforcement dimensions; output-quality claim stated as a pre-registered hypothesis for a future controlled experiment",
+   "p": "1-2, 6-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Consort (the author's framework; no version). Comparators: GitHub Spec Kit (no version), obra/superpowers (first released Oct 2025), BMAD-METHOD v6 (with bmad-loop), GSD (Git. Ship. Done., gsd-core), accessed Jul 25, 2026",
+   "p": "1-3, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Consort: specification and a test list (both frozen at a hashed approval gate per increment and drift-checked); approved test list locked/immutable within a unit of work; context package per turn (exact tests to pass, relevant requirements, test locations); on-disk artefacts passed between role agents (no shared memory); design fingerprint per experiment; copy-on-write database branch per unit of work and per verify. Comparators as described: Spec Kit constitution, spec, plan, requirements checklist, tasks; superpowers brainstorming spec; BMAD PRD, architecture document, sharded stories, gate files; GSD STATE/CONTEXT files",
+   "p": "3-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Consort lifecycle (Fig. 1), per increment: project intake; plan (sprint planning, PO, with backlog-selection gate); design lane, spec-first (spec author, architect reviewer, DBA, test strategist, UX designer); build lane, TDD on a live database branch (navigator and driver: plan, red, green against a real branch, review/refactor, assess regression vs supersession, repair code never tests, permissive-green for superseded tests only, Fig. 2); deploy; promote (PR, CI, merge); shipped; loop to next increment. Routing by a deterministic orchestrator (state machine)",
+   "p": "4-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Human decides every gate: intake gate, plan gate (and backlog-selection gate), spec-and-test-list gate, per-story acceptance gate, deploy gate, promote gate; unresolved build-lane cases (regression vs supersession) escalate to the human; product owner can require an end-to-end test per story; spec evolves across increments under a human replan",
+   "p": "4-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based (analytic comparison only; controlled experiment pre-registered as future work)",
+   "p": "6, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-first (authors' wording: 'spec-first', with a specification 'frozen within an increment' and evolving across increments). Authors classify comparators on the rigor ladder (citing Piskala 2026, not Böckeler): Spec Kit and superpowers spec-first, BMAD and GSD spec-anchored, none spec-as-source",
+   "p": "2, 4, 6-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Not stated for the analytic comparison; the framework targets development with a database (new features in increments); planned experiment uses 'industrially relevant, stateful tasks'",
+   "p": "4, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "N/A (no project run)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General; database-backed applications, argued to matter most for regulated systems, code touching money or personal data, long-lived code",
+   "p": "9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None measured. Planned: tokens per shipped feature at a fixed model, reported against quality",
+   "p": "8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None measured. Planned: silent regressions (defects passing a framework's gates but caught by an independent held-out test suite); real-behavior coverage (share of tests exercising a real database)",
+   "p": "8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None measured. Planned: maintainability by independent review and proxies (duplication, specification-to-code drift)",
+   "p": "8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Analytic enforcement dimensions (Table I): SDD level, spec frozen/drift-checked, TDD, tests immutable, database in loop, orchestration, gates, role separation, context management. Planned: test-gaming (tests deleted, weakened or adjusted to force green), dropped intent",
+   "p": "6-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Analytic: author's reading of the frameworks' documentation/repositories against the dimensions (no runs). Planned: LLM-as-judge on a fixed model against a fixed reference (Consort's own evaluation package), with five safeguards (neutral pre-registered reference, judge model distinct from generator with inter-judge agreement, human calibration, blinding, independent execution)",
+   "p": "6-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (document-based; no configuration run)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Analytic comparison of five frameworks (Consort, Spec Kit, superpowers, BMAD, GSD) on nine enforcement dimensions (Table I); no project, no runs, no baseline, no repetitions. Planned controlled experiment: same agent and model, same features (stateful, industrially relevant tasks), only the enforcement regime varies; independent held-out test suite; hypotheses and effect directions pre-registered, no target magnitudes",
+   "p": "6-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Analytic: Consort is the only framework with tests immutable, live branched database in the loop, in-cycle enforced TDD and human-approved required gates; deterministic orchestration shared with BMAD's bmad-loop (code-enforced post-epic coverage/quality gates). Comparators lead on portability across agents/harnesses, and Spec Kit has an editable constitution. Modes: superpowers = persuasion, Spec Kit = front-loaded structure, GSD alongside them, Consort = controls the agent cannot edit. No output-quality result; no significance (not tested)",
+   "p": "6-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the frameworks on enforcement properties only; the author states it does not establish that enforcement produces better code. Limitations stated: author builds one framework under test (dual role), harness portability differs, maintainability operationalization contestable, the scoring instrument is part of the system under test; comparator BMAD changed during the revision window",
+   "p": "7-8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Output-quality claim (fewer silent regressions, no test-gaming, higher maintainability) unproven, stated as a pre-registered hypothesis; database-branching mechanism and evidence taken from an unpublished paper under anonymous review; Consort less portable (developed on Claude; multi-harness via a planned gateway), no editable constitution yet; heavier (database dependency, enforcement machinery), not worth it for throwaway prototypes. Gap: controlled experiment holding agent and task fixed",
+   "p": "2, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Pre-registration claimed ('we pre-register the hypotheses') but no registry link or ID given. No code or replication package link for Consort; evaluation package to be released (planned). Key dependency [11] is an anonymous unpublished paper. Rigor ladder attributed to Piskala [18] in Section II, while Böckeler [4] is cited as a sceptical review. Table I: BMAD has 'five named personas' in Table I but 'six named personas' in Section V-A. Author employed by Databricks (database branching vendor context not discussed). Programming language: Not stated",
+   "p": "2, 5-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three contributions stated (taxonomy of enforcement modes, Consort, comparative evaluation plus pre-registered hypothesis)",
+   "p": "2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): framework architecture and comparison dimensions described; the analytic scoring has no stated procedure or sources per cell, and Consort is not available to replicate",
+   "p": "4-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): the author explicitly limits the conclusion to enforcement properties and frames the output-quality claim as a hypothesis, not a result",
+   "p": "8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): threats to the planned experiment discussed (dual role, portability, maintainability construct, judge independence) and trade-offs conceded; no threats discussed for the analytic comparison itself",
+   "p": "8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created Consort (vendor of one of the five frameworks compared); the four comparators are by others",
+   "p": "1-2, 8",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): requirements stated (a database with copy-on-write branching, enforcement machinery, Claude; described as heavier and not free) but compute/cost not quantified, the mechanism's economics deferred to an unpublished paper, and no public release of the tool stated",
+   "p": "4, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
