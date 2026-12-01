@@ -1,0 +1,359 @@
+{
+ "key": "sb-03925",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Yu, S., Miao, Z., Xu, J., Fan, J., Huang, H., Xiong, Y., Xu, Z., Li, W., Zhu, W., Luo, Y., Feng, X., Wu, Y., Deng, K. (2026). SWE-Nexus: Automated Composition of Software Engineering Tasks from Test Execution. arXiv preprint arXiv:2610.20038 (v2, 15 Oct 2026). https://doi.org/10.48550/arxiv.2610.20038",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2610.20038v2 [cs.SE]; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia, research lab and independent researchers: National University of Singapore (Yu); Shanghai Artificial Intelligence Laboratory, China (Miao, Xiong, Xu Z., Feng); Tsinghua University, China (Fan, Luo); Independent Researchers (Xu J., Huang, Li, Zhu, Wu, Deng)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): SWE-Nexus, a fully automated four-agent pipeline (Selector, Trace, Validation, Query Agents) that builds repository-level implementation tasks from test execution (atomic and composite scopes, masked function bodies, generated behavioural specifications), a 600-task benchmark in six languages, a scope-weighted score for partial recovery, and an evaluation of 12 models under three agent scaffolds",
+   "p": "1-2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No development approach; evaluated configurations are agent scaffolds x models: Claude Code 2.1.158, Cline (version not stated), OpenCode 1.3.17; models Claude Opus 4.8, Gemini 3.1 Pro, GPT-5.3 Codex, GPT-5.4, GPT-5.5, Qwen3.5-Plus (reference: Qwen3.5-397B-A17B), DeepSeek-V3.2, DeepSeek-V4-Flash, GLM-5, GLM-5.2, Kimi K2.6, MiniMax-M2.7",
+   "p": "5, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no approach). Each task gives the solver a generated behavioural specification with a 'Problem Statement' and 'Requirements' ('observable inputs, outputs, boundary cases, defaults, error handling, and side effects') plus a benchmark integrity policy, and the masked repository",
+   "p": "5, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A for the solver (the scaffold works autonomously from specification and masked repository to a patch). Benchmark pipeline: (1) test selection, (2) execution tracing, (3) task validation, (4) deterministic scope composition, (5) behavioural specification; then solving and independent evaluation with hidden tests",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None: construction is 'fully automated' and solving is autonomous; no human review of tasks or specifications is described",
+   "p": "1-2, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no approach; scaffolds run with default behaviour on the benchmark tasks)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark for coding agents). Tasks are given as natural-language 'behavioral specifications' generated from code and tests, but no SDD approach is studied",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: the solver recovers masked production function bodies in a real repository from a natural-language specification ('recover repository functionality'); declarations and signatures stay, selected tests are withheld",
+   "p": "3, 5, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "600 tasks (116 atomic, 484 composite with 2-9 test files) from 105 repositories, 100 per language; tiers Easy 138, Medium 231, Hard 231. Per task medians: 5 selected test files, 35 masked function bodies, 10 production files and 433 changed lines in the reference restoration patch (IQR 242-1,046), 17 scoring points (range 1-202); 15,975 task-point pairs",
+   "p": "3, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software in Go, Python, JavaScript, TypeScript, Java and Kotlin: e.g. configuration parsing, application interfaces, data serialization (cloud-init, Django REST framework, Apache Avro, Element Plus, Shepherd, Knative Kafka Broker, S3Mock, FlowFuse)",
+   "p": "3, 12, 15-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None reported. Execution limits fixed for all configurations: 200 agent turns per scaffold invocation, 6,600 s per attempt, 7,200 s runtime timeout, 32,000 output tokens per model request",
+   "p": "5, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Resolved rate (task resolved only when the evaluation run is valid, every expected scoring point passes and the patch introduces no additional failures); scope-weighted score Sw(Δ) weighting scoring points by the source-line spans of the associated masked function bodies (partial recovery); P@1 and P@4 (Claude Code by task scope)",
+   "p": "5-6, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Solver activity in trajectories: median tool calls and modified production files for resolved vs unresolved attempts; whether the solver verifies its edits and where the first edit occurs",
+   "p": "7-8, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: an independent evaluator applies the patch to the masked repository in a clean environment, restores the hidden selected test files from a trusted copy and runs the execution and parsing protocol fixed during task validation; scoring weights fixed before solving; trajectories parsed for tool calls and modified files",
+   "p": "5, 11, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion per task: resolved when every expected scoring point passes with no extra failures (no threshold for a configuration as a whole). Overall results on 600 tasks (Table 9; P@4 from Table 1): (1) Claude Code 2.1.158 + Claude Opus 4.8: P@1 resolved 37.8%, scope-weighted 51.3%; P@4 45.0% / 61.9%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (2) Claude Code 2.1.158 + Gemini 3.1 Pro: P@1 resolved 19.3%, scope-weighted 44.0%; P@4 27.0% / 55.9%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (3) Claude Code 2.1.158 + GPT-5.3 Codex: P@1 resolved 29.0%, scope-weighted 53.7%; P@4 37.2% / 63.6%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (4) Claude Code 2.1.158 + GPT-5.4: P@1 resolved 26.8%, scope-weighted 54.4%; P@4 34.0% / 63.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (5) Claude Code 2.1.158 + GPT-5.5: P@1 resolved 33.7%, scope-weighted 59.7%; P@4 40.3% / 67.8%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (6) Claude Code 2.1.158 + Qwen3.5-Plus: P@1 resolved 12.8%, scope-weighted 37.4%; P@4 23.0% / 50.9%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (7) Claude Code 2.1.158 + DeepSeek-V3.2: P@1 resolved 10.7%, scope-weighted 28.2%; P@4 12.7% / 36.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (8) Claude Code 2.1.158 + DeepSeek-V4-Flash: P@1 resolved 21.0%, scope-weighted 45.4%; P@4 28.3% / 57.2%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (9) Claude Code 2.1.158 + GLM-5: P@1 resolved 16.8%, scope-weighted 36.3%; P@4 20.2% / 43.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (10) Claude Code 2.1.158 + GLM-5.2: P@1 resolved 34.2%, scope-weighted 57.3%; P@4 41.0% / 66.1%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (11) Claude Code 2.1.158 + Kimi K2.6: P@1 resolved 23.7%, scope-weighted 48.3%; P@4 30.3% / 57.7%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (12) Claude Code 2.1.158 + MiniMax-M2.7: P@1 resolved 15.2%, scope-weighted 35.9%; P@4 18.3% / 43.1%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (13) Cline (version not stated) + Claude Opus 4.8: P@1 resolved 26.5%, scope-weighted 43.5%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (14) Cline (version not stated) + Gemini 3.1 Pro: P@1 resolved 19.5%, scope-weighted 43.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (15) Cline (version not stated) + GPT-5.3 Codex: P@1 resolved 27.7%, scope-weighted 52.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (16) Cline (version not stated) + GPT-5.4: P@1 resolved 31.2%, scope-weighted 55.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (17) Cline (version not stated) + GPT-5.5: P@1 resolved 31.2%, scope-weighted 58.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (18) Cline (version not stated) + Qwen3.5-Plus: P@1 resolved 9.3%, scope-weighted 22.1%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (19) Cline (version not stated) + DeepSeek-V3.2: P@1 resolved 13.2%, scope-weighted 30.2%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (20) Cline (version not stated) + DeepSeek-V4-Flash: P@1 resolved 13.5%, scope-weighted 34.5%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (21) Cline (version not stated) + GLM-5: P@1 resolved 14.8%, scope-weighted 32.8%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (22) Cline (version not stated) + GLM-5.2: P@1 resolved 30.3%, scope-weighted 54.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (23) Cline (version not stated) + Kimi K2.6: P@1 resolved 23.2%, scope-weighted 47.2%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (24) Cline (version not stated) + MiniMax-M2.7: P@1 resolved 13.3%, scope-weighted 32.1%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (25) OpenCode 1.3.17 + Claude Opus 4.8: P@1 resolved 29.7%, scope-weighted 53.9%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (26) OpenCode 1.3.17 + Gemini 3.1 Pro: P@1 resolved 18.2%, scope-weighted 41.4%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (27) OpenCode 1.3.17 + GPT-5.3 Codex: P@1 resolved 27.8%, scope-weighted 53.8%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (28) OpenCode 1.3.17 + GPT-5.4: P@1 resolved 23.8%, scope-weighted 51.3%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (29) OpenCode 1.3.17 + GPT-5.5: P@1 resolved 25.5%, scope-weighted 53.6%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (30) OpenCode 1.3.17 + Qwen3.5-Plus: P@1 resolved 13.2%, scope-weighted 33.2%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (31) OpenCode 1.3.17 + DeepSeek-V3.2: P@1 resolved 13.5%, scope-weighted 31.9%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (32) OpenCode 1.3.17 + DeepSeek-V4-Flash: P@1 resolved 16.5%, scope-weighted 41.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (33) OpenCode 1.3.17 + GLM-5: P@1 resolved 16.5%, scope-weighted 36.6%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (34) OpenCode 1.3.17 + GLM-5.2: P@1 resolved 26.5%, scope-weighted 53.7%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (35) OpenCode 1.3.17 + Kimi K2.6: P@1 resolved 22.5%, scope-weighted 47.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. (36) OpenCode 1.3.17 + MiniMax-M2.7: P@1 resolved 14.8%, scope-weighted 36.0%. Quality verdict: no criterion stated by the authors; cost verdict: not measured. Across the 12 models under Claude Code, mean P@1 resolved falls from 55.2% (Easy) to 20.4% (Medium) and 7.4% (Hard); mean scope-weighted from 69.3% to 50.0% and 28.1%",
+   "p": "6-7, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Project or tasks: the frozen 600-task SWE-Nexus benchmark (105 repositories, six languages). Configurations: 12 models x 3 scaffolds = 36. Baseline: none (configurations compared with each other). Held constant: tasks, specifications, hidden tests and fixed evaluation protocol, execution limits (200 turns, 6,600 s per attempt, 32,000 output tokens per request), clean evaluation environment, scoring weights fixed before solving. Acceptance tests: hidden selected test files from the original repository. Repetitions: one attempt per task (P@1) for all; four attempts (P@4) for Claude Code by task scope. Human intervention: none; infrastructure retries recorded apart from solver attempts; on timeout the current patch is evaluated",
+   "p": "5-6, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Best P@1 resolved: Claude Code + Claude Opus 4.8 (37.8%); best scope-weighted: Claude Code + GPT-5.5 (59.7%), so the leading model differs between complete and partial recovery. Leading model varies by scaffold: Opus 4.8 under Claude Code and OpenCode (29.7%), GPT-5.5 and GPT-5.4 tie under Cline (31.2%). Averaged over models, Claude Code leads four languages on both metrics. Mean P@1 resolved by language ranges from 12.7% (JavaScript) to 37.1% (Java). Resolved attempts have lower median tool calls in 122 of 126 configurations (median difference −35.5 calls) and fewer modified files in 123 (−4 files). No significance tests",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes for separating difficulty tiers: 'The consistent decline across models and attempt budgets supports the distinction between the three difficulty tiers'; models and scaffolds are separated with different leaders for resolved and weighted scores. Repeatability: only P@4 for Claude Code, no variance analysis. Limitations stated by the authors: scopes rely on existing tests, so untested behaviours are underrepresented; six languages only; task outcomes 'can therefore be statistically dependent' because repositories and parent tests recur across composite tasks; task difficulty and stopping after completion may partly explain the activity association",
+   "p": "7-8, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: reliance on existing repository tests ('Behaviors and edge cases that these tests do not exercise may be underrepresented'); six languages, others need adapted tracing and parsing; results 'verify selected test outcomes and do not establish security or deployment readiness'; reuse of repositories and parent tests makes outcomes statistically dependent. Gaps: historical PRs 'do not identify which production functions selected tests exercise' nor support composing behaviours beyond one change; fixed collections lose information as agents solve them and raise contamination concerns; future splits should control shared repositories and parent tests",
+   "p": "1, 8-9, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: (1) the trajectory corpus covers 'eight models' (7,945 nonempty trajectories) while 12 models are evaluated, without explaining which models were left out (p 7, 14). (2) Appendix E.2 reports median differences of '+4.39 and +2.11 percentage points' for edit verification and first-edit position without defining them (p 14). (3) Cline version not stated while Claude Code and OpenCode versions are. Values used: Table 9 for overall P@1, Table 1 for P@4 and tiers, Table 2 and Table 10 for languages; Figure 5 means (21.8% resolved, 44.2% weighted) taken from the figure. Data: a 'frozen 600-task release' and 'released instance' are mentioned but no repository or URL is given in the text. No pre-registration. Programming languages: Go, Python, JavaScript, TypeScript, Java, Kotlin",
+   "p": "3, 7, 12-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): central question stated ('Can we automatically construct diverse and challenging repository-level tasks beyond individual PR boundaries...') with three contributions",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): construction steps, acceptance conditions, composition, scoring and execution limits described in detail, but the models behind the four construction agents are not stated, their prompts are given only in abridged form (Fig. 8), and no code or data link is provided",
+   "p": "4-5, 10-14",
+   "verdict": "corrected",
+   "why": "The previous value said the construction agents' models are given in abridged form; the text never names the models used by the Selector, Trace, Validation and Query Agents (only the specification prompt is shown, abridged, in Fig. 8, p 12). Score unchanged.",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): 12 model variants with references and Claude Code 2.1.158 and OpenCode 1.3.17 versions; Cline version not given",
+   "p": "13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): benchmark composition, statistics and example tasks described in detail; availability claimed ('release') but no link given",
+   "p": "3, 12-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden tests from the original repositories run by an independent evaluator with a protocol fixed before solving",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): resolved rate and scope-weighted score defined formally; no cost metric (tokens, time or money) reported",
+   "p": "5-6, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 36 model-scaffold configurations on the same 600 tasks with common execution limits",
+   "p": "5, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): P@4 for Claude Code and per-configuration medians, but one attempt for most results, no repeated runs analysed for variance and no statistical tests",
+   "p": "5-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions match the tables, and the authors qualify the activity association ('Task difficulty and stopping after completion may partly explain this association')",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short Limitations section (test reliance, language coverage) plus a note on statistical dependence; no threats-to-validity discussion of the evaluation itself",
+   "p": "8, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors from universities, Shanghai AI Laboratory and independent researchers; none of the evaluated scaffolds or models is theirs",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (proposes a benchmark and evaluation method, not a development approach)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
