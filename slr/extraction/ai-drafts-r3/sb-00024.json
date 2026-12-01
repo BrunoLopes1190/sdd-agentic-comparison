@@ -1,0 +1,315 @@
+{
+ "key": "sb-00024",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Aoki, A., Silva, N., Lima, M., Conte, T. (2026). Beyond Code Generation: Understanding AI-First Software Development in Practice. In: Proceedings of the Brazilian Symposium on Software Engineering (SBES 2026), São Paulo, SP, Brazil, 8-11 Sep 2026. https://doi.org/10.5753/sbes.2026.27553",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — SBES 2026 (Brazilian Symposium on Software Engineering), São Paulo, 8-11 Sep 2026; DOI 10.5753/sbes.2026.27553 (track and page count not stated in the text)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Federal University of Amazonas, Manaus, Brazil (Aoki, Silva, Conte); Amazonas State University, Manaus, Brazil (Lima)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — group (a): qualitative survey (seven semi-structured interviews with practitioners from six companies) of AI-first development practices, the level of specification rigor used with AI agents (ad hoc, spec-first, spec-anchored, spec-as-source), process transformations, and perceived benefits and challenges; no agent run by the authors",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Practices reported by participants, classified by the authors as ad hoc, spec-first and spec-anchored (no spec-as-source found); frameworks named by participants: BMAD (Build More Architect Dreams), Spec Kit, OpenSpec; plan-then-execute use of 'planning models' and 'agent models'; no versions",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "As reported (not prescribed by the authors): Product Requirements Documents (PRDs), technical specifications ('PRD, Tech spec, stack breakdown'), implementation plans and tasks, spikes (technical investigation), structured prompts and templates, step-by-step high-level algorithm in Markdown, architecture documents, acceptance criteria. Ad hoc: specification implicit in the context given to the agent",
+   "p": "3-4, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "As reported: ad hoc (locate code, give it as context, direct prompt); spec-first: build a PRD or plan with the AI, validate it, then ask the AI to implement; spec-anchored (P1): AI challenges the architecture, plan presented to the team, refined plan used to implement, then the component and architecture document reused as reference for further refactorings; BMAD: clarify the initial idea -> PRD -> development; iterative flow 'it plans, I correct the plan, and then it executes'",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "As reported: developer corrects or validates the AI-generated PRD or plan before implementation; plan presented to and aligned with the team; agent asks for confirmation before changing a file; AI review of pull requests, with participants stressing the value of an external human review; review of all generated output afterwards seen as a bottleneck",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run (interview-based: practices as reported by practitioners)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Mixed, by task: spec-first (complex activities such as new features or workflows needing prior alignment), spec-anchored (technical refinement, team alignment, architectural refactoring), ad hoc for isolated tasks; no evidence of spec-as-source. The authors use 'levels of specification rigor' from Piskala [15]: Spec-First, Spec-Anchored, Spec-as-Source (same terms as Böckeler)",
+   "p": "2-4, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Both, as reported: isolated changes on existing code (interface adjustments, component changes, bug fixing, unit tests), new features, architectural refactoring, proofs of concept",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "Not stated (projects not characterised); 7 interviews of about 20 minutes",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Companies in financial technology (C1, C6), legal technology (C2), research and development (C3), software engineering services (C4), technology products (C5); projects' domains Not stated",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Seven practitioners from six companies: one engineering manager (9 years), four software developers (4-6 years), two technical leaders (6 and 12 years); companies with about 1,000 to 20,000+ employees and 8+ to 50+ years in market; convenience sample of people who use AI regularly in companies that allow or encourage it",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None (perceived productivity gains and time savings reported qualitatively)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None (perceived issues such as redundant code and quality compromised by rush reported qualitatively)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured (perceived cognitive load, review effort, prompt formulation difficulty reported qualitatively)",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Qualitative categories from coding: levels of specification rigor per activity, transformations in development (AI as central actor, redistribution of responsibilities, changing artefacts, iterative planning and execution, review practices), technical, cognitive and organisational benefits and challenges",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Manual: semi-structured online interviews by the first author (script piloted with P6, checklist of topics), recorded and transcribed; open and axial coding by the first author, reviewed in peer-debriefing sessions with co-authors; specification rigor interpreted with concepts from the specification literature after initial coding",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (interview study; no configuration run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Findings: specification rigor varies with activity type, task complexity and AI integration (ad hoc for isolated tasks, spec-first for complex features, spec-anchored for refinement, alignment and refactoring); no spec-as-source practices because specifications still need continuous human interpretation and validation; developers shift to guiding, reviewing and validating AI output",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: interview questions might not cover the aspects or be understood (mitigated by senior review and a pilot); interpretive bias of qualitative analysis (mitigated by peer debriefing); small sample of seven (six organisations, different roles; no statistical generalisation expected). Gaps / future work: how practices evolve over time and whether teams move to higher rigor; which artefacts and context best support reliable AI output; effectiveness and trade-offs of specification-driven frameworks; barriers to more autonomous practices, particularly spec-as-source",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Interview scripts, consent form and codebook at https://zenodo.org/records/21526157 (quotes, codes and categories said to be in the supplementary material). No pre-registration. Pilot interview (P6) included in the analysis. Abstract says 'seven industry practitioners from different companies', but two participants work in the same company (six companies). Table 2 columns are misaligned in the extracted text (employee counts listed after the rows, matched by order). The rigor levels are cited from Piskala [15], not Böckeler. ChatGPT (GPT-5.5 Thinking) used to generate Figure 1. Programming language: Not stated",
+   "p": "2-3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): goal and three RQs stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): data collection, participant selection, execution and coding procedure described; interview script and codebook available",
+   "p": "2-3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): agents, models and tools not identified with versions (only named generically by participants)",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): participants and companies described and instruments available, but no tasks or projects described",
+   "p": "3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0): no effectiveness measured; findings rest on practitioners' perceptions and the authors' coding",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): no metrics defined; qualitative categories only",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative under the same conditions",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): no repetition or statistical analysis (qualitative survey)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the interview data and are framed as early findings, including the absence of spec-as-source evidence",
+   "p": "4, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section (question formulation, interpretive bias, sample size) with mitigations",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published at SBES 2026 (peer-reviewed conference)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors (Federal University of Amazonas, Amazonas State University), with no tie to the tools or frameworks participants report (BMAD, Spec Kit, OpenSpec, Claude, Copilot); the study proposes no approach of its own",
+   "p": "1, 3, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: empirical interview study, proposes no approach",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

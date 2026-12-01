@@ -1,0 +1,316 @@
+{
+ "key": "sb-03025",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Liu, J., Huang, C., Guan, Z., Lei, W., Deng, Y. (2026). E2EDev: Benchmarking Large Language Models in End-to-End Software Development Task. In: Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 35032-35068, July 2-7, 2026. https://doi.org/10.18653/v1/2026.acl-long.1618",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ACL 2026, 64th Annual Meeting of the Association for Computational Linguistics, Volume 1: Long Papers, pp. 35032-35068",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "College of Computer Science, Sichuan University, and Engineering Research Center of Machine Learning and Industry Intelligence, Ministry of Education, China (Liu, Guan, Lei); Institute of Data Science, National University of Singapore (Huang); CHAT NLP Group, Singapore Management University (Deng)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): introduces E2EDev, a benchmark for end-to-end software development (46 web projects, 244 fine-grained user requirements, 703 BDD test scenarios in Gherkin with Python step implementations, automated Behave pipeline) built with a human-in-the-loop multi-agent annotation framework (HITL-MAA), and compares six E2ESD frameworks across six LLM backbones, plus OpenHands and SWE-Agent as reference systems",
+   "p": "1-5, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Vanilla LLM (direct prompting); single-agent GPT-Engineer; multi-agent Self-Collaboration, MapCoder, ChatDev, MetaGPT; reference coding agents OpenHands and SWE-Agent (restricted to one execution without human interaction / prompt template changed to generate a project from scratch). Official GitHub implementations; Self-Collaboration and MapCoder prompts adapted from Python to HTML/CSS/JavaScript; no framework versions given. Backbones: Claude-Haiku 4.5, GPT-4o, GPT-4o-mini, Qwen2.5-7B-Instruct, Qwen2.5-72B-Instruct, Qwen2.5-Max",
+   "p": "5, 18-20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Input: a fine-grained list of user requirements per project (2-11 per project, referring to test IDs of UI components). Evaluation artefacts (held by the benchmark): BDD test scenarios in Gherkin (Given-When-Then) with Python step implementations run by Behave. Framework-internal artefacts vary (e.g. requirement analysis, component analysis, plans, SOP documents in MetaGPT, chat chains in ChatDev); output: a runnable HTML/CSS/JavaScript project",
+   "p": "1, 3-5, 8, 18-19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Per framework: Vanilla LLM single prompt; GPT-Engineer single reasoning pass with modular workflow; Self-Collaboration analyst -> coder -> tester; MapCoder recall examples -> planning -> code generation -> debugging; ChatDev chat chain over design, coding, testing phases (e.g. DemandAnalysis, language choice, CodeReview); MetaGPT SOP assembly line (product manager, architect, engineer). Evaluation: generated project -> Behave runs Gherkin scenarios through browser automation -> pass/fail per test and requirement",
+   "p": "5, 8-9, 18-19, 24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None during framework runs (OpenHands restricted to a single execution without human interaction). In benchmark construction: humans review generated requirements, five software testing experts review and refine test scenarios, final expert review of requirement-test consistency, human refinement of scripts unresolved by self-correction",
+   "p": "4-5, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Frameworks and agents run end to end on the 46 projects (three runs per task for effectiveness)",
+   "p": "5, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of requirement-to-code frameworks; no SDD approach). The authors ground the benchmark in Behavior-Driven Development and call the input 'fine-grained user requirements' / 'requirement specifications'",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project: generate a complete runnable web application from scratch from user requirements ('requirement-to-executable', ab initio)",
+   "p": "1-2, 24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "46 projects (from 158 shortlisted GitHub repositories with >500 stars), 244 requirements, 703 BDD tests; per project 2-11 requirements (mean 5.3), 2-34 tests (mean 15.3); prompt length 206-1,907 (mean 712.7); generated project size Not stated",
+   "p": "3, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Web applications (HTML/CSS/JavaScript) in seven types, e.g. mathematics and conversion tools, account and form management (CRUD), mini games; about one third need complex mathematical functions, one quarter local storage, one quarter external APIs",
+   "p": "3, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants). Annotators: five with at least a CS bachelor's and software development training for project selection; five software testing experts for scenarios; internal CS Master's and PhD students, voluntary and unpaid",
+   "p": "4, 9, 12, 21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost (USD) per project from token usage and API pricing (Table 6); carbon footprint (g CO2) per project estimated from FLOPs (A100 assumptions); duration (s) wall-clock per project; prompt and completion tokens and dialogue turns for MapCoder, ChatDev, MetaGPT (Table 4)",
+   "p": "5, 7, 20-21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Req. Acc (fraction of requirements whose tests all pass), Test Acc (fraction of tests passed), Balanced Score = 0.6 Req. Acc + 0.4 Test Acc; Soft Req. Acc (partial fulfilment); Pass@1 on HumanEval and HumanEval-ET as a function-level comparison",
+   "p": "5, 20, 24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Code inconsistency as a human-coded failure category (missing, conflicting or empty functions); no maintainability metrics",
+   "p": "7-8, 23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Failure modes from human evaluation (code inconsistency, requirement missing, requirement misaligned, detail mismatch); MetaGPT error breakdown; ChatDev communications per phase",
+   "p": "7-9, 23-24",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: Behave executes Gherkin scenarios via Python step implementations with browser automation; cost from tokens x price; CO2 by formula; time by wall clock; effectiveness mean and SD over three runs per task, efficiency from one run. Manual: human evaluation of 360 projects (10 tasks x 6 backbones x 6 frameworks) at requirement level, Cohen's kappa 0.86 between annotators and 0.74 human vs automatic",
+   "p": "5, 7, 20-22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion per configuration stated by the authors (they say performance is 'below acceptable standards' without a threshold); quality and cost verdicts for every entry: no criterion stated by the authors. Values Req. Acc / Test Acc / Bal. Score (%, mean of 3 runs), cost USD per project, CO2 g per project, time s (one run; agent name = framework). Claude-Haiku 4.5: (1) Vanilla 48.69 / 63.08 / 54.45, $0.015, 0.028 g, 53 s; (2) GPT-Engineer 53.75 / 69.41 / 60.01, $0.016, 0.038 g, 59 s; (3) Self-Collab. 49.01 / 61.50 / 54.01, $0.014, 0.033 g, 75 s; (4) MapCoder 49.61 / 65.65 / 56.03, $0.099, 0.081 g, 129 s; (5) ChatDev 44.73 / 58.09 / 50.07, $0.174, 0.188 g, 335 s; (6) MetaGPT 5.39 / 10.66 / 7.50, $0.090, 0.091 g, 366 s; (7) OpenHands 43.45 / 57.77 / 49.18 (no SD), $0.021, 0.054 g; (8) SWE-Agent 44.73 / 56.87 / 49.59, $0.089, 0.089 g (one Claude-Haiku 4.5 agent time of 148 s is printed without saying which agent; by position most likely OpenHands). GPT-4o: (9) Vanilla 45.95 / 60.88 / 51.92, $0.0160, 0.083 g, 28 s; (10) GPT-Engineer 50.83 / 66.59 / 57.13, $0.0198, 0.132 g, 21 s; (11) Self-Collab. 46.83 / 61.15 / 52.56, $0.0155, 0.109 g, 37 s; (12) MapCoder 47.70 / 63.97 / 54.21, $0.1091, 0.750 g, 93 s; (13) ChatDev 42.71 / 58.93 / 49.20, $0.1947, 1.910 g, 114 s; (14) MetaGPT 0.00 / 0.17 / 0.07, $0.0951, 0.794 g, 66 s; (15) OpenHands 39.25 / 55.34 / 45.85 (no SD), $0.062, 0.161 g; (16) SWE-Agent 40.83 / 58.05 / 47.72, $0.089, 0.089 g (one GPT-4o agent time of 122 s is printed without saying which agent). GPT-4o-mini: (17) Vanilla 44.82 / 60.65 / 51.15, $0.0010, 0.003 g, 16 s; (18) GPT-Engineer 42.13 / 57.51 / 48.28, $0.0012, 0.005 g, 18 s; (19) Self-Collab. 37.90 / 52.99 / 43.94, $0.0009, 0.004 g, 25 s; (20) MapCoder 41.30 / 57.87 / 47.93, $0.0072, 0.033 g, 88 s; (21) ChatDev 33.16 / 48.40 / 39.26, $0.0118, 0.071 g, 157 s; (22) MetaGPT 0.00 / 0.23 / 0.09, $0.0067, 0.040 g, 63 s. Qwen-Max: (23) Vanilla 43.33 / 58.57 / 49.43, $0.0025, 0.043 g, 53 s; (24) GPT-Engineer 49.61 / 63.70 / 55.25, $0.0030, 0.067 g, 66 s; (25) Self-Collab. 42.30 / 60.44 / 49.56, $0.0022, 0.053 g, 75 s; (26) MapCoder 48.83 / 64.00 / 54.90, $0.0186, 0.424 g, 366 s; (27) ChatDev 43.93 / 59.44 / 50.13, $0.0249, 0.790 g, 300 s; (28) MetaGPT 1.65 / 2.80 / 2.11, $0.0207, 0.544 g, 312 s. Qwen-70B (Qwen2.5-72B-Instruct): (29) Vanilla 35.75 / 53.14 / 42.71, $0.0029, 0.050 g, 39 s; (30) GPT-Engineer 42.08 / 58.78 / 48.76, $0.0037, 0.080 g, 45 s; (31) Self-Collab. 42.61 / 55.63 / 47.82, $0.0030, 0.066 g, 69 s; (32) MapCoder 40.59 / 57.49 / 47.35, $0.0293, 0.624 g, 294 s; (33) ChatDev 43.15 / 57.62 / 48.94, $0.0387, 1.006 g, 341 s; (34) MetaGPT 0.00 / 1.73 / 0.69, $0.0290, 0.786 g, 151 s. Qwen-7B: (35) Vanilla 22.37 / 34.75 / 27.32, $0.0003, 0.005 g, 32 s; (36) GPT-Engineer 24.03 / 39.94 / 30.39, $0.0003, 0.007 g, 31 s; (37) Self-Collab. 20.65 / 33.37 / 25.74, $0.0003, 0.006 g, 52 s; (38) MapCoder 11.90 / 26.96 / 17.92, $0.0024, 0.049 g, 236 s; (39) ChatDev 10.96 / 21.35 / 15.12, $0.0075, 0.187 g, 344 s; (40) MetaGPT 0.00 / 1.98 / 0.79, $0.0207, 0.095 g, 301 s",
+   "p": "6, 23",
+   "verdict": "uncertain",
+   "why": "Table 8 prints 7 time values for the 8 Claude-Haiku 4.5 cells (and 7 for the 8 GPT-4o cells): the 148 s after the six frameworks may belong to OpenHands or SWE-Agent, so the earlier draft's assignment of 148 s to OpenHands is not settled by the text (it treated the parallel 122 s for GPT-4o as unassignable). All other values checked against Tables 3 and 8.",
+   "doubt": "Na Tabela 8 faltam dois tempos: 148 s (Claude-Haiku) e 122 s (GPT-4o) não dizem se são do OpenHands ou do SWE-Agent. Confirma no PDF (layout da tabela) e atribui ou deixa por atribuir."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 46 projects and requirement prompts for all frameworks; six frameworks crossed with six backbones (36 configurations) to separate framework design from model capacity; Vanilla LLM as baseline; OpenHands and SWE-Agent only on Claude-Haiku 4.5 and GPT-4o (higher cost, different design goals). Acceptance: expert-reviewed BDD tests executed by Behave (validated at 100% pass on source projects). Repetitions: three runs per task for effectiveness (mean, SD), one run for efficiency. No human intervention during runs. Human failure-mode evaluation on a random sample of 10 tasks",
+   "p": "5, 7, 20-22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Most configurations reach about 30-54% Req. Acc (the authors say '30%-50%'); none exceeds 60% (best 53.75%, GPT-Engineer with Claude-Haiku 4.5); with Qwen-7B all frameworks stay at 10.96-24.03% and MetaGPT fails almost completely on every backbone (0-5.39%) from communication breakdowns. GPT-Engineer is the best or second best on five of six backbones (e.g. 53.75% Req. Acc with Claude-Haiku 4.5 vs 48.69% Vanilla). Multi-agent frameworks do not consistently beat Vanilla and cost more (MapCoder, MetaGPT >10 turns; ChatDev 15.72 turns with GPT-4o; ChatDev with GPT-4o $0.1947 vs $0.0160 Vanilla). A stronger backbone does not always help inside a framework (GPT-4o-mini and Qwen-7B degrade in multi-agent settings; Qwen-70B most stable). OpenHands and SWE-Agent underperform Vanilla. Soft Req. Acc exceeds Req. Acc by over 25%, pointing to missed details and edge cases. No significance tests",
+   "p": "5-9, 22-23",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished frameworks and backbones with small SDs over three runs; human evaluation agrees with automatic evaluation (kappa 0.74). Limitations stated: 46 projects only (generalisability), web applications only, CI/CD and backend inspection excluded, tests not reusable across differently structured outputs; OpenHands and SWE-Agent comparison not conceptually equivalent",
+   "p": "6, 9, 22, 30",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: dataset scale (46 projects) and construction cost; scope limited to web applications as a 'lower bound', CI/CD and deep backend inspection excluded for reproducibility; black-box browser testing; generated code structures vary so predefined tests are hard to reuse. Gaps / future work: more effective, reliable and cost-efficient E2ESD frameworks, reducing reliance on strong backbones, better communication of intermediate information between agents, robust stopping mechanisms; plan to expand E2EDev and keep a public leaderboard",
+   "p": "8-9, 24, 30",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Code at https://github.com/SCUNLP/E2EDev and data at https://huggingface.co/datasets/GuanZhiZhao/E2EDev (CC-BY 4.0 data, MIT code). No pre-registration. Inconsistencies: Sec. 4.3 says four domain experts, App. B.3 five annotators; B.3 says '30 different models (6 backbones x 6 frameworks)' (=36) for 360 instances, and 5 shared + 295 = 300 instances; Table 6 lists prices 'USD/token' with per-1K-token magnitudes and has no Claude-Haiku 4.5 price; in Table 8 SWE-Agent has identical cost and CO2 (0.089) on both backbones and two time cells are missing (one per backbone: 148 s for Claude-Haiku 4.5 and 122 s for GPT-4o are printed after the six frameworks, so neither can be assigned to OpenHands or SWE-Agent with certainty); OpenHands values have no SD; Req. Acc in Table 10 (e.g. GPT-Engineer with Claude-Haiku 4.5 0.5402) differs from Table 3 (53.75); MetaGPT cost with Qwen-7B ($0.0207) equals Qwen-Max and is far above the other Qwen-7B costs; Vanilla and GPT-Engineer with Qwen-70B and Qwen-7B show SD 0.00 over three runs. Table 3 values read from a flattened layout, row-model mapping inferred from the stated order. LLMs used to accelerate annotation (GPT-4o for test IDs) and to polish writing. Programming language: HTML/CSS/JavaScript (generated); tests in Python (Behave)",
+   "p": "7, 9, 12, 20-25",
+   "verdict": "corrected",
+   "why": "The 148 s time for Claude-Haiku 4.5 is as unassignable as the 122 s for GPT-4o (Table 8 has 7 time values for 8 cells on each backbone); the note mentioned only the 122 s."
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (reliable benchmark for E2ESD with fine-grained requirements and executable BDD tests) and findings stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): construction, framework adaptations, metrics with formulas, prompts (App. G) and run protocol described; code and data released",
+   "p": "3-5, 18-21, 31",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): backbones identified (e.g. Qwen2.5-72B-Instruct, Claude-Haiku 4.5, GPT-4o) but no snapshots, and framework versions or commits not given",
+   "p": "19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 46 projects, requirements and tests described with statistics and examples; benchmark released on GitHub and Hugging Face",
+   "p": "3, 9, 12-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): expert-reviewed BDD tests executed automatically; human evaluation agrees with automatic results (kappa 0.74)",
+   "p": "4-5, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): effectiveness (Req. Acc, Test Acc, Balanced) and cost (USD, CO2, time, tokens, turns) defined",
+   "p": "5, 20-21",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): Vanilla LLM baseline on the same backbones, tasks and prompts",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three runs per task with mean and SD for effectiveness; efficiency from a single run; no statistical tests of differences",
+   "p": "5, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the results, including negative ones (frameworks not better than Vanilla, MetaGPT failure, agents below Vanilla)",
+   "p": "6-9, 22",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Limitations section and Appendix F (scale, scope, evaluation protocol)",
+   "p": "9, 30",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ACL 2026 long paper (peer-reviewed)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; evaluated frameworks and models are third-party (the benchmark and HITL-MAA are theirs but are not evaluated approaches)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes a benchmark (evaluation method), not an approach",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}
