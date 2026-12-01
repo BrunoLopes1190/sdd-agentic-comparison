@@ -1,0 +1,317 @@
+{
+ "key": "sb-00819",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Wang, J., Zhao, Y., Li, T., Chen, H., Chen, J., Peng, K., & He, S. (2026). Agent Skill Evolution: How Revisions Affect Coding Agents. arXiv:2610.04832v1 [cs.SE], 4 Oct 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.04832v1 [cs.SE]; formatted for an ACM journal ('Vol. 1, No. 1, Article', October 2026) but no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "The University of Arizona, USA; California State University, Long Beach, USA; Nanyang Technological University, Singapore; Institute of Information Engineering, Chinese Academy of Science, China; Wuhan University, China; East Carolina University, USA. Academic only",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Compares — repository mining of the revision histories of 3,159 Agent Skills (SKILL.md) in 856 repositories and their co-evolution with harness configuration (RQ1), plus controlled old-vs-new (and none) comparisons of Skill versions on rule changes: single answers on 21 models, read-only tool agent, long-context answers and an executable sandbox benchmark of 80 tasks with four agents under mini-SWE-agent, with blind human judgement (RQ2 effectiveness, RQ3 cost)",
+   "p": "1-3, 6-7",
+   "verdict": "uncertain",
+   "why": "'Evaluates — repository mining' fits RQ1 (rule of 2026-11-23), but RQ2-RQ3, the core of the paper, are a controlled comparison of three conditions (none, old, new Skill body) on the same probes and models. 'secondary: Compares' is proposed; Evaluates alone is also defensible.",
+   "doubt": "O RQ1 é mineração de repositórios (Evaluates), mas o RQ2–RQ3 compara três condições (none, old, new) nas mesmas sondas e modelos. Decide se acrescentas 'secondary: Compares' ou manténs só Evaluates."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Agent Skills (SKILL.md, Anthropic's packaged form released as an open standard), compared in three conditions: none (name and description only), old (first observed version body) and new (last observed version body); body preloaded in the prompt or loaded on demand. Harness configuration files (CLAUDE.md, AGENTS.md, .claude/ agents, commands, settings, hooks, MCP config, plugin manifests) in RQ1. No Skill or standard version given",
+   "p": "1, 4, 7-8, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "A Skill is a folder whose SKILL.md starts with a name and description in YAML frontmatter, a short header block, followed by Markdown instructions and optionally scripts and reference files; loaded by progressive disclosure (name and description in the system prompt, body when activated, bundled files when needed). Studied unit: directives, added or deleted lines that state an imperative naming a backticked command, flag, path or identifier",
+   "p": "1, 5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (no development flow prescribed); loading stages of a Skill: listing (name and description) -> activation (body enters context) -> bundled files read or run when needed",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None prescribed. Implications for maintainers: check before deleting a rule; a pre-merge check could run a revision's probes and flag rules that add tokens with no detected gain (future work)",
+   "p": "18-19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (Skill file body, old vs new version) given to models and to agents; repository mining of Skill and harness files for RQ1",
+   "p": "4, 7, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context mechanism, not SDD; the authors describe Skills as files 'that tell an LLM coding agent how a project works' and are 'revised like code')",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases: probes built from real Skill revisions in GitHub repositories; sandbox tasks run in the repository at the new version's commit",
+   "p": "4-5, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "SkillMD-138K snapshot (138,133 SKILL.md files, 20,556 repos); 1,500 sampled repos, 7,959 files; 3,159 Skills with >=2 versions (856 repos); 2,608 first/last pairs; 6,957 revision commits; high-star set 4,726 pairs (146 repos). Probes: 396 added-directive (200 repos; main set 300 for all 16 open models), 245 deleted-directive, 1,349 dilution; 160-probe subset for closed models; 40 read-only agent probes; 80 sandbox tasks (57 repos), 36 with a final correctness check",
+   "p": "4-5, 7-8, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General software projects using Agent Skills on GitHub (corpus skewed to moderately popular repositories, none above 375 stars in the main set)",
+   "p": "4, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no development participants); annotators: three software engineers (two master's-level, one doctoral-level) and two further researchers, none authors of the paper or the Skills",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Input and output tokens per response under each model's tokenizer; tokens per agent episode (summed over turns); added tokens per additional compliant response (dT/dC); marginal cost of a revision (new - old) and carrying cost of a Skill body (old - none); latency (wall-clock, batch size one, locally); list-price costs (supplement)",
+   "p": "7, 15-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Level 1 directive compliance in one answer (string check for required/forbidden strings); Level 2 required action of an executing agent (command executed with target present, file read or created, identifier written), plus execution (command exits 0, written files parse); Level 3 final correctness of the artifact (automated per-task check on 36 tasks; blind human judgement on all 80 tasks)",
+   "p": "5, 7, 13-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "RQ1: revision content types (rule or procedure, examples/code, prose only, ...), executable surface (paths, scripts, commands, 'before X, read/run Y' steps, frontmatter control fields, words), co-change of harness configuration files vs matched commits, commit intent, AI-agent/bot authorship share; overhead candidates (rule-model pairs with more tokens and no detected compliance gain); share of later commits that need an added rule; agent behaviour (directory listings, commands run, Skill read rate)",
+   "p": "8-10, 14-16, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: git log --follow history reconstruction; rule-based line classifier (kappa 0.70 vs annotator) and regex extractor of backticked references; LLM-generated probes (Qwen 3.5-27B) with string checks; sandbox action and execution checks; token counts from tokenizers/API usage. Manual: 120 commits labelled for intent (LLM majority kappa 0.61, annotator labels reported); grader validated on 240 responses by two blind annotators (kappa 0.86 / 0.72; precision 0.97-0.98, recall 0.73-0.82); blind human judgement of sandbox artifacts (kappa 0.96 and 0.90) with a blind adjudicator; 64 deletion reasons and 100 commit-rule pairs hand-labelled. Statistics: repository-clustered bootstrap (4,000 resamples), Holm correction",
+   "p": "4, 6-8, 14, 18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion stated by the authors for any configuration (an equivalence margin of 0.08 was fixed in advance only for the prose/example-only dilution test). Single answer, 300 probes, 5 samples: each of 16 open-weight models (Qwen 2.5-7B/3-8B/3.5-9B/2.5-32B/3-32B/3.5-27B, Phi 3-mini/3.5-mini/4-mini, Mistral 7B-v0.2/v0.3, Llama 3-8B/3.1-8B, OLMo 2-7B/3-7B, Gemma 2-9B) old 0.21-0.28 -> new 0.55-0.73 compliance, delta +0.34 to +0.45 (Table 3); input tokens +18-19%, output -2 to -19 tokens — no criterion stated by the authors. Five closed models (Claude Sonnet 3.5, 3.7, 4.5, Claude Haiku 4.5, GPT-5.5), 144-147 probes, 3 samples: delta +0.42 to +0.45; tokens +24-27% (Claude) — no criterion stated. Read-only tool agent (8 turns), Qwen 2.5-7B, Qwen 3.5-9B, Phi-4-mini, 40 probes: +0.18 to +0.33 — no criterion stated. Long context (~15k/~40k tokens), Llama 3.1-8B, OLMo 3-7B, Phi-4-mini, Qwen 3.5-9B, 149 probes: +0.07 to +0.28 — no criterion stated. Sandbox, mini-SWE-agent scaffold, 80 tasks, 3 runs (1 for Sonnet), Skill in prompt (Table 4), action none/old/new: Qwen 3.5-9B 0.32/0.42/0.58; Qwen 3.5-27B 0.40/0.42/0.62; Devstral-Small-2507 0.34/0.44/0.80; Claude Sonnet 4.5 0.49/0.62/0.81; execution (command exits 0, written files parse; 28 non-read-only tasks) old->new 0.20->0.33, 0.19->0.38, 0.49->0.74, 0.64->0.79; automated final correctness old->new 0.19->0.28, 0.16->0.31, 0.39->0.63, 0.67->0.69; human-judged final (80 tasks) Qwen 9B 0.36->0.50, 27B 0.39->0.49, Sonnet 4.5 0.60->0.65; episode tokens new vs old -2.3% to +3.0% (n.s.), old vs none +37 to +57% — no criterion stated by the authors. Sandbox, Skill loaded on demand: action gain averaged +0.12 (about 51% of preloaded); Sonnet 4.5 +0.19, Qwen 3.5-27B +0.08, Qwen 3.5-9B +0.07, Devstral +0.13; Sonnet 4.5 automated final correctness on demand old 0.50 -> new 0.69 (+0.19, 36 tasks) — no criterion stated. Ablations (control conditions, 4 models, 292 probes): rule added to old +0.25 to +0.31; rule removed from new -0.20 to -0.22; token mention only +0.08 to +0.18; unrelated text 0",
+   "p": "6-7, 10-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Within-probe old vs new (and none) comparison on the same request and model; conditions differ only in the Skill body (name and description given in every condition; Skill file removed from the checkout in agent settings). Models run without thinking, temperature 0.7, 5 samples per condition (3 for closed models), usable input capped at 8,192 tokens (4,096 OLMo-2); sandbox: unmodified mini-SWE-agent scaffold, 12 steps, network-less, repository at new version's commit, 3 episodes per cell (6 for Qwen on demand, 1 for Sonnet 4.5). Acceptance: string checks (Level 1), action/execution checks (Level 2), automated final check and blind human judgement (Level 3). Controls: rule-only, rule-removed, unrelated text of same length, token mention; stale-reference and token-seen subsets; high-star replication; probes rewritten by Phi-4. Paired differences with repository-clustered bootstrap CIs, Holm correction. No human intervention in runs",
+   "p": "5-8, 10-14, 17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "New beats old on every model: single-answer compliance +0.41 [+0.35, +0.46] across 16 open models (all p<0.001), +0.43 across 5 closed models; gain mainly from rules naming a token new to the Skill (+0.51 to +0.66 vs +0.08 when already present); stating a rule adds +0.15 beyond naming its token; deleting a rule lowers compliance by 0.27-0.33; no significant generation difference (bound 0.077). Sandbox: required action +0.23 [+0.15, +0.31] on average (+0.16 to +0.36), human-judged final correctness +0.10 [+0.04, +0.17] pooled over three judged agents (Qwen pooled +0.13 significant; Sonnet 4.5 +0.06 n.s.); on-demand loading keeps ~51% of the action gain (open models ~38%). Cost: revision adds 18-19% input tokens in a single answer (17% total on open models, 24-27% on Claude), no detectable change per agent episode (within -14% to +12%); a Skill body adds 37-57% (avg 50%) tokens per episode; 20% of rule-model pairs are overhead candidates",
+   "p": "1, 10-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes for distinguishing old vs new: significant gains in most settings with clustered CIs; replicated on a high-star set, with probes from another generator and an in-house harness. Limits stated: Level-1 string check includes information exposure and under-counts compliance under the new version; automated final check agrees with annotators only moderately (kappa 0.50-0.55), so outcome claims rest on human judgement; Sonnet 4.5 outcome underpowered (72 pairs, power about 0.5); 5 samples per condition make 'no change' compatible with small effects; one published scaffold, not production agents",
+   "p": "6, 14-15, 17-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: string check conflates exposure with following; literal filter keeps 17% of candidate directives and under-represents prohibitions, conditional rules and permission guardrails; open models 3.8B-32B, closed models from two vendors, no reasoning; one scaffold showing only first/last 2,000 characters of output; corpus skewed to moderately popular repositories; old versions post-date older models; only documented maintainer motives; Sonnet 4.5 outcome underpowered; effects conditional on requests that need the rule (about 25% of later in-scope commits). Gaps: behaviour-based graders for prohibitions and guardrails; natural task streams for net effects; production harnesses and reasoning models; pre-merge probe checks for overhead rules; Skills written after newer models",
+   "p": "17-19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Replication package on figshare (https://figshare.com/s/1fd1668be2b3b5081ad6) with supplement, probe and task manifests, per-sample results and scripts. Kappa symbols and some math garbled in the text extraction (values read from context). Revision commits: 6,957 (Table 1) vs 6,955 (Figure 3, §4.3, the 855 repositories that could be re-cloned). Cost is reported for 20 models (16 open + 4 Claude; GPT-5.5 excluded because its usage could not be matched) plus Devstral in the sandbox. Sandbox Sonnet 4.5 runs once per cell. Claude Sonnet 4.5 also used as a labeller of deletion reasons (temperature 0); probes generated by Qwen 3.5-27B, which gains slightly more on them (+0.04). No pre-registration. Programming language: not stated (Skills in Markdown; repositories in various languages)",
+   "p": "1-2, 4-6, 9, 20",
+   "verdict": "corrected",
+   "why": "The r2 value presented the abstract ('cost on 20 of these models and the four agents') and the contributions ('20 of them, plus an open coding-agent model') as inconsistent, but they agree (20 = 16 open + 4 Claude, p. 15; the extra agent is Devstral). Replaced with the actual cost scope."
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three research questions stated (co-evolution, effectiveness, cost)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): dataset construction, probe generation and filtering, conditions, scaffold, sampling, metrics and statistics described; replication package with scripts",
+   "p": "4-8, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models identified by family and size (Qwen 3.5-9B, Claude Sonnet 4.5, GPT-5.5, Devstral-Small-2507), with a dated snapshot only for the Sonnet labeller (claude-sonnet-4-5-20250929) and mini-SWE-agent version 2.4.6 in the references; most API snapshot identifiers not given",
+   "p": "6, 21",
+   "verdict": "uncertain",
+   "why": "The harness is versioned (mini-SWE-agent 2.4.6, ref. 26) and open-weight models are named by exact release with dates (Table 3), which could support Yes; closed models (Claude Sonnet 3.5/3.7/4.5, Haiku 4.5, GPT-5.5) have no dated snapshot except the Sonnet labeller. Partly kept as best value.",
+   "doubt": "O harness tem versão (mini-SWE-agent 2.4.6) e os modelos abertos estão bem identificados, mas os modelos fechados não têm snapshot datado (só o rotulador Sonnet). Decide entre Partly e Yes."
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): probes, 80 sandbox tasks and dataset described and released in the replication package",
+   "p": "3, 5, 13, 20",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): string checks validated against blind annotators, executable action checks, and blind human judgement of final correctness",
+   "p": "6, 13-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): effectiveness and token/latency metrics defined formally (Equations 1-2) and both cost and quality reported",
+   "p": "7, 15-17",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): old version (and none) as baselines on the same probes, models and scaffold; control conditions",
+   "p": "5, 10-12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): 5 samples per condition (3 closed), 3 episodes per sandbox cell, repository-clustered bootstrap CIs, Holm correction, power analysis; Sonnet 4.5 sandbox run once per cell",
+   "p": "6-7, 17-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from results and report null and underpowered findings (Sonnet 4.5 outcome, no episode cost change, overhead candidates)",
+   "p": "14-19",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (construct, internal, external, statistical conclusion)",
+   "p": "17-18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): authors are academics independent of Anthropic (Agent Skills, Claude) and of the studied Skills; annotators not authors of the paper or the Skills",
+   "p": "1, 6",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes no approach (empirical evaluation); maintainer practices are implications only",
+   "p": "18",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

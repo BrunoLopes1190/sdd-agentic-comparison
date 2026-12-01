@@ -1,0 +1,316 @@
+{
+ "key": "sb-00733",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Mohsenimofidi, S., Galster, M., Treude, C., & Baltes, S. (2026). Context Engineering for AI Agents in Open-Source Software. In 23rd International Conference on Mining Software Repositories (MSR '26), April 13-14, 2026, Rio de Janeiro, Brazil. ACM. https://doi.org/10.1145/3793302.3793350 (also arXiv:2510.21413v4)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — 23rd International Conference on Mining Software Repositories (MSR '26), ACM, 5 pages (preliminary study)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Heidelberg University, Germany (Mohsenimofidi, Baltes); University of Bamberg, Germany (Galster); Singapore Management University, Singapore (Treude). Academic only",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining: preliminary exploratory study of AI context files (Copilot instructions, CLAUDE.md, AGENTS.md, GEMINI.md) in 10,000 mature OSS GitHub repositories; adoption (RQ1), content and presentation of 155 AGENTS.md files (RQ2) and their evolution through commits (RQ3), with qualitative coding",
+   "p": "1-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "AI context files as a context engineering mechanism: AGENTS.md (open tool-agnostic convention), CLAUDE.md (Claude Code), copilot-instructions.md (GitHub Copilot), GEMINI.md. No versions; RQ2-RQ3 focus on AGENTS.md only",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Version-controlled Markdown context files in the repository that 'describe aspects such as the project structure, code style, or building and testing'; their content 'is then automatically added to each prompt'. Observed content categories (Table 1): conventions, contribution guidelines, architecture/structure, build commands, goals/purposes, test execution, metadata, test strategy, tech stack, setup, references, troubleshooting, patterns/examples, security. No established content structure",
+   "p": "1, 3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (a context file, no flow prescribed)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None prescribed. The authors note context files are 'versioned, reviewed, quality-assured, and tested' as maintained artefacts; Claude Code keeps human oversight built in but it can be turned off",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (context file); not run: files mined from repositories, no agent executed",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (context mechanism, not SDD; the authors speak of 'context engineering' and 'AI context files' as 'documentation for machines')",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (mature, actively maintained OSS projects)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "10,000 repositories scanned (from 48,795 filtered, from 228,890 SEART results); 466 with at least one context file; 155 AGENTS.md files for RQ2-RQ3 (15 created before 2025 excluded from heading analysis, 5 without headings excluded); 10 files with >=10 commits, 169 commits annotated; repositories with >=271 commits, >=7 watchers",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software; ten most popular languages (Python, TypeScript, JavaScript, Go, Java, C++, Rust, PHP, C#, C)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "OSS projects with at least two contributors (no participants)",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Adoption rate (466/10,000, 5%) by format and language, co-occurrence of formats; file length in lines (mean, median) per format; heading frequency (repositories, files, occurrences) and content categories (Table 1); writing style of Conventions sections (descriptive, prescriptive, prohibitive, explanatory, conditional); number of commits per AGENTS.md file; change categories (Table 2: add instruction(s) 78, modify instruction(s) 59, add section(s) 26, remove instruction(s) 23, ...)",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: cloning and scanning the default branch for context files; heading extraction, lowercasing and lemmatization. Manual: check for non-English and non-software projects; coding guide for headings developed by the authors; analysis of 50 Conventions sections; commit annotation (diff, message, related issues/PRs) with a coding guide developed and refined iteratively by two authors. No inter-rater agreement reported",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (repository mining, no configuration run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no comparison of configurations; descriptive comparison of formats by adoption and length only)",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive: Copilot instructions longest (mean 310, median 127 lines), CLAUDE.md (287, 112), GEMINI.md shortest (106, 65), AGENTS.md highest variation; (AGENTS.md, CLAUDE.md) most common pair (25 repositories); C# focused on Copilot, Claude Code popular for TypeScript",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: preliminary study; focus on four tools/formats; only heading levels 1-2 analysed; files with fewer than 10 commits not analysed in detail; changes not quantified per category and intent of changes not labelled. Gaps: evaluate how content, structure and style of context files affect agent behaviour and task performance; automated feedback loops to refine the files; co-evolution of code and context files; standard schemas; one vs multiple context files; coordinating instructions for multiple agents; trends over time and convergence of formats",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Supplementary material (scripts and data) on Zenodo, doi:10.5281/zenodo.17428770. Mean/median symbols garbled in the text extraction (values read by position: mean then median; for AGENTS.md the order 142, 231 suggests mean 142 and median 231, or a swap; check against the PDF). 155 AGENTS.md files analysed but 15 created before 2025 excluded from RQ2, so the heading base is unclear. No pre-registration. Programming language: ten languages (Python, TypeScript, JavaScript, Go, Java, C++, Rust, PHP, C#, C)",
+   "p": "2-3, 5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three research questions (adoption, content and presentation, evolution) stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): repository selection criteria and heading-analysis thresholds described and data/scripts shared, but the qualitative coding procedures are described briefly (no agreement measure, coding of styles informal)",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): empirical study (repository mining), so Q3 applies; no agent or model is run and no tool or data versions are given (SEART search tool cited without version, no scan date for the context-file search)",
+   "p": "2",
+   "verdict": "corrected",
+   "why": "Q3-Q8 apply to all empirical studies (§5) and Q5-Q8 are already scored; N/A was inconsistent. Missing information scores No (§5)."
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): repository sample and selection described; data available on Zenodo",
+   "p": "2, 5",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0): findings rest on the authors' own coding; no independent criterion or inter-rater agreement",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "No (0): descriptive counts only; no cost or quality metrics",
+   "p": "2-4",
+   "verdict": "uncertain",
+   "why": "Only descriptive measures (adoption rate, file length, heading and change-category counts), loosely defined, and no cost or quality metrics. No is defensible; Partly is also possible if the descriptive counts are taken as defined metrics.",
+   "doubt": "Só há contagens descritivas (adoção, comprimento, títulos, categorias de alteração), sem métricas de custo ou qualidade. Decide entre No e Partly, conforme contes essas contagens como métricas definidas."
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative evaluated",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): no repetitions or statistical analysis",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions (no established structure, variation in style, changes mostly fine-tune instructions) follow from the descriptive results and are framed as preliminary",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): some limitations mentioned in passing (four tools, heading levels, commits not quantified, intent not labelled), no threats-to-validity section",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): published at MSR '26 (ACM)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors (Heidelberg, Bamberg, SMU), not vendors of the context-file formats or agents studied (AGENTS.md, CLAUDE.md, Copilot, Gemini)",
+   "p": "1",
+   "verdict": "corrected",
+   "why": "N/A applies only to studies that propose an approach and evaluate none (rule of 2026-11-23); this study proposes no approach and examines vendors' file formats, so Q12 applies and the authors are independent."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes no approach (empirical mining study)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}
