@@ -1,0 +1,359 @@
+{
+ "key": "sb-00816",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Abubakar, M. A., Mohsenimofidi, S., Lulla, J. L., Zhang, J. M., Treude, C., Baltes, S., Galster, M. (2026). An Exploratory Study of Agent Plans for Agentic AI Coding Tools in Open-Source Software. In 20th International Symposium on Empirical Software Engineering and Measurement (ESEM 2026), LIPIcs, Article 54, pp. 54:1-54:14. https://doi.org/10.4230/LIPIcs.ESEM.2026.54",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — ESEM 2026 (20th International Symposium on Empirical Software Engineering and Measurement), Emerging Results, Vision & Reflection Track paper, LIPIcs Article 54",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia: University of Bamberg, Germany (Abubakar, Galster); Heidelberg University, Germany (Mohsenimofidi, Baltes); Singapore Management University, Singapore (Lulla, Treude); King's College London, United Kingdom (Zhang)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates — repository mining — group (b), close to (a): exploratory study of Agent Plans (task-oriented Markdown plan files) committed under .claude/plans, .cursor/plans and .gemini/plans in 36,710 engineered-software GitHub repositories; 85 plan files in 10 repositories analysed for preservation (RQ1), supported activities (RQ2) and information provided (RQ3) by qualitative coding. No agent run; effect of plans not measured",
+   "p": "1-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Agent Plans produced in plan-mode workflows of Cursor (.cursor/plans, n = 72) and Claude Code (.claude/plans, n = 13); Gemini (.gemini/plans) searched, none found. Tool versions not given; Cursor introduced Plan Mode in early October 2025",
+   "p": "2-4, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "One Markdown plan file per task ('task-oriented Markdown artifacts that describe a concrete unit of intended work'). Observed information categories: Implementation steps, Files and locations, Testing and validation, Architecture and design, Analysis and findings, Project context, Task breakdown, Tooling and build configuration, Design constraints and decisions (plus Plan overview and scope). Authors propose a 'minimum viable plan file schema' of Implementation steps, Files and locations, and Testing and validation",
+   "p": "2, 8-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Agent inspects the codebase and drafts a plan file in response to the developer's request; the developer reads, revises or approves it; the agent proceeds with implementation; the plan may be committed to the repository as a record of intended work",
+   "p": "2-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Developer review of the plan before implementation ('the developer can then read, revise, or approve it before the agent proceeds with the work'); whether such review happened in the mined repositories is not observable from repository metadata",
+   "p": "2, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based: single artefact (committed plan files) observed in repositories, not run by the authors",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Closest to spec-first (not classified by the authors; no SDD terms used): plans are written for a task before implementation and rarely maintained afterwards ('Most plan files (n = 78) appeared in one single commit'). Authors' wording: 'hybrid human-agent artifacts'; 'better characterized as ephemeral task records than as intentionally maintained project artifacts'; 'a lightweight record of intended work alongside the resulting code'",
+   "p": "2-3, 6, 12",
+   "verdict": "uncertain",
+   "why": "The authors use no SDD terms; plans are written per task before implementation and mostly committed once, which fits spec-first, but they are tool plan-mode outputs rather than specifications, so 'not classifiable' is equally defensible.",
+   "doubt": "Os autores não usam termos SDD; os planos são escritos antes de implementar e quase nunca mantidos (spec-first?), mas são saídas do plan mode, não especificações. Decide entre spec-first e not classifiable."
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: plans for work in existing OSS repositories (maintenance, construction, testing, quality, configuration management, process, design)",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "36,710 repositories screened (31 failed); 85 plan files from 10 repositories (66 from forcedotcom/salesforcedx-vscode); files 14-901 lines (M = 178), 116-5,227 words (M = 876), 1-41 headings (M = 13.5); 1,145 heading occurrences, 975 distinct headings, 592 level-1/2 occurrences",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Open-source engineered software projects, dominated by the Salesforce ecosystem (e.g. salesforcedx-vscode, sfdx-core); also a database (youtrackdb), a design system (adobe/spectrum-design-data), CI migration (w3-total-cache)",
+   "p": "6, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "OSS contributors; plan preservation concentrated on single contributors (one developer contributed 64 of 66 files in salesforcedx-vscode and all 3 in sfdx-core, about 78.8% of the corpus)",
+   "p": "6, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Prevalence of plan files by directory and repository; commit history (78 files in a single commit, 7 revised, 2 revised and externally referenced, no .gitignore additions); explicit AI co-authorship signals (31 of 72 commits, 27 of 85 files); SWEBOK distribution (Maintenance 23, Construction 18, Testing 12, Quality 12, Configuration Management 10, Process 7, Design 3); task groups (refactoring and migration 20, testing and validation 12, feature development 12, build and CI/CD 10, code quality 8, developer tooling 7, bug fixing 6); information categories (Implementation steps 82 occurrences in 54 files, Files and locations 68 in 46, Testing and validation 57 in 40); inter-rater agreement",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: GitHub API scan of default branches on 14 May 2026 for the three path patterns; repository and file metadata (commits, contributors); Co-authored-by lines naming Claude or Cursor; heading extraction and normalisation (lowercasing, removing special characters, lemmatising). Manual: file-inclusion check; qualitative coding by two researchers (SWEBOK κ = 0.7586, 80.0% agreement; task group κ = 0.8002, 82.4%; information categories κ = 0.7359, 77.1%), disagreements resolved by discussion",
+   "p": "3-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (observational mining study; no configuration run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A (no configurations compared). Sensitivity checks: excluding the dominant repository (n = 19 plans) and splitting by explicit AI co-authorship signal",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A. Descriptive: preserved plans are rare and concentrated (77.6% from one repository); they support maintenance, construction, testing, quality, configuration management, process and design work; requirements clarification and design exploration not observed; AI-co-authored and other plans cover the same kinds of work and information; compared with AGENTS.md categories, Implementation steps, Files and locations and Task breakdown have no counterpart",
+   "p": "6-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: construct (only tool-specific plan directories searched; local or differently named plans missed; AI authorship uncertain); internal (manual interpretation in coding; non-descriptive file names); external (small, heavily concentrated corpus, Salesforce ecosystem; survivor bias from deleted, ignored or squashed plans). Gaps / future work: whether plan files affect outcomes (e.g. PR merge time, revert rate with and without a plan); extending planning to requirements clarification and design exploration; broader directory patterns (e.g. docs/plans/) and surveys for local plans; where Gemini plans are stored; linking activities (RQ2) with information (RQ3)",
+   "p": "10-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Data and analysis artefacts on Zenodo (doi:10.5281/zenodo.20513532) and the repository-processing pipeline (doi:10.5281/zenodo.19698815). No pre-registration. Inconsistencies: §4.1 says 73 of the 78 single-commit plan files had no observed issue or pull-request reference, while the same section later reports issue or pull-request references in plan-file commit messages for 23 of 27 AI-co-authored and 54 of 58 other files (77 of 85). Tables 1 and 3 are garbled in the text extraction (no values from Table 1 used; Table 3 values only where repeated in the text: 54, 46, 40 files). Programming language: not an object of study (Markdown plan files; repositories in various languages)",
+   "p": "3-7, 12",
+   "verdict": "corrected",
+   "why": "Two listed 'inconsistencies' are not: Figure 1 shows both 'Apr 2026' and '14th May 2026' (the latter for the scan), and 592 heading occurrences vs 472 distinct representative level-1/2 headings count different things. Table 1 is also jumbled in the extraction.",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three research questions stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): search patterns, scan date, corpus, coding framework and agreement procedure described",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): tools named (Cursor, Claude Code, Gemini) without versions",
+   "p": "2-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): repositories listed (Table 1) and data and pipeline available on Zenodo",
+   "p": "6, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): two independent coders with Cohen's κ; no effectiveness measured",
+   "p": "5-6",
+   "verdict": "uncertain",
+   "why": "A mining study measures no effectiveness; the only independent check is a second coder with Cohen's kappa. Partly credits that check (as in similar mining drafts); No follows the reading that effectiveness is not measured.",
+   "doubt": "Estudo de mineração sem medida de eficácia; só há um segundo codificador com kappa. Decide se isso vale Partly (como noutros estudos de mineração) ou No."
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): descriptive measures defined; no cost or quality outcomes (out of scope)",
+   "p": "5-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): descriptive study, no baseline or alternative (sensitivity splits only)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): descriptive counts only; inter-rater agreement reported, no statistical analysis of variability",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions hedged to the observed corpus ('narrow but informative') and supported by sensitivity checks",
+   "p": "8, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (construct, internal, external)",
+   "p": "11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): ESEM 2026 conference paper (Emerging Results track)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; no tool by the authors evaluated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

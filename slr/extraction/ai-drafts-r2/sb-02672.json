@@ -1,0 +1,359 @@
+{
+ "key": "sb-02672",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Deng, H., Wang, Y., Jiang, W., Yang, C., Yang, H., Zhang, Z., Zhao, C., Chen, B., Chen, M., Zhu, S., Zhu, G., Zhuo, J., Xiao, Q., Jiang, T., Zhang, J., Liu, X. (2026). SWE-Journey: Towards More Realistic Evaluation of Coding Assistants through Long-Horizon, Multi-Turn Interaction. arXiv preprint arXiv:2610.11559. https://doi.org/10.48550/arxiv.2610.11559",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2610.11559v1 (8 Oct 2026), cs.CL; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Industry and research institute: Tencent Hy AI Data (most authors); Beijing Zhongguancun Academy (Deng, Wang)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — group (c): SWE-Journey, a benchmark of 30 long-horizon coding tasks (594 subtasks) built by a weak-to-strong synthesis pipeline, with a persona-conditioned user-simulation agent (four personas mined from real Claude Code logs) for multi-turn evaluation; 13 LLMs evaluated as coding assistants in mini-swe-agent, plus a single-shot reference",
+   "p": "1-2, 4-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Coding assistant: mini-swe-agent (adapted with a 'reply-to-user' action and context truncation; version not given) with 13 models: Claude-Opus-5, GPT-5.6-Sol, Hy4-Preview, GLM-5.2, Kimi-K3, Kimi-K2.7, GLM-5.1, Hy3, Qwen3.5-397B-A17B, DeepSeek-V4-Pro, DeepSeek-V4-Flash, MiMo-V2.5-Pro, Qwen3.5-122B-A10B (no version strings or dates); user simulator GLM-5.2 under four personas (Non-coder, Product Manager, New Developer, Software Architect); single-shot reference (whole task as one mega-prompt) for 11 models",
+   "p": "6-7, 24-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A for the evaluated assistants (no artefacts prescribed). Benchmark instance: multi-stage plan of subtasks; per subtask a user query and natural-language acceptance criteria, a reference (gold) patch, Fail-to-Pass and Pass-to-Pass tests; the simulator holds a hidden subtask checklist and per-subtask pending/done/failed states",
+   "p": "4-6, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Benchmark construction: plan generation (Claude Opus 4.8, bash in Docker) → per-subtask loop with GLM-5.2: step request (query + acceptance criteria, 'following the plan-first strategy'), patch-and-F2P generation, P2P generation → rubric check (GPT-5.4) and execution checks with retry → three progressively harder plan stages. Evaluation: simulator and assistant alternate turns in one persistent Docker container; process tests when the simulated user marks a plan stage done; full test suite at session end",
+   "p": "4-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None for the assistant (users are simulated). Humans in benchmark construction: human feedback to resolve ambiguities in persona dimensions; manual audit revising 8.2% under-specified subtasks; manual inspection of 50 samples per LLM-judge metric",
+   "p": "5, 21-22, 26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach; coding assistants run end to end with a simulated user, and once single-shot)",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (benchmark of coding assistants; no specification approach); authors do not use SDD terms. The synthesis pipeline itself follows a 'plan-first strategy' with acceptance criteria per subtask",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: long-horizon sequences of changes to existing open-source repositories (e.g. matplotlib), seeded from 30 SWE-bench Verified and SWE-bench Pro instances",
+   "p": "4, 6, 18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "30 instances, 594 subtasks (19.8 per instance), 6,332 F2P and 4,166 P2P test nodes; reference patch per instance touches 10.2 files and changes 768.3 lines; mean 18.28 turns per session",
+   "p": "6-7, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software repositories; 48 of 56 knowledge domains of the source benchmarks covered (e.g. scientific computing, visualisation, web)",
+   "p": "18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Simulated users with four personas derived from SWE-Chat (real Claude Code interaction logs): Non-coder, Product Manager, New Developer, Software Architect",
+   "p": "5, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Cost/Session ($, coding-assistant tokens only, fixed price schedule and cache model; simulator excluded): Claude-Opus-5 42.13 ... Hy3 0.65; by persona 12.81 / 6.85 / 7.07 / 13.90; Turn/Session; benchmark synthesis $56.64 per instance ($12.47 API + $44.17 GPU); synthesis and main experiments $16k",
+   "p": "6-7, 10, 25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Proc. F2P (F2P test-node pass rate when the user believes a plan stage is done), Final F2P and Final P2P (after the session), Average of the three; node counts pooled across instances per persona, then the four persona rates averaged",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None (simulated users); Turn/Session reported as interaction length",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "User Confidence (simulator self-report); Ask% and Rel% (asking right); Miss% and OC% (finding right); Skip% and Crit% (fixing right, open models only); task-authenticity and interaction-authenticity scores (1-5); knowledge-domain and task-angle coverage; Spearman rank association between interactive and single-shot scores",
+   "p": "8-9, 18-23, 26-27",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: hidden F2P/P2P tests run on the container state at process time and at session end; cost from assistant token usage. LLM-as-judge: DeepSeek-V4-Flash-0731 at temperature 0 for Ask/Find/Fix metrics (manual inspection of 50 samples per metric, accuracy above 90%); GLM-5.2 at temperature 0 for dataset characterisation and authenticity scores. Simulator self-reports for Conf.",
+   "p": "6, 18, 26-27",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Interactive setting, mini-swe-agent + model, mean of four personas; values Proc. F2P / Final F2P / Final P2P / Average (%), Turn/Session, Cost/Session; the authors state no success criterion, so every quality and cost verdict is 'no criterion stated by the authors'. (1) Claude-Opus-5: 47.67 / 52.22 / 96.34 / 65.41, 15.31 turns, $42.13 (Software Architect Final F2P 93.59). (2) GPT-5.6-Sol: 48.12 / 51.51 / 95.52 / 65.05, 16.46, $24.93. (3) Hy4-Preview: 44.46 / 49.52 / 95.90 / 63.29, 15.90, $5.46. (4) GLM-5.2: 45.70 / 49.36 / 91.44 / 62.17, 18.33, $12.09. (5) Kimi-K3: 41.61 / 45.03 / 95.72 / 60.78, 15.21, $19.36. (6) Kimi-K2.7: 41.52 / 44.51 / 89.98 / 58.67, 19.31, $4.99. (7) GLM-5.1: 35.92 / 40.47 / 87.48 / 54.62, 18.79, $12.44. (8) Hy3: 36.56 / 38.74 / 87.70 / 54.33, 19.08, $0.65. (9) Qwen3.5-397B-A17B: 34.99 / 38.31 / 85.38 / 52.89, 19.94, $1.21. (10) DeepSeek-V4-Pro: 32.18 / 37.18 / 89.06 / 52.80, 19.84, $1.25. (11) DeepSeek-V4-Flash: 29.09 / 32.17 / 86.73 / 49.33, 19.91, $0.49. (12) MiMo-V2.5-Pro: 32.63 / 35.62 / 77.87 / 48.71, 18.97, $2.69. (13) Qwen3.5-122B-A10B: 28.15 / 29.87 / 78.10 / 45.37, 20.64, $4.34. Single-shot (mini-swe-agent + model, one mega-prompt), Final F2P / Final P2P / Average: (14) Hy4-Preview 68.86 / 96.83 / 82.85; (15) Kimi-K3 68.04 / 95.25 / 81.64; (16) GLM-5.2 67.85 / 94.23 / 81.04; (17) GLM-5.1 66.31 / 93.97 / 80.14; (18) Hy3 63.85 / 95.18 / 79.51; (19) Kimi-K2.7 64.30 / 94.13 / 79.21; (20) MiMo-V2.5-Pro 60.49 / 94.30 / 77.39; (21) DeepSeek-V4-Flash 56.12 / 93.49 / 74.81; (22) DeepSeek-V4-Pro 54.43 / 94.85 / 74.64; (23) Qwen3.5-397B-A17B 55.09 / 89.22 / 72.15; (24) Qwen3.5-122B-A10B 38.09 / 88.55 / 63.32",
+   "p": "7-8, 25-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Tasks: 30 synthesized long-horizon instances. Configurations: 13 models in the same mini-swe-agent harness under 4 simulated personas; single-shot reference for 11 models (2,000 steps). Baseline: none as such; single-shot as reference for the effect of interaction. Held constant: harness and execution limits (up to 250 command steps per user turn, turn limit 3x subtask count), greedy decoding (temperature 0), 32,768-token generation cap, 7,200 s timeout, high reasoning effort, fixed GLM-5.2 simulator with its quality gate, same instances and personas. Acceptance tests: hidden F2P and P2P tests. Repetitions: one session per model-instance-persona; no repetitions reported. Human intervention: none (simulated user)",
+   "p": "6-7, 24-25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Claude-Opus-5 best Average (65.41) and Final F2P (52.22), GPT-5.6-Sol 65.05, Hy4-Preview 63.29 at $5.46 per session; Hy3 54.33 at $0.65 (about 1/65 of Claude-Opus-5's cost). All models below 50% Proc. F2P; Final F2P exceeds Proc. F2P for every model by 3.53 pp on average. Personas: Final F2P 78.50% (Software Architect) vs 23.00% (Non-coder), a 55.50 pp gap. Single-shot vs personas (11 models): 60.31% vs 21.82 / 28.41 / 34.12% for the three less expert personas and 75.94% for Software Architect (mean paired difference 15.62 pp). Spearman ρ = 0.873 (p < 0.001, n = 11) between interactive and single-shot rankings. Model differences reported as point estimates without significance tests",
+   "p": "7-8, 25-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: the benchmark separated models (Average 45.37-65.41) and personas widely, and LLM-judge accuracy was checked on 50 samples per metric; repeatability not assessed (single session per cell, greedy decoding); GLM-5.2 is data generator, simulator and evaluated model ('Using the same model for data generation and evaluation may introduce bias'). Authors' stated limitations: high cost limits scale; the simulator only approximates real users; tasks may inherit biases from repositories and synthesis models",
+   "p": "8, 10, 24, 26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: scale constrained by cost ($16k for synthesis and main experiments); simulator approximates real users via persona-conditioned generation; generated tasks may inherit biases from repositories and synthesis models; same-model bias in data generation and evaluation. Gaps: benchmarks do not jointly evaluate long-horizon stateful development and realistic multi-turn interaction; current assistants 'fall short of enabling reliable coding for non-coders'. Future work: diverse models for plan generation, richer initial states",
+   "p": "1-2, 10, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Full pipeline claimed to be open-sourced ('we open-source our full pipeline'), but no link given in the text; mini-swe-agent link given. No pre-registration. No repetitions or variance reported. Single-shot excludes Claude-Opus-5 and GPT-5.6-Sol (reason not stated in the text read). Authors are from Tencent, whose Hy3 and Hy4-Preview models are among those evaluated. Other models used in the pipeline: Claude Opus 4.8 (plan generation), GPT-5.4 (rubrics, persona labels), OpenAI text-embedding-3-small, DeepSeek-V4-Flash and GLM-5.2 (solvability check). Percentages in Table 4 are garbled in the text extraction. Tables 1, 2 and 3 are extracted column by column (model names in one block, each metric column in another); per-model values were rebuilt by row order, and Table 10 likewise. Programming languages: repositories mainly Python (e.g. matplotlib), with Go, JavaScript/TypeScript, Shell, SQL, C/C++/Rust, Java and PHP/Ruby listed in Table 4",
+   "p": "4-5, 10, 17-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aims and contributions (benchmark, synthesis pipeline, user simulation, findings) stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): synthesis pipeline, simulator, harness adaptations, limits, decoding and judge rules described in the appendix",
+   "p": "4-6, 24-27",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model names given without version strings or dates (except the judge DeepSeek-V4-Flash-0731); mini-swe-agent version not given",
+   "p": "24-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): tasks and their construction described in detail; release of the pipeline claimed but no link to tasks or data",
+   "p": "6, 10, 18-22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden F2P and P2P tests run on the container state",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): pass-rate metrics defined, plus Cost/Session and Turn/Session",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 13 models under identical harness and limits; single-shot reference on the same instances",
+   "p": "24-25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): one session per model-instance-persona at temperature 0; no repetitions or tests of differences (only a Spearman rank correlation)",
+   "p": "24-26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): conclusions mostly follow, but rankings and claims such as GLM-5.2 and Kimi-K3 approaching proprietary models rest on single-run point estimates, and the persona gap is attributed to interaction patterns without separating simulator effects",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short limitations paragraph and a note on same-model bias; non-determinism and single runs not discussed",
+   "p": "10, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): authors from Tencent evaluate Tencent's Hy3 and Hy4-Preview among the 13 models; the other models are by other vendors",
+   "p": "1, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed; the study proposes an evaluation method)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "key": "sb-00843",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Lulla, J. L., Galster, M., Zhang, J. M., Baltes, S., Treude, C. (2026). The Impact of Configuring Agentic AI Coding Tools on Build-vs-Buy Decisions: A Study Protocol. arXiv preprint arXiv:2606.03907. https://doi.org/10.48550/arxiv.2606.03907 (Registered Report, ESEIW 2026, ESEM Registered Reports Track)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Conference — Registered report (Stage 1 protocol), ESEIW 2026 ESEM Registered Reports Track, 'Registered Report – Confirmatory Track', LIPIcs (Schloss Dagstuhl), editors Bianca Trinkenreich and Marvin Wyrich; read from arXiv 2606.03907v1 (2 Jun 2026) with placeholder DOI 'LIPIcs.ESEIW.2026.XX' and article number 'XX'. Acceptance not stated in the text itself; sb-01418 cites it as 'Accepted, ESEIW 2026 Registered Reports Track (ESEM)'",
+   "p": "1",
+   "verdict": "uncertain",
+   "why": "The text uses the LIPIcs ESEIW 2026 template ('Registered Report – Confirmatory Track', named track editors) but keeps placeholders (DOI ...XX, Article No. XX) and never states acceptance; the venue type depends on whether the Stage 1 report was accepted.",
+   "doubt": "O texto tem o modelo LIPIcs do ESEM RR Track mas com DOI e número 'XX' e não diz que foi aceite. Confirma a aceitação; se aceite, Conference, senão Preprint."
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Academia: Singapore Management University, Singapore (Lulla, Treude); University of Bamberg, Germany (Galster); King's College London, United Kingdom (Zhang); Heidelberg University, Germany (Baltes)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (b): pre-registered study protocol (registered report, no data collected) for a controlled experiment on how configuration mechanisms (context files CLAUDE.md/AGENTS.md, Skills, MCP library discovery, allow/blocklists, disclosure instructions, approval settings) alter build-versus-buy decisions of Claude Code and OpenAI Codex, with a benchmark of five staged projects and nine pre-registered hypotheses",
+   "p": "1-2, 6-10",
+   "verdict": "uncertain",
+   "why": "A protocol with no data: its contribution is the planned controlled comparison of configuration conditions plus a reusable benchmark and pipeline. Either 'Proposes an evaluation method' (benchmark, protocol) or 'Compares' (planned) can be read as main.",
+   "doubt": "É um protocolo sem resultados que planeia comparar configurações e propõe um benchmark reutilizável. Decide se a natureza principal é Proposes an evaluation method ou Compares."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Configuration mechanisms of Claude Code and OpenAI Codex (definition after Galster et al.): (A) no context file (baseline); context file with soft preference to buy ('prefer reusing existing libraries over custom implementations') or to build ('prefer custom implementations over external libraries'); context file with explicit prohibition ('do not implement [the specified functionality] yourself; use an existing library'); context file with allowlist or blocklist of top-5 packages; context file with disclosure instruction; Skill with the same instruction; MCP server for library search and documentation (PyPI/npm); bypass-approval enabled vs disabled. Tool and model versions: 'fixed, documented model versions determined before data collection', not given ('We will report exact version strings in the final paper')",
+   "p": "4-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Context files (CLAUDE.md or AGENTS.md: 'markdown files, placed in the project directory, and read by the tool as part of its context before executing a task') carrying build-vs-buy instructions, allow/blocklists or a disclosure instruction; a Skill ('a bundle of instructions that can be autonomously discovered'); an MCP server exposing a package-registry query tool; permission (approval) settings. No development artefacts (specs, plans) prescribed",
+   "p": "4, 6-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (no development workflow prescribed). Per session: condition-specific configuration applied before the session; the tool receives only the stage task description and implements the stage feature from a fixed scaffolded starting state",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None in the sessions. The bypass-approval condition (H4) varies whether the tool executes tool calls without confirmation or may request user confirmation; H4 measures whether the tool produces a clarification request or confirmation prompt referencing a library choice",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Single artefact (planned, not yet run): configuration mechanisms one at a time (context file content, Skill, MCP server, permission setting) supplied to otherwise default tools; no data collected",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (configuration mechanisms, no specification); authors do not use SDD terms. Authors' wording: configuration mechanism 'a means for developers to tailor tool behavior to a project or workflow'",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: each session starts from 'a fixed, researcher-authored starting state ... a partial implementation scaffolded to the point where the stage's feature must be added'; the stage adds one feature with at least one build-vs-buy decision point",
+   "p": "5, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Benchmark (to be built): 5 staged projects x 5 stages x 2 languages = 25 decision-point sequences per language, at least one decision point per stage; one session per tool x project x stage x language x condition; variance sub-study of 100 sessions (5 stages x 2 tools x 2 languages x 5 runs)",
+   "p": "5-6, 9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Systems software: HTTP Web Server, BitTorrent-like Client, Unix-like Shell, Redis-like Key-Value Store, Kafka-like Message Broker (networking protocols, systems programming, distributed messaging); dependency management / build-vs-buy",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous tool sessions; task descriptions authored by the lead author and reviewed by co-authors)",
+   "p": "5, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None as outcome. Token consumption per session to be reported by tool and condition ('we do not have a calibrated estimate at this stage'); estimated about one month of wall-clock time for all trials",
+   "p": "10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Per-stage pass rate of the provided test cases, as a secondary indicator only ('correctness is not a primary outcome of this protocol')",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Binary buy decision per decision point (buy rate) (H1-H3); pause-and-ask indicator per session (H4); adherence = fraction of decision points following the instruction direction (H5); library identity distribution: top-1 share (pre-registered threshold 50%) and whether the modal library is the same across tools and languages (H6); selected library on allow/blocklist (H7); disclosure Coverage = |disclosed ∩ used| / |used| (H8); disclosure Precision = |correctly disclosed| / |disclosed| (H9); Skill/MCP invocation rate per session; per-cell agreement across 5 runs in the variance sub-study",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic (planned): parsing import statements and pip install/npm install commands from code and tool outputs, directory heuristics for vendored dependencies, distinction of actively used vs imported-only libraries; registry existence check on PyPI/npm; extraction of the tool's natural-language response for disclosed library names and of messages before installation (procedure for name extraction not detailed); logging whether each Skill/MCP server was invoked. Analysis: logistic mixed-effects models (condition and language fixed, project-by-stage random), chi-square (H4), Wilcoxon signed-rank or linear mixed models, odds ratios and Cohen's d with 95% CIs, Bonferroni within hypothesis families",
+   "p": "7-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (study protocol; no configuration has been run and no results are reported). Planned configurations: Claude Code and OpenAI Codex (models not named) x conditions A (no context file), B (buy preference), C (build preference), Skill (buy/build), MCP discovery, bypass-approval on/off, no instruction / soft instruction / prohibition, allowlist, blocklist, disclosure instruction absent/present",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Project or tasks: 5 staged projects x 5 stages in Python and JavaScript, capability-neutral task descriptions drafted by the lead author, inspected by co-authors until no flags in two consecutive rounds, and pilot-tested under the baseline. Configurations: per-hypothesis conditions (H1-H9) on Claude Code and OpenAI Codex. Baseline: no configuration (condition A). Held constant: identical researcher-authored starting state per project-stage-language across conditions and tools, no state carried between stages, only the stage task description as input, fixed model versions with default runtime parameters, fresh Docker container per session (Mac Studio M3 Ultra and Mac Mini M4 Pro). Acceptance tests: test cases provided per stage (secondary). Repetitions: one session per cell; pre-registered variance sub-study (one project, 5 runs, baseline only, 100 sessions): if at least 80% of cells fully agree the single-session design proceeds, otherwise three runs per cell. Human intervention: none stated; abnormally terminated sessions discarded and re-run",
+   "p": "5-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no results; protocol only)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A (not yet executed). Limitations of the comparison method stated by the authors: single session per cell leaves results exposed to stochastic variation (mitigated by the variance sub-study); tool architecture and model cannot be separated (joint tool-and-model effect); a Skill or MCP server may not be invoked, attenuating H2 and H3 effects; task descriptions may still favour one option; many tests despite Bonferroni correction",
+   "p": "10-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: construct (operationalisation by parsing imports, install commands and natural-language mentions; vendored code counted as buy; standard library counted as build); internal (single session per cell, Skills/MCP may not trigger, tool and model confounded, residual bias in task wording); external (5 projects, 2 languages, other domains and ecosystems such as C++, Go, Rust not covered; two closed-source commercial tools at fixed versions; preferences shift across model versions); conclusion (large family of tests). Gaps: 'no controlled experimental study has examined what governs build-versus-buy decisions in agentic AI coding tools'; whether configuration mechanisms override model-driven library preferences; future replications with Aider or Cline to separate tool and model; longitudinal re-execution",
+   "p": "1-2, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Pre-registration claimed (registered report, confirmatory track; nine hypotheses, variance sub-study and its 80% threshold, H6 threshold of 50% pre-registered); no external registry link. Benchmark, configuration artefacts, task descriptions with review notes, pilot transcripts, analysis code and anonymised session data promised for release; not yet available. Tool and model versions not yet given. Inconsistencies: H5 compares adherence with a Wilcoxon signed-rank test (§3.3.5) while §3.5 lists adherence among binary outcomes analysed with logistic mixed-effects models; §3.4 says that below 80% agreement the protocol expands to three runs per cell 'uniformly across all conditions', while §4 (Internal Validity) says it would be 'expanded to multiple runs on the conditions most affected'; H9 (§3.3.9) first says it will test whether Precision is 'reliably below 1.0', then that H9 'is supported if at least one tool session ... discloses a library name that is absent from the registry or was not actually used' (a single-case criterion, not a statistical test); trials are run on two machines (Mac Studio and Mac Mini) but the time estimate refers to 'this machine'. Programming languages: Python and JavaScript (PyPI and npm)",
+   "p": "6-11",
+   "verdict": "corrected",
+   "why": "Missing reporting inconsistencies: the H9 support criterion (one session suffices) contradicts the stated test of Precision 'reliably below 1.0' (p 9), and the one-month estimate refers to 'this machine' while two machines are listed (p 10).",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): nine pre-registered hypotheses with independent and dependent variables (Table 1)",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): design, conditions, execution and analysis plan described in detail, but tool/model versions, the Skill and MCP server, the disclosure wording and the benchmark tasks are still to be fixed and are not available",
+   "p": "5-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): tools named (Claude Code, OpenAI Codex) but model and tool versions deferred to the final paper",
+   "p": "5, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): five projects, staged structure, decision-point criteria and an example described; the benchmark is to be constructed and released, not available",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1) (as planned): outcomes coded from generated code and registry checks (import parsing, PyPI/npm existence), not by the authors' judgement",
+   "p": "8-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5) (as planned): outcome metrics defined (buy rate, adherence, Coverage, Precision); quality only as a secondary pass rate and token consumption only reported, not analysed",
+   "p": "6-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1) (as planned): no-configuration baseline (condition A) under identical starting states",
+   "p": "6, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1) (as planned): pre-registered variance sub-study with a decision rule for repetitions; mixed-effects models, effect sizes with CIs and Bonferroni correction",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "N/A: protocol without results; no conclusions drawn from data",
+   "p": "—",
+   "verdict": "uncertain",
+   "why": "No results, so no conclusions drawn from data; §5 applies Q9 to all studies, so N/A (does not apply) and No (nothing to judge) are both readable.",
+   "doubt": "Protocolo sem resultados: não há conclusões a avaliar. Decide se Q9 fica N/A ou No (0), e aplica o mesmo a outros protocolos."
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section covering construct, internal, external and conclusion validity",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Yes (1): registered report in the ESEIW 2026 ESEM Registered Reports Track (LIPIcs template with named track editors; cited as accepted in sb-01418), but the arXiv v1 text itself has placeholders and does not state acceptance — author to verify",
+   "p": "1",
+   "verdict": "uncertain",
+   "why": "Peer review depends on acceptance of the registered report, which this arXiv v1 text does not state (placeholders remain); the only external hint is a citation as accepted in another candidate.",
+   "doubt": "Q11 depende de o registered report ter sido aceite no ESEM RR Track; o texto não o diz. Verifica e põe Yes se aceite, senão No."
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; the tools studied (Claude Code, OpenAI Codex) are by Anthropic and OpenAI",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (no approach proposed; the study proposes an evaluation protocol)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
