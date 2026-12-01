@@ -1,0 +1,359 @@
+{
+ "key": "sb-03013",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Chen, J., Xu, X., Wei, H., Chen, C., Zhao, B. (2026). SWE-CI: Evaluating Agent Capabilities in Maintaining Codebases via Continuous Integration. arXiv preprint arXiv:2603.03823 (v4). https://doi.org/10.48550/arxiv.2603.03823",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026 (v4, 1 Apr 2026)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2603.03823v4 [cs.SE], 1 Apr 2026; 'Preprint. Under review.'",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Sun Yat-sen University, China (Jialong Chen, Chuan Chen; academic); Alibaba Group (Xander Xu, Hu Wei, Bing Zhao; industry); Skylenage (Jialong Chen; industry)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Compares — group (c): SWE-CI, a repository-level benchmark of 100 base/oracle commit pairs evaluated through an evolution-based Architect-Programmer CI loop, with the normalized change and EvoScore metrics for maintainability; 20 models from 8 providers compared",
+   "p": "1-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "N/A as SDD approach. Evaluation workflow: Architect-Programmer dual-agent CI-loop protocol (Architect writes an incremental requirement document from failing tests; Programmer implements it), run in iFlow CLI (version not stated) with the same base model for both roles; 20 models from 8 providers (MiniMax, GPT, DeepSeek, Kimi, GLM, Qwen, Doubao, Claude; named in the text: Claude Opus series, GLM-5)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per iteration, an XML requirement document (/app/requirement.xml) with 1 to 5 code change requirements, each with location (file and class/function scope), description (current state and problem), contract (expected behaviour) and acceptance (criteria to verify the change); 'incremental' and 'high-level' writing conventions, no concrete implementation; tests and test summary (non-passed/summary.jsonl) as Architect input",
+   "p": "5, 14-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "CI loop of up to 20 iterations: run oracle tests on the current code; Architect: summarize failing tests, trace/locate root causes in tests and source, filter to 1-5 most critical requirements, design and write requirement.xml; Programmer: comprehend (read requirements), plan (inspect code), code (edit source, tests and requirement file read-only); external system runs tests and compares reports; repeat",
+   "p": "5-6, 14-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None (fully automated loop; both agents are prohibited from running tests, verification is done by an external system)",
+   "p": "5, 15-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full evaluation workflow (Architect-Programmer loop with requirement documents) run on all 100 tasks; not an SDD approach under study",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no SDD approach evaluated; per-iteration requirement documents derived from the test gap drive the Programmer). Authors' wording: 'the Programmer is driven by the requirements document rather than directly by the test gap'; requirements describe 'expected behavior of code using natural language, leaving concrete implementation choices to the programmer'",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: long-term evolution of real Python repositories from a base commit toward an oracle commit (feature iterations and requirement changes)",
+   "p": "2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "100 tasks from 68 repositories (filtered from 4,923 repositories and 8,311 candidate pairs); on average 233 days and 71 consecutive commits between base and oracle; at least 500 modified source lines per pair (excluding tests); at least 5 tests difference; up to 20 iterations per task; more than 10 billion tokens consumed in total",
+   "p": "1-2, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General-purpose open-source Python projects on GitHub (more than 500 stars, at least three years maintained, permissive licence)",
+   "p": "4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (agents only; human oracle code used as a reference for style metrics)",
+   "p": "8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None per configuration (total consumption 'more than 10 billion tokens' reported once); average number of turns consumed per task (max 20)",
+   "p": "2, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Normalized change a(c) in [-1, 1] (tests passed relative to base and oracle, asymmetric normalisation for regressions); EvoScore (future-weighted mean of a(c) over iterations, gamma >= 1; ranking sensitivity to gamma); solved rate (all requirements fulfilled by the end); zero-regression rate (no previously passing test broken across the whole process); regression rate and magnitude per iteration with Pearson correlation; cumulative maximum relative change by turn",
+   "p": "2-3, 7-8, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Win/loss rate against human oracle code on Pylint score (surface conventions) and Maintainability Index (MI) score, on solved problems; number of changed lines vs the oracle patch. EvoScore itself is framed as a proxy for maintainability (ISO/IEC 25010)",
+   "p": "3, 8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Average turns consumed per task",
+   "p": "13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: pytest with pytest-json-report (3600 s timeout per test run) in pre-built Docker environments; static analysis with Pylint and MI; changed-line counts against the oracle",
+   "p": "4-6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "20 configurations: Architect-Programmer protocol + iFlow CLI + one of 20 models (same model in both roles) on 100 SWE-CI tasks; per-model values only in figures (not in the text). Reported in text: newer models within a provider always score higher; Claude Opus series leads EvoScore throughout, GLM-5 strong; MiniMax, GPT and DeepSeek favour short-term gains, Kimi, GLM and Qwen long-term maintainability, Claude and Doubao stable across gamma; most models zero-regression rate below 0.25, only the two Claude Opus models above 0.5; 12 of 20 models regression rate rises with iterations, 11 of 20 magnitude falls; 15 of 20 beat human oracle on Pylint, all 20 lose on MI; LLM patches shorter than human ones; most models solved rate below 50%. For every entry: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "6-9, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 100 tasks, same harness (iFlow CLI), same prompts and protocol, same model for Architect and Programmer, maximum 20 iterations, pytest timeout 3600 s; acceptance: oracle commit's unit tests in a Docker snapshot; human oracle solution as reference for style metrics; EvoScore re-weighted by gamma to test ranking stability; no repetitions reported; rules for human intervention not stated (fully automated loop; tests run by an external system)",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Claude Opus series best on EvoScore and the only models above 0.5 zero-regression rate; rankings shift with gamma by provider; all models below human oracle on MI; solved-rate ranking aligns with EvoScore. No significance testing; numeric per-model results given only in Figures 4-12",
+   "p": "6-9, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished models and providers (EvoScore, gamma sensitivity, regression and style metrics); solved rate agrees with EvoScore ranking ('EvoScore effectively captures long-term task completion ability'). Repeatability not assessed (single run per model). No limitations of the comparison method stated by the authors",
+   "p": "6-7, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Stated gaps: existing benchmarks are snapshot-based and cannot see maintainability; current LLMs struggle to sustain code quality over long-term evolution, particularly in controlling regressions; LLM code is 'superficially clean but intrinsically complex'; future agents should write 'code that lasts'",
+   "p": "2, 8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Dataset on Hugging Face (skylenage/SWE-CI) and code on GitHub (SKYLENAGE-AI/SWE-CI); Docker environments shipped. No pre-registration. Language: Python. The 20 model names and all per-model numbers appear only in figures (not in the extracted text); the gamma value used for Figure 4 is not stated. Default harness iFlow CLI is cited to a paper co-authored by X. Xu (ref. [9]); authors from Alibaba Group, developer of the Qwen models evaluated. 'First repository-level benchmark built upon the Continuous Integration loop' is the authors' claim. Prompts for both agents given in Appendix C",
+   "p": "1, 6, 10, 14-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim (evaluate agents' ability to maintain code across long-term evolution) clearly stated",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): curation pipeline, protocol, prompts and metrics described, but the model list and gamma used appear only in figures and harness version is missing",
+   "p": "4-6, 14-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): harness iFlow CLI named without version; models named in figures only (text names the Claude Opus series and GLM-5)",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): benchmark construction described and dataset and code released with Docker environments",
+   "p": "1, 4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): oracle commit's unit tests and static metrics against human oracle code",
+   "p": "3-5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics defined (normalized change, EvoScore, regression, MI, Pylint), but cost is not measured per configuration (only a total token figure and turns)",
+   "p": "2-3, 7-8, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): 20 models compared under the same harness, protocol and tasks; human oracle code as reference for style",
+   "p": "6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): no repetitions or statistical tests of differences reported",
+   "p": "6-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): main findings follow from the figures, but provider-level claims about training strategies are conjectures from single runs without variance",
+   "p": "6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats to validity or limitations discussed",
+   "p": "1-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, 'Under review'",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): authors from Alibaba Group, which develops the Qwen models evaluated, and the default harness iFlow CLI is cited to work co-authored by one author; other providers' models are independent",
+   "p": "1, 6, 10",
+   "verdict": "uncertain",
+   "why": "Partly depends on links the paper does not state: Qwen (Alibaba) is one of the 8 providers named only by family, and the iFlow CLI harness is cited to ref. [9] co-authored by 'X. Xu', presumably the Alibaba co-author Xander Xu. If these links are not accepted, Q12 would be Yes.",
+   "doubt": "O artigo não diz que a Alibaba (autores) faz os modelos Qwen nem o iFlow CLI; a ligação vem de conhecimento externo e da ref. [9]. Decide se aceitas essa ligação (Partly) ou não (Yes)."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes an evaluation method, not an approach",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

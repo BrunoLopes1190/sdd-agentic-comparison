@@ -1,0 +1,359 @@
+{
+ "key": "sb-00387",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Farrag, S. E. (2026). The Productivity-Reliability Paradox: Specification-Driven Governance for AI-Augmented Software Development. arXiv preprint arXiv:2605.01160. https://doi.org/10.48550/arxiv.2605.01160",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026 (May 2026)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2605.01160v1 [cs.SE], 1 May 2026; no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "School of Architecture, Computing and Engineering, University of East London, United Kingdom (single author; academic)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Review; secondary: Proposes an approach — group (a): multivocal systematic literature review of 67 sources (Jan 2022-Apr 2026; 29 peer-reviewed, 18 preprints, 12 industry reports, 8 grey) with described sources, search terms and inclusion/exclusion criteria; from it the author defines the Productivity-Reliability Paradox (PRP), proposes the AI-Augmented Methodology Taxonomy (AAMT) and the Specification Governance Model (SGM, grounded in Transaction Cost Economics) with a governance decision guide, evaluates Spec Kit and TDAD as SGM instantiations from reported data, and reports a four-month illustrative before/after pilot of Spec Kit in three industry teams",
+   "p": "1-3, 5-7, 17-21",
+   "verdict": "uncertain",
+   "why": "The MLR describes sources, search terms, criteria and selection flow (pp. 6-7), so §5 sends it to DARE as Review; but three of four contributions are proposals (PRP, AAMT, SGM) and the author runs an own Spec Kit pilot (pp. 19-21). 'Proposes an approach' as main nature, scored with Q1-Q13 including Q13, is an equally defensible reading.",
+   "doubt": "A pesquisa está descrita (pp. 6-7), por isso DARE aplica-se, mas o contributo central é o SGM e um piloto próprio com Spec Kit. Decide se a natureza principal é Review (DARE) ou Proposes an approach (Q1–Q13 com Q13)."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Specification Governance Model (SGM, author's own) with four governance mechanisms (post-hoc review, natural-language specification, executable contract, constitutional governance); GitHub Spec Kit (version 0.8.x as of April 2026; version used in the pilot not stated); TDAD (Test-Driven AI Agent Definition, Rehan 2026) analysed from its reported results; Auton 'Constraint Manifold' and VibeContract mentioned",
+   "p": "16-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Spec Kit: project constitution (/speckit.constitution; non-negotiable principles such as testing frameworks, architectural patterns, language conventions, security invariants, deployment gates), specification spec.md (/speckit.specify, from natural-language goals and user journeys), technical plan (/speckit.plan: architecture, stack, data model), task list of small testable units (/speckit.tasks); specifications committed to the repository. TDAD: natural-language behavioural specification, generated pytest test suite, agent prompt, mutation testing results. SGM executable contracts: tests, formal contracts, Gherkin scenarios or structured spec documents",
+   "p": "16-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Spec Kit: constitution, specify (intent capture), plan (technical design), analyze (cross-artifact consistency and coverage), tasks (decomposition), implement (agent executes against the validated specification). TDAD: specification, test generation by a coding agent (Claude Code in Docker), iterative prompt refinement by a second agent until tests pass, mutation testing of the suite. SGM decision guide selects the governance level per task from task scope, codebase context and failure consequence. Pilot: medium- and high-impact changes passed through specify, plan and tasks",
+   "p": "13, 16-18, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "SGM decision guide: for cross-cutting tasks with functional risk 'a formal specification (Spec Kit spec, Gherkin scenario, or TDD test suite) must be approved before AI generation begins'; constitution authored by the team; Spec Kit specification quality 'depends on human authorship'; TDAD: 'the human role is confined to specification authorship and mutation-score review'; constitution example 'require human approval for production releases'",
+   "p": "13-14, 17-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Pilot: Spec Kit constitution, specify, plan and tasks applied to medium- and high-impact changes in three projects (implement step and AI tools not described in detail); TDAD and the rest of the SGM not run (document-based, from reported results)",
+   "p": "18-20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-first (Böckeler); not classified by the author in those terms. Author's wording: 'SDD: spec-first but iteratively verified'; SDD 'shares Waterfall's emphasis on upfront specification but differs fundamentally in its iterative verification mechanism (specifications are continuously validated against implementation, not frozen)'; 'deterministic specifications governing non-deterministic generators'; constitution persists across all features",
+   "p": "14, 17-18",
+   "verdict": "uncertain",
+   "why": "Spec Kit as used is usually spec-first in Böckeler's terms, but the author says SDD specifications 'are continuously validated against implementation, not frozen' (p. 14) and are committed to the repository with a persisting constitution (pp. 17-18), which points to spec-anchored. The pilot (pp. 19-20) does not say whether specs were maintained after implementation.",
+   "doubt": "O autor diz que as especificações são validadas continuamente e ficam no repositório (pp. 14, 18), mas o piloto não mostra se foram mantidas após a implementação. Decide entre spec-first e spec-anchored."
+  },
+  {
+   "f": "Task type",
+   "v": "Review: mixed (controlled tasks, greenfield and mature codebases). Pilot: existing code bases, three long-running full-stack web projects; the author calls Projects A and C brownfield (C mixed greenfield/brownfield) and Project B 'relatively greenfield'",
+   "p": "9, 19, 21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Review: 67 sources included (312 identified, 128 full text). Pilot: 14 engineers, three projects, 2-month baseline and 2-month intervention; project sizes not stated (Project A over two years in development)",
+   "p": "6-7, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Pilot: full-stack web (B2B SaaS dashboard; consumer web application with form-heavy user journeys; internal admin and analytics tools) in a mid-sized software organisation",
+   "p": "19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Pilot: 14 engineers, 8 mid-level (3-5 years) and 6 senior (6+ years); juniors deliberately excluded; teams already using GitHub Copilot and Claude-based tools",
+   "p": "19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Pilot: median lead time per feature (8-12 vs 6-9 working days); spec/plan authoring overhead (45-90 min per medium feature). Review-level: token prices and Claude Code cost per developer-day (reported from other sources); proposed total cost of AI-augmented ownership per developer-month (TCO-AI)",
+   "p": "20, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Pilot: late-stage hotfixes per sprint, rollbacks per month, incidents and bug incidence. TDAD (reported): compilation success, hidden-test pass rate, mutation score, regression safety",
+   "p": "18, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Pilot: short-horizon code churn (lines reverted within two weeks, % of changed lines)",
+   "p": "20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Pilot: developer-reported confidence (Likert 1-5); specification authoring time; interview reports on effort reallocation. Spec Kit (reported, not independently validated): upstream artefact production from about 12 hours to about 15 minutes of human steering",
+   "p": "18, 20-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Pilot: throughput (merged pull requests) tracked but not reported in Table 4; qualitative observations (journey-level specifications, contract-mediated integration, more predictable AI output)",
+   "p": "20-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Pilot: retrospectively from existing Git, CI/CD and issue-tracking systems, triangulated with semi-structured interviews and Likert questionnaires at the end of each phase; reported as approximate ranges. Review: narrative synthesis through SPACE and Transaction Cost Economics lenses, source-tier classification",
+   "p": "7, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Pilot baseline: existing AI-augmented workflow (GitHub Copilot and Claude-based tools, models not stated) with natural-language tickets, 3 projects, 2 months: lead time 8-12 working days, 3-5 late-stage hotfixes per sprint, 2-4 rollbacks per month, churn 12-18%, confidence 3.1; quality verdict: no criterion stated by the author; cost verdict: no criterion stated by the author. (2) Pilot Spec Kit (version not stated) + same AI tools, 2 months: lead time 6-9 days, 1-2 hotfixes, 0-1 rollbacks, churn 6-10%, confidence 3.9, authoring overhead 45-90 min per medium feature; quality verdict: no criterion stated by the author; cost verdict: no criterion stated by the author. TDAD figures (92%/58% compilation, 97%/78% hidden-test pass, mutation 86-100%, 97% regression safety) are reported from Rehan (2026), not run here",
+   "p": "18-20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Pilot: within-subject before/after design at team level (baseline phase then Spec Kit phase, two months each) in three projects of one organisation; no parallel control group; same teams; not instrumented as a controlled experiment; no repetitions; no acceptance tests stated; Spec Kit mandatory only for medium- and high-impact changes. Spec Kit vs TDAD compared conceptually",
+   "p": "18-20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Pilot: Spec Kit phase showed shorter lead time, fewer hotfixes and rollbacks, lower churn and higher confidence than baseline (approximate ranges, 'indicative estimates, not statistically controlled'); 'Spec Kit did not eliminate the PRP. It shifted its locus' to earlier specification effort. Brownfield projects A and C showed stronger PRP effects than Project B. No significance testing. Conceptual: Spec Kit broad (feature level), TDAD formally verifiable but narrow; combination recommended",
+   "p": "18-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Not established: the author states that precise effect sizes cannot be claimed (retrospective instrumentation, no parallel control group, temporal confounds such as improving AI models, single organisation, 14 engineers, self-reports); results interpreted as 'qualitative and indicative'",
+   "p": "20-21",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Review limitations: possible missed venues and non-English work; Copilot dominance; publication bias; productivity measured inconsistently across studies; temporal validity; simple tasks in most controlled studies; single reviewer without inter-rater reliability. Pilot limitations: see above; juniors excluded. Gaps and agenda: controlled tests of the PRP moderators; longitudinal skill-retention studies; team-level and Communication-dimension SPACE studies; empirical testing of the SGM propositions; DORA metrics under agentic AI; Spec Kit lacks independent academic evaluation; integrated specification-and-implementation training untested",
+   "p": "6-7, 18, 21, 23-27",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Search cut-off: searches February-April 2026, sources to April 2026. No protocol registration, no replication package or data for the pilot; pilot organisation not named. Languages in pilot: TypeScript/JavaScript, Go, Python. Assessed with DARE because the search is described, but the study also proposes an approach (SGM) and reports an empirical pilot, which DARE does not cover. Some figures in the text come from grey literature or secondary reports (e.g. Anthropic 2026 'internal research study reported via InfoQ', DZone verification tax). Abstract says '67 sources'; references list 68 entries. Pilot table reports ranges; throughput named as tracked but not reported. Spec Kit time compression (12 h to 15 min) is a vendor-reported figure 'not yet independently validated'",
+   "p": "1, 6-7, 10, 18-20, 27-30",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A (review: DARE)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "Yes (1): inclusion (2022-2026, AI coding tools in at least one SDLC phase, empirical data or theoretical framework, English) and exclusion criteria listed",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "Yes (1): academic databases (ACM DL, IEEE Xplore, Scopus, Google Scholar), arXiv, named industry sources and grey literature with snowballing; search terms given; searched February-April 2026",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "Partly (0.5): sources classified into four evidence tiers by publication type and conflict of interest, but no quality appraisal of individual studies; single reviewer",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "Partly (0.5): key studies tabulated with method, N, finding and tier (Tables 1-2) and discussed narratively, but the 67 included sources are not listed or described individually",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

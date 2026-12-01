@@ -1,0 +1,359 @@
+{
+ "key": "sb-00860",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Mohammadi, B., Klein, L., Chadha, A., Arora, A., Bindschaedler, L. (2026). The Working Set of a Coding Agent: Coherence Debt in Repository-Scale Tasks. arXiv preprint arXiv:2608.16630. https://doi.org/10.48550/arxiv.2608.16630",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2608.16630v1 [cs.SE], 17 Aug 2026; AAAI-style two-column template, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Max Planck Institute for Software Systems, Germany (Mohammadi, Bindschaedler; academic); EPFL, Switzerland (Klein; academic); Apple (Chadha; industry, 'work done outside of role at Apple'); Aarhus University, Denmark (Arora; academic)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Evaluates; secondary: Proposes an evaluation method — group (c): controlled experiments that supply and withhold the two channels of required facts (recent context, parametric memory) and inject faults across seven model families and five harnesses (Claude Code, Codex CLI, Aider, OpenHands, opencode) on migration-shaped repository tasks; proposes the coherence-debt account, a residency score and a five-event trace representation for coherence-aware harness logging, and tests the score on SWE-bench Verified. Includes a context-file result relevant to group (b): a stale convention file (STYLE.md) costs more than no file",
+   "p": "1-4, 7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "N/A as SDD approach. Configurations compared: harnesses Claude Code (Opus, Fable, Sonnet, Haiku), Codex CLI (GPT-5), Aider (Sonnet), OpenHands (Sonnet), opencode (GLM-5.2); closed-book single-prompt runs with Sonnet, Haiku, Codex, Z.ai, DeepSeek (DeepSeek-Coder-V2-Lite), Qwen (Qwen3-Coder-30B-A3B), Gemini. Conditions: closed-book, front-loaded (rules and sources in the prompt), overlay and troubleshoot prompts, bloat placement, subagent decomposition on/off, correct/absent/stale written standard (STYLE.md)",
+   "p": "3, 5-8, 16, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no approach prescribed). Artefacts manipulated: change log and v1 sources front-loaded in the prompt; overlay naming target files and transformations; troubleshoot pitfalls; written engineering standard STYLE.md (agreeing, absent or demanding the worse form). Proposed for harnesses: a versioned five-event log (file_read, fact_extracted, edit_intent, test_feedback, revert)",
+   "p": "3-4, 6-8, 16-17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A (no workflow prescribed; agents run their own read-edit-test loops; closed-book runs are a single prompt with no tools). Harness recommendation: log an edit intent, attach versioned supporting facts, invalidate them after writes, require explicit transfer across workers",
+   "p": "3, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "N/A (autonomous runs; no human intervention described)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A as SDD; context artefacts exercised singly: front-loaded rules/sources, prompt overlays and a written convention file (STYLE.md) in correct, absent and stale forms",
+   "p": "3, 6-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no SDD approach; study of fact availability in coding agents). Authors' wording: 'Harnesses should keep the facts an edit depends on available when the agent writes'; 'a stale convention file costs more than no file'",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base: API migrations (four fictional v1-v2 migrations, a real Pydantic v1-v2 migration of two FastAPI apps and its renamed twin), synthetic coupled-file tasks, independent fixes, serially issued handler-implementation tasks under a standard; SWE-bench Verified issue resolution for external validity",
+   "p": "3, 7, 13, 16-17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Small workloads: four fictional migrations with three editable files and 12 checked requirements each (Rust, Go, Python, JavaScript); Pydantic migration with 79 tests; synthetic tasks of 8 motifs x 3 files (32 tests); independent-fixes task with 12 modules; 754 controlled marker-evaluated trials on the novel workloads (including 154 closed-book and 300 front-loaded); 122 matched tool-using trials; 144 harness-spend trials; 100 SWE-bench Verified instances from 8 repositories (400 attempted, 397 scored)",
+   "p": "1, 3-5, 8",
+   "verdict": "corrected",
+   "why": "The 754 trials are the controlled trials made practical by the marker evaluators of the novel workloads (p. 3), not all closed-book: they include the 300 front-loaded trials (closed-book novel trials are 154).",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General software (library API migrations, web apps with FastAPI/Pydantic, payment-like handlers in the conflicting-source workload); SWE-bench Verified Python repositories",
+   "p": "3, 13, 16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous agents; workloads hand-authored by the authors)",
+   "p": "19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Tokens: cumulative input tokens per run (293,882 to 3,752,134 across configurations, 12.8x spread; at k=0 Haiku 5,730,807 vs Opus 459,122), peak per-turn context (1.8x spread), reasoning tokens (at most 0.46% of input), uncached input (22 vs 163,236), tool calls (5 to 79); wall time (subagents 116.0 s vs 167.5 s single worker). Reported as token counts, not money, because caching is priced differently by vendors",
+   "p": "5-7, 16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Mechanically checked migration requirements (x/12, complete migration, at least 9/12); passed tests out of 79 and passed-test identity (Jaccard of passed-test sets across models); passed tests out of 32 in synthetic tasks; trial success (oracle passes); SWE-bench Verified resolved rate with Wilson 95% CI; line-level Jaccard against hand-authored references",
+   "p": "3-5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Share of contested decisions written in the better form (integer cents vs float money, .get() with default vs direct indexing, timezone-aware timestamps, etc.) under correct, absent and stale standards",
+   "p": "7-8, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Coherence debt (uncovered required facts per edit, latent); residency score 1-rho_w over import neighbours with windows w in {4..128} and its ROC AUC for success (within-cell, bootstrap CIs; 0.71 random split, 0.66 leave-one-workload-out, about 0.49 on SWE-bench); symbol-rename resolution (correct, stale, mixed, invented); abstention (blocked, fabricated, proceeded); invariant retention over up to 96 tasks; share of decisions following the standard vs the code; read volume (bytes); proxy precision/recall against authored edges",
+   "p": "2-3, 5-9, 16-18",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: evaluator markers and mechanical requirement checks, behavioural test suites, syntactic predicates on emitted handlers, parsing/typechecking of outputs; residency computed from harness transcripts and AST-built import graphs; tokens from vendor usage reports recombined across uncached/cache-read/cache-write buckets; abstention classified by searching the closing turn and tool stream; closed-book isolation by an OS sandbox denylist",
+   "p": "3-4, 16, 18-19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "No success criterion for configurations stated by the authors; quality and cost verdicts are 'no criterion stated by the authors' for every entry. (1) Novel closed-book, 7 model families (Sonnet, Haiku, Codex, Z.ai, DeepSeek, Qwen, Gemini), no tools: 0/154 complete, every trial 0/12. (2) Novel front-loaded, 5 families: 299/300 at least 9/12, 213/300 all 12; Codex excluded (sandbox), 12/24 at 12/12 under a relaxed sandbox. (3) Pydantic closed-book, seven families: 32 of 36 at the same 53/79 tests. (4) Renamed Pydantic closed-book: 66 of 70 at the same 24/79 tests. (5) Harness spend, 144 trials, all pass: Claude Code + Opus / Fable / Sonnet / Haiku, Codex CLI + GPT-5, opencode + GLM-5.2; cumulative input 293,882-3,752,134 tokens. (6) Withholding k=0/4/8: Claude Code + Opus 100/50/0%, + Fable 100/50/0%, + Sonnet 100/50/0%, + Haiku 100/53/0%, Codex CLI 100/50/0% (opencode excluded). (7) Abstention with all facts withheld: Opus 8/8 blocked, Fable 6/8, Sonnet 2/8, Haiku 1/8 (3 fabricate), Codex CLI + GPT-5 0/8, opencode + GLM-5.2 0/6. (8) Bloat and decomposition (Table 3), Claude Code (Sonnet) / Codex: lean 2/3 / 2/3, document bloat 2/3 / 3/3, in-file bloat 1/6 / 2/6, renamed in-file bloat 0/3 / 2/3; coupled decomposition off 1/3 / 3/3; independent 3/3 in both modes. (9) Cross-harness, Sonnet on code-bloat: Claude Code 1/6, Aider 0/6 (39-70% passing), OpenHands 0/6; Claude Code + Haiku 0/3. (10) Overlay prompts: Claude 1/6, 2/6, 2/3; Codex 2/6, 3/6, 2/3. (11) Conflicting standard vs code, 39 trials, three Claude tiers and a second harness: standard followed on every contested decision. (12) Standard-against-code (agent not stated): correct standard 100%, no standard 33%, stale standard 0% better-form decisions. (13) SWE-bench Verified: Codex CLI + GPT-5 39.4%, Claude Code + Sonnet 31.3%, Claude Code + Haiku 22.2%, Aider + Sonnet 1.0%. (14) Fault injection (agent not stated): 32.0/24.0/16.7/8.0/0.0 tests passed for m=0..8 withheld motifs",
+   "p": "4-8, 16-17, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Matched interventions holding model, sandbox and tool surface fixed while changing only fact availability (closed-book vs front-loaded; original vs renamed API; withheld k of 8 facts by deletion or equal-length stub; supplied-fact distance 0-200K characters; bloat placement; decomposition on/off; correct/absent/stale standard). Tasks hand-authored with mechanical oracles; tests withheld from agents in withholding sweeps. Repetitions: 3-12 trials per intervention cell (exploratory), 6-10 per sweep level; thirty cells run twice in separate batches (4.8% disagreement). Statistics: Wilson intervals, within-cell ROC AUC with 1,000 stratified bootstrap resamples, Fisher exact tests, Spearman correlations. Five contrasts treated as confirmatory (four pre-specified predictions plus the post hoc conflicting-source contrast). No human intervention",
+   "p": "3-5, 15-16, 18-19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Outcome set by fact availability: closed-book floor 0/154 vs front-load 299/300; withholding costs exactly four tests per motif (zero deviation); distance has no effect; all configurations lose exactly the withheld proportion (within 3 points) while spend differs 12.5-12.8x, and spending more recovers nothing. Abstention ranges from 100% (Opus) to 0% (Codex CLI, opencode). Written standard beats contradicting code in 39/39 trials (Wilson [0.91, 1.00]); stale standard 0% vs no standard 33% vs correct standard 100% better-form decisions. Exploratory: in-file bloat and coupled decomposition reduce success. SWE-bench: residency score does not predict resolution (AUC about 0.49)",
+   "p": "4-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Controlled channel manipulations separated conditions sharply and repeatably (zero-variance endpoints; 4.8% cross-batch disagreement). The read-derived residency instrument did not: AUC 0.66 under leave-one-workload-out, chance on SWE-bench, and an earlier positive bloat result was withdrawn after a 20-trial rerun reversed it. Authors' stated limitations: small exploratory cells (n=3-12) read as directions only; marker evaluators can reward imitation; read-derived proxies overstate missing facts by the parametric coverage and credit agent-written files; measurement vanishes where withholding is total; token counts not comparable across vendors as costs",
+   "p": "4, 6-9, 16, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Latent quantities (coupled-fact graph, retention) not observable; import-neighbour residency weak under dynamic dispatch, generated code or prose rules; fault injection validates the proxy on one constructed family only; fictional migrations remove API exposure but not generic priors; six of seven main workloads are migration-shaped and greenfield development may behave differently; the score diagnoses fact availability, not planning or reasoning; conflicting-source cells do not separate authority, modality and read order. Gaps: a pre-registered decisive test with randomised fact positions and independently authored non-migration tasks; harnesses that log edit intent and versioned facts; event-derived coverage must exclude agent-authored paths",
+   "p": "8-9, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Code, per-trial ledgers, prompts, raw responses and sandbox profiles released: https://github.com/mpi-dsg/agent-coherence. No pre-registration claimed (predictions 'pre-specified' in the paper; a pre-registered test proposed as future work). Model versions mostly not given (Opus, Fable, Sonnet, Haiku, Codex, Z.ai, Gemini named by family; GPT-5, GLM-5.2, DeepSeek-Coder-V2-Lite, Qwen3-Coder-30B-A3B named); harness versions not given (codex-cli 0.14x session layout, vLLM 0.24). Languages: Rust, Go, Python, JavaScript; SWE-bench Python. Authors withdraw an earlier reported residency result and state that SWE-bench cohort rates 'differ from those we reported at submission' (reconstructions). Excluded runs from four earlier sandbox policies that leaked answers. Agent and model for fault-injection and standard-against-code sweeps not stated. Page numbers are PDF page positions (the paper has no printed numbers)",
+   "p": "3-4, 8, 16, 18-19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): a narrow causal question and four pre-specified predictions (P1-P4) plus six contributions stated",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): workloads, conditions, sandbox, controls and statistics described with appendices on each sweep; code and per-trial data released",
+   "p": "3-4, 12-19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): harnesses and model families named, some exact models (GPT-5, GLM-5.2, DeepSeek-Coder-V2-Lite, Qwen3-Coder-30B-A3B), but Claude, Gemini and Z.ai model versions and harness versions are not given",
+   "p": "3, 6, 16, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): workloads described (Table A1, appendices) and released with the code; SWE-bench Verified is public",
+   "p": "3, 12-13, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): mechanical requirement checks, behavioural test suites, syntactic predicates and SWE-bench instance tests",
+   "p": "3-4, 16-17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): outcome measures and the residency score defined; cost measured as cumulative and peak tokens and tool calls alongside quality",
+   "p": "2-3, 5-6, 16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): matched conditions under the same model, sandbox and tool surface (closed-book vs front-load, withheld vs supplied, correct vs absent vs stale standard)",
+   "p": "3, 5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): repeated trials per cell, thirty cells rerun in separate batches (4.8% disagreement), Wilson intervals, bootstrap AUC and Fisher tests; small cells explicitly marked exploratory",
+   "p": "3-4, 6, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): null SWE-bench result and withdrawn earlier claim reported; exploratory cells read as directions only",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Section 6 'Implications and Limitations' covers latent state, proxy validity, causal and statistical limits, scope and a falsifiable boundary",
+   "p": "9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): the authors evaluate third-party harnesses and models and did not create any of them (one author at Apple, not a vendor of the tools evaluated)",
+   "p": "1, 19",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: no approach proposed (an evaluation framework and harness-logging recommendations)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
