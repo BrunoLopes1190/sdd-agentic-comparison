@@ -1,0 +1,347 @@
+{
+ "key": "sb-00150",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Suryawanshi, S. (2026). Spec-Driven Development for Enterprise Agentic Software Engineering: A Governance Framework for Reliable AI-Generated Software. World Journal of Advanced Research and Reviews, 31(03), 881-886. https://doi.org/10.30574/wjarr.2026.31.3.2332",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Journal — World Journal of Advanced Research and Reviews, 2026, 31(03), 881-886 (received 31 Jul 2026, accepted 9 Sep 2026; CC BY 4.0); peer-review process not described in the paper",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Even & Odd Minds LLC, United States (industry; single author)",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — design-science artifact SGVF (Specification Governance and Validation Framework), evaluated analytically through six hypothetical enterprise scenarios and a qualitative comparison with traditional, prompt-based, vibe-coding and ungoverned agentic development; no runs",
+   "p": "1-2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "SGVF — Specification Governance and Validation Framework (the author's; no version). Mentioned as related: GitHub Spec Kit (specification, plan, tasks, implementation, convergence workflow). Compared qualitatively: traditional development, prompt-based AI coding, vibe coding, ungoverned agentic development",
+   "p": "1-2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Versioned specification registry holding business intent decomposed into four contracts (Table 1): Functional (business rules, API behavior, acceptance criteria, tests, invariants), Architecture (service boundaries, approved dependencies, data stores, APIs, cloud services, prohibited choices), Security (authentication, authorization, secrets, encryption, SAST, SCA, DAST, data classification), Operational (performance, resilience, observability, scalability, cost, rollback, SLOs); reusable enterprise standards/policies; versioned rules; Specification Compliance Score (SCS = wfF + waA + wsS + woO, threshold T, mandatory controls); Autonomy Risk Level per change; evidence bundle per change (business intent, specification versions, agent plan, generated artifacts, validation output, gate results, SCS components, risk classification, human approvals, deployment identity, runtime telemetry)",
+   "p": "2-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Business intent enters the specification registry and is decomposed into the four contracts; AI agent plans and generates code, tests, IaC, configuration or documentation; external validation engine evaluates artifacts against the contracts; security and quality gates; SCS and mandatory controls; risk classification; human approval where required; CI/CD; runtime feedback (incidents and regressions create or strengthen specification rules) (Figures 1-2)",
+   "p": "2-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Risk-adaptive (Autonomy Risk Level): low-risk changes (documentation, isolated tests) may progress automatically after validation; medium-risk business-logic changes can require asynchronous review; high-risk database, public API or infrastructure changes require explicit senior approval; critical identity, secrets, payment, security-policy or destructive infrastructure changes require restricted automation and multi-party approval. Specification repositories need ownership and review; an agent may propose a specification change but should not silently weaken the security contract",
+   "p": "3, 5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based (analytic scenario walkthrough and qualitative comparison)",
+   "p": "2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-anchored (extractor's reading: the versioned specification registry is kept and governs every change, with runtime feedback updating the rules). Authors' wording: SDD treats 'the specification as a primary artifact that guides planning and implementation'; SGVF 'treats structured specifications as an external control plane for agentic software engineering'; Böckeler not cited",
+   "p": "1-2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Changes to enterprise systems (existing code bases implied: API, database, dependency, identity configuration changes); hypothetical scenarios only",
+   "p": "2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "N/A (no project run; six hypothetical scenarios)",
+   "p": "2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Enterprise software (cloud services, APIs, identity, payments; regulated/security-sensitive settings)",
+   "p": "2-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None measured",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None measured. Proposed in the framework: functional contract checks (tests, acceptance criteria) feeding the SCS component F. Future work: defect-escape rates",
+   "p": "3, 5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None measured. Proposed: architecture contract compliance (component A of SCS)",
+   "p": "3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured. Future work: review workload",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Proposed, not measured: Specification Compliance Score (weighted F, A, S, O in 0-1, threshold T) with mandatory vetoes; Autonomy Risk Level. Scenario outcome: SGVF disposition per scenario (Table 2). Qualitative comparison criteria: traceability, architecture governance, security governance, operational governance, automated validation, auditability, risk-based human oversight. Future work: policy-violation rates",
+   "p": "2-5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Analytic: each of six predefined hypothetical scenarios traced by the author through the framework's contracts, gates, score and autonomy rules; qualitative comparison by the author's reasoning. No data collected",
+   "p": "2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (document-based; no configuration run)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Qualitative analytic comparison of SGVF with traditional development, prompt-based AI coding, vibe coding and ungoverned agentic development on presence of explicit mechanisms for traceability, architecture/security/operational governance, automated validation, auditability and risk-based oversight; plus six hypothetical scenarios (API missing authorization, unapproved cloud database, latency regression, vulnerable dependency, compliant low-risk change, privileged identity change). No project, no runs, no baseline measurement, no repetitions",
+   "p": "2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Scenario walkthrough (Table 2): SGVF blocks release for missing authorization and vulnerable dependency, rejects architecture drift, requires rework or exception for latency regression, allows automatic approval for compliant low-risk change, requires restricted automation and multi-party approval for privileged identity change. Qualitative: traditional development can achieve strong governance but with manual traceability; prompt-based coding lacks persistent architecture and operational contracts; vibe coding prioritises interactive intent over durable specification; ungoverned agents add autonomy without a control plane. No measured differences; no significance",
+   "p": "4-5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Shows that SGVF produces an explicit disposition for each scenario (the stated purpose), but the author states it is not a measured prevention rate; 'no production deployment, survey, benchmark improvement, or defect-reduction result is claimed'. Repeatability not addressed",
+   "p": "2, 4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "SGVF is a conceptual architecture not validated in a production enterprise; SCS weights and thresholds need calibration; ambiguous specifications can create false confidence; some architecture or operational requirements cannot be reduced to deterministic rules. Future work: implement SGVF in a reproducible repository, compare agentic development with and without the framework on benchmark tasks, measure policy-violation and defect-escape rates, examine review workload, study safe specification evolution in long-lived systems",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Short paper (6 pages). Data availability: 'No new empirical dataset was collected'; no implementation, code or replication package. No pre-registration. Programming language: N/A. Scenarios are hypothetical and the comparison table of approaches is described only in text (no table of the qualitative comparison). Cites a Spec Kit document and Diaz et al. 2026 for SDD",
+   "p": "2, 5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): research question stated ('How can machine-verifiable specifications govern autonomous coding agents...')",
+   "p": "2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): DSR steps (Peffers) and the six scenarios named; walkthrough procedure, SCS weights and threshold T and comparison scoring not specified",
+   "p": "2-4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "N/A (not empirical)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions limited to producing explicit release decisions; explicitly no productivity or defect-reduction claims",
+   "p": "1, 5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): short limitations paragraph (not validated, calibration, ambiguous specifications, non-deterministic requirements); no threats discussed for the analytic evaluation itself (author-designed scenarios)",
+   "p": "5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "Partly (0.5): journal publication with received/revised/accepted dates, but the peer-review process is not described (assessor should confirm the venue's review practice)",
+   "p": "1",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "Journal with received/revised/accepted dates, but the paper says nothing about peer review; whether WJARR's review counts is a venue judgement the text does not settle."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "Journal with received/revised/accepted dates (a revision implies some review), but the paper does not describe peer review; whether WJARR's review counts is a venue judgement the text does not settle."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "Journal with received (31 Jul), revised (7 Sep) and accepted (9 Sep 2026) dates, so some review is implied, but the paper does not describe peer review; whether WJARR's review counts is a venue judgement the text does not settle."
+    }
+   ],
+   "warn": "O artigo só dá datas de receção, revisão e aceitação, sem descrever a revisão por pares. Confirma a prática de revisão da World Journal of Advanced Research and Reviews e decide entre Yes, Partly e No."
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created SGVF, which the study evaluates analytically (six scenarios) and compares qualitatively with generic approaches (traditional, prompt-based, vibe coding, ungoverned agents) that have no vendor",
+   "p": "—",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The draft's N/A assumes no approach is evaluated, but the paper says SGVF 'was evaluated analytically' and compared with other approaches; under the rule for an author's own approach compared with others this is Partly, though the evaluation is only an analytic walkthrough and the comparators are generic categories, so N/A or No are also defensible."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "By the 2026-11-23 rule the author's own approach compared with other approaches is Partly, and the paper says SGVF 'was evaluated analytically'; but the evaluation is a hypothetical walkthrough and the comparators are generic categories with no vendor, so N/A (proposes, evaluates none) is also defensible."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "By the 2026-11-23 rule the author's own approach compared with other approaches is Partly, and the paper says SGVF 'was evaluated analytically' (p. 1); but the evaluation is a hypothetical walkthrough and the comparators are generic categories with no vendor, so N/A (proposes, evaluates none) is also defensible."
+    }
+   ],
+   "warn": "O SGVF só é 'avaliado' por cenários hipotéticos e comparado com categorias genéricas sem fornecedor. Decide se conta como avaliação (Partly) ou como proposta sem avaliação (N/A)."
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): builds on existing controls (SAST, SCA, policy-as-code, CI/CD, test suites), but no implementation exists, tooling, compute and cost are not stated, and SCS weights/thresholds are left uncalibrated",
+   "p": "3-5",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}

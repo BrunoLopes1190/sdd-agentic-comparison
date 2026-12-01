@@ -1,0 +1,358 @@
+{
+ "key": "sb-02836",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Pan, X.-W., An, S.-W., Liu, J.-G. (2026). Problem Reductions at Scale: Agentic Integration of Computationally Hard Problems. arXiv:2604.11535v2 [cs.AI], 7 May 2026. https://doi.org/10.48550/arxiv.2604.11535",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2604.11535v2 [cs.AI], 7 May 2026; marked 'Preprint', no published venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "HKUST (Guangzhou), China (Pan, Liu); Institute of Science Tokyo and RIKEN AIP, Japan (An); academic",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — harness engineering for coding agents (project specification files, tools, knowledge base, automation and advisor skills, issue-to-merge pipeline, six-layer verification), demonstrated by building a Rust reduction library over about three months; plus a small controlled case study (2x2: pred CLI x web access, 10 instances each) of the produced tool's end-user utility for an agent",
+   "p": "1, 3, 5-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Domain-specific harness for AI coding agents ('harness engineering', after OpenAI and Böckeler); engineering workflow builds on Superpowers (obra/superpowers); no version. Product: problem-reductions library and pred CLI v0.5.0. Agents: OpenAI Codex (gpt-5.4, xhigh) for headless implement/review, Claude Code (opus-4.6) for interactive stages",
+   "p": "3, 5, 7-8, 13-14",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Project specification files at the repository root (CLAUDE.md, AGENTS.md), auto-loaded in every agent session, encoding conventions and how to find the other components; tools (pred CLI, MCP such as ArXiv MCP, web search, Typst); progressively disclosed knowledge base (Garey and Johnson catalogue, reference papers converted to Markdown, reference implementations); plain-Markdown skills: automation skills (run-pipeline, review-pipeline, check-issue, add-rule, release) and advisor skills (propose, fix-issue, final-review, find-solver, find-problem, dev-setup); structured GitHub issue per contribution (definition, algorithm, overhead, reference, worked example); PR with review report; PDF manual entry per problem/rule (definition, worked example, proof sketch); canonical example instances; agent user profiles (personas) for agentic feature tests",
+   "p": "5-7, 18-19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Six stages on a GitHub project board (Figure 7): 1 Propose (domain expert with propose skill files a structured issue -> Backlog); 2 Validate (maintainer with fix-issue checks usefulness, effort, correctness, writing quality -> Ready); 3 Implement (implementation agent with run-pipeline, headless, opens PR -> Review Pool); 4 Review (review agent with review-pipeline, three read-only sub-agents: structural completeness, code quality, agentic feature testing; posts report -> Final Review); 5 Merge (maintainer with final-review merges or holds -> Done/OnHold); 6 Verify (post-merge community call with the domain expert over PDF manual and CLI). Failure at any stage -> On Hold for human triage",
+   "p": "7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Four responsibilities kept by humans: selecting which reduction to pursue, verifying algorithm correctness, constructing canonical examples, authorizing merges. Concretely: Stage 2 maintainer triage of each issue (fix-issue, interactive); Stage 5 maintainer final review and merge decision; Stage 6 community call with the domain expert; On Hold items triaged by humans; domain experts review the PDF manual. Stages 3-4 run with no human in the loop",
+   "p": "4, 6-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow (used to build the library over about 12 weeks); case study exercises only the produced pred CLI plus a Markdown skill, not the harness",
+   "p": "7-8, 19-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (authors' wording: 'harness engineering'; CLAUDE.md/AGENTS.md called 'project specification'; per-contribution structured issue reviewed before implementation, closest to spec-first). Böckeler cited for harness engineering, not for SDD levels",
+   "p": "5, 7, 10",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The authors never use SDD terms; CLAUDE.md/AGENTS.md are a 'project specification' kept and auto-loaded in every session (could read as spec-anchored), while each contribution starts from a reviewed structured issue (spec-first). Not classifiable is defensible but a judgement."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The authors never use SDD terms; CLAUDE.md/AGENTS.md are a 'project specification' auto-loaded in every session (could read as spec-anchored), while each contribution starts from a reviewed structured issue (spec-first). Not classifiable is defensible but a judgement."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The authors never use SDD terms ('harness engineering'); CLAUDE.md/AGENTS.md are a 'project specification' auto-loaded into every session (p. 5), which could read as spec-anchored, while each contribution starts from a reviewed structured issue (p. 7), closest to spec-first. Not classifiable is defensible but a judgement."
+    }
+   ],
+   "warn": "O artigo fala de 'harness engineering', não de SDD. O CLAUDE.md/AGENTS.md é carregado em todas as sessões e cada contribuição parte de uma issue revista. Decide entre not classifiable, spec-first e spec-anchored."
+  },
+  {
+   "f": "Task type",
+   "v": "New project (building a Rust library and CLI from scratch, incrementally via issues; initially porting rules from existing packages)",
+   "p": "3, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "~170k lines of Rust; v0.5.0: 190 problem types (220 variants), 265 reduction rules; 12-13 weeks of development (Phase 1 weeks 0-7, Phase 2 weeks 7-8.5, Phase 3 weeks 8.5-13). Case study: 10 instances of signed-weight Max-Cut on 150 vertices (~5,300 edges) per configuration",
+   "p": "3, 8, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Scientific software: polynomial-time reductions between NP-hard combinatorial optimization problems, routing to solvers (ILP, QUBO/Ising, SAT)",
+   "p": "1-3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Small team of maintainers (the authors) with no prior Rust experience, plus external domain experts (mathematicians) contributing via structured issues; team size not stated",
+   "p": "3, 5, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Development: calendar time only (about three months; growth per week). Case study: mean AI tokens per run (37,379 / 41,504 / 70,523 / 80,592) and mean solver wall-time (37.1 / 26.1 / 12.9 / 6.5 s). No tokens or money for building the library",
+   "p": "8-9, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Development: compile-time checks, unit tests, round-trip tests (reduce, solve target, lift, compare with a direct solve of the source as oracle), ~50 defects found by agentic feature tests. Case study: objective value (mean, min) and best-match count vs best-of-four",
+   "p": "8-9, 17-18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None measured",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured (qualitative division of labour, Figure 6)",
+   "p": "6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Library output: number of problem types, variants, reduction rules, types reducible to ILP (129, 68%), types reachable from 3-SAT (78), lines of code, growth over weeks. Case study: solver family chosen per instance; simulated-annealing budget chosen (reads x sweeps)",
+   "p": "3, 8, 19, 21-22",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: library counts at v0.5.0 and growth from project history; tests run by Cargo/CI; agentic feature tests by sub-agents with personas producing structured reports (defects recorded in GitHub issues/PRs, to be made public). Case study: per-run logs of tokens, solver wall-time (timeout 90 s), objective value; each run in a fresh workdir and uv virtualenv",
+   "p": "3, 8, 17-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Study 1 (building the library): harness + OpenAI Codex gpt-5.4 xhigh (implement/review, headless) + Claude Code opus-4.6 (interactive stages): 190 types, 265 rules, ~170k LOC Rust in about three months; Phase 3 (full pipeline) grew types from 23 to 187 and rules from 52 to 239 in under five weeks; ~50 CLI defects found by agentic feature tests; no criterion stated by the authors (quality and cost). Study 2 (case study; agent not stated, WebSearch/WebFetch and Markdown skills suggest Claude Code; model Claude Opus 4.7 xhigh; 10 instances each, one-shot solver capped at 90 s): Bare AI: mean obj 12,306, min 9,966, best-match 7/10, 37,379 tokens, 37.1 s; Bare AI + web: mean 10,014, min 0, 8/10, 41,504 tokens, 26.1 s; + pred (with Markdown skill): mean 12,603, min 12,187, 10/10, 70,523 tokens, 12.9 s; + pred + web: mean 12,603, min 12,187, 10/10, 80,592 tokens, 6.5 s. Quality: no criterion stated by the authors for a configuration on its own (best-match is relative to the best of the four configurations); cost: no criterion stated by the authors",
+   "p": "3, 7-9, 19, 21-22",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "uncertain",
+     "why": "The draft calls best-of-four a success criterion but gives no verdict; best-of-four is defined against the other configurations, so under the rule of judging each configuration on its own it is not a stand-alone criterion. Also added that Study 2 does not name the agent (only the model)."
+    },
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "Values match Tables 1 and 6. The only quality yardstick in Study 2 is matching the best-of-four objective, which is defined relative to the other configurations, so under the rule of judging each configuration on its own no verdict is given; another reader could treat it as the authors' criterion. Table 1 labels 'Agent: Claude Opus 4.7', a model, so the agent tool is not stated."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "Values match Table 1 and Table 6 (pp. 9, 22). The only quality yardstick in Study 2 is matching the best-of-four objective, defined relative to the other configurations, so under the rule of judging each configuration on its own no verdict is given; another reader could treat it as the authors' criterion. Table 1 and p. 20 name only the model (Claude Opus 4.7 xhigh), not the agent tool."
+    }
+   ],
+   "warn": "No estudo 2 o único critério é igualar o melhor dos quatro, relativo às outras configurações. Decide se conta como critério (com veredicto) ou fica sem veredicto; confirma também o agente usado."
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Study 1: no controlled comparison; contrast with prior reduction libraries (largest under 20 problem types) and between development phases (manual -> basic skills -> full pipeline). Agents/models not held constant across stages (Codex gpt-5.4 vs Claude Code opus-4.6, chosen anecdotally). Study 2: 2x2 factorial (pred access x web access), same agent and model (Claude Opus 4.7 xhigh), same engineer-voice prompt template, same 10 seeded instances, single-pass protocol (one solver call, no retries), fresh environment per run; pred configurations also get a Markdown skill; one run per configuration-instance, no repetitions; no human intervention",
+   "p": "2-3, 7-8, 13-14, 19-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Study 1: library built at a scale 'beyond prior reduction-library efforts' (190 types vs fewer than 20); most of it built after week 8.5 once the full skill pipeline was in place. Study 2: with pred every run picks the same route and solver (QUBO/SpinGlass, simulated annealing) and matches best-of-four on 10/10 instances; solver wall-time cut by 3-6x at roughly 2x more AI tokens; bare AI misses 3/10 (worst 19.1% below), bare + web misses 2/10 with two catastrophic zero results. No significance tests",
+   "p": "8-9, 19, 21-22",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Study 2 distinguished configurations on reliability of solver choice; single run per instance, 10 instances, one agent/model, no repeatability analysis. Study 1 is not a controlled comparison: the authors state the model choice per stage is anecdotal ('we did not evaluate this systematically'). No limitations of the comparison method stated",
+   "p": "7, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "No limitations section. Stated limits: verifying algorithm correctness, canonical examples, strategic selection and merge authorization cannot be delegated to agents (LLM reasoning degrades with complexity); verifying every reduction without formal proof has no clean solution; agentic feature tests do not remove this difficulty; AI defaults to toy examples. Future work: richer solver-level annotation of endpoints, fine-grained cost prediction per instance, beyond NP (#P, PSPACE), automated reduction-rule discovery",
+   "p": "6, 9, 18, 21",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Source code open: https://github.com/CodingThrust/problem-reductions; development history (issues/PRs with defects) 'will be made public'. No pre-registration. Programming language: Rust (library); Python (case-study solver scripts). Inconsistencies: abstract '100+ problem types and 200+ reduction rules' vs body 190 types and 265 rules (Figure 3, Section 4.1); Phase 1 'roughly 20 problem types and 55 rules by week 7' vs Phase 3 'from 23 to 187 ... from 52 to 239' (Appendix H); 239 rules at week 13 vs 265 rules at v0.5.0; 'about three months' vs 12-13 weeks. In the case study the pred configurations also receive a Markdown skill, so pred and the skill are confounded. Table 5 text extraction garbled; values taken from Table 1 and Table 6",
+   "p": "1, 3, 8, 19-22",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): three contributions stated (library, harness for maintainers, no-code route for domain experts)",
+   "p": "3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): harness components, pipeline stages and skills described with excerpts, and the case-study protocol is detailed (seeds, prompt, environment); the development process (number of issues, interventions, sessions) is not quantified",
+   "p": "5-8, 18-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): models named (gpt-5.4 xhigh, opus-4.6, Claude Opus 4.7 xhigh) and tools (OpenAI Codex, Claude Code), but no agent tool versions",
+   "p": "7, 9, 20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): open-source repository with the library and skills; case-study instance generator, seeds and prompt template given",
+   "p": "1, 19-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): round-trip tests against an independent solve of the source; case study judged against best-of-four objective (relative, not optimum); library correctness otherwise rests on human review",
+   "p": "8, 9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): case study covers cost (tokens, solver time) and quality (objective); the harness itself has no cost metric and only output counts",
+   "p": "8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Partly (0.5): case study has baselines under the same conditions; the harness has no baseline under the same conditions (only earlier phases and prior libraries)",
+   "p": "8-9, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): 10 instances per configuration, but one run each, no repetitions and no statistical test",
+   "p": "8-9, 19-20",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): case-study conclusions follow and negative web results are reported; the claim that the harness made the library tractable rests on an uncontrolled experience report",
+   "p": "9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "No (0): no threats-to-validity or limitations section; only scattered remarks (anecdotal model choice, limits of AI reasoning)",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created the harness and the pred tool they evaluate; in the case study pred is compared with bare-AI baselines (same agent and model without pred, with or without web), which the authors did not create",
+   "p": "1, 3",
+   "rev": [
+    {
+     "round": 2,
+     "verdict": "uncertain",
+     "why": "The draft gave No because the authors evaluate their own harness and tool, but Study 2 compares pred with external bare-AI baselines, and the 2026-11-23 rule makes the authors' approach compared with external baselines Partly. Whether a no-tool baseline counts as another 'approach' is a judgement; Study 1 alone would be No."
+    },
+    {
+     "round": 3,
+     "verdict": "uncertain",
+     "why": "The authors created the harness and the pred tool they evaluate (Study 1 alone would be No), but Study 2 compares pred with bare-AI baselines (same model without pred) that the authors did not create; by the 2026-11-23 rule that is Partly, if a no-tool baseline counts as another approach."
+    }
+   ],
+   "warn": "Os autores criaram o harness e o pred; no estudo 2 o pred é comparado com o agente sem pred. Decide se esse baseline conta como abordagem externa (Partly) ou se fica No."
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): uses commercially available agents (Codex, Claude Code), Markdown skills and GitHub; code open; but cost of agent usage (tokens, money) for building is not stated, and the harness is domain-specific",
+   "p": "5-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
