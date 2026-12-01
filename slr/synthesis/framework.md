@@ -1,6 +1,6 @@
 # Preliminary comparative framework of SDD approaches (P7, O1, RQ1)
 
-Draft from the SLR only (339 included studies: 246 from databases, keys `rayyan-*`; 93 from snowballing, keys `sb-*`; updated on the evening of 1 Dec to the author's decisions in `slr/search-log.md`). Sources: `coding-rq1.csv`, `studies.csv`, `groups.csv`, `rq1.md` and the RQ1 extraction fields. All counts were computed with Python from the CSVs. "Score >= 0.5" is the sensitivity set of protocol §7 (a convention). "PR" means peer-reviewed. To be checked by the author.
+Draft from the SLR only (339 included studies: 246 from databases, keys `rayyan-*`; 93 from snowballing, keys `sb-*`; updated on the evening of 1 Dec to the author's decisions in `slr/search-log.md`). Sources: `coding-rq1.csv`, `studies.csv`, `groups.csv` and the RQ1 extraction fields. All counts were computed with Python from the CSVs. "Score >= 0.5" is the sensitivity set of protocol §7 (a convention). "PR" means peer-reviewed. To be checked by the author.
 
 ## 1. Purpose and scope
 
@@ -110,7 +110,7 @@ The context mechanisms have the strongest evidence by count and quality. AGENTS.
 **Dimensions to confirm.**
 - Keep D4 and D5 apart, or return to Macedo's single Validation dimension?
 - D2 Unit and D10 Direction emerged from few studies. Confirm they deserve their own column.
-- D9: most levels are the extractor's reading. Only 7 studies use the level terms themselves (`rq1.md` §2). Several cite Piskala rather than Böckeler [sb-00013; sb-00024].
+- D9: most levels are the extractor's reading. Only 7 studies use the level terms themselves (`synthesis.md`, RQ1 §2). Several cite Piskala rather than Böckeler [sb-00013; sb-00024].
 - D12 mixes evidence with design. Decide whether it stays in the approach table or moves to the evidence map only.
 - Should Spec Kitty, Spec-Flow, Tessl, Conductor and MoAI-ADK enter as rows? Each has one study [sb-00012; rayyan-800485905; rayyan-800485926].
 

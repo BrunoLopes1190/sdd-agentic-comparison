@@ -139,7 +139,7 @@ Professional competence is ensured by a development plan: a self-assessment, che
 
 # 8 References
 
-[TODO: 22 references cited; the structure allows 10–20, so two must go (author's choice).]
+<!-- 22 references cited; the structure asks for 10–20. Kept at 22 for now by the author (1 Dec); revisit before submission. -->
 
 ::: {#refs}
 :::
