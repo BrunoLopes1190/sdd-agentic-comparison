@@ -1,0 +1,359 @@
+{
+ "key": "sb-00115",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Grynets, O., Kaskun, O., Salyk, A., Zhuravchak, D., Lyashkevych, V. (2026). Specification-Driven Development Benchmark: Security Knowledge Transition. arXiv preprint arXiv:2606.00167. https://doi.org/10.48550/arxiv.2606.00167",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2606.00167; IEEE conference template with placeholder copyright line ('XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE'), no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "EPAM Systems (industry): McLean, Virginia, USA (Grynets); Lviv, Ukraine (Kaskun, Salyk, Zhuravchak, Lyashkevych)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Compares — group (a): a Multilayer Specification Security Model and an eight-stage Security Knowledge Transition Method that turn business and technical specifications into a security-enriched generation contract for spec-driven AI development, with a benchmark design; evaluated in two studies: hidden-oracle security-model generation (Study 1) and backend generation by GPT-5.3-Codex in OpenCode under three conditions (no explicit security, ASVS-conditioned, Multilayer Security Model) against a hidden 221-test black-box suite (Study 2)",
+   "p": "1-2, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Multilayer Specification Security Model and Security Knowledge Transition Method (authors' own; version not stated), used on top of a technical specification 'generated through GitHub Spec Kit' (version not stated); comparison conditions: functional specification bundle only (baseline) and OWASP ASVS 5.0.0 in machine-readable form; agent: OpenCode (version not stated) with GPT-5.3-Codex; Study 1 pipeline model not stated",
+   "p": "1, 4, 6-7, 14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Specification bundle (business requirements / user stories, technical specification, OpenAPI contract, architecture notes, database schema, runtime contract, implementation expectations); Multilayer Specification Security Model with System Model, Threat/Risk Registry, Design Layer, Implementation Layer, Verification Layer and the traceability chain 'System entity → Threat/Risk → Security requirement → Implementation rule → Code element → Verification scenario → Evidence'; security-enriched technical specification (generation contract); verification evidence model. Benchmark: generator-visible artefacts (project overview, implementation expectations, run contract, OpenAPI specification, optional security-enriched technical specification, optional security model) and hidden evaluator artefacts (functional and security tests, database reset, startup checks, scoring logic, timeout rules, failure categorization)",
+   "p": "3-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Eight stages: A specification acquisition; B specification validation (completeness, consistency, uniqueness, timeliness, security-relevant adequacy); C security-relevant extraction (normalized System Model); D threat and risk derivation (OWASP ASVS, CWE, STRIDE, secure coding rules, organisation policies → Threat/Risk Registry); E security requirement synthesis; F implementation transition (implementation rules); G integration into the final technical specification; H verification transition (positive, negative, misuse, abuse tests and evidence). Fig. 2 pipeline also names schema validation, expert review, code generation and hidden evaluation",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Expert review of the generated security model before integration into the generation contract (Fig. 2; 'Eight-stage method, schema validation, expert review'); the authors state the generated model 'still requires expert review for taxonomy alignment and domain-specific refinement'; Study 1 coverage judged by manual semantic matching",
+   "p": "4, 11, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Study 1: security-model generation stages only (from system context to security model; no code generated). Study 2: specification format only — the security model (or ASVS) added to the same functional specification bundle given to the coding agent; the authors note the experiments 'evaluate two specific parts of this framework'",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Closest to spec-first (not classified by the authors): security knowledge is added to the specification before a single generation, with no maintenance of the specification over evolution reported. Authors' wording: 'the specification is no longer only a human-facing document - it becomes an operational artifact that directly shapes generated code'; 'security requirements should be generated and validated before code generation, not treated only as review feedback after implementation'",
+   "p": "1, 14",
+   "verdict": "uncertain",
+   "why": "The authors do not classify the level. The security model is added to a Spec Kit specification before a single generation per run and no later maintenance of the enriched specification is reported, which suggests spec-first; but the method also derives verification scenarios traceable to requirements, so another reader could choose not classifiable.",
+   "doubt": "Os autores não dizem se a especificação enriquecida é mantida após a geração; só há uma geração por execução (secções V e VII). Confirma se spec-first serve ou se preferes not classifiable."
+  },
+  {
+   "f": "Task type",
+   "v": "New project: generate a FastAPI backend for a tennis court booking API from a specification bundle (Study 2); Study 1 derives a security model from the system context of an existing case (browser isolation system from the OWASP Threat Model Library)",
+   "p": "1, 7, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Study 2: hidden suite of 221 black-box tests in 15 categories; backend size not stated. Study 1: oracle of 11 threats and 6 risks; generated model 12 threats and 12 risks",
+   "p": "7-8, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Application security for API backends: tennis court booking (Study 2); browser isolation system (Study 1)",
+   "p": "14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (autonomous coding agent; security model reviewed by experts, profile not stated)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Failure count, failure rate and pass rate over the 221 hidden tests (modal over three runs), relative failure reduction, category-level failures (including Contract Conformance 34 tests and Business Logic 43 tests); Functional Conformance Score and Security Behavior Score defined as two-axis reporting but not reported separately",
+   "p": "5, 8-9, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Study 1 hidden-oracle coverage of threats and risks: strict, weighted (half credit for partial) and relaxed; traceability of the generated model (qualitative); run-level dispersion (mean, population variance, SD, SD/221); severity classification of failure types (High / Medium / Low). Protocol metrics defined but not computed: Security Knowledge Coverage, Security Requirement Preservation, Implementation Rule Realization, Verification Alignment Score, Traceability Coverage, Security Knowledge Loss Rate",
+   "p": "8-11, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Study 2 automatic: hidden evaluator runs the black-box API suite with database reset, startup checks, scoring logic, timeouts and failure categorization; tests and scoring hidden from the generator. Study 1 manual: each oracle item compared with generated items by 'manual semantic matching' (number of reviewers not stated); severity classification by the authors",
+   "p": "5-8, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Study 1: (1) security-model generation pipeline + model not stated: threats strict 5/11 = 45.45%, weighted 72.73%, relaxed 100%; risks strict 4/6 = 66.67%, weighted 83.33%, relaxed 100%; no hard misses; quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors. Study 2 (OpenCode + GPT-5.3-Codex, FastAPI, three runs each): (2) baseline, functional bundle with Spec Kit technical specification, no explicit security requirements: failures 50, 50, 48 (mode 50, mean 49.33, SD 0.94), pass rate 77.38%; (3) ASVS-conditioned: 42, 43, 42 (mode 42), pass rate 81.00%, −16.00% failures vs baseline; (4) Multilayer Security Model conditioning: 36, 37, 36 (mode 36), pass rate 83.71%, −28.00% vs baseline and −14.29% vs ASVS; Business Logic 17 → 9, Admin Safety 2 → 0, Contract Conformance 13 → 14. For entries 2-4: quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "8-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Study 2: same functional bundle (user stories, GitHub Spec Kit technical specification, OpenAPI contract, implementation expectations) under three conditioning modes; same agent (OpenCode) and model (GPT-5.3-Codex); same hidden 221-test black-box suite, never shown to the generator; baseline = no explicit security requirements; three repetitions per condition, modal failures as primary result with variance and SD; temperature, agent settings, context window and tool policies not controlled; no human intervention during generation reported. Study 1: hidden oracle (OWASP Threat Model Library case) withheld from the pipeline, manual semantic matching",
+   "p": "6-8, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Multilayer Security Model best: 36 modal failures (83.71% pass) vs ASVS 42 (81.00%) vs baseline 50 (77.38%); relative failure reduction 28.00% and 16.00% vs baseline, 14.29% for the model vs ASVS. Largest gains in application-specific categories (Business Logic −47.06%, Admin Safety −100%); Input Validation 9 → 7 with both ASVS and the model; Contract Conformance worsened by one test (13 → 14); Transport Security unchanged. Differences (8 and 14 tests) exceed the largest run-level SD (0.94); no statistical significance test",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Partly: the hidden suite distinguished the three conditions and run-level dispersion was small across three repetitions (SD ≤ 0.94 tests); but failure counts mix schema mismatches and security failures (construct validity), only one domain, one agent and one model were used, three replications 'not enough to fully characterize stochastic generation behavior', indirect leakage from pretraining cannot be excluded, and Study 1 relies on a single manual semantic matching without inter-rater agreement",
+   "p": "11, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: three replications per condition; temperature, agent settings, context window and tool policies not controlled; failure counts approximate security quality but not exploitability; one domain (tennis court booking) and one oracle system (browser isolation); manual semantic matching with reviewer subjectivity; Study 1 verification scenarios not executed; indirect leakage via pretraining; taxonomy alignment of strict vs relaxed matching; one LLM, agent framework, language and database; schema-fidelity regression (Contract Conformance). Gaps / future work: more replications, model families and domains; multiple reviewers with mapping guidelines and inter-rater agreement; separate functional, schema, security and exploitability failures; combine security-model conditioning with contract-driven validation and post-generation repair; white-box requirement-to-code and requirement-to-test mappings to compute the protocol metrics",
+   "p": "10, 13-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "No replication package, specification bundle, security model or test suite released; no pre-registration. How the Multilayer Security Model used in Study 2 (tennis booking) was produced is not stated (Study 1 concerns a different system). Inconsistencies: Eq. (22) computes the baseline mean as '(350+50+48)/3 = 49.33' (should be 50+50+48); Section V lists eight stages A-H (acquisition to verification transition) while the Fig. 2 description lists a different set (including schema validation, expert review, code generation, hidden evaluation); the benchmark promises separate Functional Conformance and Security Behavior scores but results report only combined failure counts by category. Section II.C cites [21], [22] (Dai et al.; BaxBench) for misuse cases and structured security requirements, while the matching works [26] (Sindre and Opdahl) and [27] (Haley et al.) appear only in the reference list and are never cited. Several cited works are by the same authors (refs [1]-[7]). Text file has encoding damage in formulas. Programming language: Python (FastAPI)",
+   "p": "1-2, 4-5, 8-9, 11, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): central research question and four sub-problems stated",
+   "p": "3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): stages, benchmark design and formulas described, but prompts, the Study 1 model, agent settings and the artefacts (specification, security model, tests) are not given",
+   "p": "4-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): GPT-5.3-Codex in OpenCode named, but OpenCode and Spec Kit versions, agent settings and the Study 1 model are not stated",
+   "p": "1, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): tasks described (tennis court booking API, OWASP Threat Model Library case, 221 tests in 15 categories) but not available",
+   "p": "7-8, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): hidden 221-test black-box API suite not seen by the generator; Study 1 against a hidden oracle",
+   "p": "5-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): quality metrics defined (failure and pass rates, coverage), but no cost metrics",
+   "p": "8-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): no-security baseline and ASVS condition with the same bundle, agent, model and suite",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three repetitions per condition with variance and SD reported; no statistical test",
+   "p": "8, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims framed as preliminary, the Contract Conformance regression and residual failures are discussed",
+   "p": "12-14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity section (internal, construct, external, evaluation, leakage, taxonomy, tooling)",
+   "p": "14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the authors created the Multilayer Specification Security Model and the method they evaluate, but it is compared with conditions they did not create (no-security baseline built with GitHub Spec Kit, OWASP ASVS conditioning), run with OpenCode and GPT-5.3-Codex, of which they are not vendors",
+   "p": "1-2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): uses common tools (OpenAPI, GitHub Spec Kit, OWASP ASVS, OpenCode) and needs no special compute, but cost and effort of building and expertly reviewing the security model are not stated and no tooling is released",
+   "p": "4-7, 14",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

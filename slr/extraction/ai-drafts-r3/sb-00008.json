@@ -1,0 +1,359 @@
+{
+ "key": "sb-00008",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Sengupta, S., Briggs, T., Myshakivskyi, I. (2026). Meta-Engineering Harnesses for AI-Native Software Production: A Contract-Driven Adversarial Verification Architecture with Early Deployment Report. arXiv preprint arXiv:2605.25665. https://doi.org/10.48550/arxiv.2605.25665",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2605.25665v1 [cs.SE] (25 May 2026); no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "HireNimbus (industry): Co-founder & CEO (Sengupta) and two Lead Engineers (Briggs, Myshakivskyi)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — group (a): a contract-driven 'meta-engineering harness' (seven layers, two-pass contract compilation, markdown memory, specialization records, independence- and attention-based verification, four-way failure arbiter, outer-loop calibration) with an early production deployment report (17 features over 3-4 weeks) and an in-app payments case study; the authors call it 'an architecture and experience report rather than a benchmark paper'",
+   "p": "1-2, 9-11, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Meta-engineering harness (authors' own, implemented as a production workflow at HireNimbus; version not stated); builds on spec-driven development (Piskala, 2026) and test-driven agent definition (Rehan, 2026). Model layer: 'Claude, Codex, Gemini, open-source models' (models and versions used not stated)",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Contract (GitHub issue, JSON contract, markdown spec) encoding module name, user roles, API or UI surface, desired behaviour, inputs and outputs, state transitions, invariants, business rules, error taxonomy, authentication and authorization rules, data dependencies, out-of-scope clauses, QA targets, regression risks, acceptance criteria (redacted example in Appendix A, 'version': '1.0.0'); repository-level markdown memory / 'markdown brain' and AGENTS.md (permanent human-approved section, rolling section); specialization registry and records (e.g. payments: idempotency keys, state transitions, trust-boundary checks); adversarial test suites and promoted regression tests; contract templates; failure classifications and retros",
+   "p": "3-5, 7-8, 15-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Three phases, 18 steps. Pre-pipeline: operational need; raw issue drafted; contract compiler produces structured contract (two-pass: completeness pass, then scope and ambiguity pass); product review; engineering review; contract finalized. Pipeline: implementation agent and test agent each receive the contract; implementation agent writes code; test agent writes adversarial tests without seeing the implementation; CI runs tests; failures routed to the four-way arbiter (bug / spec gap / noise / contract ambiguity) which determines next action. Post-pipeline: structural review; QA (staging, browser, API, mobile); shipping workflow deploys or opens a merge request; retro agent proposes harness updates; human approves permanent memory and specialization changes",
+   "p": "5, 7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Humans approve high-stakes contract changes, classify failures the arbiter cannot reliably resolve, and approve permanent memory and specialization changes (step 18); human outer loop for ambiguous intent, business judgment and process failures; product and engineering review of the contract before finalization (actor not stated); in the case study human intervention was required for React Native dependency and environment issues and manual review caught missing permission configurations and navigation-state handling",
+   "p": "4, 7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow, in a production deployment (17 features) at the authors' company; not a controlled experiment",
+   "p": "4, 10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Closest to spec-anchored (not classified by the authors): the contract is the 'central data structure' shared by builder, verifier and reviewers and is refined or its template updated when spec gaps or ambiguities appear; code is still written by an implementation agent, not regenerated from the contract. Authors' wording: 'Building on spec-driven development'; 'With a contract, the builder, verifier, reviewer, and QA process share a source of truth'; 'The harness is only as good as the contract'",
+   "p": "5, 7, 11",
+   "verdict": "uncertain",
+   "why": "The authors do not classify the level. Contract templates are updated from failures (§6.3) and the Appendix A contract carries a 'known_gap_identified_after_deployment' entry, which points to spec-anchored; but the text does not say that each feature's contract is kept in step with the code after shipping, so spec-first is also defensible.",
+   "doubt": "Os autores não classificam o nível SDD. Os templates são atualizados e o contrato do Apêndice A regista lacunas após a entrega, mas não é claro se cada contrato é mantido com o código. Escolhe spec-anchored ou spec-first."
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code base and new artefacts: features on an existing product (backend Lambda service, React Native homeowner app) plus new provider websites and bug fixes",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "17 features in 3-4 weeks (force-update modal, in-app payments, scheduling module, product landing page, MCP search tool integration, Slack notification workflow, 6 provider websites, several bug fixes); 18 adversarial test suites plus 15 calibration suites; code base size not stated",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "CTO-as-a-service for small local service firms: websites, booking and scheduling, payments (Stripe PaymentIntents and Stripe Connect), notifications, mobile app flows, search and AI-agent interfaces",
+   "p": "1-3, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single organization (HireNimbus); human operators include the authors (CEO and lead engineers); team size and experience not stated",
+   "p": "1, 12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None reported (cost per shipped change and cycle time listed as metrics but not measured; qualitatively 'a complete run may take several minutes'); backend payments reached passing CI in two cycles",
+   "p": "10-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Bugs or implementation gaps caught pre-merge (5); backend payment cycles to passing CI (2); known post-CI business-logic misses (2). Proposed but not reported: pass/fail rate, contract violation detection rate, post-merge bug rate, rollback rate, staging QA failure rate, production incident rate",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None reported (structural review findings proposed as a metric)",
+   "p": "10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Human intervention categories reported qualitatively (CI environment, cache keys, large-file context, website refactors); 2-3 provider websites needed manual refactoring; 'human interventions' proposed as a metric but not counted",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Adversarial test suites generated (18 + 15 calibration); failure classes observed (contract incompleteness, verification boundary). Proposed: spec-gap rate, verifier-noise rate, ambiguity detection rate, review gate precision, regression tests promoted, memory promotions, specialization updates",
+   "p": "9-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Not stated; values appear to be counted by the authors from the deployment (GitHub issues, CI runs, retros); no automated measurement procedure described",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Meta-engineering harness + agent not stated + model not stated, production deployment over 3-4 weeks: 17 features implemented, 33 adversarial test suites (18 + 15), 5 bugs or gaps caught pre-merge; payments backend passed CI in two cycles but missed two business-logic requirements (offline deposits, discounts) not encoded in the contract; frontend needed human intervention; one bug fix could not be completed (large, poorly documented files); quality verdict: no criterion stated by the authors; cost verdict: no criterion stated by the authors",
+   "p": "9-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A: no comparison; single organization, proprietary code base, 'no randomized baseline'; 'an early harness in active use, not a controlled experiment'",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no comparison)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A (no comparison). The authors state that it is difficult to isolate the effect of the harness from model improvements, human expertise, task selection, team familiarity or operator involvement",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: contract incompleteness ('the highest-leverage unsolved problem'); shared model blind spots (independence structural, not formal); verification coverage (contract-conditioned tests cannot catch failures outside the contract); human bottlenecks; context drift of markdown memory; cost and latency of multi-agent workflows; security of tool-using agents; evaluation difficulty (single organization, proprietary code base, no randomized baseline; early operational evidence only). Gaps / future work: contract completeness; exception-based human intervention at scale; a minimal public reference implementation",
+   "p": "11-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "No replication package: the implementation is proprietary; a redacted pseudo-JSON contract excerpt is given (Appendix A) and a future minimal reference harness is suggested. No pre-registration. Models used are not identified. Metrics in Table 4 and Section 8.2 are defined but mostly not measured. Section 8.3 names 6 features plus 6 provider websites (12) and 'several bug fixes' for 17 features, so the number of bug fixes (5 by subtraction) is not stated. Authors evaluate their own company's system. Programming language: not stated overall (React Native frontend, AWS Lambda backend, Supabase, Stripe)",
+   "p": "9-11, 13, 15-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four contributions and the central problem are stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): architecture and pipeline described step by step, but the deployment cannot be replicated (proprietary, models, prompts and data not given)",
+   "p": "3-8, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): models, agents and tool versions used are not identified",
+   "p": "3-4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): features listed and the payments task described, but the code base is proprietary and not available",
+   "p": "9-10, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0): outcomes are counted by the authors; the tests are generated by the harness itself and later misses were found in use, with no independent criterion",
+   "p": "9-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): a metric catalogue is defined, but only a few counts are reported and no cost is measured",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative ('no randomized baseline')",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): no repetitions or statistical analysis",
+   "p": "10-11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims are explicitly modest and the negative payments results are reported and drive the conclusions",
+   "p": "2, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Section 9 'Limitations and Threats to Validity' with eight items",
+   "p": "11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the authors built and operate the harness they evaluate",
+   "p": "1, 4",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): components are common (GitHub issues, CI runners, markdown memory, role-specific agents) and the architecture is reproducible at workflow level, but cost is not quantified (only 'more expensive and slower'), models are not stated and no implementation is released",
+   "p": "4, 12-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
