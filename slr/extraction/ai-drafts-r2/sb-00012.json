@@ -1,0 +1,359 @@
+{
+ "key": "sb-00012",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Macedo, S. O. de (2026). From Prompt to Process: a Process Taxonomy and Comparative Assessment of Frameworks Supporting AI Software Development Agents. arXiv:2606.04967v1 [cs.SE], 3 Jun 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2606.04967v1 [cs.SE]; no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Federal Institute of Goias (single author)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Compares — document-based comparison of six SDD/agent-support frameworks (GitHub Spec Kit, OpenSpec, BMAD Method, GSD, Spec Kitty, Reversa) from official documentation and repositories, selected by a directed search of primary sources with a functional inclusion criterion and a traction filter (>=1,000 GitHub stars, push in last six months); secondary: Proposes an evaluation method — six-dimension process taxonomy (specification, context, roles, execution, validation, portability) with a 0-2 scoring rubric. No framework is run. The author states it is not a systematic review",
+   "p": "1-4, 8, 11",
+   "verdict": "uncertain",
+   "why": "The author calls the six-dimension taxonomy with its scoring rubric 'our central contribution' (abstract, p. 1-2), which supports 'Proposes an evaluation method' as the main nature with 'Compares' as secondary; but Sections 5-6 and the title ('Comparative Assessment') centre on comparing the six frameworks, so the drafted order is also defensible.",
+   "doubt": "O autor chama à taxonomia com rubrica a 'contribuição central' (p. 1-2), mas o título e as secções 5-6 são comparação. Decide qual é a natureza principal: Compares ou Proposes an evaluation method."
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "GitHub Spec Kit; OpenSpec; BMAD Method; Get Shit Done (GSD); Spec Kitty; Reversa (authored by the study's author); out-of-sample case Spec-Flow. No versions given (repositories accessed 26-29 May 2026)",
+   "p": "3-4, 9-13, 15-17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Spec Kit: constitution, specification, plan, tasks, implementation, plus optional clarification, analysis and checklist commands. OpenSpec: a single unified specification and traceable change proposals (slash commands, change-management flow). BMAD: product brief, PRD, architecture, epics, stories, code review; modules, workflows, skills and specialised agents. GSD: commands and conventions over Claude Code that assemble context and turn requests into specifications and executable steps. Spec Kitty: specifications, plans and tasks in a dedicated repository directory; work packages in git worktrees. Reversa: operational specifications recovered from legacy code, with traceability, confidence and gap labels. Spec-Flow: spec, plan, tasks; persistent domain memory on disk",
+   "p": "8-11, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Spec Kit: constitution -> specify -> plan -> tasks -> implement (optional clarify, analyze, checklist). OpenSpec: change proposal -> specification -> implementation (lean flow, few phases). BMAD: optional analysis -> planning -> solution (architecture) -> implementation, plus a quick flow for small tasks. GSD: context assembly -> specification -> executable steps. Spec Kitty: spec -> plan -> tasks -> next -> review -> accept -> merge. Reversa: legacy code -> reverse documentation -> operational specification for the agent. Spec-Flow: spec -> plan -> tasks -> implement -> optimize -> ship",
+   "p": "8-11, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "BMAD: PRD review, readiness checks and code review act as gates. Spec Kitty: review and acceptance before merge ('inserts human control points into the flow'). Spec Kit: analysis and checklist commands (reviewable intermediate artifacts). Reversa: confidence and gap labels to be checked by the user. OpenSpec and GSD: none named (validation scored 0). Spec-Flow: tiered quality gates and multi-agent voting (automated)",
+   "p": "9-11, 13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Not run, document-based (each framework characterised and scored from its official documentation and repository)",
+   "p": "4, 9, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classified by the author (Böckeler's levels not used). Author's wording: Spec Kit treats 'the specification is a source of truth, not a disposable document' (closest to spec-anchored); 'drift between specification and code' is a recurring risk; Reversa runs the reverse direction, recovering specifications from legacy code. Other frameworks not classifiable from the text",
+   "p": "1, 9, 12-13",
+   "verdict": "uncertain",
+   "why": "The paper never uses Böckeler's levels; 'closest to spec-anchored' for Spec Kit is the extractor's inference from 'the specification is a source of truth, not a disposable document' (p. 9). Recording 'not classifiable' for all frameworks is equally defensible.",
+   "doubt": "O artigo não usa os níveis de Böckeler; 'spec-anchored' para o Spec Kit é inferência do rascunho a partir da p. 9. Decide se mantens essa nota ou registas só 'not classifiable'."
+  },
+  {
+   "f": "Task type",
+   "v": "N/A (no application). Frameworks cover greenfield specification-driven development (Spec Kit, OpenSpec, BMAD, GSD, Spec Kitty) and legacy/brownfield recovery (Reversa)",
+   "p": "2, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "N/A (no project); 9 candidates triaged, 6 frameworks in the final set plus 1 out-of-sample case",
+   "p": "3-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "N/A (general software development)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no participants; scoring by a single rater, the author)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Rubric score per dimension (0 absent or incipient, 1 partial, 2 strong or central) on six dimensions, total out of 12; traction (GitHub stars, last activity); per-framework source-confidence level (High/Medium/Low, author's judgement)",
+   "p": "3-6, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Manual: scores assigned by a single rater from official documentation, no second coder and no inter-rater reliability. Traction collected via the GitHub API between 26 and 28 May 2026 (snapshot in notes/traction_snapshot.csv)",
+   "p": "4-5, 11-12",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "N/A (document-based, no configuration run)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Document-based: six frameworks compared on the same six-dimension taxonomy and 0-2 rubric anchored in observable indicators (Table 4), from official documentation and repositories; out-of-sample application to Spec-Flow to test generality. Selection: directed search of official repositories, curated awesome lists and public SDD comparisons; four-condition functional inclusion criterion; traction filter. No agent, model, project, tests or repetitions",
+   "p": "3-4, 8, 11-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Rubric totals (Table 6, Spec/Ctx/Roles/Exec/Valid/Port): BMAD 10 (2,2,2,1,2,1); Spec Kitty 9 (2,1,1,2,2,1); Spec Kit 8 (2,1,1,1,1,2); OpenSpec 6 (2,1,0,1,0,2); Reversa 6 (2,2,0,0,1,1); GSD 4 (1,2,0,1,0,0); out-of-sample Spec-Flow 11 (2,2,2,2,2,1). No framework scores 2 on all six dimensions; trade-off between process depth and portability; specification is nearly universal, roles and validation discriminate most. Recurring risks: spec-code drift, over-trust in generated artifacts, fragile community extensions, platform dependence, no process benchmarks. No significance testing (qualitative)",
+   "p": "1, 12-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "The rubric distinguished the frameworks (totals 4-10) and was applied to an out-of-sample case. Repeatability not tested: single rater, no inter-rater reliability; scores are the author's judgement from documentation, not an empirical measurement; traction is an imperfect and unstable proxy, and adoption and process completeness proved orthogonal (Spec-Flow)",
+   "p": "5, 12-13",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: non-exhaustive directed search; traction by stars is imperfect and unstable (May 2026 snapshot); grey literature with possible promotional bias; single rater without inter-rater reliability; scores are the author's judgement; conflict of interest (Reversa by the author). Gaps / agenda: process-oriented benchmarks covering the full cycle (spec completeness, artifact consistency, human review rate, corrections per phase); context and grounding metrics; permission governance and security of community kits; maintenance of living artifacts and spec drift detection; longitudinal studies on real teams (productivity, defects, token cost, maintenance). Most productivity claims rest on demonstrations or documentation",
+   "p": "5, 13-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Conflict of interest declared: Reversa [19] is authored by the author. Reversa traction listed as 1100 'article + framework' and included 'at the threshold'. Table 6 and Table 2 values read from garbled text extraction; check against the PDF. Traction snapshot notes/traction_snapshot.csv mentioned, but no repository link given for it. Generative AI use declared (Grammarly, Claude Opus 4.7 for structuring and translation). No pre-registration. Programming language: N/A",
+   "p": "3-5, 12, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four research questions (RQ1-RQ4) and four contributions stated",
+   "p": "2",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): inclusion criterion, traction filter and rubric anchors described, but the per-indicator scoring justification is not given and the snapshot location is not linked",
+   "p": "3-4, 8, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions are framed as judgement-based and qualitative; the trade-off and risks follow from Table 6 and the characterisations; limits of traction stated",
+   "p": "12-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): limitations of the method stated (non-exhaustive search, traction proxy, grey-literature bias, single rater, conflict of interest)",
+   "p": "5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created Reversa, one of the six frameworks assessed (declared conflict of interest); independent of the other five",
+   "p": "3, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: the study compares frameworks from their documentation and proposes an evaluation instrument (taxonomy and rubric), not a development approach; it is not conceptual either",
+   "p": "—",
+   "verdict": "corrected",
+   "why": "§5 limits Q13 to conceptual studies and studies that propose an approach. Neither the main nor the secondary nature here (Compares; Proposes an evaluation method) is one of these, so Q13 does not apply; the extraction pilot reached the same answer for this paper (P3: 'N/A: proposes an evaluation instrument, not an SDD approach'). Score becomes 4/6 = 0.67 (6).",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "key": "sb-02456",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 2,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Orlanski, G., Zhang, A. L., Trost, A., Chen, V. S., Sala, F., Albarghouthi, A., Schmidt, L. (2026). Can Agents Design Libraries for Agents? arXiv:2609.36730v1 [cs.AI], 29 Sep 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2609.36730v1 [cs.AI]; no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "University of Wisconsin-Madison (Orlanski, Trost, Sala, Albarghouthi); Massachusetts Institute of Technology (Zhang); Snorkel AI (Chen, Sala); Stanford University (Schmidt). Funded by Snorkel AI Open Benchmark grant, DARPA, NSF, Prime Intellect residency",
+   "p": "1, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method — LibraryDesignBench, a two-phase benchmark where a designer agent implements a library from a non-prescriptive specification and three downstream implementer agents use it; library scored by correctness and simplicity of their programs against expert references (plus LibraryUseBench with the production library fixed); secondary: Compares — eleven designer configurations (nine models, three harnesses), production-library and no-library baselines, implementer prompts and reasoning effort, and an agent-first guidance prompt",
+   "p": "1-3, 6-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Designer configurations: DeepSeek V4 Pro, Fable 5.1, GLM 5.3, GPT-6 Sol, Grok 4.6, Kimi K3, Opus 5.5, GPT-6 Astra in mini-SWE-agent; Fable 5.1 in Claude Code; GPT-5.6 Sol and GPT-6 Astra in Codex; all at 'High' reasoning effort. Intervention: explicit agent-first guidance prompt ('neuralese') for GPT-6 Astra (Codex). Harness versions not stated",
+   "p": "6-7, 9, 17, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no SDD approach). Input artefact: a library specification (instruction.md) listing required functionality and two to three example usages, without interfaces or design, plus packaging instructions. Guidance condition adds: SKETCHES.md of 10-15 consumer programs written first, runnable examples under /workspace/examples/, README for the consumer",
+   "p": "2-3, 17, 24-25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Benchmark: Design phase (designer implements and packages the library, 4 hours) -> Evaluation phase (three implementers each solve every problem once with the library, 1 hour and $2.50 per problem). Guidance condition for the designer: write consumer sketches -> design API from sketches -> implement -> test with subagents and fix -> freeze examples -> write README -> package",
+   "p": "3, 6, 24-25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None during runs (fully autonomous agents). Humans only in benchmark construction: library experts review every problem, rewrite instructions, strengthen tests and write optimized reference solutions; a second expert audits each review",
+   "p": "4, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); full two-phase runs for every designer configuration; guidance prompt evaluated as a combined intervention, not per component",
+   "p": "6, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (the designer works from a natural-language library specification, but no specification-driven approach is studied)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New code: design a full-featured library from scratch (offline, no target-domain library available), then write downstream programs with it",
+   "p": "3, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "15 library-design tasks, 242 downstream problems (10-22 per task), 4 languages; 2,178 evaluated problems per designer (242 x 3 libraries x 3 implementers); 28,314 evaluation-phase trials in total",
+   "p": "1, 6, 20, 26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General-purpose libraries: schema validation, dataframes, traffic and discrete-event simulation, HTTP API framework, HTML parsing and sanitization, rigid-body physics, CLI construction, n-dimensional arrays, full-text search, parser combinators, concurrent channels, typed web APIs (Python, TypeScript, Rust, Haskell)",
+   "p": "20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human developers; agents as designers and implementers). Library experts built references and reviewed problems",
+   "p": "4, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Library $ (average USD to generate one library); Problem $ (average implementer cost per problem); problem tokens (mean tokens per problem); official list prices as of September 2026",
+   "p": "7, 9, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "% Pass (mean share of tests passed); library score = mean over problems and implementers of (test-pass fraction squared x simplicity) x 100; uninstallable library scores 0",
+   "p": "3-4, 7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Simplicity: capped reference-to-program ratios averaged over cyclomatic complexity, cognitive complexity, Halstead volume and source lines of code of downstream programs; exported-name overlap with the production library",
+   "p": "4, 9, 24",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Failure taxonomy of 810 excess-code and 810 failed-test classifications (Coverage, Correctness, Rigidity, Verbosity, Deliverability); share of trials that never open the library; library symbols seen; files read; reproduction of production-library abstractions (11 of 15 tasks)",
+   "p": "6-8, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: tests run in Harbor Docker images, static metrics after language-standard formatters with pinned versions, API costs and tokens. Agent-assisted: failure audit by one GPT-5.6 Luna agent per cell without human labels or agreement check; design convergence by author inspection with agent verification; author hand-labelling of 13,562 rebuilt lines in 180 solutions",
+   "p": "4, 6-7, 17, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Same three implementers (GPT-5.6 Luna in Codex, GLM 5.3 Flash and DeepSeek V4.1 Flash in mini-SWE-agent) for all. No success threshold stated for a configuration. Values Score [95% CI] / % Pass / Simplicity / Library $ / Problem $ (Table 1): DeepSeek V4 Pro 31.2 [30.4, 32.1] / 84.9 / 42.0 / 0.31 / 0.175; Fable 5.1 47.5 [46.4, 48.5] / 86.1 / 62.7 / 14.81 / 0.198; Fable 5.1 (Claude Code) 39.9 [37.4, 42.4] / 84.9 / 58.3 / 14.39 / 0.211; GLM 5.3 41.8 [40.8, 42.9] / 84.1 / 57.1 / 21.06 / 0.234; GPT-5.6 Sol (Codex) 39.5 [38.4, 40.5] / 84.1 / 52.9 / 2.14 / 0.199; GPT-6 Astra 45.1 [44.3, 45.8] / 85.7 / 58.7 / 3.63 / 0.155; GPT-6 Astra (Codex) 44.1 [43.4, 44.9] / 85.4 / 58.5 / 4.51 / 0.194; GPT-6 Sol 38.5 [37.8, 39.2] / 85.2 / 51.6 / 0.30 / 0.150; Grok 4.6 39.7 [38.6, 40.7] / 84.6 / 54.1 / 2.63 / 0.225; Kimi K3 44.0 [43.0, 45.0] / 86.0 / 58.6 / 8.70 / 0.176; Opus 5.5 48.9 [48.0, 49.9] / 86.6 / 64.5 / 9.62 / 0.174. Baselines: production library 46.6 [46.1, 47.2] / 85.4 / 61.5 / – / 0.240; no library 34.4 [33.9, 34.9] / 86.4 / 46.3 / – / 0.098. Guidance prompt, GPT-6 Astra (Codex): score 44.1 -> 46.4, design cost $4.51 -> $8.24. LibraryUseBench (production library fixed): Opus 5.5 best at 66.9; GPT-5.6 Luna (Codex) effort low 27.8 -> high 45.5, prompt minimal 37.0 -> default 45.5. Quality verdict for every configuration: no criterion stated by the authors. Cost verdict: no criterion stated by the authors",
+   "p": "7-10, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Fixed set of 15 tasks and 242 problems; same three implementer configurations, prompts, Docker images (Harbor), budgets (4 h design; 1 h and $2.50 per problem), no internet except model APIs; production-library and no-library baselines; K = 3 independent designs per task (or three repeated evaluations for baselines), fresh downstream executions, averaged rather than best-of; tests strengthened by experts; references by library experts. Harness variants reported separately. No human intervention",
+   "p": "4-6, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Opus 5.5 best designer (48.9), 2.3 points (4.9%) above the production library; production library adds 12.3 +/- 0.4 points over no library for $0.14 more per problem; DeepSeek V4 Pro 9.2% below no library; % Pass (84.1-86.6%) does not separate designers, differences come from simplicity; harness matters (Fable 5.1: 47.5 in mini-SWE-agent vs 39.9 in Claude Code); all implementers agree on the top three and the last designer. Guidance raised GPT-6 Astra (Codex) by 2.3 points, nearly doubling design cost. Differences judged with 95% CIs from rerun standard errors; most excess code from rigid or verbose interfaces (64%) rather than missing capabilities (14%)",
+   "p": "7-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes per the authors: separated designers with non-overlapping CIs in many cases and was robust to dropping timed-out trials (ordering unchanged, at most 1.2 points). Limitations stated: scores characterize utility under the chosen consumers and budgets, not a consumer-independent ordering; reference programs not uniquely optimal; CIs cover reruns of the fixed task set only, and nominal coverage is not guaranteed with three runs; failure audit by one model without human labels",
+   "p": "5, 11, 20, 26",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Measures tested correctness and static size/complexity of consumer programs, not full library correctness, security, runtime efficiency or maintainability; emphasizes workloads with reuse opportunities; no generalization to all library domains; audit scope limited. Open problem: designing libraries for agents differs from designing them for humans; testbed for which interfaces, abstractions and documentation help agents build on one another's code",
+   "p": "11, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Table 1 cost columns read from garbled text extraction; the alignment is confirmed only for GPT-6 Astra (Codex) $4.51, stated in the text. Verify the rest against the PDF. Effort-level simplicity values in Table 3 also garbled. Snorkel AI affiliation and grant (Snorkel also authored Senior SWE-bench cited as related work); no evaluated tool is by the authors. Code and data: github.com/SprocketLab/librarydesignbench. No pre-registration. Programming languages: Python, TypeScript, Rust, Haskell",
+   "p": "2, 7, 10, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): the question and four research questions (RQ1-RQ4) are stated",
+   "p": "1, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): scoring formulas, aggregation, setup, limits, prompts and construction pipeline are described; code and data released",
+   "p": "3-6, 17-25",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model versions and reasoning effort are identified, but the harness versions (mini-SWE-agent, Codex, Claude Code) are not given",
+   "p": "6-7, 17",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 15 tasks and 242 problems listed with languages and production libraries; available on GitHub",
+   "p": "2, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): expert-strengthened test suites and expert-written reference solutions using production libraries",
+   "p": "4, 6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): score, test pass, simplicity metrics defined; cost in USD and tokens reported",
+   "p": "3-4, 7, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): production-library and no-library baselines with the same implementers, environment and budgets",
+   "p": "7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): three independent runs per task, rerun standard errors and 95% Student-t intervals; differences compared by combining standard errors",
+   "p": "4-5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the results, including that guidance still falls short of the production library and that some agent libraries score below no library",
+   "p": "7, 9, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): a short limitations section plus audit-scope caveats; no structured threats-to-validity discussion",
+   "p": "11, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): the evaluated models and harnesses come from third parties; Snorkel AI (affiliation and grant) is not a vendor of any evaluated tool",
+   "p": "1, 11, 17",
+   "verdict": "uncertain",
+   "why": "The evaluated models and harnesses are third-party, but the authors also design and evaluate their own agent-first guidance prompt (Section 3.4, Appendix I), which the abstract calls 'an initial design baseline that improves downstream reuse', against the standard prompt and the production library. Under the 2026-11-23 rule this could make Q12 Partly; Yes holds if the prompt is treated as an experimental condition rather than an approach.",
+   "doubt": "Os autores criam e avaliam o seu próprio prompt de orientação (secção 3.4, p. 9), comparado com o prompt normal e a biblioteca de produção. Decide se é uma abordagem própria (Q12 Parcial) ou só uma condição experimental (Q12 Sim)."
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

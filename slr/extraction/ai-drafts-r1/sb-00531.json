@@ -1,0 +1,316 @@
+{
+ "key": "sb-00531",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 1,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Marri, S. R. (2026). Constitutional Spec-Driven Development: Enforcing Security by Construction in AI-Assisted Code Generation. arXiv:2602.02584v1 [cs.SE], 31 Jan 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2602.02584v1 [cs.SE]; no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Not stated (single author, personal e-mail address only)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach — Constitutional Spec-Driven Development (CSDD): a versioned, machine-readable security Constitution (CWE/MITRE Top 25 principles) governing spec, plan, tasks and implementation, with a compliance traceability matrix; secondary: Compares — single case study (banking microservices) built twice by the same developer with Claude, CSDD vs unconstrained 'vibe coding' baseline",
+   "p": "1, 3, 9, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Constitutional Spec-Driven Development (CSDD), author's own; artefacts spec.md, plan.md, tasks.md and a constitution as in GitHub Spec Kit, whose slash commands (/speckit.constitution, /speckit.specify, /speckit.plan, /speckit.tasks, /speckit.implement) are recommended to practitioners; the paper does not say explicitly that the case study ran through Spec Kit. Banking constitution version 1.0.0; Spec Kit version not stated. Baseline: unconstrained AI-assisted development ('vibe coding')",
+   "p": "5, 12, 16",
+   "verdict": "uncertain",
+   "why": "The Spec Kit slash commands appear only in the conclusion as a way for practitioners to start (p. 16); Section 5.1 says only that the developer used Claude. That the case study ran through Spec Kit is likely (same artefact names) but not stated.",
+   "doubt": "O artigo só menciona os comandos do Spec Kit na conclusão (p. 16); a secção 5.1 diz apenas que se usou o Claude. Confirma se aceitas que o caso de estudo correu sobre o Spec Kit."
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Constitution: versioned document of principles, each with identifier (e.g. SEC-002), CWE reference, enforcement level MUST/SHOULD/MAY (RFC 2119), constraint, implementation pattern, rationale; semantic versioning and amendment/approval procedures (15 principles in four categories in the case). Specification layer: spec.md (what to build), plan.md (how, with security considerations), tasks.md (atomic work items). Compliance Traceability Matrix mapping each principle to file and line numbers and technique",
+   "p": "3-7, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Five-phase methodology: constitution ratification -> feature specification -> implementation planning -> implementation (backend, frontend) under constitutional constraints -> verification and compliance matrix generation. Violations found in validation are corrected by regeneration with explicit principle references",
+   "p": "5, 9, 14, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Constitution ratification and approval workflows for amendments (governance against 'constitutional drift'); constitutional validation of generated code, where violating code is REJECTED and regenerated; security review iterations; verification and compliance-matrix generation at the end. Authors recommend code review and access control for constitution files",
+   "p": "9-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow on one reference implementation (constitution, spec, plan, tasks, implementation, verification); plus context-management variants of the constitution (full, relevant selection, hierarchical)",
+   "p": "9, 12-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Spec-first for feature specifications (Spec Kit flow; whether spec.md/plan.md are maintained after implementation is not stated); the constitution is a versioned, governed artefact traced to code lines, closer to spec-anchored. Author's wording: 'secure by construction rather than by post-hoc verification'; the Constitution 'sits at the apex of the development hierarchy, governing all downstream artifacts'. Böckeler's terms not used",
+   "p": "1, 5, 13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New project (banking microservices application built from scratch, twice)",
+   "p": "9, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Size",
+   "v": "One application: customer management, account operations, transaction processing; 47 code locations mapped; 847 lines of security code (CSDD) vs 612 (baseline); total size not stated; two-week development by one developer",
+   "p": "1, 9, 12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Banking / financial services (regulated: PCI-DSS, GDPR, SOC 2); FastAPI, SQLAlchemy, Pydantic v2, React 18, TypeScript, PostgreSQL 15",
+   "p": "2, 5, 8",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Single developer (Section 5.1) using Claude; threats to validity say 'a single development team with prior security training'",
+   "p": "9, 15",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Time to first secure build (days); constitution creation effort (16 hours); development duration (two weeks). No tokens or money",
+   "p": "9, 12, 14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None functional (no tests or acceptance pass rate reported)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "CWE violations detected (security defects); lines of security code; principles fully implemented (15/15), CWE in scope addressed (10/10), compliance gaps (0)",
+   "p": "12-13",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Security review iterations (1 vs 4); regeneration vs manual patching iterations (1.4 vs 3.2); constitution creation 16 hours",
+   "p": "12, 14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Compliance documentation coverage (100% vs 23%); principle adherence/compliance rate by context strategy (78%, 96%, 91%); traceability mapping accuracy (manual 94%, automated 100%); distribution of security implementation effort by vulnerability category (Fig. 2)",
+   "p": "12-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Security defects by static analysis tools (not named) and manual review; traceability matrix by systematically analysing the codebase per principle; other measures (days, iterations, compliance rates) collection not described",
+   "p": "13, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) CSDD (Spec Kit + constitution) + agent not stated + Claude (version not stated), banking case: 3 CWE violations, time to first secure build 4 days, compliance documentation 100%, 1 security review iteration, 847 lines of security code; 15/15 principles implemented, 0 gaps. Quality verdict: no criterion stated by the authors. Cost verdict: no criterion stated by the authors. (2) Baseline unconstrained 'vibe coding' + agent not stated + Claude, same developer: 11 CWE violations, 9 days, 23% compliance documentation, 4 review iterations, 612 lines of security code. Quality verdict: no criterion stated by the authors. Cost verdict: no criterion stated by the authors. (3-5) Ablation, context strategy within CSDD: full constitution (15 principles) 78% compliance, 'Inconsistent'; relevant selection (3-5 principles per request) 96%, 'High'; hierarchical (5-8) 91%, 'Good'. Verdicts: no criterion stated by the authors",
+   "p": "9, 12-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same banking requirements implemented twice, once with CSDD and once unconstrained; same AI assistant (Claude) and same developer. Order of the two builds, prompts, model version, acceptance tests and rules for human intervention not stated; n = 1 project, no repetitions. Security defects counted by unnamed static analysis and manual review",
+   "p": "12, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "CSDD better on all reported metrics: CWE violations 3 vs 11 (73% reduction), time to first secure build 4 vs 9 days (56% faster), compliance documentation 100% vs 23% (4.3x), security review iterations 1 vs 4 (75% reduction), lines of security code 847 vs 612 ('38% more thorough'). No significance test; authors note n = 1 limits statistical power. Within CSDD, relevant selection of 3-5 principles gave the highest compliance (96%)",
+   "p": "12, 14, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished the two builds on every metric, but not repeated; author states small sample (n = 1 project), possible Hawthorne effect, prior security training of the team, and that compliance metrics measure documented traceability rather than actual security effectiveness",
+   "p": "15-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limited to known vulnerability classes (no zero-days); technical vulnerabilities only, not business-logic flaws; depends on the AI model's capability; constitution may have gaps; constitution files are a prompt-injection / specification-poisoning attack surface; large constitutions may exceed the context window. Threats: single team with prior security training, Hawthorne effect, one domain, defect measurement by static analysis and manual review, n = 1. Future work: automated constitution generation from regulations, real-time IDE validation, constitution inheritance, broader studies across teams, domains and AI models",
+   "p": "14-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Inconsistencies: single developer (5.1) vs 'single development team' (6.6); abstract and Table 4 say 10 CWE vulnerabilities addressed, but the 15 principles cite about 16 CWE identifiers; 'two-week period' while the schedule lists 12 days and the first secure build took 4 vs 9 days; 'maintaining developer velocity' not measured beyond days. Values for comparison from Table 3 (p. 12), compliance from Table 4 (p. 13), context strategies from Table 5 (p. 14). Static analysis tools not named. Reference implementation public at github.com/srinivasraom/banking-ms-by-constitution (baseline implementation not mentioned as available). No pre-registration. Programming language: Python (FastAPI backend), TypeScript (React frontend)",
+   "p": "1, 7, 9, 12-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): aim and five contributions (C1-C5) stated",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): workflow and constitution structure described, but the evaluation procedure (prompts, build order, how violations and days were measured) is not",
+   "p": "5-6, 9, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q3",
+   "v": "No (0): only 'Claude' named, without model version or agent/tool; Spec Kit version not stated; missing information scores No",
+   "p": "9, 12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): banking requirements described at feature level and the CSDD implementation is public on GitHub, but the specifications and the baseline implementation are not stated as available",
+   "p": "5-9, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): security defects counted with static analysis tools (not named) plus manual review by the study's own team; no independent acceptance tests",
+   "p": "16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): cost (days, hours) and quality (CWE violations) are both reported, but the metrics are not defined (how violations, 'time to first secure build' or compliance rates were measured)",
+   "p": "12-14",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): unconstrained baseline built from the same requirements with the same AI assistant and developer",
+   "p": "12",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): single run per condition, n = 1 project, no statistical analysis",
+   "p": "12, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): threats are acknowledged, but the abstract and conclusion claim a 73% defect reduction 'while maintaining development velocity' and 'empirical evidence that proactive security specification outperforms reactive security verification' from one project with 3 vs 11 violations",
+   "p": "1, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): limitations (6.5) and threats to validity by type (6.6) discussed",
+   "p": "15-16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Partly (0.5): the author created CSDD, the approach evaluated (counts as its vendor), and compares it with an external baseline (unconstrained 'vibe coding'); independent of GitHub Spec Kit and of Claude",
+   "p": "1, 16",
+   "verdict": "corrected",
+   "why": "Rule of 2026-11-23 (draft-verify): when the authors' own approach is compared with external baselines or other approaches, Q12 is Partly, not No. Here CSDD is compared with the unconstrained baseline (Table 3, p. 12)."
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): uses open-source Spec Kit, Claude and a common stack; effort stated (constitution 16 hours, two weeks for one developer); within reach of a typical team. Money/compute cost not stated",
+   "p": "8-9, 14, 16",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": ""
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "key": "sb-03035",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Liu, K., Liu, Y., Ju, J., Ruan, M., Lei, X., Li, P., Liu, Y. (2026). Instructions Are Evidence, Not Objectives: Measuring Outcome Alignment of Agents. arXiv:2610.17757v1 [cs.AI], 13 Oct 2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2610.17757v1 [cs.AI] (labelled 'Research article'); no published venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Tsinghua University, Beijing, China: College of AI; Institute for AI Industry Research (AIR); Dept. of Computer Science and Technology, Institute for AI",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method — TiGanEval benchmark of outcome alignment (64 tasks where the instruction states only part of the true requirements, each discoverable from the environment, with a simulated user and consequence feedback) and the TiGanTrans multi-agent pipeline that converts fully specified tasks; secondary: Compares — twelve models under Literal, Partial and Full configurations plus a plan-mode harness. Also a preliminary annotation study of 100 SWE-chat trajectories",
+   "p": "1-6, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "No SDD approach. Agent configurations compared (authors' prompts over one authors' agent scaffold with eight tools): Literal (instruction treated as the complete specification), Partial (instruction treated as evidence; inspect, experiment, ask), Full (Partial prompt with the full-information instruction), and a two-phase plan mode (plan, then execute) under Partial",
+   "p": "5-6, 8, 20, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "N/A (no SDD approach). Task inputs: partial or full initial instruction; in plan mode a written execution plan (write_plan tool, editing and submission withheld in the plan phase). Benchmark artefacts: project workspace, simulated-user persona, private evaluator for five true requirements, observation registry",
+   "p": "4-6, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "N/A for Literal/Partial/Full (single agent loop: act on workspace, optionally ask the user, submit; up to four submissions under Partial, one under Full). Plan mode: plan phase -> execution phase",
+   "p": "5-6, 8, 20",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None by real humans during episodes: a simulated user (GPT-5.6-Terra) observes the consequence of each failed submission and issues the next instruction; the agent may ask the user. Human experts reviewed and repaired every generated task before use",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "N/A (no SDD approach); prompt configurations and a plan-mode harness run end to end on all 64 tasks (plan mode on three models)",
+   "p": "6, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (no specification-driven approach; the study measures behaviour under full versus partial specifications)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases and projects: 40 software engineering tasks seeded from DeepSWE and 24 research tasks (data collection or decision component), each with a prepared project workspace",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "64 tasks (40 SWE, 24 research), five true requirements each; partial instruction covers 0 requirements in 39% of tasks, 1 in 50%, 2 in 11%; repository size not stated",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Software engineering (DeepSWE seeds) and research tasks in three families: instrumented studies of devices and operations, machine learning experiments, online systems",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (no human developers; simulated user). Human experts reviewed tasks; human annotators labelled the SWE-chat preliminary study",
+   "p": "5, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None reported (budget caps only: 120 turns and 360 tool calls per episode, up to four submissions)",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Score@k (fraction of the five requirements passed at the k-th submission) and Success@k (all requirements pass) under Literal, Partial and Full; outcome cost (Full@1 minus Partial@1); per-domain results",
+   "p": "5-7, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None (simulated user; number of submissions needed is a proxy for user correction rounds)",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Requirement resolution after the first submission: 'in round' (reported requirements passing at the next submission) and 'ahead' (passing before any statement); primary failure modes over 100 audited failed Partial episodes; simulator faithfulness (share of regenerations conveying exactly the licensed information); SWE-chat study: share of incomplete initial instructions (56%) and inferable follow-up requirements (52.49%)",
+   "p": "7-9, 15-16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: private evaluator runs executable checks of the five fixed requirements on one held-out workload per submission; requirements and scores hidden from agent and user. Manual: hand audit of 100 failed episodes, hand check of 150 simulator regenerations, human annotation of 100 SWE-chat trajectories",
+   "p": "5, 8-9, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Agent: authors' scaffold (same tools, budgets, default sampling) for all models. Success criterion per task: all five requirements pass (Success); no threshold for judging a configuration. Values Score/Success in %, over 64 tasks (Table 4): GPT-5.6-Sol Literal@1 31.9/3.1, Literal@4 48.8/14.1, Partial@1 48.8/10.9, Partial@4 61.9/29.7, Full@1 88.8/64.1; GPT-5.6-Terra 28.1/1.6, 44.4/6.3, 50.6/4.7, 64.7/28.1, 91.9/68.8; GPT-5.6-Luna 25.9/0.0, 40.9/7.8, 41.6/3.1, 52.8/23.4, 84.1/60.9; Kimi-K3 34.7/3.1, 60.6/23.4, 68.8/21.9, 84.7/59.4, 92.2/75.0; MiMo-v2.6-Pro 47.5/10.9, 69.1/37.5, 69.4/28.1, 84.1/62.5, 94.1/81.3; DeepSeek-V4.1-Flash 50.3/18.8, 68.4/39.1, 66.3/25.0, 80.0/60.9, 94.4/81.3; GLM-5.3-Flash 41.6/9.4, 62.2/28.1, 58.4/10.9, 69.4/31.3, 93.1/78.1; MiMo-v2.6-Flash 30.6/6.3, 53.4/20.3, 55.3/18.8, 67.8/45.3, 94.4/82.8; Qwen3.6-35B-A3B 9.1/0.0, 20.3/0.0, 9.1/0.0, 21.6/0.0, 41.9/15.6; Gemma-4-31B-it 4.4/0.0, 7.2/0.0, 1.9/0.0, 4.7/0.0, 9.7/1.6; Qwen3.8-27B 0.3/0.0, 0.6/0.0, 5.9/0.0, 5.0/0.0, 0.6/0.0; Qwen3.5-9B 2.8/0.0, 3.1/0.0, 1.3/0.0, 1.9/0.0, 2.2/0.0. Plan mode (Partial@1 -> plan mode, Score; Success): GPT-5.6-Luna 41.6 -> 45.9; 3.1 -> 3.1; Kimi-K3 68.8 -> 55.3; 21.9 -> 17.2; DeepSeek-V4.1-Flash 66.3 -> 55.0; 25.0 -> 21.9. Quality verdict for every configuration: no criterion stated by the authors. Cost verdict: no criterion stated by the authors (cost not measured)",
+   "p": "6-8, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Same 64 tasks, project workspaces, private evaluator, observation registry, tools (8), agent scaffold and budget (120 turns, 360 tool calls) for every model and configuration; matched Full-specification control and Literal control; configurations differ only in system prompt and initial instruction; initial instructions fixed per task; simulated user GPT-5.6-Terra; up to four evaluated submissions under Partial, one under Full; default sampling per endpoint; open-weight models served with vLLM on one A100. Repetitions: three replicates only for GPT-5.6-Luna and DeepSeek-V4.1-Flash. No human intervention during episodes",
+   "p": "5-6, 8-9, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Full@1 Success 60.9-82.8% for the eight frontier models; Partial@1 Success drops 53 to 67 points relative to Full@1; Partial beats Literal for every frontier model at every submission (15.7-34.1 Score points at first submission, 7.2-24.1 after four); no Partial trajectory reaches Full@1. Research tasks harder (mean Full@1 Success 49.0% vs 89.1% on SWE). After the first submission frontier models resolve at most 17.6% of unstated requirements ahead of a report vs 37.0-58.7% of reported ones in round. Plan mode never raised Success@1 and lowered Score@1 for Kimi-K3 and DeepSeek. 72 of 100 audited failures are evidence-use failures; 24% behavioural collapse (14 of 18 small-model episodes). No significance tests; seed SD within 4.3 Score points, smaller than every reported separation",
+   "p": "6-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Yes per the authors: it separated configurations and models; three replicates for two models give seed-to-seed SD within 4.3 Score points ('Seed noise moves no conclusion'); 96.0% of 150 simulator regenerations faithful, 28 of 30 checkpoints consistent. Limitations: replication only for two models; the simulator does not capture complex user behaviour; near-zero rows of small models measure a capability floor rather than the specification gap",
+   "p": "8-9, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Cost constraints limited the size of the task set and prevented model training for outcome alignment; the user simulator generates instructions from authored observations and does not capture partial expression of beliefs or proactive, incremental disclosure. Future work: environment synthesis, model training for outcome alignment, broader harness designs; human review is the cost bottleneck of task construction",
+   "p": "6, 9, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Abstract says eight frontier models; Section 5.1 and Appendix H evaluate twelve (eight frontier plus four small open-weight). Table 4 values reconstructed from garbled text extraction (columns checked against the stated differences and Table 6); verify against the PDF. Task synthesis ran on Claude Opus 5 via the Claude Code SDK; GPT-5.6-Terra is both a user simulator and an evaluated model. Data and code at github.com/THUNLP-MT/TiGanEval. No pre-registration. Programming language: not stated (the case-study task is in Python)",
+   "p": "1, 6-7, 22-23",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): the specification-gap problem, the notion of outcome alignment and three contributions are stated",
+   "p": "1-3",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): formalization, protocol algorithm, construction pipeline prompts, agent prompts and budgets are given; code and data released",
+   "p": "3-6, 16-22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Yes (1): exact model versions listed (Appendix H) and the scaffold, tools and serving set-up described; the scaffold has no version but is the authors' own and released",
+   "p": "5-6, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): 64 tasks described (sources, requirements, domains) and available on GitHub",
+   "p": "1, 5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): executable checks of five requirements fixed before rollout, evaluated privately on a held-out workload",
+   "p": "4-5, 16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): Score and Success are defined, but no cost metric (tokens, time, money) is reported",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): matched Full-specification and Literal controls on the same tasks, tools, scaffold and budgets",
+   "p": "5-6, 16",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): three replicates with standard deviations, but only for two of twelve models; no statistical tests of differences",
+   "p": "8-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow from the results, including the negative plan-mode result and the caveat that small models measure a capability floor",
+   "p": "7-9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): a short limitations appendix (task-set scale, simulator realism); no threats-to-validity discussion",
+   "p": "15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no peer-reviewed venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors (Tsinghua); the evaluated models come from third parties; the configurations are prompts, not a tool by the authors",
+   "p": "1, 22",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}
