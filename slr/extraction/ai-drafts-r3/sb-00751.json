@@ -1,0 +1,359 @@
+{
+ "key": "sb-00751",
+ "model": "Claude Opus 5.5 (subagent)",
+ "round": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Gholinejad, M. M. (2026). Superintelligent Software Engineering: Governance That Scales with Capability. arXiv preprint arXiv:2610.31306 (v2). https://doi.org/10.48550/arxiv.2610.31306",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2610.31306v2 [cs.SE] (29 Oct 2026); no venue stated; OSTEON artefact on Zenodo (doi 10.5281/zenodo.23436020)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "OSTEON Labs (single author; industry/independent lab)",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — group (b): a vision paper ('a vision paper with a solution and one exploratory measurement') that defines superintelligent software engineering, gives an analytical escape model, proposes seven requirements and OSTEON 0.1.0 (a Claude Code plugin: governed knowledge repository, decay check, gated planning, skills), and reports a repository-mining snapshot of agent context files (AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules, copilot-instructions.md) in 452 of the most-starred GitHub repositories. No measured effect of OSTEON is reported",
+   "p": "1-2, 5, 8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "OSTEON release 0.1.0 (author's own), a plugin for the Claude Code agent with fifteen skills, a scaffold for the project knowledge repository ('bone') and a session-start decay check; content CC BY 4.0, scripts MIT. Also measured: ungoverned agent context files (AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules, .github/copilot-instructions.md)",
+   "p": "1, 5, 8, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Three tiers: T0 organisation (methodology, register of named methodologies), T1 project 'bone' repository with no product code: L1 constitution (non-negotiables), L2 numbered decision records (proposed, accepted, superseded) and dated state records, L3 versioned contracts (semantic versioning, registry index) and domain knowledge, L4 project skills; a manifest declaring knowledge units and watched sources; T2 conventions in each code repository's agent instruction file. Block-level provenance tokens, sealed baseline of source digests, Context Decay Index record (every run logged), daily dated cycle (plan) with definition of done, capture ledger that governs nothing, curation records, provenance/tier/attestation lints, per-track continuity journal",
+   "p": "8-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Session start: decay check computes the Context Decay Index (decayed anchored units / anchored units) and flags decayed units for curation; onboarding skill with a fixed read order (constitution, manifest, decision and state indexes, relevant skills). Ossification (planned, gated change): planner skill keeps one dated cycle per day and sets the definition-of-done bar; starter skill checks the plan against ten gate conditions before work; execution in parallel lanes; finished work carried back into the plan ('a merge is not a completion until the plan says so'); delivery skill reports results. Review gate checks each change against the bone before merge and routes invalidations to curation; curation proposes add/update/remove/merge/split of knowledge units; capture records learnings at session end and nominates corroborated observations; standup skill keeps continuity",
+   "p": "9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "Human owner approves each curation item (per-item approval of changes to the knowledge); answers open decisions put by the start gate as one-line questions; accepts or supersedes decisions; approves breaking contract versions; re-verifies decayed claims; places contested facts; admits a nominated rule to the register (Table IV). 'Agents propose; accountable humans dispose'",
+   "p": "5, 9-10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "OSTEON: not run, document-based (mechanisms described; only a descriptive reading of OSTEON's own version history: 6 repositories, 58 commits, 62 days). Measurement: single artefact (agent context files) observed in public repositories, not run with an agent",
+   "p": "2, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (the author does not use SDD terms; closest to spec-anchored for contracts and decisions, which are versioned and kept in step with interfaces). Authors' wording: 'a contract change ships in the same wave, that is, in the same change request, as the interface change it describes, never after it'; 'Superintelligent software engineering moves human verification from the change to the knowledge, and mechanises the step from knowledge to change'",
+   "p": "4, 9",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases (public GitHub repositories in the measurement); OSTEON targets building and evolving projects ('The regime we address is mostly evolution'), not applied to a task",
+   "p": "2, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Size",
+   "v": "Frame: 5,346 matching repositories, 500 returned, 452 eligible (50,069–554,124 stars, 32 primary languages); 220 sample repositories with 367 root-level or .github context files (AGENTS.md 189, CLAUDE.md 112, copilot-instructions.md 49, GEMINI.md 15, .cursorrules 2); 269 files with path-like candidates, 6,172 candidates; 1,299 nested files counted, not analysed. OSTEON history: 6 repositories, 58 commits, 54 governed artefacts",
+   "p": "5-7, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Domain",
+   "v": "General open-source software (most-starred public GitHub repositories; Python 130, TypeScript 85, JavaScript 50, Rust 33, Go 32)",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Not stated for the repositories; OSTEON designed and used by one author",
+   "p": "11, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "None measured (human minutes on governance proposed for future research question Q2)",
+   "p": "14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None measured (proposed in research agenda Q2)",
+   "p": "14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Prevalence of root-level or .github context files; per-file age, days since update, number of updates, commits since update; dangling-reference rate (share of a file's path-like references that do not resolve in the tree), under a pre-specified and two post hoc readings; Spearman association of commits since update with dangling rate. Defined but not measured: Context Decay Index (CDI); analytical escape model of stale-built changes (Eq. 2, illustrative parameters)",
+   "p": "3-7, 10",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: GitHub search API (stars>10000, non-fork, non-archived, first five pages of 100), repository trees and path history via read-only endpoints, snapshot 2026-10-18; Python 3 scripts (collect.py, summarize.py, audit.py, extend.py); medians with quartiles, Wilson 95% intervals and seeded percentile bootstrap (10,000 resamples); post hoc manual audit of the most frequent unresolved tokens",
+   "p": "5-7, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) OSTEON 0.1.0 + Claude Code + model not stated: not evaluated ('We report no measured effect of OSTEON'); descriptive reading of its own history only (capture ledger 28 observations, 3 nominations, 1 curation record, no decision records, no nomination became a rule; tiers, gates and decay check not applied to its own development); quality verdict: no criterion stated by the author; cost verdict: no criterion stated by the author. (2) Ungoverned agent context files in 452 repositories (no agent run): prevalence 48.67% (95% CI 44.1–53.3); median 48 days and 229 commits since last update; median dangling-reference rate 0.22 (pre-specified), 0.18 (reading A), 0.095 (reading B); 71.38% of files with candidates have at least one unresolved reference; commits since update vs dangling rate ρS = −0.15; quality verdict: no criterion stated by the author; cost verdict: N/A",
+   "p": "1, 6-7, 11",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A: no comparison of configurations; a single observational snapshot (descriptive, 'we report intervals and no tests'); frame, file list, metrics and summary statistics pre-specified in the released protocol before collection (not registered with a third party); sensitivity audit and breakdowns post hoc",
+   "p": "5-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no comparison). Descriptive post hoc breakdowns: AGENTS.md most current (median 17 days, 125 commits since update), CLAUDE.md least (124.5 days, 457 commits); median dangling rates 0.22 (AGENTS.md), 0.27 (CLAUDE.md), 0.15 (copilot-instructions.md); prevalence higher for TypeScript (62/85) and Go (23/32) than Python (53/130)",
+   "p": "6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A (no comparison). For the measurement the author states: an unresolved reference is a symptom, not a defect; candidates found by pattern; the headline rate 'depends strongly on how references are read'; rate rises with candidates per file (ρS = 0.41), so drift and heuristic false positives cannot be separated; commits-since-update can overstate activity; files cluster within repositories; rerun on a later date will differ",
+   "p": "7-8",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: no measurement of OSTEON's effect; single observational snapshot of popular public repositories (not generalisable to GitHub or private projects); unresolved paths are not shown to be wrong instructions or to affect agents; the escape model assumes independent staleness, fixed review capacity and fixed detection, and holds staleness fixed as throughput rises; the definition's threshold is not crisp; OSTEON 0.1.0 targets one agent platform and was designed by one author. Gaps (research agenda): Q1 does governed knowledge reduce stale-built change; Q2 does governance cost scale sub-linearly with throughput; Q3 how fast project knowledge decays; Q4 do context-file results (Gloaguen et al.) transfer when a recorded decision is superseded; Q5 do gates hold against more capable agents; Q6 when may agents curate",
+   "p": "14-15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Measurement scripts and dataset released as ancillary files with the preprint (frame.csv, repos.csv, funnel.json, summary.json, candidates.csv, audit.json, extended.json, escape_model.py); OSTEON on Zenodo (doi 10.5281/zenodo.23436020). Pre-specification of the measurement recorded only in the released files, not registered; a controlled evaluation of Q1, Q4, Q5 is in preparation, with two OSF registrations (osf.io/s4w2t, osf.io/8scgm). One repository excluded for confidentiality and three candidate strings withheld. Claims about mechanisms are marked [Opinion] and practice heuristics [Experience] by the author. The author declares use of an AI assistant in drafting and editing. Prevalence over all 500 returned repositories is 44.0% vs 48.67% over the 452 eligible. Programming language: Python 3 for the scripts; 32 primary languages in the sample",
+   "p": "1-2, 5, 7-8, 11, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): contributions, the thesis and measurement questions MQ1–MQ3 are stated",
+   "p": "1-2, 5",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): the measurement protocol (query, file names, metrics, resolution rule) is detailed and released with scripts; OSTEON mechanisms are described and the artefact is archived",
+   "p": "5-6, 8-10, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): OSTEON release 0.1.0 and Claude Code are named, but the Claude Code version and model are not; the measurement involves no agent",
+   "p": "8, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): the repository frame and per-file data are described and released (frame.csv, repos.csv)",
+   "p": "5, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q5",
+   "v": "No (0): no effectiveness of OSTEON is measured; the measurement describes context files only",
+   "p": "2, 15",
+   "verdict": "uncertain",
+   "why": "The draft scores No because OSTEON's effect is not measured, but the only empirical part is a repository-mining snapshot whose outcomes (path resolution, ages, commit counts) are computed automatically against each repository tree, not by the author's judgement (p 5-7). Other mining studies (e.g. sb-00029) were scored Yes for outcomes derived from version-control data. Kept No, but whether Q5 asks about effectiveness of the proposed approach or about the independence of the measured outcomes is a judgement.",
+   "doubt": "A medição (referências que não resolvem) é automática contra a árvore do repositório, mas não mede a eficácia do OSTEON. Decide se o Q5 fica No (sem eficácia medida) ou Yes, por coerência com outros estudos de mineração."
+  },
+  {
+   "f": "Q6",
+   "v": "Partly (0.5): measurement metrics are clearly defined, but no cost or quality metric is measured",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative; descriptive snapshot only",
+   "p": "5-6",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Partly (0.5): Wilson and bootstrap intervals and sensitivity readings are reported, but it is a single snapshot with no repetition or tests",
+   "p": "6-7",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): claims are kept to what the snapshot shows, the null association is reported, and mechanism claims are marked as opinion",
+   "p": "7, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): threats to validity for the measurement (Section IV-F) and a Limitations section",
+   "p": "7-8, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): OSTEON itself is proposed and not evaluated (no measured effect), but the study does evaluate something, a repository-mining snapshot of agent context files (AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules, copilot-instructions.md), and the author (OSTEON Labs) has no stated link to the vendors of those formats",
+   "p": "1-2, 5, 15",
+   "verdict": "uncertain",
+   "why": "Rule conflict not settled by the text: OSTEON is proposed and explicitly not evaluated ('We report no measured effect of OSTEON', p 1-2), which points to N/A under the 2026-11-23 rule; but the paper does evaluate something, a repository-mining snapshot of agent context files whose formats the author has no link to (Yes), and it also reads OSTEON's own version history 'as a check rather than as evidence' (p 11), which could argue for Partly. Kept Yes.",
+   "doubt": "O artigo propõe o OSTEON sem o avaliar, mas faz mineração de ficheiros de contexto e lê o histórico do próprio OSTEON (secção VI-H). Decide entre N/A (propõe sem avaliar), Yes (mineração independente) ou Partly."
+  },
+  {
+   "f": "Q13",
+   "v": "Partly (0.5): OSTEON is released openly as a Claude Code plugin with skills and scripts, but cost is not stated and the author notes per-item human approval may become the binding cost and independent use may expose unseen costs",
+   "p": "8, 13, 15",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "verdict": "confirmed",
+   "why": "",
+   "doubt": ""
+  }
+ ]
+}

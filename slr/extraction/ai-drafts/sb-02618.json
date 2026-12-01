@@ -1,0 +1,321 @@
+{
+ "key": "sb-02618",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Roy, Y. (2026). The Kitchen Loop: User-Spec-Driven Development for a Self-Evolving Codebase. arXiv preprint arXiv:2603.25697. https://doi.org/10.48550/arxiv.2603.25697",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv 2603.25697v1 [cs.SE] (26 Mar 2026); no venue stated; companion repository github.com/0xagentkitchen/kitchenloop",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Not stated (single author, contact 0xAgentKitchen@gmail.com); both case-study systems are products of Almanak (industry), suggesting a practitioner affiliated with Almanak",
+   "p": "1, 21, 25",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an approach; secondary: Evaluates — group (a): the Kitchen Loop, a framework for autonomous self-evolving software built on a 'unified trust model' (specification surface, 'As a User × 1000' synthetic user agent, unbeatable tests, drift control with pause gates), with production experience reports from two systems (Almanak DeFi SDK, Edge signal platform: 285+ iterations, 1,094+ merged PRs) and an assessment of its multi-model Discussion Manager on 23 discussions; no controlled comparison",
+   "p": "1-2, 19, 21-28",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Kitchen Loop (author's own, open-source; version not stated), with its components AaU1000 method, unbeatable tests (4-level pyramid, 4-layer verification), adversarial UAT gate, multi-model review tribunals, Discussion Manager (discuss.py), regression oracle, drift control and pause gates. Agents: Claude Code (Max 20x plan) as primary agent for all six phases; Codex, Gemini and CodeRabbit as reviewers/feasibility checker; weakest model (e.g. Haiku) as UAT evaluator",
+   "p": "1-2, 12-13, 18-20, 29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Specification surface (enumerable capabilities: features × platforms × actions coverage matrix, with P0–P3 priorities); scenario tickets, experience reports and actionable tickets (labels, priority, state, dependencies) in a shared ticket system (Linear) used as durable memory; sealed test cards for the UAT gate (exact commands, exit codes, output assertions, a bad-input step); unbeatable tests L1 unit, L2 API/adapter, L3 integration, L4 E2E with 4-layer verification (compilation, execution, output parsing, state deltas); regression oracle; anti-signal canaries; Blocked Combos registry; drift metrics and loop-state.md; skills as markdown 'prompts-as-code' (5 phase skills growing to 30+); 'The Bar' quality file (quality.bar_file); durable memory entries; proposed specification layer of YAML/Markdown specs versioned alongside code",
+   "p": "2-3, 10-15, 17-18, 34-35",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Six-phase loop repeated each iteration: Backlog (groom queue, generate scenario tickets) → Ideate (select a scenario from the specification surface using the three-tier model, Foundation 30% / Composition 50% / Frontier 20%, and use the product as a user would; optional external feasibility check) → Triage (findings to prioritised, deduplicated tickets) → Execute (branch in isolated worktree, fix, tests, PR; UAT gate: implementer writes sealed test card, fresh weakest-model evaluator runs it, mechanical integrity check) → Polish (multi-model review, CI, merge) → Regress (read-only regression oracle, drift metrics, promote patterns to memory). Automated pause gates (regression failure, canary escape, drift threshold, backpressure/drain mode, starvation); loop-review skill audits the loop every N iterations",
+   "p": "1, 8, 12-17, 33",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "No human in the critical path during normal operation (PRs auto-merged after multi-model review and CI). Human role: initial specification surface definition, occasional strategic steering, supervisory intervention on failures the loop cannot self-correct, backlog and specification curation (~30–60 min/week once calibrated); operator alerted by pause gates (regression, canary, drift, starvation); solo tribunal findings and EVAL_CHEAT_FAIL verdicts flagged for human judgment; mainnet mode requires explicit operator approval; author notes human merge capacity and production promotion remain human",
+   "p": "12-13, 15-16, 31, 33, 37",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full workflow, in two production deployments (not a controlled experiment); Discussion Manager invoked manually (23 discussions)",
+   "p": "20-28",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Closest to spec-anchored (the specification surface persists and drives each iteration; code is written and fixed by agents, not generated from the spec). Authors' wording: 'P3. Spec-Anchored Improvement: Self-improving agents should optimize toward specification satisfaction, not proxy metrics'; 'The loop doesn't optimize for a metric; it converges toward a specification'; 'Spec-Driven, Not Spec-Speculative'; the starvation gate 'validates the spec-anchored design'",
+   "p": "6, 8-9, 16",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "Existing code bases in production (Almanak DeFi strategy SDK, Edge signal intelligence platform); also applied to its own orchestrator codebase (dogfooding)",
+   "p": "21, 25, 33",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "DeFi SDK: specification surface 14 chains × 30+ protocols × 21 intent types (~1,000 combinations); 122+ iterations over 5 weeks, 728+ merged PRs, 350+ tickets, ~250,000 lines added, unit tests ~6,400 → 10,913, demo strategies 13 → 62. Edge: 46+ detection agents, 77 signal types, 22 verifier families (~1,078 combinations); 163 iterations over 2.5 weeks, 366 merged PRs, 200+ tickets, 2,171 test cases. Combined: 285+ iterations, 1,094+ PRs",
+   "p": "4, 21-22, 25-26",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Decentralised finance (DeFi): strategy framework compiling intents to on-chain transactions (13 EVM chains + Solana) and a signal intelligence platform",
+   "p": "21, 25, 37",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "Not stated; one operator (presumably the author) supervising autonomous loops; human and AI tickets share one backlog",
+   "p": "17, 31, 33",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Monthly tooling cost ~$305–405 (~$350) across both systems on flat-rate subscriptions (Claude Code Max $200, Codex $20, Gemini $20, CodeRabbit ~$15, data APIs $0–50, CI $50–100); ~$0.38 per merged PR; ~$1.50 per iteration; iteration duration 5 min (signals) to 80–230 min (full); Discussion Manager 15,000–25,000 tokens per model per discussion; regression time growth (full ~90 → ~150 min, quick ~25 → ~40 min); per-iteration compute cost not instrumented",
+   "p": "4, 20, 28-31",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Regressions detected by the regression oracle in loop-merged code; oracle pass rate; quality gate pass rates L1/L2/L3 (structural, factual, temporal) and L2 unverifiable rate; anti-signal canary catch/escape rates by tier; UAT verdicts (PASS, PRODUCT_FAIL, UAT_SPEC_FAIL, EVAL_CHEAT_FAIL); bugs found; consecutive zero-bug iterations; production incidents, security incidents, data loss",
+   "p": "4, 9-15, 22, 25-26, 30",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "Multi-model code review rating against 'The Bar' principles (merged code rated 'STRONG' by Claude pr-auditor + Codex/GPT-5.4); cross-PR interaction detector (add/delete churn, reverts, high-churn files)",
+   "p": "15, 18, 23",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "Human time ~30–60 minutes per week once calibrated (not measured systematically); intervention triggers described qualitatively (merge-conflict resolution, GitHub infrastructure issues)",
+   "p": "31, 33",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Merged PRs, PR merge rate (97%, 366/377), median time to merge (1.1 h), test count, signal type and verifier coverage, coverage matrix fill rate (~5% → ~50% of 1,800 combinations), blocked combos, infrastructure bugs self-fixed (17+), feasibility checker outcomes (~78% PROCEED, ~15% REDIRECT, <5% REJECT); Discussion Manager: disagreement collapse rate, sycophancy score, negative agreement rate, evidence quality, perspective diversity, round efficiency",
+   "p": "19-20, 25-26, 30, 33, 35-36",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Mostly automatic: regression oracle after every merge (Anvil chain-fork execution with state deltas; quality-gate pipeline with API cross-reference and canaries), drift metrics computed by the Regress phase over a sliding window (5 recent vs 20 baseline iterations), PR and ticket counts from GitHub/Linear; costs from subscription prices; Discussion Manager scored by two LLM meta-analyses (Claude and Codex); human time estimated by the author",
+   "p": "9-10, 15, 19-20, 29, 39-40",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "(1) Kitchen Loop + Claude Code (Max plan; Codex, Gemini, CodeRabbit reviewers; Haiku UAT evaluator) + model versions not stated, Almanak DeFi SDK: 122+ iterations, 728+ merged PRs, 10,913 unit tests, 62 demo strategies, 0 regressions detected by the oracle, demo suite 100% pass, 16 consecutive zero-bug iterations; quality verdict: works (author's criterion: zero regressions detected by the regression oracle in loop-merged code; oracle pass rate 100%); cost verdict: no criterion stated by the author (~$0.38/PR, flat ~$350/month for both systems). (2) Kitchen Loop + same agents, Edge signal platform: 163 iterations, 366 merged PRs (97% merge rate), L1/L2/L3 100% (from 85/76/85%), canaries 100% all tiers, zero Tier 1 escapes, 0 regressions; quality verdict: works (criteria: zero regressions; drift thresholds pass rate >95%, oracle 100%, Tier 1 canary escape 0%); cost verdict: no criterion stated by the author. (3) Discussion Manager (Gemini, Codex, Claude debaters; Claude moderator), 23 discussions across 3 codebases: disagreement collapse ~0%, sycophancy score 35–50 (ideal <20), negative agreement ~25% (ideal <10%), evidence quality 85/100, perspective diversity 60/100, round efficiency ~50% productive; quality verdict: partly (criterion: ideals from Yao et al. as listed by the author: DCR low but non-zero, SS <20, NAR <10%, evidence quality high, perspective diversity high, round efficiency >80%; evidence quality met, perspective diversity moderate, sycophancy, negative agreement, collapse and round efficiency not met); cost verdict: no criterion stated by the author",
+   "p": "4, 15, 19-20, 22-26, 29",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "Entry (3) omitted the perspective diversity value (60/100) and did not list round efficiency (~50% vs ideal >80%) among the unmet ideals (Discussion Manager table, p 20)."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "N/A: no controlled comparison or baseline; two production deployments reported as experience. Cost compared informally with an estimated single senior engineer (~$15,000/month, 15–25 PRs/month), not measured. Discussion Manager scored against literature ideals by two LLM meta-analysts. No repetitions; continuous oracle runs per iteration",
+   "p": "8, 19-20, 29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "N/A (no controlled comparison). Informal estimates by the author: ~43× cheaper per month and ~1,800× cheaper per merged PR than a single engineer, ~30× more PRs/month, ~24–48× single-thread throughput, 7–25× per-scenario speedup; signal platform iterates ~5–15× (up to 25×) faster than the SDK deployment; deterministic rules outperformed the LLM tribunal for Tier 2 canaries (33% stuck for 70+ iterations vs 100% after rules)",
+   "p": "8, 11-12, 29, 36",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "N/A (no comparison). The author states that the zero-regression claim covers only regressions the oracle can detect ('does not claim the codebase is bug-free'), oracle coverage is bounded by its test suite, the 1000× is 'an order-of-magnitude claim' and 'the achievable ceiling with moderate parallelization — not the current single-thread reality'; Discussion Manager evaluation suffers 'evaluation circularity' (Claude as moderator and meta-analyst) and a corpus too small to generalise",
+   "p": "8, 10, 20, 32",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Limitations: single-threaded execution; enumerable specification surface required; oracle quality is the ceiling; human role persists (backlog, specification, production promotion; human merge capacity becomes the binding constraint); two-domain validation only, both DeFi; Anvil-only testing (no mainnet); API key dependency; PR merge automation fragility; per-iteration compute cost not instrumented; Discussion Manager cost, role calcification, evaluation circularity. Not to be used when ground truth is weak, success is subjective, the surface is not enumerable, or safety-critical domains lack robust external verification. Gaps: OP1 oracle transfer, OP2 specification acquisition from legacy code, OP3 multi-objective drift, OP4 sycophancy at scale; testable hypotheses H1–H4 (coverage-exhaustion vs task-completion, UAT gates, tier-weighted selection, weak-model evaluation)",
+   "p": "20, 31-32, 36-37",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Open-source companion repository (github.com/0xagentkitchen/kitchenloop) with skills, oracles, canary templates and discuss.py; DeFi SDK is public (github.com/almanak-co/sdk), Edge is not; no pre-registration. Many broken cross-references: abstract cites methodology in 'Section 6.1' but contributions say 'Section 4.1'; regression oracle 'Section 5.2' (actually 7.2); tribunals 'Section 4.6' (actually 6.7); Case Study B 'Section 9' (actually 11); results 'Sections 8.3 and 9.3' (actually 10.3 and 11.3); human cost 'Section 12.2' (actually 14.2); regime taxonomy 'Section 2.9'. Verifier coverage 77/77 'up from 33/36' (Section 11.3) vs 72/72 'up from 33/71' (Appendix C). Tickets: 700+ in summary vs 350+ (SDK) + 200+ (Edge). Coverage matrix: ~1,000 and ~1,078 combinations per system vs 'fill rate ... of 1,800 combinations' (Section 12.3). Edge L2 start 76% (table) vs 'L2 69→96%' in Phase 1 text. Monthly cost ~$350 vs ~$305–405. Values taken from the result tables (Sections 10.3, 11.3) where they differ. Programming languages: Python (SDK), TypeScript (Edge), shell orchestrator, Python discuss.py",
+   "p": "1-2, 4, 14, 18-19, 21-22, 25-27, 29-31, 33, 39",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): four claims/contributions are stated",
+   "p": "2",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Partly (0.5): the loop, gates and metrics are described in detail and the framework is open-source, but the deployments depend on proprietary products and operator decisions that cannot be replicated",
+   "p": "9-18, 1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): tools and plans are named (Claude Code Max, Codex, Gemini, CodeRabbit, Haiku as evaluator, GPT-5.4 in one review), but model versions of the primary agent and tool versions are not identified",
+   "p": "13, 23, 29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Partly (0.5): the DeFi SDK is public and both specification surfaces are described, but the Edge platform is not available and tasks are generated by the loop itself",
+   "p": "21, 25",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Partly (0.5): the regression oracle checks ground truth (chain-fork state deltas, live API cross-reference), but the oracle and tests are built and grown by the loop and the author; no independent assessment",
+   "p": "9-10, 21, 25",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): cost (monthly, per PR, per iteration) and quality metrics (regressions, gate pass rates, canary rates) are defined",
+   "p": "4, 9-15, 29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "No (0): no baseline or alternative evaluated under the same conditions; the comparison with a single engineer is an estimate",
+   "p": "29",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "No (0): no repetitions across conditions or statistical analysis",
+   "p": "21-28",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Partly (0.5): limitations and negative Discussion Manager findings are reported, but claims such as '1000×', 'self-evolving' and that autonomous changes 'can maintain (and improve) quality invariants' go beyond two uncontrolled deployments without baseline",
+   "p": "8, 20, 26, 35-36",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Partly (0.5): limitations, open problems and 'when not to use' are discussed, but threats to the validity of the evidence (self-built oracle, author as operator, no baseline) are not",
+   "p": "31-32, 36-37",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint, no venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "No (0): the author created the Kitchen Loop and evaluates it on products of the same company",
+   "p": "1, 21, 25",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "Yes (1): requirements are stated (enumerable specification surface, automatable test environment, regression oracle) with tool costs of ~$305–405/month on flat-rate subscriptions and open-source scaffolding, within reach of a typical team; per-domain oracle engineering is acknowledged as a cost",
+   "p": "29, 32, 34, 36",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
