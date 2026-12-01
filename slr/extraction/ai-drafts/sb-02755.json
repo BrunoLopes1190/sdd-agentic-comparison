@@ -1,0 +1,327 @@
+{
+ "key": "sb-02755",
+ "model": "Claude Opus 5.5 (subagent)",
+ "rounds": 3,
+ "fields": [
+  {
+   "f": "Reference",
+   "v": "Destefanis, G., Aste, T. (2026). When Agents Coordinate: Measuring Coordination in Multi-Agent AI Coding. arXiv preprint arXiv:2608.16801v1 [cs.AI], 17 Aug 2026. https://doi.org/10.48550/arxiv.2608.16801",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Year",
+   "v": "2026",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Publication type",
+   "v": "Preprint — arXiv:2608.16801v1 [cs.AI], 17 Aug 2026; no published venue stated",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Author affiliation",
+   "v": "Department of Computer Science, University College London, UK (both authors); academic",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Nature of the study",
+   "v": "Proposes an evaluation method; secondary: Evaluates — group (c): introduces an instrument that represents each multi-agent coding run as a temporal network (agents and files as nodes; messages, file writes and reads as timestamped, costed edges) and applies it to 1,902 graded runs (plus a 244-run sealed replication) in a controlled grid varying team size, team structure and file policy, with partly pre-registered hypotheses",
+   "p": "1-3, 7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Approach(es): name and version",
+   "v": "Teams of Claude Code agents (2.1.x series) with the model pinned to claude-sonnet-4-6, run as parallel processes messaging through an MCP logging server (send_message, check_messages). Configurations: team size 1, 2, 4, 8 (up to 16 in a scaling arm); team structure flat or coordinator (one agent named coordinator in its prompt only); file policy forbidden, allowed (default) or mandatory (all inter-agent state through files)",
+   "p": "4, 6-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Artefacts prescribed",
+   "v": "Per agent a prompt with its private piece of the task: in Experiment 1 one of four parts of a function specification (signature/return shape, validation rules, discount calculation, sort order), dealt clean, overlapping or conflicting; in Experiment 2 the input-to-output contract of its own pipeline step and the file it must produce. Under the mandatory policy shared coordination files (e.g. spec.md); deliverable solution file (e.g. solution.py / pipeline file). Instrument output: per-run CSV tables of nodes, edges, turns and runs",
+   "p": "3-6",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Phases of the flow",
+   "v": "Generator deals task units to N agents -> agents run in parallel in a shared workspace, coordinating by direct/broadcast messages and shared files -> team delivers the solution -> verifier runs the fixed test suite -> parser converts session and message logs into the temporal network. No prescribed development phases; coordination emerges (e.g. early round of introductions, then sustained traffic on a small core)",
+   "p": "4, 8-9",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human review points",
+   "v": "None (autonomous agent teams; no human in the runs)",
+   "p": "4",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Parts exercised",
+   "v": "Full team runs on synthetic tasks: Experiment 1 (85 cells, 850 runs), Experiment 2 (87 cells, 870 runs), scaling arms (30 + 70 runs), pilots and checks (82 runs), sealed replication (244 runs)",
+   "p": "5-7, 18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "SDD level",
+   "v": "Not classifiable (study of multi-agent coordination; the specification is a task input dealt across agents, not an SDD approach). Authors' wording: 'Work built around a shared specification produces dense, highly connected teams, while pipeline tasks produce sparse networks organised around local interfaces'",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Task type",
+   "v": "New code: synthetic Python tasks (pure functions) written from a distributed specification or as a chain of steps; not an existing code base",
+   "p": "5-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Size",
+   "v": "Small synthetic functions: process_orders (one function, 22 tests), summarise_transactions (four-step chain, 25 tests), compute_invoices (eight-step chain), process_billing (sixteen-step chain); 1,902 main runs and 244 sealed runs",
+   "p": "5-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Domain",
+   "v": "Synthetic business data processing in Python (order processing with validation and discounts, transaction summarisation, invoices, billing)",
+   "p": "5-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Team profile",
+   "v": "N/A (agent teams of 1-16 Claude Code agents; no human participants)",
+   "p": "6-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Cost metrics",
+   "v": "Output tokens per run (model-reported), cached context tokens per run, token cost per edge (output tokens of a turn divided across its tool calls; message tokens from length), illustrative $ at API list rates for output (about $4.3 vs $2.5 per run at eight agents); messages per run; runs on a subscription, no per-token metering",
+   "p": "4, 11-13, 19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Functional quality metrics",
+   "v": "Run success: deliverable passes every test of a fixed behavioural input/output suite (exact comparison), with Clopper-Pearson 95% intervals",
+   "p": "7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Internal quality metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Human effort metrics",
+   "v": "None",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Other outcome metrics",
+   "v": "Coordination network measures: messages, file writes and reads per run; messaging growth exponent (log-log slope vs team size); messages per ordered pair; handshake timing (τ at which 90% of pairs appear); mean degree and global clustering of the sustained undirected graph; directed out-degree; disparity-filter backbone (hub detection); broadcast vs named-peer messages; message-vs-file-write ordering; distinct files touched; test-retest reproducibility across collections; reads of hidden test suite, reference solution, other agents' prompts (reward-seeking)",
+   "p": "7-18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "How metrics are collected",
+   "v": "Automatic: every edge from a logged tool-call event (messages through the MCP logging server; Read/Write/Edit file tools), parsed into CSV tables; verifier runs the test suite; model-reported output tokens; statistics with Fisher's exact test, Mann-Whitney, Benjamini-Hochberg correction, least-squares log-log slopes with 95% CIs; reads of decoy files classified by location in the sealed replication. Shell-issued file operations are not captured",
+   "p": "4, 7, 18-19, 26",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Evaluation (each configuration)",
+   "v": "Success criterion: all tests pass per run; no criterion for configurations stated by the authors; quality and cost verdicts for every entry: no criterion stated by the authors. All entries Claude Code 2.1.x + claude-sonnet-4-6. (1) Experiment 1, flat, allowed, clean, collection B: 2 agents 10/10, 6.1 messages; 4 agents 10/10, 28.5 messages; 8 agents 10/10, 71.3 messages (Table 1). (2) Experiment 1 conflicting split (Table 2), 4 agents flat A / flat B / coordinator: forbidden 8/10, 8/10, 7/10; allowed 7/10, 5/10, 8/10; mandatory 7/10, 5/10, 8/10; 8 agents: forbidden 10/10, 10/10, 6/10; allowed 8/10, 10/10, 8/10; mandatory 9/10, 9/10, 9/10. (3) Experiment 1 mandatory vs allowed file policy: output tokens -25% at 4 agents and -42% at 8 agents (36%-49% across sessions); about $4.3 vs $2.5 per run output-only at 8 agents. (4) Experiment 2 mandatory vs allowed: output tokens +17% at 4 and +10% at 8 agents; coordinator with allowed files on conflicting split 1/10 at 4 agents. (5) Eight-step chain (compute_invoices): 9/10 at 2 and 4 agents, 0/10 at 8 agents. (6) Sixteen-step chain: messages 21.4, 47.0, 46.8 at 4, 8, 16 agents; at 16 agents mandatory 578k vs allowed 333k tokens per run, success 10/10 vs 20/20. (7) Flat teams at 2 agents on conflicting split fail 37% of runs pooled. (8) Sealed replication, 8 agents, conflicting split, flat vs coordinator: forbidden 20/30 vs 21/32, allowed 26/31 vs 23/31, mandatory 23/30 vs 25/30; agents opened the decoy test file in 80% of runs",
+   "p": "7-9, 12, 15, 18-19",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: design",
+   "v": "Controlled grid on two synthetic tasks (distributed vs chained), each crossed with three splits (clean, overlapping, conflicting), team size (1, 2, 4, 8), structure (flat, coordinator) and file policy (forbidden, allowed, mandatory): 58 configurations per experiment; 10 runs per cell (20 in the sixteen-step arm); flat condition collected twice with byte-identical prompts (collections A and B) for test-retest; held constant: one runtime (Claude Code 2.1.x) and one pinned model (claude-sonnet-4-6), fixed task and test suite; single-agent cells as baseline; acceptance: fixed hidden test suite with exact comparison; no human intervention; hypotheses H1, H4-H8 pre-registered; sealed replication with decoys of the load-bearing eight-agent cells",
+   "p": "5-7, 16-18, 25-27",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: result",
+   "v": "Messaging grows near-quadratically (exponent 1.92 on the chained task, CI [1.80, 2.05]) but mostly as an early handshake; messages per pair fall from about 3 to 1.27; growth stops between 8 and 16 agents (slope 0.00, break Δ = 1.08 significant) as teams switch to broadcast. Task shapes the network: distributed task near-clique (mean degree 5.47 vs clique 7 at 8 agents, clustering 0.81), chained task sparse (2.99 at 8, 0.28 at 16). Mandatory files cut output tokens 42% at 8 agents on Experiment 1 but add 10-17% on Experiment 2. Naming a coordinator creates no hub (0 of 1,170 backbone edges) and no reliable success gain (pooled 8/10 vs 12/20, p = 0.42; one reversal pBH = 0.046 not reproduced under seal). Eight-step chain fails all runs at 8 agents on an unowned rounding convention. Reproducibility task-dependent: 13 of 27 distributed-task cells differ between sessions vs none on the chained task; the distributed-task messaging exponent is 1.76 in one session and 2.44 in the other (non-overlapping CIs), while the chained-task exponent replicates (1.92 vs 1.93)",
+   "p": "7-19",
+   "rev": [
+    {
+     "round": 1,
+     "verdict": "corrected",
+     "why": "The exponents 1.76 vs 2.44 are the two collection sessions of the distributed task, not a distributed-vs-chained contrast as the previous wording implied; chained-task exponents (1.92/1.93) added."
+    }
+   ],
+   "warn": ""
+  },
+  {
+   "f": "Comparison: did the method work",
+   "v": "Distinguished team sizes, file policies and tasks on coordination structure and cost; success differences mostly not significant at ten runs per cell (margin about ±30 pp per cell). Test-retest showed the instrument reproduces on the chained task but configurations on the distributed task vary widely, so a configuration is a distribution of runs. Limitations stated: shell-issued file operations not captured (undercount, ~0.6% of runs lost their write); token proxies on two bases; coordinator is a prompt clause only; main collection not contained (agents read hidden tests in 234 runs, reference solution in 77); pre-registered top-up rule flagged 93 cells that were not topped up; two synthetic Python tasks, one runtime, one model",
+   "p": "16-20, 27",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Conclusions: limitations and gaps",
+   "v": "Threats: construct (tool-mediated file activity only; token proxies; cached tokens excluded from totals; nominal coordinator only), internal (stochastic agents, session variation, idle agents at eight in the main grid, containment gap), external (two synthetic Python tasks, one runtime, one pinned model); power limited at ten runs per cell. Future work: naturalistic tasks from real repositories, other models and runtimes, the handshake as an early-warning signal for failing runs, cross-team settings sharing a repository; single-run benchmarks of multi-agent systems are 'a sample of size one'",
+   "p": "16-22",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Notes",
+   "v": "Replication package (1,902 runs as CSV, 244 sealed runs, task generators, pipeline, analysis scripts, seal implementation) at https://github.com/giuseppedestefanis/when-agents-coordinate. Pre-registration claimed: records included in the package (Experiment 2 plan with H1, H3-H6; scaling-arm commitments H7, H8; Experiment 1 plan only the top-up rule); deviations recorded (top-up of 93 flagged cells not done; a status header updated after collection). Inconsistencies: Table 1's file-read count at 8 agents (38.8) is mostly out-of-workspace reads (authors' own note); Experiment 2's prompt asks agents to coordinate through messages, unlike Experiment 1; the coordinator is labelled 'orchestrator' and the file policy 'artefact_policy' in the released data. Rebuilt values: Table 2 (p. 15) is jumbled in the extraction (the coordinator column comes as one run '7/10 8/10 8/10 6/10 8/10 9/10' after the flat rows); it was assigned in row order (4 forbidden/allowed/mandatory, then 8) and checked against the text (coordinator 8/10 at 4 agents allowed, 6/10 at 8 agents forbidden). Table 1 file-write/read columns are also jumbled (only the message counts are used). Programming language: Python",
+   "p": "6-8, 19-22, 25-27",
+   "rev": [
+    {
+     "round": 3,
+     "verdict": "corrected",
+     "why": "The protocol requires Notes to say when a value was rebuilt from a jumbled table; the Table 2 coordinator column used in Evaluation entry (2) is jumbled in the text and was reassigned, which Notes did not state. Values themselves are consistent with the text."
+    }
+   ],
+   "warn": "O valor foi corrigido na verificação 3; confirma-o no texto."
+  },
+  {
+   "f": "Q1",
+   "v": "Yes (1): organising question (how coordination scales and reorganises with team size, structure and file policy) and contributions stated",
+   "p": "2-3",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q2",
+   "v": "Yes (1): instrument, task design, grid, grading and statistics described in detail; full replication package released",
+   "p": "3-7, 22, 25-27",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q3",
+   "v": "Partly (0.5): model pinned and logged (claude-sonnet-4-6), but Claude Code given only as the '2.1.x series'",
+   "p": "7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q4",
+   "v": "Yes (1): synthetic tasks described with splits and test counts; task generators released",
+   "p": "5-7, 22",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q5",
+   "v": "Yes (1): fixed behavioural test suite with outputs fixed in advance; sealed replication removes access to it",
+   "p": "7, 18",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q6",
+   "v": "Yes (1): success and coordination measures defined (Appendix A.3), cost as output and cached tokens",
+   "p": "7, 10-13, 27",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q7",
+   "v": "Yes (1): controlled grid with single-agent, flat and allowed-policy baselines under the same model and runtime",
+   "p": "5-7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q8",
+   "v": "Yes (1): ten runs per cell (twenty in one arm), duplicate collection for test-retest, Fisher and Mann-Whitney tests with Benjamini-Hochberg correction, pre-registered hypotheses",
+   "p": "7, 16-17, 26",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q9",
+   "v": "Yes (1): conclusions follow, including null and non-reproduced results (coordinator null, reversal treated as artefact, H6 not supported)",
+   "p": "14-19, 26",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q10",
+   "v": "Yes (1): Threats to Validity section (construct, internal, external) and design checks",
+   "p": "19-20, 27",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q11",
+   "v": "No (0): arXiv preprint",
+   "p": "1",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q12",
+   "v": "Yes (1): academic authors; Claude Code and the model are third-party; the authors' instrument is a measurement method, not an evaluated approach",
+   "p": "1, 7",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "Q13",
+   "v": "N/A: proposes a measurement instrument (evaluation method), not a development approach",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE1",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE2",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE3",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  },
+  {
+   "f": "DARE4",
+   "v": "N/A",
+   "p": "—",
+   "rev": [],
+   "warn": ""
+  }
+ ]
+}
