@@ -1,39 +1,39 @@
-# Prompt for the session after the weekly reset (3 Dec 23:00)
+# Prompt for the session of 3 Dec 2026
 
-Written 2026-11-30. Paste everything below the line into a new Claude Code session at the repository root, on either PC. The author may be away: work unattended, decide by the rules here, stop only where it says so.
+Written 2026-12-02. Paste everything below the line into a new Claude Code session at the repository root. The author is present and decides; this session is the plan session (it may edit the plan and `admin/context.md`).
 
 ---
 
-Work unattended on the dissertation repo. Read `CLAUDE.md`, `admin/context.md` §0 and `planning/prepd-work-plan.md` §2.4 first. Do the steps in order; commit and push after each step (small commits, `main`, attribution line). Answer to the author in Portuguese at the end.
+Continuamos a dissertação. Fala comigo em português; tudo o que fica no repositório é em inglês.
 
-**Blinding (absolute):** never print, report or summarise vote counts, which candidates the AI kept or excluded, or the contents of `slr/snowball/ft-runs/`, `ft-votes.csv`, `prefilter.csv`, `sample-50.csv`, `ft-sample-30.csv`. The only snowballing numbers you may give the author are the queue size and the number of IC4 (no full text).
+**Arranque**
+1. `git pull`. Lê `CLAUDE.md`, `admin/context.md` §0 (entradas de 2 Dec), `planning/prepd-work-plan.md` §2.4 e §6, e `planning/emails/2026-12-01-email-3.md`. Verifica que Python e Pandoc funcionam.
+2. Diz-me em 5 linhas onde estamos e o que vamos fazer hoje.
 
-**Token budget:** at most 7 M subagent tokens in total; filter at most 2.5 M. Log every filter agent's tokens in `slr/snowball/ft-usage.csv` as before. If a cap is reached, stop that step, commit, and say where you stopped.
+**Regras**
+- `admin/` é só de leitura, exceto `admin/context.md`. `course-materials/` é só de leitura.
+- Não edites `doc/references.bib` (vem do Zotero). Se faltar uma referência, diz-me qual, e eu exporto-a.
+- Não leias nem mostres `slr/snowball/ft-runs/`, `ft-votes.csv`, `prefilter.csv`, `sample-50.csv` nem `ft-sample-30.csv`.
+- Regista o uso de IA em `doc/ai-usage.md`. Commits pequenos no `main`, terminados com "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; nunca `build/`.
+- Frases com menos de 30 palavras, sem travessões. Decisões de planeamento: uma pergunta de cada vez, com a tua recomendação.
+- Sempre que um item do plano começa, acaba ou muda: Status e Progress log no plano, `python planning/build_plan_html.py`, e no fim do dia `admin/context.md` §0.
 
-## Step 0: setup and full texts
-1. `git pull`. Run `python slr/fetch_fulltext.py sb` (downloads any arXiv PDF missing on this PC and extracts every `.txt`; slow, about 3 s per download; run it in the background and wait for it).
-2. The 72 open-access PDFs fetched on 30 Nov exist only on bimmsport43. On another PC they come from the zip `snowball-fulltext-72.zip` (author copies it): if `slr/fulltext/` lacks any key with `got = yes` in `slr/snowball/fetch-by-hand.csv`, look for the zip in the parent folder of the repo and the Downloads folder, unzip into `slr/fulltext/`, and re-run step 1. If still missing, stop and tell the author which keys.
-3. The 63 rows with `got` empty in `fetch-by-hand.csv` are IC4 (author's decision 30 Nov); they are already marked in `slr/fulltext-access.csv`.
+**Passo 1: reunião com o professor (3 Dec)**
+Se eu colar notas da reunião ou uma resposta do professor, regista-as antes de tudo:
+- respostas às questões da §6 (Q13, Q3, Q5, Q6, Q11, Q14 e as que eu tiver levantado em pessoa);
+- alterações pedidas ao resumo alargado, numa lista para 11 Dec (não as apliques sem eu pedir);
+- se ele pedir menos subquestões, segue `planning/rq-reduction-contingency.md` só quando eu disser (a variante A também muda o parágrafo dos objetivos na secção 3 do resumo);
+- se ele quiser o PRISMA de volta, está comentado no fim da 4.2 de `doc/extended-abstract.md`; nesse caso o Gantt volta a ser a Figure 2.
 
-## Step 1: last round of the full-text AI filter (about 1.5 M tokens, about 1 h)
-1. `python slr/snowball_ft.py batches` (new batches for the candidates that now have a full text).
-2. For each line of `python slr/snowball_ft.py todo`: launch a Sonnet subagent with exactly "Read `slr/ai-prompts/snowball-ft-vote.md` and do it with RUN = R, BATCH = name"; up to 6 in parallel. Then `python slr/snowball_ft.py check R BATCH`; a failed output goes to `slr/snowball/ft-runs/failed/` and is re-run once.
-3. `python slr/snowball_ft.py third`, then the run-3 batches the same way.
-4. `python slr/snowball_ft.py` (majority into `ft-votes.csv`).
+**Passo 2: capítulo do estado da arte (M6 adiantado)**
+Cria `doc/chapters/04-state-of-the-art.md` (Pandoc Markdown, citações `[@key]`), com a estrutura da §4 do plano: método da revisão, resultados (PRISMA, com `doc/figures/prisma.png`), síntese por RQ1–RQ4, framework comparativo preliminar e lacuna.
+- Fontes: `slr/protocol.md`, `slr/search-log.md`, `slr/synthesis/synthesis.md`, `slr/synthesis/framework.md` (já verificados por mim a 2 Dec) e a secção 4 de `doc/extended-abstract.md`. Os números vêm da síntese; não recontes nada.
+- Citações: só chaves que existam em `doc/references.bib`. Para estudos sem chave, junta uma lista (chave do estudo, autor, ano, título) para eu adicionar ao Zotero.
+- Antes de escrever, propõe-me o índice do capítulo com as secções e a extensão de cada uma; escreve só depois de eu aprovar. Escreve secção a secção e mostra-me cada uma.
+- No fim, `doc/build.ps1` tem de compilar sem citações por resolver.
 
-## Step 2: the author's full-text queue (no tokens)
-1. `python slr/snowball_ft.py queue 20261204` (seed 20261204). It refuses if a candidate with a text has no settled vote: then go back to step 1.
-2. Log in `slr/search-log.md` (full-text AI filter paragraph): the round date, tokens, the 63 IC4 (author's decision 30 Nov, not fetched), the seed and the queue size. No vote counts.
-3. Add `slr/snowball/ft-sample-30.csv` to the blinded-files list in `admin/context.md` §0.
+**Passo 3: revisão do P12**
+Mostra-me os rascunhos de 30 Nov: `planning/risk-register.md` (22 riscos) e o Gantt `planning/dissertation-schedule.md` (o XML para o MS Project ainda não foi importado). Faz-me uma pergunta de cada vez sobre o que precisa da minha decisão.
 
-## Step 3: synthesis draft of the 246 included studies (about 2.5 M tokens)
-Follow `slr/protocol.md` §7 (synthesis plan) on the final extractions `slr/extraction/*.json` (do not change them). Write the draft to `slr/synthesis/` (tables generated by a small script, plus a narrative per review question in `slr/synthesis/synthesis.md`), every claim traceable to study keys. Snowballing studies are added later (after the author's full-text screening): leave a clearly marked placeholder. Use subagents per review question if useful.
-
-## Step 4: preliminary comparative framework, P7 (about 1 M tokens)
-From the synthesis, draft the preliminary comparative framework of SDD approaches (RQ1 / O1; dimensions after Macedo 2026 as in the plan) in `slr/synthesis/framework.md`. The tool-documentation analysis is not part of it (moved to M6).
-
-## Step 5: extended abstract 4.2 and 4.3 (about 0.3 M tokens)
-Fill sections 4.2 (approaches compared on common dimensions) and 4.3 (gap) of `doc/extended-abstract.md` from steps 3–4, about 300 words in total, citations `[@key]` only for keys in `doc/references.bib` (list missing keys as TODO). Keep the sub-question block intact.
-
-## Step 6: close
-Update `planning/prepd-work-plan.md` (P5, P6, P7, P15 status and progress log), run `python planning/build_plan_html.py`, update `admin/context.md` §0, add the line(s) to `doc/ai-usage.md`, commit and push. Final message to the author (Portuguese): what was done, tokens used per step, the queue size and IC4 count, the command to screen (`python slr/screen.py sbft`), and what the author must review, in order.
+**Fim do dia**
+Atualiza o plano (P12, P16, M4) e `admin/context.md` §0, commit e push, e diz-me os próximos passos.
