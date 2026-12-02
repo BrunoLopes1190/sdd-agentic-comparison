@@ -1,0 +1,50 @@
+{
+"rq1-c": [
+ {"key": "sb-00016", "q": "Within the scope of this research, GitHub Copilot was selected as the underlying AI agent, enabling the execution of specification-driven generation and iterative refinement tasks.", "why": "Tkachuk (revisto por pares) corre o fluxo do Spec Kit com o GitHub Copilot."},
+ {"key": "sb-00016", "q": "The next important step in the workflow is the use of the SpecKit clarify command, which serves to deepen and refine the existing specification by uncovering implicit assumptions and incomplete requirement definitions.", "why": "Mostra que o estudo percorre os comandos do Spec Kit passo a passo (clarify)."},
+ {"key": "rayyan-800486641", "q": "For evaluation, we compared the proposed method with a baseline approach based on a specification-driven development tool (GitHub Spec Kit).", "why": "Takeda (revisto por pares) corre o Spec Kit, mas como baseline contra o harness próprio."},
+ {"key": "rayyan-800486641", "q": "In the baseline experiment, the entire specification, exceeding 100 lines, was provided to the model in a single input.", "why": "ATENÇÃO: o Spec Kit é usado como baseline simplificado; confirma se conta como execução do fluxo completo."},
+ {"key": "rayyan-800485925", "q": "Amazon Kiro Spec Kit + GitHub Copilot Antigravity + Gemini", "why": "Grynets (preprint) corre três ferramentas de terceiros, cada uma com o seu agente."},
+ {"key": "rayyan-800486313", "q": "Our results show that while tool-enforced frameworks fail to improve baseline process metrics, an upfront planning-enforced harness (Agent-Rigor) achieves a 33% improvement in process quality scores", "why": "Segunda comparação empírica entre ferramentas de terceiros (Superpowers, Agent-Skills), preprint e com harness próprio."},
+ {"key": "rayyan-800485926", "q": "Most tool users read specs only partially or delegated their review to other agents, through adversarial review by other models, prompting an LLM to find gaps, or asking an AI to check whether concerns were addressed.", "why": "Sustenta que a revisão da spec é prescrita mas pouco exercida na prática."},
+ {"key": "rayyan-800485935", "q": "To this end, we leveraged SpecKit [24], an open-source specification-driven development framework that structures agentic software development as a sequence of explicit refinement stages.", "why": "Um dos 6 estudos que corre o fluxo do Spec Kit (preprint)."}
+],
+"rq1-n1": [
+ {"key": "rayyan-800485905", "q": "We begin by defining clear levels of specification rigor—spec-first, spec-anchored, and spec-as-source—and articulating when each approach applies.", "why": "Define os três níveis: justifica codificar os três."},
+ {"key": "sb-00009", "q": "a maturity model of specification rigor comprising three tiers (spec-first, spec-anchored, and spec-as-source, formalized in Section 5.2)", "why": "Define os três níveis (segue Piskala): justifica codificar os três."},
+ {"key": "rayyan-800485926", "q": "81.5% of spec files have a single recorded commit, and the share varies with where a tool files a spec", "why": "Observa vários níveis na prática: a maioria das specs não é mantida (spec-first), algumas são vivas."},
+ {"key": "rayyan-800485926", "q": "Practitioners used specs selectively and differed in how they maintained them", "why": "Manutenção variável entre praticantes: vários níveis observados."},
+ {"key": "sb-00024", "q": "Our findings show that SDD principles are already emerging in real-world AIfirst practices, revealing varying levels of specification rigor across organizations.", "why": "Observa níveis diferentes entre organizações."},
+ {"key": "sb-00028", "q": "an OS-specialized agent harness for both constructing new operating systems and developing or optimizing existing kernels", "why": "Dois usos (SO novo e kernels existentes): base para spec-as-source num caso e spec-anchored no outro."},
+ {"key": "sb-00028", "q": "the specification agent translates the original xv6 implementation into an initial full-system S YS S PEC* comprising a Plan and Specification", "why": "Para kernels existentes a spec é extraída do código, não é a fonte original (spec-anchored)."}
+],
+"rq1-n2": [
+ {"key": "rayyan-800485913", "q": "the methodology must adapt to a world where “The Spec is the Code.”", "why": "Origem da leitura spec-as-source."},
+ {"key": "rayyan-800485913", "q": "Re-synthesis return: comparative cost of human patch-oriented repair versus regenerating a module from an updated specification when the fault traces to intent drift rather than a local code defect", "why": "Regenerar código a partir da spec atualizada sustenta spec-as-source."},
+ {"key": "rayyan-800485913", "q": "Agents help triage issues, summarise logs, propose patches, draft change requests, and keep documentation aligned with drift", "why": "ATENÇÃO: também prevê correções ao código e alinhamento da documentação, compatível com spec-anchored."}
+],
+"rq1-n3": [
+ {"key": "rayyan-800486644", "q": "We evaluate with a controlled within-subject human study of five reviewers performing baseline-anchored versus code-only drift review on real AI-generated services", "why": "Os estudos controlados exercitam só a revisão de drift (formato de spec)."},
+ {"key": "rayyan-800486644", "q": "This run was author-conducted and illustrative (Section VI).", "why": "O percurso completo é ilustrativo e feito pelo autor."}
+],
+"rq1-n4": [
+ {"key": "sb-00029", "q": "We test five hypotheses derived from SDD vendor claims against 88,052 pull requests across 119 open-source repositories.", "why": "Testa alegações dos vendedores: argumento para evaluates."},
+ {"key": "sb-00029", "q": "What we measure is specification artifacts – overwhelmingly references to tracking issues and tickets – rather than SDD tool output, which no repository in the sample commits.", "why": "ATENÇÃO: não mede output das ferramentas (proxy); argumento para describes."}
+],
+"rq1-n5": [
+ {"key": "rayyan-800486416", "q": "Each spec variation is constructed from the task’s original SWE-bench problem statement, with structure derived from the GitHub Spec Kit template [9].", "why": "As variantes são todas do template do Spec Kit: argumento para evaluates."},
+ {"key": "rayyan-800486416", "q": "bounded by an oracle specification that hands the agent the fix and a raw prompt of unstructured failing-test output, with structured variants in between", "why": "Há âncoras (oráculo e prompt em bruto) que permitem ler como compares."}
+],
+"rq1-n6": [
+ {"key": "rayyan-800485923", "q": "The benchmark covers three input sources: natural-language feature requests (new-feature), structured scenario specifications (spec-driven), and bug descriptions (bug-fix).", "why": "A spec é um tipo de input do benchmark, não uma abordagem SDD."},
+ {"key": "rayyan-800486350", "q": "Given a visible specification and an OpenAPI contract, an LLM must generate a Dockerized service that is built, deployed, and evaluated only through HTTP tests.", "why": "A spec é o formato da tarefa do benchmark."},
+ {"key": "rayyan-800498252", "q": "existing benchmarks offer limited insight into whether they fulfill complete Product Requirement Documents (PRDs) and where delivery breaks down", "why": "O PRD é o input da tarefa, não uma abordagem."}
+],
+"rq1-n7": [
+ {"key": "sb-00440", "q": "Agile V: A Compliance-Oriented Framework for AI-Augmented Engineering", "why": "Agile V (Koch e Wellbrock, fev. 2026)."},
+ {"key": "rayyan-800486264", "q": "Agentic Agile-V: From Vibe Coding to Verified Engineering in Software and Hardware Development", "why": "Agentic Agile-V (Koch, mai. 2026): mesmo autor, nome e foco diferentes."},
+ {"key": "rayyan-800486798", "q": "This paper introduces SysSpec, a framework for developing generative ile systems.", "why": "SysSpec original (sistemas de ficheiros)."},
+ {"key": "sb-00028", "q": "OSF OUNDRY uses S YS S PEC* , a shared development blueprint comprising a task-bounding Plan and an OS-specific Specification", "why": "SysSpec* é uma variante dentro do OSFoundry (SO completo)."},
+ {"key": "sb-00387", "q": "it evaluates GitHub’s Spec Kit and the Test-Driven AI Agent Definition (TDAD) pipeline as instantiations of the SGM", "why": "Estudo de terceiros que avalia o TDAD (por isso codificado own: TDAD também aqui)."}
+]
+}

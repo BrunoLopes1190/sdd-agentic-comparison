@@ -1,0 +1,88 @@
+{
+"fw-dims": [
+ {"key": "sb-00012", "q": "Our taxonomy organizes AI development frameworks into six dimensions: specification, context, roles, execution, validation and portability. We chose these six because they appear repeatedly, even if under different names, in the six analyzed frameworks", "why": "Origem das seis dimensões de Macedo em que assentam D1, D3, D5, D6, D7 e D8."},
+ {"key": "sb-00012", "q": "We treat the six dimensions as complementary reading lenses, not as disjoint partitions; therefore the same feature may score in more than one dimension.", "why": "Macedo aceita sobreposição entre dimensões; o framework separa-as mais (D4/D5, D2, D10, D11)."},
+ {"key": "rayyan-800485926", "q": "They commonly skipped SDD for small tasks, bugs, and one-off scripts: “If you’re using [an SDD framework] for smaller changes, you’re going to have a bad time. It’s too verbose and produces too much overhead", "why": "Os praticantes referem o overhead do processo; nenhuma das 12 dimensões o capta (apoia a proposta de um D13 Overhead)."}
+],
+"fw-row-speckit": [
+ {"key": "sb-00016", "q": "directory named after the feature (e.g., `specs/001-basic-financetracker/`), which becomes a persistent part of the repository (it also automatically creates and switches git branch)", "why": "D2: um diretório e um branch git por feature; D6: specs ficam no repositório."},
+ {"key": "sb-00016", "q": "the AI agent actively asks targeted clarification questions, prompting the user to provide additional detail and resolve uncertainties", "why": "D4: o utilizador responde às perguntas do clarify."},
+ {"key": "sb-00016", "q": "It is important to note that the application of this approach to existing codebases may follow a modified procedure", "why": "D11: o autor avisa que em código existente o procedimento pode mudar."},
+ {"key": "sb-00387", "q": "/speckit.constitution captures non-negotiable project principles, testing frameworks, architectural patterns, language conventions, that persist across all features.", "why": "D1 e D6: a constitution persiste entre features."},
+ {"key": "sb-00387", "q": "/speckit.analyze performs cross-artifact consistency and coverage analysis.", "why": "D5: o analyze faz validação de consistência entre artefactos."},
+ {"key": "sb-00012", "q": "The repository organizes commands such as constitution, specification, plan, tasks and implementation, plus optional clarification, analysis and checklist commands", "why": "D3 e D5: cadeia de comandos, com clarify, analyze e checklist opcionais."},
+ {"key": "rayyan-800485926", "q": "Change request (numbered feature) About 34 agents Plan file; excluded from spec User runs each step Team’s choice", "why": "Tabela VII: D4 \"user runs each step\"; D8 cerca de 34 agentes. ATENÇÃO: o âmbito da spec aparece como change request (feature numerada), não só feature."},
+ {"key": "rayyan-800485926", "q": "Kiro updates one spec per feature as requirements change, so it keeps a living spec and leaves the accumulated change record to version control. Spec Kit leaves the choice between the two to the team.", "why": "D9: no Spec Kit a vida da spec é escolha da equipa (nem sempre spec-first)."},
+ {"key": "rayyan-800485935", "q": "SpecKit operationalizes software development through an Artifact Refinement Chain composed of four sequential stages: (1) ‘Requirements Specification’ (/speckit.specify).", "why": "D3 e D12: execução do fluxo completo em quatro fases, sem revisão humana entre fases."}
+],
+"fw-row-kiro": [
+ {"key": "rayyan-800485926", "q": "Kiro instead writes requirements.md, design.md, and tasks.md under .kiro/specs/", "why": "D1: os três artefactos do Kiro."},
+ {"key": "rayyan-800485926", "q": "Kiro updates one spec per feature as requirements change, so it keeps a living spec and leaves the accumulated change record to version control.", "why": "ATENÇÃO: D2 por feature, mas D9 aqui é living spec (spec-anchored), não spec-first como está na linha."},
+ {"key": "rayyan-800485926", "q": "Kiro’s own IDE and CLI Design file Gemini CLI Plan file Between phases Living spec", "why": "Tabela VII (texto da tabela misturado com o Conductor): D4 aprovação entre fases; D8 IDE e CLI próprios; manutenção como living spec."},
+ {"key": "rayyan-800485925", "q": "Agents received the same functional request for a deterministic Oracle-to-PostgreSQL migration utility.", "why": "ATENÇÃO: D11 a única execução do Kiro é uma ferramenta de migração Oracle-PostgreSQL; \"greenfield\" é discutível."},
+ {"key": "rayyan-800485925", "q": "Five environments were initially investigated: ●​ Amazon Kiro; ●​ Google Gemini / Antigravity; ●​ GitHub Copilot / Spec Kit; ●​ Claude Code; ●​ Cursor.", "why": "D8: o Kiro corre como ambiente próprio, ao lado de Spec Kit com Copilot."},
+ {"key": "sb-00740", "q": "Notably, Kiro refers to its rule mechanism as Steering. By default, Kiro automatically generates three configuration files - product.md, tech.md, and structure.md - under the .kiro/steering/ directory.", "why": "D6: steering files do Kiro."},
+ {"key": "rayyan-800486773", "q": "Kiro (AWS) presents the most structurally distinctive profile: specification artefacts serve as source-of-truth control documents", "why": "D9: leitura do revisor como mais perto de spec-anchored; D8 família host-mediated."}
+],
+"fw-row-openspec": [
+ {"key": "rayyan-800485926", "q": "Capability spec; change specs per change About 30 agents Design file; excluded from spec None required Living spec and accumulated change record", "why": "Tabela VII: D2 por change; D8 cerca de 30 agentes; D4 nenhuma aprovação exigida; D9 living spec."},
+ {"key": "rayyan-800485926", "q": "OpenSpec is the only tool whose layout separates capability specs from archived changes, and its repositories keep both.", "why": "D1 e D6: capability specs vivas e changes arquivadas."},
+ {"key": "sb-00012", "q": "instead of many artifacts and phases, it concentrates the intention into a single specification and into traceable change proposals. Portability appears in the compatibility with many assistants", "why": "D3 fluxo enxuto; D8 portável."},
+ {"key": "sb-00012", "q": "Roles and validation are the most polarized: BMAD and Spec Kitty treat them as central, while OpenSpec, GSD and Reversa leave them weak.", "why": "D5 e D7: validação e papéis fracos no OpenSpec."},
+ {"key": "rayyan-800486380", "q": "structuring the document as a ## Purpose section followed by ### Requirement: blocks, each annotated with RFC 2119 keywords (MUST/SHALL, SHOULD, MAY), and concrete #### Scenario: examples in GIVEN/WHEN/THEN form.", "why": "D1: formato OpenSpec usado só como formato de spec (D12 spec format)."}
+],
+"fw-row-superpowers": [
+ {"key": "sb-00013", "q": "obra/superpowers is a prescriptive methodology delivered as auto-triggering agent skills, spanning a brainstorming specification gate, a strong test-first rule, subagent-driven development, and staged review, and portable across many harnesses", "why": "ATENÇÃO: há evidência para células marcadas \"no evidence\": D4 gate de brainstorming e revisão faseada, D5 test-first, D7 subagentes, D8 portável."},
+ {"key": "sb-00013", "q": "Spec Kit, superpowers, and our own are spec-first, agreeing a specification before code", "why": "D9: Superpowers classificado como spec-first."},
+ {"key": "rayyan-800486313", "q": "Superpowers [44] implements robust context management and persistence.", "why": "D6: gestão de contexto e persistência."},
+ {"key": "rayyan-800486313", "q": "all four systems are configured to operate on the same underlying foundation model, Google’s Gemini 3.5 Flash", "why": "D8 e D12: a única execução usou um modelo Gemini."},
+ {"key": "rayyan-800486773", "q": "Superpowers exemplify this family [47], [48], as do GitHub Copilot SKILL. md bundles and large curated prompt col- lections", "why": "D8: família prompt-native (corre dentro de qualquer agente genérico)."}
+],
+"fw-row-bmad": [
+ {"key": "sb-00012", "q": "The documentation describes a phased flow, with optional analysis, planning, solution, implementation and a quick flow for smaller tasks", "why": "D3: fases e quick flow."},
+ {"key": "sb-00012", "q": "BMAD is the most explicit case in the set, with default agents for analysis, product, architecture, development, UX and technical writing", "why": "D7: agentes de papel."},
+ {"key": "sb-00012", "q": "The architecture informs stories; stories inform implementation; reviews and readiness checks act as gates.", "why": "D4 e D5: revisões e readiness checks como gates."},
+ {"key": "sb-00013", "q": "BMAD and GSD reach specanchored, keeping planning artifacts (a product requirements document and architecture in BMAD, persistent state and context files in GSD) alive across the work.", "why": "D9: BMAD spec-anchored."},
+ {"key": "sb-00024", "q": "P5 described using Build More Architect Dreams (BMAD) [5] to support development: “we use this framework to support everything from clarifying the initial idea to creating the PRD, and from there we move into development”.", "why": "D12: uso relatado por um praticante, não uma execução medida."}
+],
+"fw-row-gsd": [
+ {"key": "sb-00012", "q": "GSD operates as a layer of commands and conventions over the agent, focused on structuring the context provided to the model and on turning broad requests into specifications and executable steps.", "why": "D1, D2 (request) e D6 (montagem de contexto)."},
+ {"key": "sb-00012", "q": "GSD is strongly coupled to a specific agent, which reduces its portability", "why": "D8: acoplado ao Claude Code."},
+ {"key": "sb-00013", "q": "BMAD and GSD reach specanchored, keeping planning artifacts (a product requirements document and architecture in BMAD, persistent state and context files in GSD) alive across the work.", "why": "D6 e D9: ficheiros de estado e contexto; spec-anchored."}
+],
+"fw-ctx": [
+ {"key": "sb-00733", "q": "AGENTS.md was introduced as an open tool-agnostic convention for such AI context files", "why": "D8: AGENTS.md é agnóstico de ferramenta."},
+ {"key": "rayyan-800485903", "q": "we search for CLAUDE.md, AGENTS.md, and copilot-instructions.md using case-insensitive filename matching. This process yields 922 Claude Code files, 694 OpenAI Codex files, and 687 GitHub Copilot files", "why": "D8: cada nome de ficheiro pertence a um agente."},
+ {"key": "sb-00819", "q": "Harnesses load Skills in stages, by progressive disclosure. Each Skill’s name and description sit in the system prompt, the body enters the context when the Skill is activated", "why": "D6: skills carregadas a pedido."}
+],
+"fw-q-d4d5": [
+ {"key": "sb-00012", "q": "Validation gathers the mechanisms that check whether what was produced is correct, complete and aligned with the context: checklists, automated tests, human review, evidence artifacts", "why": "Macedo junta revisão humana e verificações automáticas numa só dimensão."},
+ {"key": "rayyan-800485910", "q": "Human-facing checkpoints for plan-review are auto approved.", "why": "Revisão humana prescrita mas não exercida na execução: apoia registar \"prescrito\" e \"exercido\" em D4."},
+ {"key": "rayyan-800485910", "q": "Human-checkpoint timeout: an approval or clarification step is not resolved within the configured timeout.", "why": "Os gates humanos têm um custo próprio (tempo de espera), distinto das verificações automáticas."},
+ {"key": "rayyan-800485935", "q": "Although acknowledging these limitations, they defer responsibility to human reviewers.", "why": "Os agentes delegam decisões em revisores humanos que, nas execuções autónomas, não existem."}
+],
+"fw-q-d2": [
+ {"key": "rayyan-800485926", "q": "Tool users who kept to these tools scoped their specs to change requests (“we make, like, three or four files per feature,” P10). On the other hand, some participants who built their own workflows, tool makers and some tool users, believed that a spec file should be scoped to features", "why": "A unidade da spec (change vs feature) é uma diferença real observada na prática."},
+ {"key": "rayyan-800485926", "q": "OpenSpec keeps both the living spec and the accumulated change record as separate files in the working tree. Kiro updates one spec per feature as requirements change", "why": "D2 distingue OpenSpec (change) de Kiro (feature)."},
+ {"key": "sb-00016", "q": "directory named after the feature (e.g., `specs/001-basic-financetracker/`), which becomes a persistent part of the repository", "why": "Spec Kit: um diretório por feature."}
+],
+"fw-q-d10": [
+ {"key": "sb-00012", "q": "Current comparisons, academic and grey, almost always deal with greenfield specification-driven development, that is, creating specifications for new software.", "why": "As ferramentas comparadas são todas forward e greenfield; o reverse só aparece no Reversa (do próprio autor)."},
+ {"key": "rayyan-800485926", "q": "or reverse-engineered from existing code in brownfield projects (P2, P6, P8, P10, P21)", "why": "Os praticantes fazem engenharia reversa de specs em projetos brownfield: direção ligada ao ponto de partida (D11)."},
+ {"key": "rayyan-800498237", "q": "The resulting specifications capture reusable knowledge of the existing codebase, which can support downstream tasks", "why": "Reconstrução de specs a partir de código existente (direção reverse, abordagem do estudo)."}
+],
+"fw-q-d9": [
+ {"key": "sb-00013", "q": "spans a rigor ladder from spec-first (agree on the specification before writing code) through spec-anchored (keep the specification alive alongside the code) to spec-assource (treat the specification as the primary artifact and the code as a build output) [18].", "why": "Usa os três níveis mas cita [18] = Piskala, não Böckeler."},
+ {"key": "sb-00024", "q": "Piskala also characterizes SDD by levels of specification rigor, based on the role they play across the development lifecycle", "why": "Também atribui os níveis a Piskala."}
+],
+"fw-q-rows": [
+ {"key": "sb-00012", "q": "By the criterion, we excluded by category: the agents or runtimes (Claude Code, Codex, Gemini CLI), which are the environment; the closed IDEs and platforms (among them Google Antigravity and Kiro)", "why": "Macedo exclui Kiro e Antigravity por serem IDE ou plataforma fechada; relevante para a seleção."},
+ {"key": "sb-00012", "q": "Spec Kitty covers specification, roles and validation, with a distinctive trait in execution: the worktrees", "why": "Spec Kitty descrito num só estudo (documentação)."},
+ {"key": "rayyan-800485905", "q": "tools ranging from Kiro for VS Code-based specs to spec-kit for CLI-driven projects to Tessl for spec-as-source models", "why": "Tessl só descrito, como exemplo de spec-as-source."}
+],
+"fw-k6": [
+ {"key": "rayyan-800485910", "q": "In Baseline variants, the agent skips all intermediate artifacts and proceeds directly to implementation.", "why": "Baseline sem SDD com o mesmo agente."},
+ {"key": "rayyan-800486380", "q": "SPECFIRST consistently outperforms the baseline (i.e., mini-SWE-agent)", "why": "Baseline: agente vanilla sem fase de especificação."},
+ {"key": "sb-00531", "q": "constitutional constraints reduce security defects by 73% compared to unconstrained AI generation", "why": "Baseline: geração por IA sem restrições."}
+]
+}

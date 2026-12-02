@@ -1,0 +1,331 @@
+{
+ "rq4-c": [
+  {
+   "key": "rayyan-800485910",
+   "q": "Context-grounding hooks improve judged quality by +0.15 on a 1–5 composite LLM-as-judge score.",
+   "why": "Taghavi: ganho pequeno no juiz LLM (+0,15 numa escala de 1 a 5), na extensão dos autores."
+  },
+  {
+   "key": "rayyan-800486416",
+   "q": "No section measurably changes solve rate, every interval lying within 7.5 points of zero",
+   "why": "Smékal: nenhuma secção do template Spec Kit muda a taxa de resolução (efeito nulo na qualidade)."
+  },
+  {
+   "key": "sb-00029",
+   "q": "spec’d and unspec’d PRs are indistinguishable in defect introduction (−0.6 percentage points (pp), p = 0.133). Rework shows no protective effect either (+1.2pp, p = 0.001 within-author;",
+   "why": "Hill: sem diferença em defeitos; retrabalho pior dentro do mesmo autor (resultado misto)."
+  },
+  {
+   "key": "rayyan-800485935",
+   "q": "agents capture almost all fairness requirements in the specification (97.22%) and preserve most of them in the code (82.41%). However, the resulting models are not significantly fairer",
+   "why": "rayyan-800485935: a rastreabilidade sobe, mas os modelos não ficam mais justos (qualidade inalterada)."
+  },
+  {
+   "key": "rayyan-800485907",
+   "q": "we find that providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average.",
+   "why": "Gloaguen: ficheiros de contexto não melhoram o sucesso e sobem o custo mais de 20%."
+  }
+ ],
+ "rq4-x1": [
+  {
+   "key": "rayyan-800485910",
+   "q": "Spec Kit Agents, a multi-agent, spec-driven development workflow that augments Spec Kit with phase-scoped discovery and validation context-grounding hooks.",
+   "why": "Taghavi: a intervenção é a extensão dos autores (Spec Kit Agents), embora a linha da tabela seja 'public SDD tool'."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "we compared the proposed method with a baseline approach based on a specification-driven development tool (GitHub Spec Kit). To ensure fairness, both approaches were evaluated under identical conditions, including the same business requirements and the same language model (GPT-5).",
+   "why": "Takeda: o Spec Kit é o baseline; a intervenção é o harness dos autores. Conta como 'public tool' e como 'own'."
+  }
+ ],
+ "rq4-gap": [
+  {
+   "key": "rayyan-800485925",
+   "q": "This paper investigates cross-agent specification portability using Oracle-to-PostgreSQL migration as a controlled software transformation task.",
+   "why": "Grynets: uma única tarefa de migração (Oracle para PostgreSQL)."
+  },
+  {
+   "key": "rayyan-800485925",
+   "q": "Native and foreign specifications were assessed using Token F1, exact match, SQL syntax validity, AST exact match, AST mean similarity, and immediate runnability.",
+   "why": "Grynets: métricas de similaridade e de execução imediata; sem testes de aceitação nem custo."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "In the baseline experiment, the entire specification, exceeding 100 lines, was provided to the model in a single input.",
+   "why": "Takeda: o baseline Spec Kit recebeu a spec inteira numa só entrada; afinação limitada do baseline."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "the number of correction iterations was reduced from 65 to 3, and total development time decreased from 9.0 to 0.5 hours.",
+   "why": "Takeda: resultado de um único caso (uma função), com abordagem própria."
+  },
+  {
+   "key": "rayyan-800485910",
+   "q": "GitHub’s Spec Kit [9] operationalizes this idea as a staged workflow (Specify → Plan → Tasks → Implement), optionally gated by plan review.",
+   "why": "Taghavi: o Spec Kit é o fluxo comparado; a variante 'Full-Aug' é a extensão dos autores."
+  },
+  {
+   "key": "rayyan-800485910",
+   "q": "Table 2: Blinded human preference on paired pull-request comparisons. Comp. Tasks Votes Full Tie Full-Aug. Full vs. Full-Aug. 6 60 19 33 8",
+   "why": "Taghavi: humanos às cegas preferem Full (19) a Full-Aug (8), o contrário do juiz LLM."
+  },
+  {
+   "key": "rayyan-800486313",
+   "q": "The Agent-Rigor framework [18] (co-developed by the authors of this work; see Conflict of Interest) takes a systemic approach",
+   "why": "rayyan-800486313: o harness Agent-Rigor é dos próprios autores (conflito declarado)."
+  },
+  {
+   "key": "rayyan-800486313",
+   "q": "Superpowers [44] implements robust context management and persistence.",
+   "why": "rayyan-800486313: o Superpowers é descrito como gestão de contexto, não como fluxo SDD."
+  },
+  {
+   "key": "sb-00012",
+   "q": "We characterized each framework of the final set from its official documentation and repository, according to the six dimensions of the taxonomy proposed in Section 4",
+   "why": "Macedo: caracterização a partir da documentação oficial, sem execuções."
+  },
+  {
+   "key": "sb-00012",
+   "q": "We also declare a conflict of interest: the Reversa framework [19] is authored by the author of this study.",
+   "why": "Macedo: o autor construiu o Reversa, um dos frameworks comparados."
+  },
+  {
+   "key": "sb-00013",
+   "q": "a comparative evaluation against four installable frameworks in which agents write the code, GitHub Spec Kit, obra/superpowers, BMAD, and GSD, and a pre-registered hypothesis for the output-quality claim we cannot yet prove.",
+   "why": "Hartman: comparação analítica; a afirmação de qualidade fica como hipótese pré-registada, não testada."
+  },
+  {
+   "key": "sb-00029",
+   "q": "Specification artifacts proxy for task complexity, not quality improvement. SDD tool adoption itself remains untested: no repository in the sample commits such output.",
+   "why": "Hill: mede artefactos de spec em PRs, não a adoção de ferramentas SDD; não compara abordagens."
+  }
+ ],
+ "rq4-n2a": [
+  {
+   "key": "rayyan-800485911",
+   "q": "No individual McNemar comparison reaches p < 0.05 at n = 58; the headline rests on direction, not magnitude. All seven non-baseline conditions improve over baseline, and a binomial sign test on the seven directions gives p = 0.008.",
+   "why": "ATENÇÃO: os autores apoiam o 'better' no teste de sinais (p = 0,008) contra o baseline sem regras; isto favorece manter 'better'."
+  },
+  {
+   "key": "rayyan-800485911",
+   "q": "Every rule condition outperforms the 50.0% no-rule baseline by 6.9–13.8pp (Figure 1a, Table 2), yet no condition is significantly different from any other (Cochran’s Q = 4.70, p = 0.697).",
+   "why": "Nenhuma condição difere significativamente das outras; regras aleatórias igualam as curadas (conta a presença, não o conteúdo)."
+  }
+ ],
+ "rq4-n2b": [
+  {
+   "key": "rayyan-800486513",
+   "q": "Across 40 matched setups, interventions significantly change speedup only twice but token cost by up to 3.0×.",
+   "why": "rayyan-800486513: significância testada por setup (só 2 de 40 mudam o speedup)."
+  },
+  {
+   "key": "rayyan-800486532",
+   "q": "For implementation-score differences between requirement conditions, we report 95% confidence intervals (Appendix C.2).",
+   "why": "rayyan-800486532: diferenças reportadas com intervalos de confiança de 95%."
+  }
+ ],
+ "rq4-n2c": [
+  {
+   "key": "rayyan-800486193",
+   "q": "In the PRD Setting, this architecture is augmented with a preliminary planning step, where a planner agent decomposes the aggregate requirements before execution begins.",
+   "why": "rayyan-800486193: a condição PRD acrescenta um passo de planeamento (é a variável de spec)."
+  },
+  {
+   "key": "rayyan-800486193",
+   "q": "Table 10 and Table 11 showcase Aider’s performance across multiple repositories in the Individual, Global and PRD settings.",
+   "why": "rayyan-800486193: os resultados com o segundo harness (Aider) estão em tabelas à parte; o custo por harness só se lê nas tabelas."
+  }
+ ],
+ "rq4-n2d": [
+  {
+   "key": "rayyan-800486531",
+   "q": "For the two 1M context models, the compaction threshold does not measurably affect the task performance, whereas GPT-5.3-Codex, the model with the smallest context window, performs worse at lower thresholds",
+   "why": "ATENÇÃO: dois dos três modelos não mudam de desempenho; só o de contexto mais pequeno piora. Sustenta 'mixed' tanto quanto 'worse'."
+  },
+  {
+   "key": "rayyan-800486531",
+   "q": "instructions about how the agent should work and what it should not do are dropped around 6 times more than specifications of what to build.",
+   "why": "As instruções de processo e as restrições perdem-se cerca de 6 vezes mais do que os requisitos (o efeito relevante)."
+  }
+ ],
+ "rq4-n3": [
+  {
+   "key": "rayyan-800498126",
+   "q": "GroundPRD remains a strong upper bound, interaction recovers only part of the gap, and ii) higher constraint coverage does not automatically translate into higher pass rate.",
+   "why": "ATENÇÃO: a extração do rayyan-800498126 tem todos os campos, não só três; a nota parece errada. Contraste: PRD completo (GroundPRD) como limite superior."
+  },
+  {
+   "key": "rayyan-800486578",
+   "q": "With correct target states supplied, Oracle Post-State achieves a mean complete-delivery rate of 8.11% (Table 4), above the 4.95% under C1 in the main experiment (Table 2), but still below 10%.",
+   "why": "ATENÇÃO: a extração do rayyan-800486578 tem todos os campos; contraste: o estado correto dos requisitos sobe a entrega completa de 4,95% para 8,11%."
+  },
+  {
+   "key": "sb-02672",
+   "q": "Under the Software Architect, mean Final F2P reaches 78.50%",
+   "why": "ATENÇÃO: a extração do sb-02672 tem todos os campos; o contraste é a persona do utilizador, não a spec."
+  },
+  {
+   "key": "sb-02672",
+   "q": "the Non-coder mean is only 23.00%, a gap of 55.50 percentage points.",
+   "why": "sb-02672: diferença de 55,5 pontos entre as personas Arquiteto e Não-programador."
+  }
+ ],
+ "rq4-n4": [
+  {
+   "key": "sb-00387",
+   "q": "While precise effect sizes cannot be claimed given the study’s retrospective design and absence of a parallel control group, the approximate operational metrics observed during the two phases are reported in Table 4 to provide indicative magnitudes.",
+   "why": "sb-00387: os próprios autores dizem que os números são indicativos, sem grupo de controlo."
+  }
+ ],
+ "ea-4.2-05": [
+  {
+   "key": "sb-00012",
+   "q": "In the taxonomy, Spec Kit stands out in specification and portability. The specification is a source of truth, not a disposable document.",
+   "why": "ATENÇÃO: Macedo diz que no Spec Kit a spec é 'source of truth, not a disposable document' (mais perto de spec-anchored), o contrário de 'Spec Kit mostly spec-first'."
+  },
+  {
+   "key": "sb-00013",
+   "q": "Spec Kit, superpowers, and our own are spec-first, agreeing a specification before code; BMAD and GSD reach specanchored, keeping planning artifacts",
+   "why": "ATENÇÃO: a classificação Spec Kit spec-first e BMAD/GSD spec-anchored vem de Hartman (sb-00013), não de Macedo; a frase cita Macedo e Böckeler."
+  }
+ ],
+ "ea-4.2-06": [
+  {
+   "key": "rayyan-800485926",
+   "q": "Approval Maintenance Verification Capability spec; change specs per change About 30 agents Design file; excluded from spec None required",
+   "why": "Agarwal, Tabela VII: OpenSpec com aprovação 'None required' (texto da tabela, colunas intercaladas)."
+  },
+  {
+   "key": "rayyan-800485926",
+   "q": "Gemini CLI Plan file Between phases Living spec",
+   "why": "Agarwal, Tabela VII: 'Between phases' na coluna de aprovação (linhas Kiro e Conductor intercaladas; confirmar no PDF)."
+  },
+  {
+   "key": "rayyan-800485926",
+   "q": "Most tool users read specs only partially or delegated their review to other agents",
+   "why": "Agarwal: na prática, a revisão da spec é parcial ou delegada a agentes."
+  }
+ ],
+ "ea-4.2-08": [
+  {
+   "key": "sb-00016",
+   "q": "Within the scope of this research, GitHub Copilot was selected as the underlying AI agent, enabling the execution of specification-driven generation and iterative refinement tasks.",
+   "why": "Tkachuk (revisto por pares): corre o fluxo Spec Kit com GitHub Copilot."
+  },
+  {
+   "key": "sb-00016",
+   "q": "The next phase in the workflow is the execution of the SpecKit plan command, which transitions the process from purely functional specification to a technical implementation strategy.",
+   "why": "Tkachuk: executa os comandos do Spec Kit fase a fase (specify, plan...)."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "we compared the proposed method with a baseline approach based on a specification-driven development tool (GitHub Spec Kit). To ensure fairness, both approaches were evaluated under identical conditions, including the same business requirements and the same language model (GPT-5).",
+   "why": "Takeda (revisto por pares): o Spec Kit é o baseline contra o harness dos autores."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "In the baseline experiment, the entire specification, exceeding 100 lines, was provided to the model in a single input.",
+   "why": "ATENÇÃO: no Takeda o baseline recebeu a spec inteira numa só entrada; pode não ser um 'full workflow' do Spec Kit."
+  }
+ ],
+ "ea-4.2-09": [
+  {
+   "key": "sb-00012",
+   "q": "Our central contribution is a six-dimension process taxonomy: specification, context, roles, execution, validation and portability, with a scoring rubric",
+   "why": "Macedo: as seis dimensões (specification, context, roles, execution, validation, portability)."
+  },
+  {
+   "key": "sb-00012",
+   "q": "The grey literature (official documentation, repositories and public comparisons) is the primary source about the object-frameworks, which in general still lack independent academic evaluation.",
+   "why": "Macedo: as fontes sobre os frameworks são sobretudo literatura cinzenta, sem avaliação académica independente (evidência fina)."
+  }
+ ],
+ "ea-4.3-12": [
+  {
+   "key": "rayyan-800485910",
+   "q": "GitHub’s Spec Kit [9] operationalizes this idea as a staged workflow (Specify → Plan → Tasks → Implement), optionally gated by plan review.",
+   "why": "Taghavi: o Spec Kit é do GitHub; os autores avaliam-no como fluxo de base."
+  },
+  {
+   "key": "rayyan-800485910",
+   "q": "Spec Kit Agents, a multi-agent, spec-driven development workflow that augments Spec Kit with phase-scoped discovery and validation context-grounding hooks.",
+   "why": "ATENÇÃO: os autores constroem uma extensão (Spec Kit Agents); são independentes do Spec Kit, não da extensão."
+  },
+  {
+   "key": "rayyan-800485910",
+   "q": "Spec Kit Agents yields a consistent improvement in judged quality (+0.15 on a 1–5 composite LLM-as-judge score) while maintaining high test pass rates (99.7–100%).",
+   "why": "Taghavi: ganho pequeno no juiz (+0,15 em 1 a 5); testes a 99,7–100% em todos os braços (efeito teto)."
+  },
+  {
+   "key": "rayyan-800486416",
+   "q": "Specifications follow the GitHub Spec Kit template [9] and are stored as structured sections, from which all variants are emitted programmatically",
+   "why": "Smékal: usa o template do Spec Kit, de terceiros."
+  },
+  {
+   "key": "rayyan-800486416",
+   "q": "No section measurably changes solve rate, every interval lying within 7.5 points of zero",
+   "why": "Smékal: efeito nulo na taxa de resolução (todas as secções dentro de 7,5 pontos)."
+  },
+  {
+   "key": "sb-00029",
+   "q": "Brenn Hill # Independent Researcher, Germany",
+   "why": "Hill: investigador independente, sem ligação a vendedores."
+  },
+  {
+   "key": "sb-00029",
+   "q": "spec’d and unspec’d PRs are indistinguishable in defect introduction (−0.6 percentage points (pp), p = 0.133). Rework shows no protective effect either (+1.2pp, p = 0.001 within-author;",
+   "why": "Hill: sem diferença em defeitos; retrabalho pior dentro do mesmo autor (misto)."
+  }
+ ],
+ "ea-4.3-14": [
+  {
+   "key": "rayyan-800485907",
+   "q": "Specifically, we find that while instructions in the context files are well followed by coding agents, repository overviews, although popular and recommended by model providers, are not helpful.",
+   "why": "Gloaguen: as instruções são seguidas (adesão), mas as descrições gerais do repositório não ajudam."
+  },
+  {
+   "key": "rayyan-800485907",
+   "q": "we find that providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average.",
+   "why": "Gloaguen: sem ganho de sucesso e custo mais de 20% mais alto."
+  }
+ ],
+ "ea-4.3-17": [
+  {
+   "key": "rayyan-800485925",
+   "q": "This paper investigates cross-agent specification portability using Oracle-to-PostgreSQL migration as a controlled software transformation task.",
+   "why": "Grynets: uma única tarefa de migração."
+  },
+  {
+   "key": "rayyan-800485925",
+   "q": "Native and foreign specifications were assessed using Token F1, exact match, SQL syntax validity, AST exact match, AST mean similarity, and immediate runnability.",
+   "why": "Grynets: métricas de similaridade e de execução imediata; sem testes nem custo."
+  },
+  {
+   "key": "rayyan-800485925",
+   "q": "Because of pricing constraints, the systematic cross-agent stage concentrated primarily on Kiro, Gemini, and Copilot.",
+   "why": "Grynets: o estudo sistemático concentrou-se em Kiro, Gemini (Antigravity) e Copilot (Spec Kit)."
+  }
+ ],
+ "ea-4.3-18": [
+  {
+   "key": "rayyan-800486641",
+   "q": "we compared the proposed method with a baseline approach based on a specification-driven development tool (GitHub Spec Kit). To ensure fairness, both approaches were evaluated under identical conditions, including the same business requirements and the same language model (GPT-5).",
+   "why": "Takeda: harness dos autores contra o Spec Kit."
+  },
+  {
+   "key": "rayyan-800486641",
+   "q": "the number of correction iterations was reduced from 65 to 3, and total development time decreased from 9.0 to 0.5 hours.",
+   "why": "Takeda: um caso (uma função), uma execução."
+  },
+  {
+   "key": "sb-00012",
+   "q": "We characterized each framework of the final set from its official documentation and repository, according to the six dimensions of the taxonomy proposed in Section 4",
+   "why": "Macedo: comparação a partir da documentação."
+  },
+  {
+   "key": "sb-00013",
+   "q": "a comparative evaluation against four installable frameworks in which agents write the code, GitHub Spec Kit, obra/superpowers, BMAD, and GSD, and a pre-registered hypothesis for the output-quality claim we cannot yet prove.",
+   "why": "Hartman: comparação analítica; a qualidade fica só como hipótese pré-registada."
+  }
+ ]
+}

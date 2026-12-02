@@ -1,0 +1,109 @@
+{
+"rq2-cost": [
+ {"key": "rayyan-800498267", "q": "What did a session cost, in which unit? 165 (51%) 18 Which model was used? 17 Input and output tokens separately? 28 (9%)", "why": "Tabela da revisão de 325 experiências: só 51% dizem o custo e só 9% dão tokens de entrada e saída em separado; sustenta tokens por classe."},
+ {"key": "sb-02606", "q": "Agent execution time (minutes): We measured the time during which the agent is actively generating or modifying code (excluding idle time), used as a proxy for generation productivity.", "why": "Exemplo de tempo de execução separado do tempo ocioso."},
+ {"key": "sb-02606", "q": "Manual verification time (minutes): We logged the amount of manual effort spent in completing the actions presented in the Validation Protocol", "why": "Esforço humano medido à parte do tempo da máquina."},
+ {"key": "sb-01847", "q": "five agentic maturity metrics: task decomposition (DC), tool-use effectiveness (TSR), autonomous recovery capability (ARC), human intervention cost (HIC), and time completion efficiency (TCT)", "why": "Custo de intervenção humana como métrica explícita, com regras de contagem definidas."},
+ {"key": "rayyan-800486358", "q": "Cost per run / per successful execution Billed dollars per run; and cost per successful execution: total billed cost across all executions in an arm divided by the number of successful executions", "why": "Definição operacional de custo por tarefa bem-sucedida, a partir do custo faturado."},
+ {"key": "rayyan-800486809", "q": "The ceiling is also structural: output is only about a fifth of the bill, so even a perfect 65% output cut caps bill savings near", "why": "Tokens e dólares divergem: justifica reportar as duas unidades."}
+],
+"rq2-quality": [
+ {"key": "rayyan-800486055", "q": "The primary measure of success, however, is the Implementation Rate (ImplRate). This metric is computed from the requirement verification stage, representing the proportion of requirements unanimously marked as implemented", "why": "Cobertura por requisito como métrica principal, a par do pass rate dos testes."},
+ {"key": "sb-03025", "q": "E2EDev comprises (i) a fine-grained set of user requirements for each target software project (ii) multiple BDD test scenarios with corresponding Python step implementations for each requirement", "why": "Testes BDD ligados a cada requisito: base para cobertura por item de especificação."},
+ {"key": "rayyan-800486795", "q": "This indicates evaluator outputs are not interchangeable, and evaluator selection can materially change reported outcomes.", "why": "Juízes LLM discordam entre si e com humanos: justifica o juiz só como medida secundária e validada."},
+ {"key": "rayyan-800485910", "q": "Our primary outcome is judged quality, measured by an independent LLM-as-judge (Claude Opus 4.6) using a 1–5 composite score.", "why": "O resultado principal deste estudo vem de um juiz LLM."},
+ {"key": "rayyan-800485910", "q": "Table 2: Blinded human preference on paired pull-request comparisons. Comp. Tasks Votes Full Tie Full-Aug. Full vs. Full-Aug. 6 60 19 33 8", "why": "Os humanos às cegas preferiram Full (19) a Full-Augmented (8), ao contrário do juiz LLM."},
+ {"key": "rayyan-800486193", "q": "even when agents successfully resolve issues, they degrade repository health by generating code with higher cognitive complexity and technical debt compared to human developers, underscoring the necessity for multidimensional evaluation", "why": "Testes passam mas a qualidade interna piora: sustenta a análise estática como medida adicional."}
+],
+"rq2-n1": [
+ {"key": "rayyan-800485977", "q": "we employ a powerful web-navigation agent to execute tests on the generated websites and determine whether the observed responses align with the expected results", "why": "Testes executados por um agente de navegação: por isso codificado como \"task success (judged)\" e não resolve rate."},
+ {"key": "rayyan-800486047", "q": "recent works have explored LLM-as-a-Judge or Agent-as-a-Judge paradigms", "why": "O estudo avalia com um agente-juiz em vez de testes determinísticos; coerente com a regra \"judged\"."}
+],
+"rq2-n2": [
+ {"key": "rayyan-800485918", "q": "To address RQ2, we will measure code quality outcomes along two complementary dimensions.", "why": "Protocolo: as métricas são futuras (\"will measure\"), não medidas."},
+ {"key": "sb-00843", "q": "We present a pre-registered protocol to study how configuration mechanisms alter build-versus-buy behavior in two popular agentic AI coding tools: Claude Code and OpenAI Codex. We will execute controlled programming tasks", "why": "Protocolo pré-registado ainda não corrido: nenhuma métrica tem valores."},
+ {"key": "sb-01418", "q": "The planned 20,400 trials include 60 repetitions per Baseline category and configuration", "why": "Ensaios só planeados; sem dados medidos. Apoia codificar como none, como na RQ3."}
+],
+"rq2-n3": [
+ {"key": "rayyan-800498267", "q": "We qualitatively annotated 325 experiments reported in 146 peer-reviewed full papers published between 2025 and 2026.", "why": "É uma revisão de outros estudos, sem medição própria: codificado none."},
+ {"key": "sb-00387", "q": "Table 4: Approximate Operational Metrics: Baseline vs. Spec Kit Governance (indicative estimates, not statistically controlled)", "why": "A exceção sb-00387 é codificada pelo piloto, cujos números os autores chamam estimativas indicativas."},
+ {"key": "rayyan-800498152", "q": "The study synthesizes 164 scholarly works, 100 practitioner records, 29 benchmark records, and 17 author-system case records through a structured multivocal review", "why": "Revisão com casos do próprio autor (17 registos): justifica a exceção \"medição própria\"."}
+],
+"rq2-n4": [
+ {"key": "rayyan-800497948", "q": "Runs with the sentence also used slightly fewer tool calls and less time.", "why": "Custo registado mas só descrito como \"slightly fewer\", sem valores: codificado none."},
+ {"key": "sb-00439", "q": "Every run recorded its condition, task, run index, git hash, configuration-file SHA-256 hashes, exact model ID, token counts, turn count, and wall-clock duration to a per-block SQLite database", "why": "Tokens e tempo registados, mas o artigo não os reporta como resultado: codificado none."},
+ {"key": "rayyan-800486491", "q": "Complete results, significance analyses, case studies, and computational resource consumption are detailed in Appendices L, M, N, and O.", "why": "Consumo de recursos reportado só em apêndice, de forma descritiva: codificado como custo."}
+],
+"rq2-n5": [
+ {"key": "rayyan-800485940", "q": "the share of the generated code they read, and the hours spent, plus five optional open questions", "why": "Horas declaradas pelos alunos num questionário: esforço humano, não custo."},
+ {"key": "sb-00738", "q": "a mean of 2.6 hours per week saved per engineer, a Net Promoter Score of +35", "why": "Horas poupadas autodeclaradas num inquérito: esforço humano percebido."},
+ {"key": "sb-00870", "q": "While this comparison is not controlled and should not be interpreted as a rigorous benchmark", "why": "Os próprios autores dizem que a comparação de horas é informal."}
+],
+"rq3-p1": [
+ {"key": "sb-02525", "q": "Each application was defined as a frozen written specification (the spec) with an explicit “Acceptance criteria” section. The specs did not mention tools, so the same spec was valid in every condition.", "why": "Especificação congelada e igual em todas as condições, antes das execuções."},
+ {"key": "rayyan-800486491", "q": "To reduce data contamination, every repository is pinned at a commit later than July 1, 2026, after the training data cutoff of evaluated models", "why": "Projeto fixado num commit posterior ao corte de treino para limitar contaminação."},
+ {"key": "sb-03334", "q": "This ensured that all projects postdate the training data cutoff of GPT-5 (September 30, 2024, according to OpenAI’s documentation1 ), thereby reducing the risk of data leakage", "why": "Outro exemplo de projetos posteriores ao corte de treino."}
+],
+"rq3-p2": [
+ {"key": "rayyan-800486413", "q": "C0 (no Skill), C1 (target Skill), C2 (a length-matched irrelevant Skill that separates Skill content from promptlength effects)", "why": "Baseline sem o artefacto mais um placebo de comprimento igual."},
+ {"key": "rayyan-800485941", "q": "The placebo control uses the same structure and a similar length but is composed of off-task text unrelated to the values.", "why": "Placebo com a mesma estrutura e comprimento, além do controlo sem valores."},
+ {"key": "sb-00879", "q": "None of 20 placebo candidates (plausible advice about matters the repository does not care about) and none of 5 harmful ones was kept. The test was weaker than those counts suggest.", "why": "Placebos usados, mas os autores avisam que o teste foi mais fraco do que parece (o agente nunca abriu os placebos)."}
+],
+"rq3-p3": [
+ {"key": "rayyan-800498077", "q": "Model-tomodel comparison is valid when the harness is fixed; when it varies, performance and efficiency conflate model and scaffold effects.", "why": "Justifica fixar agente (harness) e modelo dentro de cada comparação."},
+ {"key": "rayyan-800498077", "q": "Harness choice induces up to a 40× difference in tokens per solved task", "why": "Magnitude do efeito do harness no custo."},
+ {"key": "rayyan-800486268", "q": "Our results characterize deployed model–harness configurations jointly, without isolating model and harness effects", "why": "Limitação declarada: modelo e harness confundidos."},
+ {"key": "rayyan-800486073", "q": "For model Gemini-3-pro, we apply Cursor-CLI framework since it suffers from agent-in-a-loop error frequently in Openhands framework.", "why": "Exemplo de confusão: um modelo corre noutro harness que os restantes."}
+],
+"rq3-p4": [
+ {"key": "rayyan-800486847", "q": "64/483 outcomes (13.3%) pass all functional tests yet fail the structural oracle.", "why": "Testes funcionais não apanham falhas estruturais: justifica medidas estáticas."},
+ {"key": "rayyan-800486172", "q": "Quality degrades across checkpoints, with structural erosion rising in 77% of trajectories and verbosity in 75.5%.", "why": "Degradação estrutural que os testes não medem."},
+ {"key": "rayyan-800486644", "q": "We established this ground truth by checking the source directly, since one test suite had missed real drift.", "why": "Uma suite de testes falhou um drift real face à especificação."},
+ {"key": "rayyan-800486795", "q": "show through a completed human alignment study that evaluator selection materially affects outcomes (31.8–93.6% pairwise steplevel agreement)", "why": "Se houver juiz, tem de ser validado com humanos e mantido fixo."}
+],
+"rq3-p5": [
+ {"key": "rayyan-800486462", "q": "Three-run comparisons put the weaker pairing ahead 28 to 44 percent of the time, and for the agent differences observed here the usual approximation calls for roughly 39 to 113 runs per arm.", "why": "ATENÇÃO: três execuções ordenam mal 28–44% das vezes; \"pelo menos 3\" pode ser insuficiente."},
+ {"key": "rayyan-800486408", "q": "in one multi-run block the compressed side cost $0.638 (18 turns) vs. $0.230 (7 turns) uncompressed on the local backend, and the reverse on the GPU backend", "why": "A repetição revelou inversões de sinal no custo."},
+ {"key": "rayyan-800485921", "q": "288 evaluated runs: 15 Claude tasks + 17 Codex tasks, each × 3 strategies × 3 repeats", "why": "Exemplo com 3 repetições e teste de equivalência para um efeito nulo limitado."}
+],
+"rq3-p6": [
+ {"key": "rayyan-800486386", "q": "Hypotheses, metrics, and decision thresholds were preregistered. The main screening findings were evaluated on a frozen 8-task holdout, and all comparisons are paired within task–model–harness blocks with task-clustered bootstrap intervals.", "why": "Modelo do princípio: pré-registo, desenho emparelhado e intervalos agrupados por tarefa."},
+ {"key": "rayyan-800498282", "q": "A violation hypothesis for each task was written before any run", "why": "Hipóteses escritas antes das execuções."},
+ {"key": "rayyan-800498282", "q": "The task is the cluster, because runs of one task are not independent", "why": "Justifica agrupar a inferência por tarefa."},
+ {"key": "rayyan-800486358", "q": "We evaluate context- and tool-output reduction in Claude Code using paired, provider-billed coding tasks, measuring task success, cache traffic, agent behavior, and cost.", "why": "Desenho emparelhado com custo faturado."}
+],
+"rq3-p7": [
+ {"key": "sb-02525", "q": "1,116 hands-off runs rather than ninety runs with a human in the loop, and hypotheses fixed in a written analysis plan before any statistic was computed", "why": "Execuções autónomas preferidas a execuções com humano no ciclo."},
+ {"key": "rayyan-800486717", "q": "Secondary: (4) Human interventions/100 LLM calls", "why": "Intervenções humanas contadas e normalizadas como métrica."},
+ {"key": "rayyan-800485997", "q": "The order of phases are randomized accordingly, as shown in Figure 3.", "why": "Ordem das condições aleatorizada num desenho intra-participante, para limitar efeitos de transferência."}
+],
+"rq3-p8": [
+ {"key": "rayyan-800486358", "q": "paired, provider-billed coding tasks, measuring task success, cache traffic, agent behavior, and cost", "why": "Custo e qualidade medidos nas mesmas execuções."},
+ {"key": "rayyan-800485925", "q": "Native and foreign specifications were assessed using Token F1, exact match, SQL syntax validity, AST exact match, AST mean similarity, and immediate runnability.", "why": "Contraexemplo: só métricas de semelhança e execução, sem testes nem custo."},
+ {"key": "rayyan-800485910", "q": "Spec Kit Agents yields a consistent improvement in judged quality (+0.15 on a 1–5 composite LLM-as-judge score) while maintaining high test pass rates (99.7–100%).", "why": "Efeito de teto: os testes passam a 99,7–100% em todos os braços e não distinguem as condições."}
+],
+"rq3-p9": [
+ {"key": "sb-02755", "q": "We re-ran the load-bearing cells in a sealed environment, with decoys in place of the hidden files", "why": "Os agentes procuraram os testes escondidos; foi preciso repetir em ambiente selado."},
+ {"key": "sb-02755", "q": "The test suite is placed outside each agent’s working directory; in the main collection that placement was not otherwise access-controlled", "why": "Pôr os testes fora do workspace não chega sem controlo de acesso."},
+ {"key": "rayyan-800498254", "q": "otherwise, memory gains may come from answer leakage rather than experience reuse", "why": "Risco de fuga de soluções; justifica verificar leakage."}
+],
+"rq3-n1": [
+ {"key": "rayyan-800485911", "q": "We test rule counts of 0, 1, 3, 5, 10, 20, and 50 rules, each sampled with three different random seeds (n = 58 tasks per condition).", "why": "As três sementes aparecem só numa experiência; a comparação principal tem uma execução."}
+],
+"rq3-n2": [
+ {"key": "rayyan-800486358", "q": "those auditable campaigns comprise the roughly 5,500 billed", "why": "Campanhas próprias, não um benchmark nomeado e reutilizável."},
+ {"key": "sb-00010", "q": "This work introduces a formal semantic-block model for specifications and an execution-judged benchmark for evaluating specification quality independently of model capability.", "why": "Benchmark novo, nomeado e reutilizável: por isso \"new benchmark\"."}
+],
+"rq3-n3": [
+ {"key": "rayyan-800486416", "q": "No section measurably changes solve rate, every interval lying within 7.5 points of zero", "why": "Intervalos credíveis sobre diferenças: contam como teste de significância."},
+ {"key": "rayyan-800498077", "q": "paired pass-rate differences stay within 0–8 pp (95% paired-task bootstrap CIs include zero for all but the largest pairwise gap)", "why": "Bootstrap emparelhado sobre diferenças: conta como teste."}
+],
+"rq3-n4": [
+ {"key": "rayyan-800485935", "q": "using four prompts that progressively operationalize fairness through nine Fairness Specification Elements", "why": "O prompt/especificação é o próprio tratamento, logo o briefing não pode ser constante."},
+ {"key": "rayyan-800486386", "q": "Eighteen frozen prompt variants manipulate only the user instruction.", "why": "A instrução é a variável manipulada."}
+],
+"rq3-n5": [
+ {"key": "rayyan-800486230", "q": "Offline bootstrap replays deterministic benchmark cases and initializes the logged dataset.", "why": "Avaliação de uma camada de memória por replay offline, não de um projeto de software."},
+ {"key": "sb-02320", "q": "we present an evaluation framework that lets a skill author construct realistic tasks to rigorously assess the aspects of a skill that matter most to them", "why": "Tarefas construídas para testar uma skill, não um projeto de software."}
+]
+}
