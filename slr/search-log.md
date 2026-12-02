@@ -278,3 +278,4 @@ Decided by the author item by item in a local check tool (`python slr/synthesis/
 - Threats: Web of Science removed from the database-access threat (the author has access); semi-automatic group (c) coding and the author's item-by-item check added.
 - Extended abstract: 55 distinct names; spec-first versus spec-anchored cited to Böckeler and Hartman (Macedo removed from that sentence); review points sentence reworded (Spec Kit user runs each step, Kiro reviews between phases, OpenSpec none); Taghavi et al. stated as independent of Spec Kit but not of their extension.
 
+- Framework rows (author's answer after the check, 2 Dec): Kiro level marked as diverging between sources (spec-first, or spec-anchored per rayyan-800485926), its one run described as a new migration utility; Superpowers review, validation, roles and portability filled from sb-00013; Spec Kit unit described as a feature numbered as a change request. Synthesis Tables 1 and 2 aligned.
