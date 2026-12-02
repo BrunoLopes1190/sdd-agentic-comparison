@@ -73,14 +73,14 @@ The author assessed the quality of every included study and extracted it from an
 
 ## 4.2 Approaches compared
 
-<!-- Draft of 1 Dec (evening) from slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md, all 339 studies, after the author's decisions on groups and codes. -->
+<!-- Draft of 1 Dec (evening) from slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md, all 339 studies, after the author's decisions on groups and codes; checked by the author on 2 Dec (slr/synthesis/check/decisions.csv). -->
 Of the 339 studies, 63 concern SDD with coding agents, 117 study context mechanisms such as AGENTS.md, and 159 evaluate coding agents in general.
 Thirteen third-party approaches are named, in 22 studies.
 Six appear in two or more: GitHub Spec Kit [@githubSpecKit2025] (16 studies), Kiro (6), OpenSpec (6), Superpowers (4), the BMAD Method (3) and GSD (2).
 They converge on a specification, often with Given/When/Then acceptance criteria, followed by a plan or design and a task list.
-They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, while OpenSpec, BMAD and GSD keep it alive (spec-anchored) [@macedoPromptProcessProcess2026; @bockelerUnderstandingSpecDrivenDevelopmentKiro2025].
-Human review points differ too, from a gate between phases in Kiro to none required in OpenSpec [@agarwalSpecDrivenDevelopmentPrescribed2026].
-Most studies propose an approach of their own: 58 of the 63 SDD studies, with 57 distinct names.
+They differ in how long the specification lives: Spec Kit and Kiro are mostly spec-first, while OpenSpec, BMAD and GSD keep it alive (spec-anchored) [@bockelerUnderstandingSpecDrivenDevelopmentKiro2025; @hartmanIntroducingConsortSpecFirst2026].
+Human review points differ too: in Spec Kit the user runs each step, Kiro asks for review between phases, and OpenSpec requires none [@agarwalSpecDrivenDevelopmentPrescribed2026].
+Most studies propose an approach of their own: 58 of the 63 SDD studies, with 55 distinct names.
 Third-party tools are described more often than run; only two peer-reviewed studies run a full third-party workflow, both with Spec Kit [@tkachukSpecificationDrivenDevelopmentStructured2026; @takedaExecutionControlHarness2026].
 The preliminary comparative framework places the approaches on the six dimensions of @macedoPromptProcessProcess2026; outside the specification itself, the evidence is thin.
 
@@ -88,7 +88,8 @@ The preliminary comparative framework places the approaches on the six dimension
 
 Thirty-three of the 63 SDD studies compare an approach with a vanilla agent, another approach or human work.
 Quality is better in 18, mixed or unchanged in 10 and never worse, but in 26 of the 33 the intervention is the authors' own approach.
-Independent evaluations of public tools find small, null or mixed quality effects [@taghaviSpecKitAgents2026; @smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026].
+Evaluations of public tools by authors who did not build them find little effect on quality [@smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026].
+Taghavi et al. are independent of Spec Kit but not of their Spec Kit Agents extension, and they also find little effect [@taghaviSpecKitAgents2026].
 Cost results diverge: 11 report lower cost, 7 higher, 5 mixed or unchanged, and 10 do not measure it.
 Context mechanisms improve adherence more often than task success, often at a higher cost [@gloaguenEvaluatingAGENTSmdAre2026].
 Most evaluations use one model, one project and a single run; 21 of the 33 comparative SDD studies are preprints, and only 7 test significance.
