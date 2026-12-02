@@ -66,14 +66,17 @@ Each objective yields one contribution.
 
 The state of the art is a systematic literature review [@kitchenhamGuidelinesPerformingSystematic2007], reported according to PRISMA 2020 [@pagePRISMA2020Statement2021].
 Its protocol was piloted and frozen on 11 November 2026, and the author is the single reviewer.
-The review questions ask which SDD approaches exist (RQ1), how cost and quality are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
-The strings combine SDD or context-file terms ("spec-driven", "AGENTS.md") with coding-agent terms and with evaluation terms (benchmark\*, "token usage").
-IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 18 November 2026; arXiv is included because peer-reviewed SDD work is still scarce.
-Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included, if written in English from 2023 onwards.
-Excluded were code completion or single-function generation without agentic behaviour, formal specification without coding agents, short formats such as editorials, and earlier versions of included studies.
-Agent evaluations were also excluded when they only tested a new agent on an existing benchmark, or did not develop application code at feature or project level.
+
+The review questions define what the review must answer: which SDD approaches exist (RQ1), how cost and quality are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
+The search strings turn the review questions into database queries that combine SDD or context-file terms ("spec-driven", "AGENTS.md") with coding-agent terms and with evaluation terms (benchmark\*, "token usage").
+Using the strings the search was reproduced in IEEE Xplore, Web of Science, the ACM Guide and arXiv for documents from 2023 to 18 November 2026, arXiv is included because peer-reviewed SDD work is still scarce.
+
+Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included.
+Excluded were code completion or single-function generation without agentic behaviour, formal specification without coding agents.
+Agent evaluations were also excluded when they only tested a new agent on an existing benchmark or did not develop application code at feature or project level.
+
 The databases returned 2131 records, and 246 studies were included after screening and full-text reading.
-One iteration of backward and forward snowballing then added 93 studies, so the review includes 339 (Figure 1).
+One iteration of backward and forward snowballing then added 93 studies, so the review includes 339.
 AI tools pre-filtered the snowballing candidates and checked the extractions, but blind samples and the author's decisions controlled both.
 
 ## 4.2 Existing approaches
@@ -85,10 +88,10 @@ They differ, however, in how long the specification lives.
 Spec Kit and Kiro are mostly spec-first (written first, then not maintained), whereas OpenSpec, BMAD and GSD keep it alive as the project evolves (spec-anchored) [@bockelerUnderstandingSpecDrivenDevelopmentKiro2025; @hartmanIntroducingConsortSpecFirst2026].
 No public tool treats the specification as the only source of the code (spec-as-source).
 This level appears only in approaches proposed by the studies themselves, which usually rely on formal specifications [@hartmanIntroducingConsortSpecFirst2026].
-Human review points also vary: in Spec Kit the user runs each step, Kiro asks for review between phases, and OpenSpec requires none [@agarwalSpecDrivenDevelopmentPrescribed2026].
+Human review points also vary, in Spec Kit the user runs each step, Kiro asks for review between phases, and OpenSpec requires none [@agarwalSpecDrivenDevelopmentPrescribed2026].
 The preliminary comparative framework places the approaches on ten dimensions that build on those of @macedoPromptProcessProcess2026, although the evidence beyond the specification itself is thin.
 
-![Figure 1. PRISMA 2020 flow diagram of the review.](figures/prisma.png){width=70%}
+<!-- PRISMA figure removed by the author on 2 Dec; to add back if needed: ![Figure 1. PRISMA 2020 flow diagram of the review.](figures/prisma.png){width=70%} -->
 
 ## 4.3 Research gap
 
@@ -96,12 +99,12 @@ About half of the SDD studies compare an approach with a vanilla agent, another 
 Most of them report better quality and none report worse, yet the approach tested is usually the authors' own.
 Indeed, most SDD studies propose an approach of their own, while public tools are described far more often than run.
 Evaluations of public tools by authors who did not build them find little effect on quality [@smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026].
-Likewise, @taghaviSpecKitAgents2026, who are independent of Spec Kit but not of their Spec Kit Agents extension, find little effect.
 Cost results diverge even more, and many comparisons do not measure cost at all.
 Moreover, most evaluations use one model, one project and a single run, and few are peer-reviewed or test significance.
 Consequently, no included study compares several independent SDD approaches on the same project, with the same agent and model, repeated runs, and both cost and quality measured.
 The closest study compares public tools on one migration utility, but without tests or cost [@grynetsSpecificationPortabilityLLM2026].
 Others run the authors' own harness against Spec Kit once [@takedaExecutionControlHarness2026], or compare frameworks from documentation alone [@macedoPromptProcessProcess2026; @hartmanIntroducingConsortSpecFirst2026].
+
 The dissertation addresses this gap by applying several approaches and a no-specification baseline to one reference project, with metrics fixed in advance and repeated runs.
 
 # 5 Proposed method
@@ -130,9 +133,9 @@ Finally, runs use the author's Claude Pro plan and local models, each in an isol
 Snowballing, PRISMA, the synthesis and the preliminary comparative framework are already closed.
 This abstract is therefore submitted on 16 Dec, and the PREPD document and slides on 6 Jan 2027.
 For the dissertation (February to June 2027), the work breakdown structure follows the research method.
-Each phase closes with a gate, and only design iterates (Figure 2).
+Each phase closes with a gate, and only design iterates (Figure 1).
 
-![Figure 2. Preliminary Gantt chart: phases, gates and course milestones.](figures/gantt.png)
+![Figure 1. Preliminary Gantt chart: phases, gates and course milestones.](figures/gantt.png)
 
 | Phase | Main deliverables | Gate (milestone) |
 |---|---|---|
@@ -158,7 +161,7 @@ Professional competence is ensured by a development plan: a self-assessment, che
 
 # 8 References
 
-<!-- 21 references cited since 2 Dec (Tkachuk no longer cited); the structure asks for 10–20. Revisit before submission. -->
+<!-- 20 references cited since 2 Dec (Tkachuk and Taghavi no longer cited); the structure asks for 10–20. Revisit before submission. -->
 
 ::: {#refs}
 :::
