@@ -69,7 +69,9 @@ Its protocol was piloted and frozen on 11 November 2026, and the author is the s
 The review questions ask which SDD approaches exist (RQ1), how cost and quality are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
 The strings combine SDD or context-file terms ("spec-driven", "AGENTS.md") with coding-agent terms and with evaluation terms (benchmark\*, "token usage").
 IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 18 November 2026; arXiv is included because peer-reviewed SDD work is still scarce.
-Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included.
+Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included, if written in English from 2023 onwards.
+Excluded were code completion or single-function generation without agentic behaviour, formal specification without coding agents, short formats such as editorials, and earlier versions of included studies.
+Agent evaluations were also excluded when they only tested a new agent on an existing benchmark, or did not develop application code at feature or project level.
 The databases returned 2131 records, and 246 studies were included after screening and full-text reading.
 One iteration of backward and forward snowballing then added 93 studies, so the review includes 339 (Figure 1).
 AI tools pre-filtered the snowballing candidates and checked the extractions, but blind samples and the author's decisions controlled both.
