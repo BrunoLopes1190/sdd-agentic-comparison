@@ -30,10 +30,10 @@ for i, (_, name, _, a, b) in enumerate(bars):
 ax.set_yticks(range(len(bars)), [re.sub(r" \(.*\)", "", r[1]) for r in bars], fontsize=8)
 for _, name, _, a, _ in miles:
     phase = next(i for i, r in enumerate(bars) if r[3] <= a <= r[4] + dt.timedelta(days=1))
-    label = {"M5 ": "Abstract (M5)", "M7 ": "PREPD (M7)", "Dissertation": "Submission"}.get(name[:3] if name[0] == "M" else name.split()[0])
+    label = {"M5 ": "Extended Abstract", "M7 ": "Final Document", "Dissertation": "Submission"}.get(name[:3] if name[0] == "M" else name.split()[0])
     label = label or name
     ax.plot(a, phase, marker="D", color="#C44E52", markersize=5)
-    ax.annotate(label, (a, phase), xytext=(3, -12 if label.startswith("Abstract") else 6), textcoords="offset points", fontsize=6.5)
+    ax.annotate(label, (a, phase), xytext=(3, -12 if label.startswith("Extended") else 6), textcoords="offset points", fontsize=6.5)
 ax.invert_yaxis()
 ax.xaxis.set_major_locator(md.MonthLocator())
 ax.xaxis.set_major_formatter(md.DateFormatter("%b %Y"))

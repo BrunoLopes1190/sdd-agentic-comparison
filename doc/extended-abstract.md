@@ -65,60 +65,41 @@ Each objective yields one contribution.
 ## 4.1 Search process
 
 The state of the art is a systematic literature review [@kitchenhamGuidelinesPerformingSystematic2007], reported according to PRISMA 2020 [@pagePRISMA2020Statement2021].
-Its protocol was piloted and frozen on 11 November 2026, and the author is the single reviewer; AI tools suggested, but never decided eligibility.
-Four review questions guide the search.
-They ask which SDD approaches are described (RQ1), how cost, quality and effort are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
-To answer them, the strings combine SDD or context-file terms ("spec-driven", OpenSpec, "AGENTS.md") with coding-agent terms, and these in turn with evaluation and metric terms (benchmark\*, "token usage").
-IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 18 November 2026.
-arXiv was essential, because peer-reviewed SDD work is still scarce.
-Studies were included if they address SDD or context files with coding agents, or evaluate agents at project level.
-In contrast, single-function code generation and formal specification without agents were excluded.
-
-The database search returned 2131 records, of which 1858 remained after deduplication.
-Of these, 328 reached full text and 246 were included.
-One iteration of backward and forward snowballing then found 4364 further records and added 93 studies, so the review includes 339 studies (Figure 1).
-Because the snowballing volume was large, an AI majority vote pre-filtered titles and full texts.
-However, the author read a blind random sample of each set of AI exclusions, and none of these studies was included.
-Finally, the author assessed the quality of every included study and extracted its data from an AI draft.
-Two independent AI checks then flagged doubtful fields, which the author decided.
-
-![Figure 1. PRISMA 2020 flow diagram of the review.](figures/prisma.png)
+Its protocol was piloted and frozen on 11 November 2026, and the author is the single reviewer.
+The review questions ask which SDD approaches exist (RQ1), how cost and quality are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
+The strings combine SDD or context-file terms ("spec-driven", "AGENTS.md") with coding-agent terms and with evaluation terms (benchmark\*, "token usage").
+IEEE Xplore, Web of Science, the ACM Guide and arXiv were searched from 2023 to 18 November 2026; arXiv is included because peer-reviewed SDD work is still scarce.
+Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included.
+The databases returned 2131 records, and 246 studies were included after screening and full-text reading.
+One iteration of backward and forward snowballing then added 93 studies, so the review includes 339 (Figure 1).
+AI tools pre-filtered the snowballing candidates and checked the extractions, but blind samples and the author's decisions controlled both.
 
 ## 4.2 Existing approaches
 
-<!-- From slr/synthesis/synthesis.md (RQ1, RQ4) and framework.md, all 339 studies; checked by the author on 2 Dec (slr/synthesis/check/decisions.csv); rewritten as prose on 2 Dec, numbers unchanged. -->
-The 339 studies fall into three groups: 63 concern SDD with coding agents, 117 study context mechanisms such as AGENTS.md, and 159 evaluate coding agents in general.
-Within the SDD group, thirteen third-party approaches are named across 22 studies.
-Six of them appear in two or more studies: GitHub Spec Kit [@githubSpecKit2025] (16), Kiro (6), OpenSpec (6), Superpowers (4), the BMAD Method (3) and GSD (2).
-
-These approaches share a common core.
-Each starts from a specification, often with Given/When/Then acceptance criteria, and derives from it a plan or design and then a task list.
+The included studies fall into three groups: SDD with coding agents, context mechanisms such as AGENTS.md, and evaluations of coding agents in general.
+Among the third-party SDD tools, GitHub Spec Kit [@githubSpecKit2025] is by far the most studied, followed by Kiro, OpenSpec, Superpowers, the BMAD Method and GSD.
+These approaches share a common core: a specification, often with Given/When/Then acceptance criteria, from which a plan or design and then a task list are derived.
 They differ, however, in how long the specification lives.
-Spec Kit and Kiro are mostly spec-first, whereas OpenSpec, BMAD and GSD keep the specification alive as the project evolves (spec-anchored) [@bockelerUnderstandingSpecDrivenDevelopmentKiro2025; @hartmanIntroducingConsortSpecFirst2026].
+Spec Kit and Kiro are mostly spec-first (written first, then not maintained), whereas OpenSpec, BMAD and GSD keep it alive as the project evolves (spec-anchored) [@bockelerUnderstandingSpecDrivenDevelopmentKiro2025; @hartmanIntroducingConsortSpecFirst2026].
+No public tool treats the specification as the only source of the code (spec-as-source).
+This level appears only in approaches proposed by the studies themselves, which usually rely on formal specifications [@hartmanIntroducingConsortSpecFirst2026].
 Human review points also vary: in Spec Kit the user runs each step, Kiro asks for review between phases, and OpenSpec requires none [@agarwalSpecDrivenDevelopmentPrescribed2026].
+The preliminary comparative framework places the approaches on ten dimensions that build on those of @macedoPromptProcessProcess2026, although the evidence beyond the specification itself is thin.
 
-Beyond these tools, most SDD studies propose an approach of their own: 58 of the 63, with 55 distinct names.
-Third-party tools, by contrast, are described more often than run.
-Only two peer-reviewed studies run a full third-party workflow, and both use Spec Kit [@tkachukSpecificationDrivenDevelopmentStructured2026; @takedaExecutionControlHarness2026].
-The preliminary comparative framework therefore places the approaches on ten dimensions that build on the six of @macedoPromptProcessProcess2026.
-Outside the specification itself, however, the evidence for most dimensions is thin.
+![Figure 1. PRISMA 2020 flow diagram of the review.](figures/prisma.png){width=70%}
 
 ## 4.3 Research gap
 
-Of the 63 SDD studies, 33 compare an approach with a vanilla agent, another approach or human work.
-Quality is better in 18 and mixed or unchanged in 10, and it is never worse.
-Yet in 26 of the 33 comparisons the intervention is the authors' own approach.
+About half of the SDD studies compare an approach with a vanilla agent, another approach or human work.
+Most of them report better quality and none report worse, yet the approach tested is usually the authors' own.
+Indeed, most SDD studies propose an approach of their own, while public tools are described far more often than run.
 Evaluations of public tools by authors who did not build them find little effect on quality [@smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026].
 Likewise, @taghaviSpecKitAgents2026, who are independent of Spec Kit but not of their Spec Kit Agents extension, find little effect.
-Cost results diverge even more: 11 studies report lower cost, 7 higher, 5 mixed or unchanged, and 10 do not measure it.
-Context mechanisms, in turn, improve adherence more often than task success, often at a higher cost [@gloaguenEvaluatingAGENTSmdAre2026].
-
-The designs behind these results are also weak.
-Most evaluations use one model, one project and a single run.
-Moreover, 21 of the 33 comparative SDD studies are preprints, and only 7 test significance.
-Consequently, no included study compares two or more independent SDD approaches on the same project, with the same agent and model, repeated runs, and both cost and quality measured.
-The closest one compares Kiro, Spec Kit and Antigravity on one migration utility, but without tests or cost [@grynetsSpecificationPortabilityLLM2026].
-Another runs the authors' own harness against Spec Kit only once [@takedaExecutionControlHarness2026], while two compare several frameworks from documentation alone [@macedoPromptProcessProcess2026; @hartmanIntroducingConsortSpecFirst2026].
+Cost results diverge even more, and many comparisons do not measure cost at all.
+Moreover, most evaluations use one model, one project and a single run, and few are peer-reviewed or test significance.
+Consequently, no included study compares several independent SDD approaches on the same project, with the same agent and model, repeated runs, and both cost and quality measured.
+The closest study compares public tools on one migration utility, but without tests or cost [@grynetsSpecificationPortabilityLLM2026].
+Others run the authors' own harness against Spec Kit once [@takedaExecutionControlHarness2026], or compare frameworks from documentation alone [@macedoPromptProcessProcess2026; @hartmanIntroducingConsortSpecFirst2026].
 The dissertation addresses this gap by applying several approaches and a no-specification baseline to one reference project, with metrics fixed in advance and repeated runs.
 
 # 5 Proposed method
@@ -175,7 +156,7 @@ Professional competence is ensured by a development plan: a self-assessment, che
 
 # 8 References
 
-<!-- 22 references cited; the structure asks for 10–20. Kept at 22 for now by the author (1 Dec); revisit before submission. -->
+<!-- 21 references cited since 2 Dec (Tkachuk no longer cited); the structure asks for 10–20. Revisit before submission. -->
 
 ::: {#refs}
 :::
