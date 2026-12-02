@@ -69,10 +69,10 @@ Its protocol was piloted and frozen on 11 November 2026, and the author is the s
 
 The review questions define what the review must answer: which SDD approaches exist (RQ1), how cost and quality are measured (RQ2), how conditions are made comparable (RQ3) and which effects are reported (RQ4).
 The search strings turn the review questions into database queries that combine SDD or context-file terms ("spec-driven", "AGENTS.md") with coding-agent terms and with evaluation terms (benchmark\*, "token usage").
-Using the strings the search was reproduced in IEEE Xplore, Web of Science, the ACM Guide and arXiv for documents from 2023 to 18 November 2026, arXiv is included because peer-reviewed SDD work is still scarce.
+Using the strings the search was run in IEEE Xplore, Web of Science, the ACM Guide and arXiv for documents from 2023 to 18 November 2026, arXiv is included because peer-reviewed SDD work is still scarce.
 
 Studies on SDD or context files with coding agents, or on project-level agent evaluation, were included.
-Excluded were code completion or single-function generation without agentic behaviour, formal specification without coding agents.
+Excluded were code completion or single-function generation without agentic behaviour and formal specification without coding agents.
 Agent evaluations were also excluded when they only tested a new agent on an existing benchmark or did not develop application code at feature or project level.
 
 The databases returned 2131 records, and 246 studies were included after screening and full-text reading.
