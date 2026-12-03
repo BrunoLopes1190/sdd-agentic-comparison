@@ -50,7 +50,7 @@ predicted Better BibTeX keys used in the text; if Zotero generates a different k
 - fengBenchmarkingCodingAgents2026: rayyan-800486546, Feng 2026, Benchmarking Coding Agents under Evolving Requirements
 - zengBenchmarkingStudyingLLMbased2025: rayyan-800486055, Zeng 2025, Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development
 - tianSWEBenchMobileCan2026: rayyan-800498007, Tian 2026, SWE-Bench Mobile
-Also to do: Appendices A (strings), B (quality checklist), C (extraction form), from slr/protocol.md.
+Appendices A (strings), B (quality checklist) and C (extraction form) are in doc/chapters/a1-appendices.md (3 December 2026).
 Figures: python slr/synthesis/sota_figures.py (numbers copied from the synthesis).
 -->
 
