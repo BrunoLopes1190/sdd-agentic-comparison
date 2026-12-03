@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 XML = ROOT / "planning/dissertation-schedule.xml"
 MD = ROOT / "planning/dissertation-schedule.md"
 PROJECT_START = date(2026, 11, 2)
-STATUS_DATE = date(2026, 11, 30)
+STATUS_DATE = date(2026, 12, 3)
 HOURS_PER_DAY = 6
 D = date.fromisoformat
 
@@ -37,34 +37,35 @@ TASKS = [
     ("1.1.3", "Ethics analysis (done)", 1, None, [], ("MSO", D("2026-11-13")), {"done": True}),
     ("1.1.4", "Work plan", 1, None, [], None, {}),
     ("1.1.4.1", "Planning approach, WBS and dictionary (done)", 1, None, [], ("MSO", D("2026-11-15")), {"done": True}),
-    ("1.1.4.2", "Preliminary Gantt and risk register", 1, (1, 1, 2), [], ("SNET", STATUS_DATE), {}),
+    ("1.1.4.2", "Preliminary Gantt and risk register (drafts 30 Nov; author's review)", 1, (1, 1, 2), [], ("SNET", STATUS_DATE), {}),
     ("1.1.4.3", "Cost from resources, baseline, monitoring and control", 1, (1, 2, 3), ["1.1.4.2", "1.1.7.1"], None, {}),
     ("1.1.5", "Competency development plan (done)", 1, None, [], ("MSO", D("2026-11-20")), {"done": True}),
     ("1.1.6", "Extended abstract", 1, None, [], None, {}),
-    ("1.1.6.1", "Cut the draft to 4-5 pages", 1, (1, 1, 2), [], ("SNET", D("2026-12-01")), {}),
-    ("1.1.6.2", "Apply 3 Dec feedback; complete sections 4 and 6", 1, (1, 1, 2), ["1.1.6.1", "1.7.2.4", "1.2.4.1", "1.1.4.2"], None, {}),
+    ("1.1.6.1", "Draft sent with email 3 (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
+    ("1.1.6.2", "Apply the supervisor's feedback if received; otherwise final self-review", 1, (1, 1, 2), ["1.1.6.1", "1.2.4.1", "1.1.4.2"], ("SNET", D("2026-12-11")), {}),
     ("1.1.6.3", "Final review (length, references, AI use declared)", 1, (1, 1, 1), ["1.1.6.2"], None, {}),
     ("1.1.6.4", "M4 Extended abstract draft sent", 1, None, ["1.1.6.3"], None, {"deadline": D("2026-12-13")}),
     ("1.1.6.5", "Apply supervisor feedback", 1, (1, 2, 2), ["1.1.6.4"], ("SNET", D("2026-12-14")), {}),
     ("1.1.6.6", "M5 Extended abstract submitted", 1, None, ["1.1.6.5"], None, {"deadline": D("2026-12-16")}),
     ("1.1.7", "PREPD document and presentation", 1, None, [], None, {}),
     ("1.1.7.1", "Write the full document from the extended abstract", 1, (3, 4, 6), ["1.1.6.6", "1.2.4.2"], None, {}),
-    ("1.1.7.2", "Finish document (AI-use section, lists) and slides", 1, (3, 4, 5), ["1.1.7.1", "1.1.4.3"], None, {}),
+    ("1.1.7.2", "Finish document (AI-use section, lists) and slides", 1, (3, 4, 5), ["1.1.7.1", "1.1.4.3", "1.1.7.8"], None, {}),
     ("1.1.7.3", "M6 Draft of document and slides sent", 1, None, ["1.1.7.2"], None, {"deadline": D("2027-01-02")}),
     ("1.1.7.4", "Apply feedback, final build", 1, (1, 2, 3), ["1.1.7.3"], ("SNET", D("2027-01-03")), {}),
     ("1.1.7.5", "M7 PREPD ZIP submitted", 1, None, ["1.1.7.4"], None, {"deadline": D("2027-01-06")}),
     ("1.1.7.6", "Rehearse the 10-minute presentation", 1, (1, 2, 3), ["1.1.7.3"], ("SNET", D("2027-01-03")), {}),
     ("1.1.7.7", "Oral exam (4-9 Jan, date to be announced)", 1, None, ["1.1.7.6"], ("SNET", D("2027-01-04")), {"deadline": D("2027-01-09")}),
+    ("1.1.7.8", "Reread the studies cited in the document (about 30; risk R17)", 1, (1, 2, 2), ["1.1.6.6"], ("SNET", D("2026-12-17")), {}),
     ("1.2", "State of the art", 1, None, [], None, {}),
     ("1.2.1", "Review protocol frozen (done)", 1, None, [], ("MSO", D("2026-11-11")), {"done": True}),
     ("1.2.2", "Selected studies", 1, None, [], None, {}),
     ("1.2.2.1", "Final search and screening, 246 included (done)", 1, None, [], ("MSO", D("2026-11-26")), {"done": True}),
-    ("1.2.2.2", "Snowballing full text and PRISMA 2020 diagram (firm limit 2 Dec)", 1, (2, 3, 3), [], ("SNET", STATUS_DATE), {"deadline": D("2026-12-02")}),
+    ("1.2.2.2", "Snowballing and PRISMA 2020 diagram, 339 included (done)", 1, None, [], ("MSO", D("2026-12-01")), {"done": True}),
     ("1.2.3", "Extraction and synthesis", 1, None, [], None, {}),
     ("1.2.3.1", "Quality assessment and extraction of 246 studies (done)", 1, None, [], ("MSO", D("2026-11-26")), {"done": True}),
-    ("1.2.3.2", "Synthesis RQ1-RQ4, gap, threats of the review", 1, (3, 3, 5), ["1.2.2.2", "1.2.3.1"], None, {}),
+    ("1.2.3.2", "Synthesis RQ1-RQ4, gap, threats of the review (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
     ("1.2.4", "Comparative framework", 1, None, [], None, {}),
-    ("1.2.4.1", "Preliminary framework from the SLR", 1, (1, 1, 2), ["1.2.3.2"], None, {}),
+    ("1.2.4.1", "Preliminary framework from the SLR (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
     ("1.2.4.2", "Tool-documentation analysis (5W matrix)", 1, (2, 3, 5), ["1.2.4.1", "1.1.6.6"], None, {}),
     ("1.2.4.3", "Final comparative framework (SRQ1, SRQ2)", 2, (7, 10, 15), ["1.2.4.2", "1.1.7.5"], ("SNET", D("2027-02-01")), {}),
     ("1.2.4.4", "Gate: framework done", 2, None, ["1.2.4.3"], None, {}),
@@ -104,8 +105,7 @@ TASKS = [
     ("1.7.2", "Supervisor emails and meeting notes", 1, None, [], None, {}),
     ("1.7.2.1", "M1 Email 1 sent (done)", 1, None, [], ("MSO", D("2026-11-04")), {"done": True}),
     ("1.7.2.2", "M2 Email 2 sent (done)", 1, None, [], ("MSO", D("2026-11-16")), {"done": True}),
-    ("1.7.2.3", "M3 Email 3 sent", 1, None, [], ("MSO", D("2026-12-01")), {}),
-    ("1.7.2.4", "In-person meeting with the supervisor (extended abstract draft)", 1, None, [], ("MSO", D("2026-12-03")), {}),
+    ("1.7.2.3", "M3 Email 3 sent (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
     ("1.7.3", "AI usage log, checked at each weekly review (level of effort)", 1, None, [], None, {"loe": True}),
 ]
 
