@@ -11,7 +11,13 @@ Skeleton only. To be completed after the state of the art.
 - Baseline: the same feature descriptions as plain prompts, with no SDD tool, specification files or prescribed phases.
 - The pilot runs the baseline and one SDD approach; pilot runs are excluded from the results. The same cuts apply if time, not only budget, falls short.
 - Money is estimated from public API prices; wall-clock time excludes waits for usage limits.
-- To decide before the freeze: which approach is dropped first, and one primary cost and one primary quality metric.
+- Proposed approaches, to confirm at the selection (task 1.3.1): Spec Kit (spec-first), OpenSpec and BMAD (spec-anchored). BMAD is dropped first; Spec Kit and OpenSpec always stay, to keep the contrast. The cut is decided before the comparison runs and only on consumption, never on results. The pilot uses BMAD, expected to consume the most.
+- Three primary metrics, tested statistically: (1) API-equivalent cost (tokens by class x public API prices fixed on one date); (2) run time, without waits for usage limits; (3) percentage of hidden acceptance tests passed at the end.
+- Each primary metric is its own family of tests, corrected for the six pairs of conditions, so five runs remain the minimum. One correction across all three metrics (18 tests) would need at least six.
+- Secondary metrics, reported without tests: tokens by class, requests for human intervention, all tests passed (yes/no), static analysis, regressions, results before and after the requirement changes.
+- The pilot must avoid a ceiling: if every condition passes all tests, quality cannot be compared.
+- All runs and all tests execute on the same machine, one run at a time, with no other heavy work. Its specifications (CPU, RAM, disk, GPU, OS, tool versions) are recorded before the pilot and do not change until the last run.
+- The model runs on the provider's servers, so the same machine does not remove variation in time. Random, interleaved order spreads it, and the start time of each run is recorded.
 - 8 to 10 features delivered in sequence; one or two of them change earlier requirements. Same text, order and moment for every approach; results reported before and after the changes.
 - Unattended runs: review points and questions get the same scripted answers in every approach and run; each request is counted.
 

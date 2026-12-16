@@ -279,3 +279,11 @@ Decided by the author item by item in a local check tool (`python slr/synthesis/
 - Extended abstract: 55 distinct names; spec-first versus spec-anchored cited to Böckeler and Hartman (Macedo removed from that sentence); review points sentence reworded (Spec Kit user runs each step, Kiro reviews between phases, OpenSpec none); Taghavi et al. stated as independent of Spec Kit but not of their extension.
 
 - Framework rows (author's answer after the check, 2 Dec): Kiro level marked as diverging between sources (spec-first, or spec-anchored per rayyan-800485926), its one run described as a new migration utility; Superpowers review, validation, roles and portability filled from sb-00013; Spec Kit unit described as a feature numbered as a change request. Synthesis Tables 1 and 2 aligned.
+
+## Sensitivity check: SDD papers that never name an agent (2026-12-16)
+
+Reason: Panda (2026, arXiv:2606.30689), known before the review and used in the extraction pilot, was not retrieved. Cause: block B needs an agent term, and its title and abstract only mention LLMs.
+Check on the arXiv API, title and abstract, A1 terms with "LLM" / "large language model" instead of block B, up to 18 November 2026: 49 records, 34 of them in none of the review's lists (`slr/sensitivity-arxiv-2026-12-16.csv`, Panda included).
+Author's decision: report this as a limitation with its cause and this check; the 339 included studies do not change. The author screens the 34 by title and abstract. If one of them challenges the research gap, a supplementary search is done. The string is widened in the search update of the dissertation.
+
+Query: `(ti:"spec-driven" OR abs:"spec-driven" OR ti:"specification-driven" OR abs:"specification-driven" OR ti:"spec-first" OR abs:"spec-first" OR ti:"spec kit" OR abs:"spec kit" OR ti:"openspec" OR abs:"openspec" OR ti:"bmad" OR abs:"bmad" OR ti:"kiro" OR abs:"kiro") AND (ti:"LLM" OR abs:"LLM" OR ti:"LLMs" OR abs:"LLMs" OR ti:"large language model" OR abs:"large language model" OR ti:"large language models" OR abs:"large language models") AND submittedDate:[202301010000 TO 202611182359]`
