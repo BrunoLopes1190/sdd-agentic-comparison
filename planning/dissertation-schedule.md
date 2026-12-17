@@ -1,6 +1,6 @@
 # Dissertation schedule (preliminary Gantt, P12)
 
-Status date 2026-12-16. Source: `python planning/build_schedule.py` (edit the task list there).
+Status date 2026-12-17. Source: `python planning/build_schedule.py` (edit the task list there).
 MS Project: File > Open `planning/dissertation-schedule.xml` (type XML), then save as `.mpp`, check the critical path and set the baseline.
 
 From the WBS (P11, `doc/chapters/07-work-plan.md`): 74 rows, 25 work packages, 26 milestones (0-day tasks) and 2 level-of-effort tasks (1.7.1, 1.7.3), from 02 Nov 2026 to 06 Jul 2027.
@@ -29,14 +29,14 @@ Critical path (driving chain to the submission): 1.2.4.3 > 1.2.4.4 > 1.3.1 > 1.3
 | 1.1.6.2 | Apply a colleague's feedback (none received from the supervisor); final review | 1 / 1 / 1 | 1.0 | 16 Dec 2026 | 16 Dec 2026 | 1.1.6.1, 1.2.4.1, 1.1.4.2 |
 | 1.1.6.6 | M5 Extended abstract submitted (done) | milestone |  | 16 Dec 2026 | 16 Dec 2026 | 1.1.6.2 |
 | 1.1.7 | **PREPD document and presentation** | summary |  | 17 Dec 2026 | 06 Jan 2027 |  |
-| 1.1.7.1 | Write the full document from the extended abstract | 3 / 4 / 6 | 4.2 | 20 Dec 2026 | 23 Dec 2026 | 1.1.6.6, 1.2.4.2 |
-| 1.1.7.2 | Finish document (AI-use section, lists) and slides | 3 / 4 / 5 | 4.0 | 29 Dec 2026 | 01 Jan 2027 | 1.1.7.1, 1.1.4.3, 1.1.7.8 |
+| 1.1.7.1 | Write the full document from the extended abstract | 5 / 7 / 9 | 7.0 | 17 Dec 2026 | 23 Dec 2026 | 1.1.6.6 |
+| 1.1.7.2 | Finish document (AI-use section, lists) and slides | 3 / 4 / 5 | 4.0 | 29 Dec 2026 | 01 Jan 2027 | 1.1.7.1, 1.1.4.3, 1.1.7.8, 1.2.4.2 |
 | 1.1.7.3 | M6 Draft of document and slides complete | milestone |  | 01 Jan 2027 | 01 Jan 2027 | 1.1.7.2 |
 | 1.1.7.4 | Apply feedback, final build | 1 / 2 / 3 | 2.0 | 03 Jan 2027 | 04 Jan 2027 | 1.1.7.3 |
 | 1.1.7.5 | M7 PREPD ZIP submitted | milestone |  | 06 Jan 2027 | 06 Jan 2027 | 1.1.7.4 |
 | 1.1.7.6 | Rehearse the 10-minute presentation | 1 / 2 / 3 | 2.0 | 03 Jan 2027 | 04 Jan 2027 | 1.1.7.3 |
 | 1.1.7.7 | Oral exam (4-9 Jan, date to be announced) | milestone |  | 04 Jan 2027 | 04 Jan 2027 | 1.1.7.6 |
-| 1.1.7.8 | Reread the studies cited in the document (about 30; risk R17) | 1 / 2 / 2 | 1.8 | 17 Dec 2026 | 18 Dec 2026 | 1.1.6.6 |
+| 1.1.7.8 | Reread the studies cited in the document (about 30; risk R17) | 1 / 2 / 2 | 1.8 | 27 Dec 2026 | 28 Dec 2026 | 1.1.6.6, 1.1.7.1 |
 | 1.2 | **State of the art** | summary |  | 11 Nov 2026 | 12 Feb 2027 |  |
 | 1.2.1 | Review protocol frozen (done) | milestone |  | 11 Nov 2026 | 11 Nov 2026 |  |
 | 1.2.2 | **Selected studies** | summary |  | 26 Nov 2026 | 01 Dec 2026 |  |
@@ -47,7 +47,7 @@ Critical path (driving chain to the submission): 1.2.4.3 > 1.2.4.4 > 1.3.1 > 1.3
 | 1.2.3.2 | Synthesis RQ1-RQ4, gap, threats of the review (done) | milestone |  | 02 Dec 2026 | 02 Dec 2026 |  |
 | 1.2.4 | **Comparative framework** | summary |  | 02 Dec 2026 | 12 Feb 2027 |  |
 | 1.2.4.1 | Preliminary framework from the SLR (done) | milestone |  | 02 Dec 2026 | 02 Dec 2026 |  |
-| 1.2.4.2 | Tool-documentation analysis (5W matrix) | 2 / 3 / 5 | 3.2 | 17 Dec 2026 | 19 Dec 2026 | 1.2.4.1, 1.1.6.6 |
+| 1.2.4.2 | Tool-documentation analysis (5W matrix) | 1 / 2 / 3 | 2.0 | 20 Dec 2026 | 21 Dec 2026 | 1.2.4.1, 1.1.6.6 |
 | 1.2.4.3 | Final comparative framework (SRQ1, SRQ2) | 7 / 10 / 15 | 10.3 | 01 Feb 2027 | 12 Feb 2027 | 1.2.4.2, 1.1.7.5 |
 | 1.2.4.4 | Gate: framework done | milestone |  | 12 Feb 2027 | 12 Feb 2027 | 1.2.4.3 |
 | 1.3 | **Design (adaptive, pilot runs)** | summary |  | 15 Feb 2027 | 15 Apr 2027 |  |
@@ -107,14 +107,14 @@ gantt
     1.1.6.1 Draft sent with email 3 (done) :done, milestone, 2026-12-02, 0d
     1.1.6.2 Apply a colleague's feedback (none received from the supervisor), final review :2026-12-16, 1d
     1.1.6.6 M5 Extended abstract submitted (done) :done, milestone, 2026-12-16, 0d
-    1.1.7.1 Write the full document from the extended abstract :2026-12-20, 4d
+    1.1.7.1 Write the full document from the extended abstract :2026-12-17, 7d
     1.1.7.2 Finish document (AI-use section, lists) and slides :2026-12-29, 4d
     1.1.7.3 M6 Draft of document and slides complete :milestone, 2027-01-01, 0d
     1.1.7.4 Apply feedback, final build :2027-01-03, 2d
     1.1.7.5 M7 PREPD ZIP submitted :milestone, 2027-01-06, 0d
     1.1.7.6 Rehearse the 10-minute presentation :2027-01-03, 2d
     1.1.7.7 Oral exam (4-9 Jan, date to be announced) :milestone, 2027-01-04, 0d
-    1.1.7.8 Reread the studies cited in the document (about 30, risk R17) :2026-12-17, 2d
+    1.1.7.8 Reread the studies cited in the document (about 30, risk R17) :2026-12-27, 2d
     section 1.2 State of the art
     1.2.1 Review protocol frozen (done) :done, milestone, 2026-11-11, 0d
     1.2.2.1 Final search and screening, 246 included (done) :done, milestone, 2026-11-26, 0d
@@ -122,7 +122,7 @@ gantt
     1.2.3.1 Quality assessment and extraction of 246 studies (done) :done, milestone, 2026-11-26, 0d
     1.2.3.2 Synthesis RQ1-RQ4, gap, threats of the review (done) :done, milestone, 2026-12-02, 0d
     1.2.4.1 Preliminary framework from the SLR (done) :done, milestone, 2026-12-02, 0d
-    1.2.4.2 Tool-documentation analysis (5W matrix) :2026-12-17, 3d
+    1.2.4.2 Tool-documentation analysis (5W matrix) :2026-12-20, 2d
     1.2.4.3 Final comparative framework (SRQ1, SRQ2) :crit, 2027-02-01, 12d
     1.2.4.4 Gate - framework done :crit, milestone, 2027-02-12, 0d
     section 1.3 Design (adaptive, pilot runs)
