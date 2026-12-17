@@ -47,7 +47,7 @@ Critical path (driving chain to the submission): 1.2.4.3 > 1.2.4.4 > 1.3.1 > 1.3
 | 1.2.3.2 | Synthesis RQ1-RQ4, gap, threats of the review (done) | milestone |  | 02 Dec 2026 | 02 Dec 2026 |  |
 | 1.2.4 | **Comparative framework** | summary |  | 02 Dec 2026 | 12 Feb 2027 |  |
 | 1.2.4.1 | Preliminary framework from the SLR (done) | milestone |  | 02 Dec 2026 | 02 Dec 2026 |  |
-| 1.2.4.2 | Tool-documentation analysis (5W matrix) | 1 / 2 / 3 | 2.0 | 20 Dec 2026 | 21 Dec 2026 | 1.2.4.1, 1.1.6.6 |
+| 1.2.4.2 | Tool-documentation analysis (5W matrix) | 1 / 2 / 3 | 2.0 | 19 Dec 2026 | 20 Dec 2026 | 1.2.4.1, 1.1.6.6 |
 | 1.2.4.3 | Final comparative framework (SRQ1, SRQ2) | 7 / 10 / 15 | 10.3 | 01 Feb 2027 | 12 Feb 2027 | 1.2.4.2, 1.1.7.5 |
 | 1.2.4.4 | Gate: framework done | milestone |  | 12 Feb 2027 | 12 Feb 2027 | 1.2.4.3 |
 | 1.3 | **Design (adaptive, pilot runs)** | summary |  | 15 Feb 2027 | 15 Apr 2027 |  |
@@ -122,7 +122,7 @@ gantt
     1.2.3.1 Quality assessment and extraction of 246 studies (done) :done, milestone, 2026-11-26, 0d
     1.2.3.2 Synthesis RQ1-RQ4, gap, threats of the review (done) :done, milestone, 2026-12-02, 0d
     1.2.4.1 Preliminary framework from the SLR (done) :done, milestone, 2026-12-02, 0d
-    1.2.4.2 Tool-documentation analysis (5W matrix) :2026-12-20, 2d
+    1.2.4.2 Tool-documentation analysis (5W matrix) :2026-12-19, 2d
     1.2.4.3 Final comparative framework (SRQ1, SRQ2) :crit, 2027-02-01, 12d
     1.2.4.4 Gate - framework done :crit, milestone, 2027-02-12, 0d
     section 1.3 Design (adaptive, pilot runs)

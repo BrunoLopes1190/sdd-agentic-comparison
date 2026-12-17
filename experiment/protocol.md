@@ -21,6 +21,14 @@ Skeleton only. To be completed after the state of the art.
 - 8 to 10 features delivered in sequence; one or two of them change earlier requirements. Same text, order and moment for every approach; results reported before and after the changes.
 - Unattended runs: review points and questions get the same scripted answers in every approach and run; each request is counted.
 
+## Details confirmed on 17 December 2026 (author; text in `doc/chapters/05-proposed-solution.md`)
+
+- Runs in blocks: one run of every condition per block, in random order.
+- Pairs compared with the exact two-sided Mann-Whitney test, Holm correction per primary metric, effect size and interval.
+- A run the agent fails to finish is a result and is kept; a run stopped by a usage limit or technical fault is repeated from the start.
+- Web search disabled during runs; logs checked for access outside the workspace.
+- No LLM judge, no subjective rubric, no cost per successful task.
+
 ## Variables
 
 - **Approach (independent):** baseline without a spec, GitHub Spec Kit, OpenSpec, Kiro, BMAD, Tessl, AGENTS.md.

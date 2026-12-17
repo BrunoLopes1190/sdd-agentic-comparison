@@ -2,7 +2,7 @@
 Drafted on 17 December 2026 from the author's decisions of 16 December (experiment/protocol.md), the extended abstract as
 submitted, and the metrics, principles and criteria of chapter 4. The author agreed the six sections.
 Numbers of the experiment live only here; chapter 3 refers to this chapter.
-Points proposed in the draft, to confirm by the author: see the list in planning/prepd-work-plan.md, progress log, 17 December.
+The points proposed in the draft (listed in planning/prepd-work-plan.md, progress log) were confirmed by the author the same day.
 -->
 
 # Proposed solution and evaluation design

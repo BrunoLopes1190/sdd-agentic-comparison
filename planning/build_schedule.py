@@ -63,7 +63,7 @@ TASKS = [
     ("1.2.3.2", "Synthesis RQ1-RQ4, gap, threats of the review (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
     ("1.2.4", "Comparative framework", 1, None, [], None, {}),
     ("1.2.4.1", "Preliminary framework from the SLR (done)", 1, None, [], ("MSO", D("2026-12-02")), {"done": True}),
-    ("1.2.4.2", "Tool-documentation analysis (5W matrix)", 1, (1, 2, 3), ["1.2.4.1", "1.1.6.6"], ("SNET", D("2026-12-20")), {}),
+    ("1.2.4.2", "Tool-documentation analysis (5W matrix)", 1, (1, 2, 3), ["1.2.4.1", "1.1.6.6"], ("SNET", D("2026-12-19")), {}),
     ("1.2.4.3", "Final comparative framework (SRQ1, SRQ2)", 2, (7, 10, 15), ["1.2.4.2", "1.1.7.5"], ("SNET", D("2027-02-01")), {}),
     ("1.2.4.4", "Gate: framework done", 2, None, ["1.2.4.3"], None, {}),
     ("1.3", "Design (adaptive, pilot runs)", 2, None, [], None, {}),
