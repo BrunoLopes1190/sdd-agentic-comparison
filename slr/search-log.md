@@ -290,3 +290,9 @@ Result (17 December 2026): the author screened the 34 by title and abstract, wit
 None challenges the research gap, judged from the abstracts and, for Panda, the pilot extraction: Panda compares the specification formats of Spec Kit and OpenSpec with repeated runs, but measures no cost and names no agent; the other two evaluate the authors' own approach. No supplementary search. The three enter the search update of the dissertation; the 339 do not change.
 
 Query: `(ti:"spec-driven" OR abs:"spec-driven" OR ti:"specification-driven" OR abs:"specification-driven" OR ti:"spec-first" OR abs:"spec-first" OR ti:"spec kit" OR abs:"spec kit" OR ti:"openspec" OR abs:"openspec" OR ti:"bmad" OR abs:"bmad" OR ti:"kiro" OR abs:"kiro") AND (ti:"LLM" OR abs:"LLM" OR ti:"LLMs" OR abs:"LLMs" OR ti:"large language model" OR abs:"large language model" OR ti:"large language models" OR abs:"large language models") AND submittedDate:[202301010000 TO 202611182359]`
+
+## Publication status of the preprints (2026-12-17)
+
+Reason: Khatri (2026, rayyan-800485921) is coded as a preprint, but was published in the REALM 2026 workshop.
+Check: journal reference, DOI and comment fields of the arXiv API for the 249 of 251 preprints with an arXiv identifier (the other two are on Research Square). Seven have since been accepted or published: rayyan-800485920, rayyan-800485921, rayyan-800485928, rayyan-800486237, rayyan-800486331, sb-00332, sb-00740.
+Rule used: publication type and peer review are coded for the version that was read, so no coding or count changes. Chapter 4 states the rule and the seven cases; a study cited in the document is referenced by its published version. With the seven as peer-reviewed, preprints would be 72% (244 of 339) instead of 74%.

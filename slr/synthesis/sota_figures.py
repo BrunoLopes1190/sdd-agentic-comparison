@@ -151,8 +151,8 @@ save(fig, "sota-effects.png")
 lims = [("Authors evaluate their own approach", 102, True), ("Construct validity", 97, False),
         ("Generalisability", 96, False), ("No statistical test", 74, True), ("Single run", 65, True),
         ("Benchmark only", 64, False), ("Few tasks", 62, False), ("Small sample", 59, False),
-        ("One agent", 59, True), ("No cost measured", 56, True), ("LLM judge", 56, True),
-        ("Single project", 50, False), ("One model", 44, True)]
+        ("One agent", 59, False), ("No cost measured", 56, True), ("LLM judge", 56, True),
+        ("Single project", 50, False), ("One model", 44, False)]
 fig, ax = plt.subplots(figsize=(6.4, 3.4))
 ax.barh([l[0] for l in lims], [l[1] for l in lims], color=[S1 if l[2] else GREY_L for l in lims], edgecolor="white", height=0.65)
 for i, l in enumerate(lims):

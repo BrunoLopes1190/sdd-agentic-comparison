@@ -441,7 +441,7 @@ The group (a) rows split the 33 comparisons by the type of approach tested. The 
 
 **Evidence base.** 33 of the 63 group (a) studies compare an SDD approach with something (29 with score >= 0.5; 12 peer-reviewed; 16 from snowballing). The comparator is a vanilla agent in 17, another approach in 17 and human work in 7. The other 30 group (a) studies describe or demonstrate an approach without a comparator.
 
-**Quality: mostly positive, but the authors evaluate their own approach.** Quality is better in 18 of 33 comparisons, mixed in 7, unchanged in 3 and never worse. All 18 positive studies have score >= 0.5, but only 7 are peer-reviewed. The authors' own approach is the intervention in 26 of the 33 comparisons, and 16 of these report better quality. Only 7 of the 33 test significance.
+**Quality: mostly positive, but the authors evaluate their own approach.** Quality is better in 18 of 33 comparisons, mixed in 7, unchanged in 3 and never worse. All 18 positive studies have score >= 0.5, but only 7 are peer-reviewed. The authors' own approach is the intervention in 26 of the 33 comparisons, and 16 of these report better quality. 11 of the 33 test significance: 7 find a significant effect and 4 do not (corrected 17 Dec 2026; the coding was right).
 The larger effects come from own approaches:
 - Spec elicited before code: pass rate +6.9% to +21.3% relative over 4 models (p < 0.01) [rayyan-800486380].
 - Test-driven workflow: +15.5 to +23.7 points with capable models (p < .01), not significant with a weaker one [sb-02476].

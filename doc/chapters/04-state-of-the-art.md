@@ -176,6 +176,7 @@ These samples support the filters, but they do not prove that no relevant study 
 
 The included studies are very recent and mostly not peer-reviewed.
 Of the 339, 95% were published in 2026 and 74% are preprints.
+Peer review is counted for the version that was read. A check on arXiv on 17 December 2026 found that seven of the 251 preprints have since been accepted or published.
 Quality is reasonable on the protocol's scale: 305 studies score at least 0.5, and the mean score is 0.67.
 
 The three groups defined by the first inclusion criterion organise the rest of the chapter.
@@ -257,7 +258,9 @@ Group (b) covers context files such as AGENTS.md and CLAUDE.md, skills and memor
 A context file is one Markdown document at the root of the repository, loaded when each session starts [@chatlatanagulchaiAgentREADMEsEmpirical2026].
 These mechanisms prescribe no phases, no review points and no specification level.
 Some authors call context files "specifications", but none treats them as SDD.
-They matter for this dissertation in two ways: they are how an SDD approach keeps project knowledge, and they define the baseline condition [@gloaguenEvaluatingAGENTSmdAre2026].
+They matter for this dissertation in two ways.
+They are how an SDD approach keeps project knowledge.
+They can also change the result of an agent without SDD, so the baseline of the experiment uses none, like the no-context condition of @gloaguenEvaluatingAGENTSmdAre2026.
 
 ## Measuring cost and quality
 
@@ -326,7 +329,7 @@ The figure below shows how the comparative studies thin out as controls are adde
 
 ![Comparative studies that meet each control. The strict design combines a baseline; agent, model and tasks fixed; hidden tests; at least three runs; and a test on differences.](figures/sota-controls.png){width=95%}
 
-Only 19 studies meet the strict design, and all are preprints.
+Only 19 studies meet the strict design, and all were read as preprints; one has since appeared in a workshop [@khatriContextFilesHelp2026].
 One of them involves SDD, but it varies the template of a single tool [@smekalCanYourAI2026].
 None compares SDD approaches.
 
@@ -361,9 +364,10 @@ The figure below shows the direction of the effect they report, against each stu
 
 For SDD, the picture looks positive at first: quality improves in 18 of 33 comparisons and never gets worse.
 The approach tested, however, is the authors' own in 26 of the 33.
-When authors test a tool they did not build, the effect shrinks.
-GitHub Spec Kit scored 3.51 against 3.46 for the agent alone, on an LLM judge's scale of 1 to 5 [@taghaviSpecKitAgents2026].
-In real pull requests, specification artefacts did not reduce defects [@hillSpecificationArtifactsOpenSource2026].
+When the approach is not the authors' own, the effects are smaller or mixed.
+The closest case to a test of a public tool compares GitHub Spec Kit with the agent alone.
+Spec Kit scored 3.51 against 3.46, on an LLM judge's scale of 1 to 5 [@taghaviSpecKitAgents2026].
+In real pull requests, those with specification artefacts did not have fewer defects [@hillSpecificationArtifactsOpenSource2026]. That study observes past work and does not run any tool.
 
 Cost results diverge further, and 10 of the 33 SDD comparisons do not measure cost at all.
 The table below summarises the main findings and how strong the evidence for each one is.
@@ -372,8 +376,8 @@ The table below summarises the main findings and how strong the evidence for eac
 
 | Finding | Evidence | Strength |
 |---|---|---|
-| SDD approaches built by the authors report better quality | 18 of 33 comparisons better, none worse; the authors' own approach in 26 of 33 [@chenSpecFirstBehavioralSpecification2026] | Many studies, but 21 of 33 are preprints and only 7 test significance |
-| Independent tests of public SDD tools find small, null or mixed effects | 7 comparisons [@taghaviSpecKitAgents2026; @smekalCanYourAI2026; @hillSpecificationArtifactsOpenSource2026; @cannavaleSpecificationDrivenGovernanceFairnessbyDesign2026] | Few studies, mostly high-scoring; one peer-reviewed |
+| SDD approaches built by the authors report better quality | 18 of 33 comparisons better, none worse; the authors' own approach in 26 of 33 [@chenSpecFirstBehavioralSpecification2026] | Many studies, but 21 of 33 are preprints and only 11 test significance (7 find a significant effect) |
+| When the approach is not the authors' own, effects are mostly small, null or mixed | 7 comparisons, for example Spec Kit against an agent alone [@taghaviSpecKitAgents2026], sections removed from the Spec Kit template [@smekalCanYourAI2026], fairness elements added to its specifications [@cannavaleSpecificationDrivenGovernanceFairnessbyDesign2026] and specification artefacts in pull requests [@hillSpecificationArtifactsOpenSource2026] | Few studies, and most test a part of a tool or a format, not the tool against an alternative |
 | SDD often buys quality at a higher cost | Cost better in 11, worse in 7, not measured in 10 of 33; Spec Kit raised time from 14.4 to 24.0 minutes [@taghaviSpecKitAgents2026] | Weak: mostly single runs or single cases |
 | Context files change what the agent does more than whether it succeeds | A rule in the file followed in 59 of 60 runs, against 0 of 60 without it [@zhuPrecedentIntent2026]; task success changed by -0.5 to +2.4 points, not significant [@gloaguenEvaluatingAGENTSmdAre2026] | 73 comparisons, 64 of them preprints |
 | Public skills rarely help | 92 of 98 public skills had no effect [@hanSWESkillsBenchAgentSkills2026]; others raised tokens by 72% to 394% [@yangSignalNoise2026] | Five studies, all with a score of at least 0.5 |
@@ -387,8 +391,9 @@ The figure below counts the limitations they state, and marks those the design o
 
 The most frequent limitation is that authors evaluate their own approach.
 Single runs, missing statistical tests, one agent or one model, and missing cost follow.
-The dissertation addresses these by design: it compares approaches it did not build, repeats runs, tests differences, treats agent and model as factors, and measures cost.
-It does not address generalisation beyond one project, which remains a limitation of the dissertation itself.
+The dissertation addresses most of these by design: it compares approaches it did not build, repeats runs, tests differences and measures cost.
+It does not address the use of one agent and one model.
+Together with the single project, this remains a limitation of the dissertation itself.
 
 ## Preliminary comparative framework
 
@@ -442,7 +447,7 @@ Each cell comes from the extractions of the studies; the sources are listed in t
 
 The empty cells are a result in themselves.
 Roles are unknown for Spec Kit and Kiro, and most of Superpowers rests on a single preprint [@hartmanIntroducingConsortSpecFirst2026].
-Context mechanisms are not rows of the table: they fill the Context dimension of each tool and act as the baseline.
+Context mechanisms are not rows of the table: they fill the Context dimension of each tool.
 
 ### How the tools differ
 
@@ -451,7 +456,7 @@ Four axes separate the tools:
 - **Depth of process.** BMAD prescribes the longest chain of artefacts, with role agents and gates; OpenSpec and GSD prescribe few phases and no named checks [@macedoPromptProcessProcess2026]. Spec Kit and Kiro sit between them.
 - **Life of the specification.** Spec Kit and Kiro write one specification set per feature, while OpenSpec keeps living specifications [@agarwalSpecDrivenDevelopmentPrescribed2026]. In practice, 81.5% of observed specification files had a single commit, so the level a tool allows may differ from the level users reach.
 - **Who checks.** Kiro asks for approval between phases; OpenSpec requires none. Prescribed review is often skipped, because runs auto-approve it or practitioners read specifications only in part.
-- **Coupling to one agent.** GSD is tied to Claude Code, while Spec Kit has been run with several agents [@tkachukSpecificationDrivenDevelopmentStructured2026; @taghaviSpecKitAgents2026]. Coupling matters, because the experiment treats agent and model as variables.
+- **Coupling to one agent.** GSD is tied to Claude Code, while Spec Kit has been run with several agents [@tkachukSpecificationDrivenDevelopmentStructured2026; @taghaviSpecKitAgents2026]. Coupling matters, because every condition of the experiment must run with the same agent.
 
 No public tool reaches spec-as-source, and every tool with evidence runs forward, from specification to code.
 
