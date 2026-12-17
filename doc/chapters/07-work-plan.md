@@ -218,7 +218,7 @@ The student is the owner of every element.
 | 1.3 | Design | Phase | Design and creation of the evaluation protocol (SRQ3). Closed when the protocol is frozen | Mean of its deliverables |
 | 1.3.1 | Selected approaches | Deliverable | At least two approaches plus the baseline; version and access date pinned; terms allow research use | 0/100 |
 | 1.3.2 | Reference project | Deliverable | Neutral briefing, 8 to 10 features, acceptance tests via API, testable architectural constraints. A pilot run with the baseline finishes within the time set in the evaluation protocol (1.3.4) | Briefing 25%, tests 50%, pilot run passed 100% |
-| 1.3.3 | Metrics and measurement | Deliverable | Cost and quality metrics defined; scripts that collect them from a run; quality rubric fixed | 0/50/100 |
+| 1.3.3 | Metrics and measurement | Deliverable | Cost and quality metrics defined; scripts that collect them from a run; static analysis tool and rule set fixed | 0/50/100 |
 | 1.3.4 | Evaluation protocol | Deliverable | Agents and models, prompts, repetitions, run order and analysis plan fixed. Frozen before any run | 0/50/100 |
 | 1.4 | Experiment | Phase | The selected approaches and the baseline applied to the reference project (SRQ4). Closed when all runs are done | Share of planned runs done |
 | 1.4.1 | Run environment | Deliverable | Isolated folder outside the repository, pinned tool and model versions, scripted setup | 0/100 |

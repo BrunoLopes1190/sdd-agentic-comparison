@@ -72,7 +72,7 @@ TASKS = [
     ("1.3.2.1", "Neutral briefing, 8-10 features in sequence, 1-2 requirement changes", 2, (5, 7, 12), ["1.3.1"], None, {}),
     ("1.3.2.2", "Acceptance tests via API, architectural constraints", 2, (5, 8, 14), ["1.3.2.1"], None, {}),
     ("1.3.2.3", "Pilot runs with the baseline and one SDD approach (iterate scope)", 2, (4, 7, 14), ["1.3.2.2", "1.3.3", "1.4.1"], None, {}),
-    ("1.3.3", "Metrics, collection scripts and quality rubric", 2, (5, 7, 12), ["1.3.2.2"], None, {}),
+    ("1.3.3", "Metrics, collection scripts and static analysis rules", 2, (5, 7, 12), ["1.3.2.2"], None, {}),
     ("1.3.4", "Evaluation protocol", 2, None, [], None, {}),
     ("1.3.4.1", "Write the protocol (agents, models, prompts, repetitions, order, analysis plan)", 2, (3, 4, 7), ["1.3.2.3"], None, {}),
     ("1.3.4.2", "Gate: evaluation protocol frozen", 2, None, ["1.3.4.1"], None, {}),

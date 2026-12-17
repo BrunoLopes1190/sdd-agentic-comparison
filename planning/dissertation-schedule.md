@@ -56,7 +56,7 @@ Critical path (driving chain to the submission): 1.2.4.3 > 1.2.4.4 > 1.3.1 > 1.3
 | 1.3.2.1 | Neutral briefing, 8-10 features in sequence, 1-2 requirement changes | 5 / 7 / 12 | 7.5 | 18 Feb 2027 | 01 Mar 2027 | 1.3.1 |
 | 1.3.2.2 | Acceptance tests via API, architectural constraints | 5 / 8 / 14 | 8.5 | 02 Mar 2027 | 12 Mar 2027 | 1.3.2.1 |
 | 1.3.2.3 | Pilot runs with the baseline and one SDD approach (iterate scope) | 4 / 7 / 14 | 7.7 | 31 Mar 2027 | 09 Apr 2027 | 1.3.2.2, 1.3.3, 1.4.1 |
-| 1.3.3 | Metrics, collection scripts and quality rubric | 5 / 7 / 12 | 7.5 | 15 Mar 2027 | 24 Mar 2027 | 1.3.2.2 |
+| 1.3.3 | Metrics, collection scripts and static analysis rules | 5 / 7 / 12 | 7.5 | 15 Mar 2027 | 24 Mar 2027 | 1.3.2.2 |
 | 1.3.4 | **Evaluation protocol** | summary |  | 12 Apr 2027 | 15 Apr 2027 |  |
 | 1.3.4.1 | Write the protocol (agents, models, prompts, repetitions, order, analysis plan) | 3 / 4 / 7 | 4.3 | 12 Apr 2027 | 15 Apr 2027 | 1.3.2.3 |
 | 1.3.4.2 | Gate: evaluation protocol frozen | milestone |  | 15 Apr 2027 | 15 Apr 2027 | 1.3.4.1 |
@@ -130,7 +130,7 @@ gantt
     1.3.2.1 Neutral briefing, 8-10 features in sequence, 1-2 requirement changes :crit, 2027-02-18, 12d
     1.3.2.2 Acceptance tests via API, architectural constraints :crit, 2027-03-02, 11d
     1.3.2.3 Pilot runs with the baseline and one SDD approach (iterate scope) :crit, 2027-03-31, 10d
-    1.3.3 Metrics, collection scripts and quality rubric :crit, 2027-03-15, 10d
+    1.3.3 Metrics, collection scripts and static analysis rules :crit, 2027-03-15, 10d
     1.3.4.1 Write the protocol (agents, models, prompts, repetitions, order, analysis plan) :crit, 2027-04-12, 4d
     1.3.4.2 Gate - evaluation protocol frozen :crit, milestone, 2027-04-15, 0d
     section 1.4 Experiment

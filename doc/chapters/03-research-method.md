@@ -25,8 +25,8 @@ RQ1 answers SRQ1 and supports SRQ2.
 RQ2 and RQ3 inform the design of the protocol (SRQ3).
 RQ4 establishes the research gap.
 
-SRQ1 and SRQ2 are answered in this preparation phase, and SRQ3 is answered at the design level.
-SRQ4 and SRQ5 are answered in the dissertation, when the experiment is run.
+This preparation phase gives a preliminary answer to SRQ1 and SRQ2, and answers SRQ3 at the design level.
+The dissertation completes the comparative framework and the protocol, and then answers SRQ4 and SRQ5 with the experiment.
 
 ## Research process
 
@@ -44,17 +44,20 @@ The research questions are the main question and SRQ1–SRQ5 above.
 Two strategies are combined, which Oates calls a one-to-many relation between questions and strategies.
 Design and creation produces the artefacts: the evaluation protocol, the reference project and the metrics (SRQ3), and later the decision guide (SRQ5).
 The experiment applies each selected approach, and a baseline without a structured specification, to the same reference project (SRQ4).
+An experiment fits this question because it is the strategy that can attribute a difference in cost or quality to the approach.
+For that, everything else stays the same: the project, the agent, the model, their versions and the machine.
+Chapter 5 gives the full design: the approaches, the number of runs, the metrics and the rules for cutting the plan if resources fall short.
 
 Data are generated in three ways.
 Documents are the papers and the tools' documentation and repositories.
-Observation covers the agent runs.
+Observation covers what the agent does in each run, including every request for human intervention.
 Logs and metrics are the session logs, usage records and test and code analysis results of each run; this box was added to the original model.
 
 Analysis is quantitative and qualitative.
 The cost and quality metrics are compared across approaches and with the baseline.
 The review results, the framework and the observations of the runs are synthesised qualitatively.
 
-In this preparation phase, the process covers the review, the framework, the research questions and the design of the evaluation protocol.
+In this preparation phase, the process covers the review, the preliminary framework, the research questions and the design of the evaluation protocol.
 The experiment and the decision guide belong to the dissertation.
 
 ## Threats to validity
@@ -68,19 +71,24 @@ The threats to the validity of the literature review are discussed with its resu
 
 | # | Type | Threat | Mitigation |
 |---|---|---|---|
-| T1 | Construct | Cost: the personal Claude Pro plan has a flat price, so there is no real cost per run. An estimate from tokens is not the price paid, and token counts differ between models | Tokens are measured from the session logs. Cost is estimated from the public API price on a fixed date. Tokens and estimated cost are reported separately |
-| T2 | Construct | Quality: part of the assessment of quality is subjective and may differ between assessors | Objective measures come first (acceptance tests, static analysis). The subjective part uses a rubric fixed in advance and is assessed blind, without knowing the approach |
-| T3 | Internal | Language models are not deterministic, so one run may succeed or fail by chance | Each condition is repeated. The briefing, the tests, and the agent and model versions are the same for every run |
-| T4 | Internal | The author may intervene during runs or learn from one run to the next | Prompts are fixed in advance. Every human intervention is logged and counted as effort |
-| T5 | Internal | Confirmation bias: the author may favour one approach | Acceptance tests and metrics are fixed before any run. Measurement is automatic. Logs and data are published |
+| T1 | Construct | Cost: the personal Claude Pro plan has a flat price, so there is no real cost per run. An estimate from tokens is not the price paid | Cost is the API-equivalent cost: tokens of each class, from the session logs, multiplied by the public API prices on one fixed date. It is always named as an estimate, and the tokens are reported next to it |
+| T2 | Construct | Quality: no single measure covers it, and judgements of quality may differ between assessors | Only objective measures are used. The main one is the percentage of hidden acceptance tests passed; static analysis and regressions complete it. Aspects that these do not capture are stated as a limit |
+| T3 | Internal | Language models are not deterministic, so one run may succeed or fail by chance | Each condition is repeated. The feature descriptions, the tests, and the agent and model versions are the same for every run |
+| T4 | Internal | The author may intervene during runs or learn from one run to the next | Runs are unattended. Review points and questions get the same answers, written in advance, in every approach and run. Each request is counted as human effort |
+| T5 | Internal | Confirmation bias: the author may favour one approach | Acceptance tests and metrics are fixed before any comparison run. Measurement is automatic. Logs and data are published |
 | T6 | Internal | The model may have seen the project, or a similar one, during training | The reference project is new and synthetic, and is published only after the runs |
-| T7 | Internal | Tools change weekly, and the provider may update a model during the experiment. The order of runs may also affect results | Tool versions and access dates are pinned, and model identifiers are fixed. All runs take place in a short window, in a random order interleaved across approaches |
-| T8 | External | Sampling bias: one reference project and one agent vendor may not represent other projects and agents | This is stated as a limit. The project's characteristics are described, and the agent and model are recorded as factors |
-| T9 | Conclusion | Few repetitions give weak statistical power | Spread is reported, not only means. Non-parametric tests are used. Claims are kept to what the data support |
-| T10 | Conflict of interest | Claude is both an agent under study and the assistant used for this work | This is declared in the ethics chapter. The agent is a recorded factor |
+| T7 | Internal | Tools change weekly, and the provider may update a model during the experiment. The order of runs may also affect results | Tool versions, access dates and model identifiers are fixed. All runs take place in a short window, in a random order interleaved across approaches |
+| T8 | External | Sampling bias: one reference project, one agent and one model may not represent others | This is stated as a limit. The project's characteristics are described, and the decision guide covers only the conditions tested |
+| T9 | Conclusion | Few repetitions give weak statistical power | A minimum number of runs is set so that the corrected tests can reach significance. If resources fall short, an approach is dropped before runs are reduced. Non-parametric tests are used and spread is reported. Claims are kept to what the data support |
+| T10 | Conflict of interest | Claude is both the agent used in the experiment and the assistant used for this work | This is declared in the ethics chapter. Every approach runs with the same agent, and tests and metrics are fixed before any comparison run |
+| T11 | Conclusion | Ceiling effect: if every condition passes all the tests, quality cannot be compared. This happened in @pandaCitationDisciplineSpecDriven2026, where all conditions passed every test | A pilot checks that the tests separate good from weak results, before any comparison run. If they do not, the project or the tests are made harder |
+| T12 | Internal | Run time depends on the machine and on the load of the provider's servers | All runs and tests use one machine, one at a time, with recorded specifications. This does not control the servers, so the order is random, the start time of each run is recorded, and waits for usage limits are left out |
+| T13 | Construct | Answers written in advance may understate approaches that rely on human judgement | This is stated as a limit. The number of requests is reported for each approach |
 
 Limited resources make some of these threats worse.
-Language models are expensive, and the runs may only use the author's personal Claude Pro plan and models that run on the author's hardware.
-The local models that this hardware can run are smaller than the leading ones, which weakens external validity (T8).
-Usage limits reduce the number of repetitions, which weakens conclusion validity (T9).
+Language models are expensive, and the runs may only use the author's personal Claude Pro plan.
+Its usage limits reduce the number of repetitions, which weakens conclusion validity (T9).
 They may also interrupt a run, which then differs from the others; an interrupted run is logged and repeated from the start.
+A second agent, with a model that runs on the author's hardware, would improve external validity (T8).
+It is added only if the budget allows, because it would need its own set of runs.
+Such models are also smaller than the leading ones.
